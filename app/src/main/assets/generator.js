@@ -433,6 +433,86 @@ const Generator = (() => {
     return out;
   }
 
-  return { random, generate, generateBoard, maskCells, SILHOUETTES, clearCandidateCache, getCacheStats, compareStrategies };
+  /** Minimal 5x7 integer bitmap font (columns bottom-to-top LSB-top) independently authored for geometric glyph masks. */
+  const FONT_5X7 = {
+    ' ': [0x00, 0x00, 0x00],
+    '-': [0x08, 0x08, 0x08, 0x08, 0x08],
+    '0': [0x3e, 0x51, 0x49, 0x45, 0x3e], '1': [0x00, 0x42, 0x7f, 0x40, 0x00], '2': [0x42, 0x61, 0x51, 0x49, 0x46],
+    '3': [0x21, 0x41, 0x45, 0x4b, 0x31], '4': [0x18, 0x14, 0x12, 0x7f, 0x10], '5': [0x27, 0x45, 0x45, 0x45, 0x39],
+    '6': [0x3c, 0x4a, 0x49, 0x49, 0x30], '7': [0x01, 0x71, 0x09, 0x05, 0x03], '8': [0x36, 0x49, 0x49, 0x49, 0x36],
+    '9': [0x06, 0x49, 0x49, 0x29, 0x1e],
+    'A': [0x7e, 0x11, 0x11, 0x11, 0x7e], 'B': [0x7f, 0x49, 0x49, 0x49, 0x36], 'C': [0x3e, 0x41, 0x41, 0x41, 0x22],
+    'D': [0x7f, 0x41, 0x41, 0x22, 0x1c], 'E': [0x7f, 0x49, 0x49, 0x49, 0x41], 'F': [0x7f, 0x09, 0x09, 0x09, 0x01],
+    'G': [0x3e, 0x41, 0x49, 0x49, 0x7a], 'H': [0x7f, 0x08, 0x08, 0x08, 0x7f], 'I': [0x00, 0x41, 0x7f, 0x41, 0x00],
+    'J': [0x20, 0x40, 0x41, 0x3f, 0x01], 'K': [0x7f, 0x08, 0x14, 0x22, 0x41], 'L': [0x7f, 0x40, 0x40, 0x40, 0x40],
+    'M': [0x7f, 0x02, 0x0c, 0x02, 0x7f], 'N': [0x7f, 0x04, 0x08, 0x10, 0x7f], 'O': [0x3e, 0x41, 0x41, 0x41, 0x3e],
+    'P': [0x7f, 0x09, 0x09, 0x09, 0x06], 'Q': [0x3e, 0x41, 0x51, 0x21, 0x5e], 'R': [0x7f, 0x09, 0x19, 0x29, 0x46],
+    'S': [0x46, 0x49, 0x49, 0x49, 0x31], 'T': [0x01, 0x01, 0x7f, 0x01, 0x01], 'U': [0x3f, 0x40, 0x40, 0x40, 0x3f],
+    'V': [0x1f, 0x20, 0x40, 0x20, 0x1f], 'W': [0x3f, 0x40, 0x38, 0x40, 0x3f], 'X': [0x63, 0x14, 0x08, 0x14, 0x63],
+    'Y': [0x07, 0x08, 0x70, 0x08, 0x07], 'Z': [0x61, 0x51, 0x49, 0x45, 0x43]
+  };
+
+  function textToMask(rawText) {
+    const clean = String(rawText || '').toUpperCase().trim().slice(0, 8);
+    if (!clean) throw RangeError('Enter 1-8 characters');
+    for (const ch of clean) {
+      if (!Object.hasOwn(FONT_5X7, ch)) throw RangeError('Unsupported character: ' + ch);
+    }
+    const cols = [];
+    for (let i = 0; i < clean.length; i++) {
+      const glyph = FONT_5X7[clean[i]];
+      for (const colBits of glyph) cols.push(colBits);
+      if (i < clean.length - 1) cols.push(0);
+    }
+    const n = Math.min(48, Math.max(9, cols.length + 2));
+    const offsetX = Math.max(1, Math.floor((n - cols.length) / 2));
+    const offsetY = Math.max(1, Math.floor((n - 7) / 2));
+    const rawCells = [];
+    for (let cx = 0; cx < cols.length && offsetX + cx < n; cx++) {
+      for (let cy = 0; cy < 7 && offsetY + cy < n; cy++) {
+        if ((cols[cx] >> cy) & 1) rawCells.push((offsetY + cy) * n + (offsetX + cx));
+      }
+    }
+    // Filter out isolated 1-cell regions that cannot hold a length >= 2 arrow
+    const cellSet = new Set(rawCells);
+    const visited = new Set();
+    const validCells = [];
+    for (const start of rawCells) {
+      if (visited.has(start)) continue;
+      const q = [start]; visited.add(start);
+      for (let i = 0; i < q.length; i++) {
+        const c = q[i], x = c % n, y = Math.floor(c / n);
+        for (const [dx, dy] of E.directions) {
+          const nx = x + dx, ny = y + dy;
+          if (nx < 0 || ny < 0 || nx >= n || ny >= n) continue;
+          const nc = ny * n + nx;
+          if (cellSet.has(nc) && !visited.has(nc)) { visited.add(nc); q.push(nc); }
+        }
+      }
+      if (q.length >= 2) validCells.push(...q);
+    }
+    return { text: clean, n, cells: validCells, isolatedDropped: rawCells.length - validCells.length };
+  }
+
+  function generateTextPuzzle(rawText, seed = 707, maxCount = null) {
+    const m = textToMask(rawText);
+    if (m.cells.length < 4) return { valid: false, reason: 'Text mask too sparse', text: m.text };
+    const cap = Math.floor(m.cells.length / 2);
+    const target = Math.max(2, Math.min(cap, maxCount ?? Math.floor(cap * 0.72)));
+    for (let retry = 0; retry < 8; retry++) {
+      const b = generateBoard((seed + retry * 997) >>> 0, {
+        width: m.n, height: m.n, count: target, mask: m.cells, maxLength: 4, template: 'cascade', budget: Math.max(600, target * 28), cache: false
+      });
+      if (b) {
+        const sol = E.solve(b);
+        if (sol.solved && E.verifyOrder(b, sol.order)) {
+          return { valid: true, text: m.text, n: b.n, mask: m.cells, isolatedDropped: m.isolatedDropped, board: b, paths: b.arrows.map(a => a.slice()), solution: sol.order };
+        }
+      }
+    }
+    return { valid: false, reason: 'Could not pack solvable arrows in glyph mask', text: m.text, n: m.n, mask: m.cells };
+  }
+
+  return { random, generate, generateBoard, maskCells, SILHOUETTES, clearCandidateCache, getCacheStats, compareStrategies, textToMask, generateTextPuzzle, FONT_5X7 };
 })();
 if (typeof module !== 'undefined') module.exports = Generator;

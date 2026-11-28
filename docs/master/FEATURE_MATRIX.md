@@ -40,7 +40,7 @@
 | P07-F04 / P07-T04 | Quality optimization | VERIFIED | 8/8 | dna |
 | P08-F01 / P08-T01 | Virtual player framework | VERIFIED | 7/7 | lab |
 | P08-F02 / P08-T02 | Player models | VERIFIED | 8/8 | lab |
-| P08-F03 / P08-T03 | Simulation analytics | IN_PROGRESS | 7/8 | lab |
+| P08-F03 / P08-T03 | Simulation analytics | VERIFIED | 8/8 | dna, generation, lab |
 | P08-F04 / P08-T04 | Real-player calibration | IN_PROGRESS | 0/6 | None |
 | P09-F01 / P09-T01 | Difficulty estimation | IN_PROGRESS | 6/7 | dna |
 | P09-F02 / P09-T02 | Player mastery profile | VERIFIED | 8/8 | ui |
@@ -49,7 +49,7 @@
 | P10-F01 / P10-T01 | Coordinate transformation | VERIFIED | 6/6 | ui |
 | P10-F02 / P10-T02 | Touch hit detection | VERIFIED | 8/8 | touch |
 | P10-F03 / P10-T03 | Gesture state machine | VERIFIED | 8/8 | ui |
-| P10-F04 / P10-T04 | Smart camera | IN_PROGRESS | 7/8 | ui |
+| P10-F04 / P10-T04 | Smart camera | VERIFIED | 8/8 | ui |
 | P10-F05 / P10-T05 | Interaction verification | VERIFIED | 8/8 | touch, ui |
 | P11-F01 / P11-T01 | Rendering architecture | VERIFIED | 6/6 | ui |
 | P11-F02 / P11-T02 | Arrow graphics | VERIFIED | 8/8 | ui |
@@ -84,7 +84,7 @@
 | P17-F08 / P17-T08 | Linked arrows | VERIFIED | 7/7 | mechanics |
 | P17-F09 / P17-T09 | Rotating and reversible arrows | VERIFIED | 8/8 | mechanics |
 | P17-F10 / P17-T10 | Portals and gates | VERIFIED | 8/8 | mechanics |
-| P17-F11 / P17-T11 | Additional modes | IN_PROGRESS | 6/8 | ui |
+| P17-F11 / P17-T11 | Additional modes | VERIFIED | 8/8 | generation, ui |
 | P18-F01 / P18-T01 | Progression system | VERIFIED | 6/6 | ui |
 | P18-F02 / P18-T02 | Reward system | VERIFIED | 7/7 | ui |
 | P18-F03 / P18-T03 | Ethical retention | IN_PROGRESS | 5/6 | ui |

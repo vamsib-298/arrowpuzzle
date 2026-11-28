@@ -100,6 +100,10 @@ completed_in_audit002 = {
     "P06-T06-M005": _s2_gen,
     "P06-T06-M008": _s2_gen,
     "P16-T04-M002": ("INTEGRATION_VERIFIED", ["generation", "ui"], ["app/src/main/assets/worker.js", "app/src/main/assets/workshop.js"], "node --test tools/test-stage02.cjs", "Verified BackgroundGen worker contract, cancellation, timeout, stale-result drop, and prefetch cache.", "Verified in Audit 002 Stage 02."),
+    "P08-T03-M008": ("VERIFIED", ["dna", "generation"], ["tools/audit-quality-1000.cjs", "tools/improve-weak-levels.cjs", "docs/level-generation/WEAK_LEVEL_REGISTER.json"], "node tools/audit-quality-1000.cjs", "Audited all 1,000 levels for symmetry/exact/approx duplicates, produced ranked weak-level register, upgraded 71 weak candidates preserving IDs/progress.", "Verified in Audit 002 Stage 03."),
+    "P10-T04-M008": ("INTEGRATION_VERIFIED", ["ui"], ["app/src/main/assets/index.html", "app/src/main/assets/style.css", "app/src/main/assets/game.js"], "node tools/browser-extended-test.cjs", "Verified large-board overview minimap pan/viewport sync and gesture isolation (never triggers arrow removal).", "Verified in Audit 002 Stage 03."),
+    "P17-T11-M002": ("INTEGRATION_VERIFIED", ["generation", "ui"], ["app/src/main/assets/workshop.js", "app/src/main/assets/game.js", "tools/test-stage03.cjs"], "node --test tools/test-stage03.cjs; node tools/browser-extended-test.cjs", "Verified Expert mode scaling up to 24x24 with depth>=6 / low opening constraints, independent saves, hints, and minimap.", "Verified in Audit 002 Stage 03."),
+    "P17-T11-M006": ("INTEGRATION_VERIFIED", ["generation", "ui"], ["app/src/main/assets/generator.js", "app/src/main/assets/game.js", "tools/test-stage03.cjs"], "node --test tools/test-stage03.cjs; node tools/browser-extended-test.cjs", "Verified original 5x7 text glyph mask synthesis, isolated island pruning, complete DAG verification, and Studio Text Puzzle builder.", "Verified in Audit 002 Stage 03."),
 }
 
 # Stage 01 downgrade list for unsupported Audit 001 claims (A01-T02)

@@ -29,7 +29,7 @@ function canonicalD4(board) {
   return best;
 }
 
-const exactSet = new Set(), symSet = new Set(), structCounts = {};
+const exactSet = new Set(), symSet = new Set(), structSigSet = new Set(), structCounts = {};
 let exactDupes = 0, symDupes = 0, consecutiveSameFamily = 0;
 const familyDist = {}, depthDist = {}, weakRegister = [], difficultyBy100 = Array(10).fill(0);
 let prevFam = null, sumOpening = 0, sumCleanup = 0, sumBreak = 0, sumDepth = 0;
@@ -39,7 +39,8 @@ for (let i = 0; i < LEVELS.length; i++) {
   const board = E.compile(lv.n, lv.paths);
   const dna = D.extract(board);
   const cls = D.classify(board, dna);
-  const q = D.scoreQuality(board, cls.primary.toLowerCase(), structCounts);
+  const q = D.scoreQuality(board, cls.primary.toLowerCase(), structSigSet);
+  structSigSet.add(dna.structuralSignature);
   const exactKey = lv.n + ':' + JSON.stringify(lv.paths);
   if (exactSet.has(exactKey)) exactDupes++;
   exactSet.add(exactKey);

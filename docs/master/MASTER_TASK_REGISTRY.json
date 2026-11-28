@@ -8655,18 +8655,29 @@
                 "P07"
               ],
               "expected_behavior": "Identify candidate levels requiring human review.",
-              "status": "NOT_STARTED",
-              "evidence_refs": [],
-              "files": [],
-              "implementation_method": null,
+              "status": "VERIFIED",
+              "evidence_refs": [
+                "dna",
+                "generation"
+              ],
+              "files": [
+                "docs/level-generation/WEAK_LEVEL_REGISTER.json",
+                "tools/audit-quality-1000.cjs",
+                "tools/improve-weak-levels.cjs"
+              ],
+              "implementation_method": "See referenced implementation and evidence.",
               "positive_test": "Identify candidate levels requiring human review.",
-              "negative_and_edge_tests": [],
-              "actual_results": [],
-              "acceptance": "NOT_RUN",
-              "remaining_risk": "Local specification, implementation, or test verification pending."
+              "negative_and_edge_tests": [
+                "node tools/audit-quality-1000.cjs"
+              ],
+              "actual_results": [
+                "Audited all 1,000 levels for symmetry/exact/approx duplicates, produced ranked weak-level register, upgraded 71 weak candidates preserving IDs/progress."
+              ],
+              "acceptance": "PASS",
+              "remaining_risk": "Verified in Audit 002 Stage 03."
             }
           ],
-          "status": "IN_PROGRESS"
+          "status": "VERIFIED"
         },
         {
           "id": "P08-T04",
@@ -10513,18 +10524,28 @@
                 "P04"
               ],
               "expected_behavior": "Implement large-board overview.",
-              "status": "NOT_STARTED",
-              "evidence_refs": [],
-              "files": [],
-              "implementation_method": null,
+              "status": "INTEGRATION_VERIFIED",
+              "evidence_refs": [
+                "ui"
+              ],
+              "files": [
+                "app/src/main/assets/game.js",
+                "app/src/main/assets/index.html",
+                "app/src/main/assets/style.css"
+              ],
+              "implementation_method": "See referenced implementation and evidence.",
               "positive_test": "Implement large-board overview.",
-              "negative_and_edge_tests": [],
-              "actual_results": [],
-              "acceptance": "NOT_RUN",
-              "remaining_risk": "Local specification, implementation, or test verification pending."
+              "negative_and_edge_tests": [
+                "node tools/browser-extended-test.cjs"
+              ],
+              "actual_results": [
+                "Verified large-board overview minimap pan/viewport sync and gesture isolation (never triggers arrow removal)."
+              ],
+              "acceptance": "PASS",
+              "remaining_risk": "Verified in Audit 002 Stage 03."
             }
           ],
-          "status": "IN_PROGRESS"
+          "status": "VERIFIED"
         },
         {
           "id": "P10-T05",
@@ -10787,7 +10808,7 @@
           "status": "VERIFIED"
         }
       ],
-      "status": "IN_PROGRESS"
+      "status": "VERIFIED"
     },
     {
       "id": "P11",
@@ -18420,15 +18441,26 @@
                 "P16"
               ],
               "expected_behavior": "Implement Expert mode.",
-              "status": "NOT_STARTED",
-              "evidence_refs": [],
-              "files": [],
-              "implementation_method": null,
+              "status": "INTEGRATION_VERIFIED",
+              "evidence_refs": [
+                "generation",
+                "ui"
+              ],
+              "files": [
+                "app/src/main/assets/game.js",
+                "app/src/main/assets/workshop.js",
+                "tools/test-stage03.cjs"
+              ],
+              "implementation_method": "See referenced implementation and evidence.",
               "positive_test": "Implement Expert mode.",
-              "negative_and_edge_tests": [],
-              "actual_results": [],
-              "acceptance": "NOT_RUN",
-              "remaining_risk": "Local specification, implementation, or test verification pending."
+              "negative_and_edge_tests": [
+                "node --test tools/test-stage03.cjs; node tools/browser-extended-test.cjs"
+              ],
+              "actual_results": [
+                "Verified Expert mode scaling up to 24x24 with depth>=6 / low opening constraints, independent saves, hints, and minimap."
+              ],
+              "acceptance": "PASS",
+              "remaining_risk": "Verified in Audit 002 Stage 03."
             },
             {
               "id": "P17-T11-M003",
@@ -18532,15 +18564,26 @@
                 "P16"
               ],
               "expected_behavior": "Implement custom name or text puzzles.",
-              "status": "NOT_STARTED",
-              "evidence_refs": [],
-              "files": [],
-              "implementation_method": null,
+              "status": "INTEGRATION_VERIFIED",
+              "evidence_refs": [
+                "generation",
+                "ui"
+              ],
+              "files": [
+                "app/src/main/assets/game.js",
+                "app/src/main/assets/generator.js",
+                "tools/test-stage03.cjs"
+              ],
+              "implementation_method": "See referenced implementation and evidence.",
               "positive_test": "Implement custom name or text puzzles.",
-              "negative_and_edge_tests": [],
-              "actual_results": [],
-              "acceptance": "NOT_RUN",
-              "remaining_risk": "Local specification, implementation, or test verification pending."
+              "negative_and_edge_tests": [
+                "node --test tools/test-stage03.cjs; node tools/browser-extended-test.cjs"
+              ],
+              "actual_results": [
+                "Verified original 5x7 text glyph mask synthesis, isolated island pruning, complete DAG verification, and Studio Text Puzzle builder."
+              ],
+              "acceptance": "PASS",
+              "remaining_risk": "Verified in Audit 002 Stage 03."
             },
             {
               "id": "P17-T11-M007",
@@ -18603,10 +18646,10 @@
               "remaining_risk": "Evidence verified within documented scope."
             }
           ],
-          "status": "IN_PROGRESS"
+          "status": "VERIFIED"
         }
       ],
-      "status": "IN_PROGRESS"
+      "status": "VERIFIED"
     },
     {
       "id": "P18",

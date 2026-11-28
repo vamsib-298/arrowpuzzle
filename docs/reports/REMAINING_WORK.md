@@ -22,7 +22,6 @@
 | P01-T03-M006 | Study collision feedback. | BLOCKED | Requires runtime access to reference Play Store binary (com.easybrain.arrow.puzzle.game). |
 | P01-T03-M007 | Study sound and haptics. | BLOCKED | Requires runtime access to reference Play Store binary (com.easybrain.arrow.puzzle.game). |
 | P01-T03-M008 | Study progression and rewards. | BLOCKED | Requires runtime access to reference Play Store binary (com.easybrain.arrow.puzzle.game). |
-| P08-T03-M008 | Identify candidate levels requiring human review. | NOT_STARTED | Local specification, implementation, or test verification pending. |
 | P08-T04-M001 | Define consent-based playtesting protocol. | SPECIFIED | Consent protocol defined in docs/testing/PLAYTEST.md. |
 | P08-T04-M002 | Collect appropriate player feedback. | BLOCKED | Requires consented external human playtesting dataset. |
 | P08-T04-M003 | Compare predicted and observed difficulty. | BLOCKED | Requires consented external human playtesting dataset. |
@@ -36,7 +35,6 @@
 | P09-T04-M004 | Detect extreme difficulty jumps. | IMPLEMENTED_UNVERIFIED | Difficulty jump detector across sequential catalog lacked dedicated test gate. |
 | P09-T04-M005 | Detect repetitive scheduling. | IMPLEMENTED_UNVERIFIED | Consecutive-family repetition test not yet asserted separately. |
 | P09-T04-M007 | Investigate Bayesian modeling only if justified. | NOT_STARTED | Local specification, implementation, or test verification pending. |
-| P10-T04-M008 | Implement large-board overview. | NOT_STARTED | Local specification, implementation, or test verification pending. |
 | P11-T03-M009 | Synchronize Android system status-bar light/dark icon appearance with active UI theme. | NOT_STARTED | Paper theme light status icons lacked dark foreground flag under API 36 edge-to-edge. |
 | P11-T04-M002 | Pool temporary graphics objects. | NOT_STARTED | Local specification, implementation, or test verification pending. |
 | P11-T04-M003 | Avoid allocations during frame rendering. | NOT_STARTED | Local specification, implementation, or test verification pending. |
@@ -52,8 +50,6 @@
 | P14-T02-M013 | Optional purchase screen. | NOT_STARTED | Local specification, implementation, or test verification pending. |
 | P14-T02-M015 | Verify live Play Billing pricing and purchase sheet in production console. | BLOCKED | Requires Google Play Console billing account and active SKUs. |
 | P14-T04-M010 | Test accessibility with representative users where available. | BLOCKED | Requires representative human assistive-technology participants. |
-| P17-T11-M002 | Implement Expert mode. | NOT_STARTED | Local specification, implementation, or test verification pending. |
-| P17-T11-M006 | Implement custom name or text puzzles. | NOT_STARTED | Local specification, implementation, or test verification pending. |
 | P18-T03-M001 | Implement optional daily reminders. | NOT_STARTED | Local specification, implementation, or test verification pending. |
 | P19-T01-M001 | Define database schema. | NOT_STARTED | Local specification, implementation, or test verification pending. |
 | P19-T03-M002 | Test process death. | NOT_STARTED | Local specification, implementation, or test verification pending. |

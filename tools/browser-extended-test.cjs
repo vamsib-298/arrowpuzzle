@@ -126,6 +126,25 @@ async function run() {
   await click('mode'); await btn('Time Attack'); assert.equal(await js('book.mode'), 'timeattack');
   await click('mode'); await btn('Mastermind'); assert.equal(await js('book.mode'), 'mastermind');
 
+  // Expert mode + Minimap overview pan isolation + Custom Text Puzzle Studio tab
+  await click('mode'); await btn('Expert');
+  assert.equal(await js('book.mode'), 'expert');
+  assert.ok(await js('board.n >= 12 && !by("minimap").hasAttribute("hidden") && by("minimap").getBoundingClientRect().width > 20'));
+  const expSerialBefore = await js('state.serial');
+  const expShot = await send('Page.captureScreenshot', { format: 'png' });
+  fs.writeFileSync(path.join(__dirname, '../docs/testing/evidence/audit002/chromium-expert-minimap.png'), Buffer.from(expShot.data, 'base64'));
+  const mmRect = await js('by("minimap").getBoundingClientRect().toJSON()');
+  await send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: Math.round(mmRect.left + 8), y: Math.round(mmRect.top + 8), id: 1 }] });
+  await send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  assert.equal(await js('state.serial'), expSerialBefore);
+  assert.ok(await js('cam.x < 0'), 'Expected cam.x < 0, got ' + await js('JSON.stringify(cam)'));
+  await click('studioBtn');
+  await btn('Text Puzzle');
+  await btn('Play Text Puzzle');
+  assert.equal(await js('book.mode'), 'custom');
+  assert.ok((await js('board.arrows.length')) >= 2);
+  await click('mode'); await btn('Classic · three lives');
+
   await click('settings');
   await js("const sels = document.querySelectorAll('dialog select'); sels[0].value='contrast'; sels[0].onchange(); sels[1].value='xlarge'; sels[1].onchange();");
   await btn('Done');

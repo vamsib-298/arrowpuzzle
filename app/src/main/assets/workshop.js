@@ -300,8 +300,32 @@ const Workshop = (() => {
     }
   }
 
+  /** Expert mode selector: scales up to 24x24 grids enforcing deep chain complexity & low opening freedom. */
+  function chooseExpert(seed, levelIdx, backup) {
+    const n = Math.min(24, 12 + levelIdx * 2);
+    const count = Math.min(96, 22 + levelIdx * 8);
+    let bestBoard = null, bestScore = -1, examined = 0;
+    for (let i = 0; i < 10; i++) {
+      const s = (seed + Math.imul(i + 1, 2246822519)) >>> 0;
+      const cand = G.generateBoard(s, { width: n, height: n, count, maxLength: 6, template: i % 2 ? 'knot' : 'cascade', budget: Math.max(700, count * 26) });
+      if (!cand || !valid(cand)) continue;
+      const dna = D ? D.extract(cand) : { depth: E.solve(cand).depth, initialLegalRatio: 0.4, endgame: { cleanupRatio: 0.3, singletons: 2 } };
+      examined++;
+      const depthBonus = dna.depth >= 6 ? 1.5 : 0;
+      const tightBonus = dna.initialLegalRatio <= 0.35 ? 1.2 : 0;
+      const sc = dna.depth * 0.25 + (1 - dna.initialLegalRatio) * 2.0 + (1 - dna.endgame.cleanupRatio) * 1.5 + depthBonus + tightBonus;
+      if (sc > bestScore) { bestScore = sc; bestBoard = cand; }
+    }
+    if (bestBoard) {
+      const m = mutate(bestBoard, (seed ^ 0x517cc1b7) >>> 0);
+      if (m && valid(m) && E.solve(m).depth >= E.solve(bestBoard).depth) bestBoard = m;
+      return { board: bestBoard, source: 'expert', score: bestScore, examined };
+    }
+    return { board: backup, source: 'packaged', score: 0, examined };
+  }
+
   return {
-    layout, measure, score, mutate, choose, silhouette, valid, decode, families, shapes,
+    layout, measure, score, mutate, choose, chooseExpert, silhouette, valid, decode, families, shapes,
     background: { requestAsync, cancelAsync, stats: () => ({ queued: inflight.size, cached: prefetchCache.size, activeReqId, consecutiveFailures }) }
   };
 })();

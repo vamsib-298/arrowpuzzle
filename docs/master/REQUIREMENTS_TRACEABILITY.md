@@ -302,7 +302,7 @@
 | P08-T03-M005 | Measure visual-search bottlenecks. | VERIFIED | lab |
 | P08-T03-M006 | Measure repeated trivial moves. | VERIFIED | lab |
 | P08-T03-M007 | Calculate distributions across player types. | VERIFIED | lab |
-| P08-T03-M008 | Identify candidate levels requiring human review. | NOT_STARTED | Pending |
+| P08-T03-M008 | Identify candidate levels requiring human review. | VERIFIED | dna, generation |
 | P08-T04-M001 | Define consent-based playtesting protocol. | SPECIFIED | Pending |
 | P08-T04-M002 | Collect appropriate player feedback. | BLOCKED | Pending |
 | P08-T04-M003 | Compare predicted and observed difficulty. | BLOCKED | Pending |
@@ -368,7 +368,7 @@
 | P10-T04-M005 | Implement camera bounds. | INTEGRATION_VERIFIED | ui |
 | P10-T04-M006 | Implement viewport persistence. | INTEGRATION_VERIFIED | ui |
 | P10-T04-M007 | Implement reset-view action. | INTEGRATION_VERIFIED | ui |
-| P10-T04-M008 | Implement large-board overview. | NOT_STARTED | Pending |
+| P10-T04-M008 | Implement large-board overview. | INTEGRATION_VERIFIED | ui |
 | P10-T05-M001 | Simulate imprecise touch coordinates. | INTEGRATION_VERIFIED | touch, ui |
 | P10-T05-M002 | Test adjacent arrows. | INTEGRATION_VERIFIED | touch, ui |
 | P10-T05-M003 | Test overlapping hit regions. | INTEGRATION_VERIFIED | touch, ui |
@@ -629,11 +629,11 @@
 | P17-T10-M007 | Verify advanced-level solvability. | VERIFIED | mechanics |
 | P17-T10-M008 | Implement understandable tutorials. | VERIFIED | mechanics |
 | P17-T11-M001 | Implement optional Time Attack. | INTEGRATION_VERIFIED | ui |
-| P17-T11-M002 | Implement Expert mode. | NOT_STARTED | Pending |
+| P17-T11-M002 | Implement Expert mode. | INTEGRATION_VERIFIED | generation, ui |
 | P17-T11-M003 | Implement Adventure chapters. | INTEGRATION_VERIFIED | ui |
 | P17-T11-M004 | Implement Mastermind strategic mode. | INTEGRATION_VERIFIED | ui |
 | P17-T11-M005 | Implement puzzle creation. | INTEGRATION_VERIFIED | ui |
-| P17-T11-M006 | Implement custom name or text puzzles. | NOT_STARTED | Pending |
+| P17-T11-M006 | Implement custom name or text puzzles. | INTEGRATION_VERIFIED | generation, ui |
 | P17-T11-M007 | Implement safe puzzle sharing. | INTEGRATION_VERIFIED | ui |
 | P17-T11-M008 | Validate imported puzzle data. | INTEGRATION_VERIFIED | ui |
 | P18-T01-M001 | Implement level completion records. | INTEGRATION_VERIFIED | ui |

@@ -1,5 +1,5 @@
 'use strict';
-const by = id => document.getElementById(id), svg = by('board'), sheet = by('sheet');
+const by = id => document.getElementById(id), svg = by('board'), minimap = by('minimap'), sheet = by('sheet');
 const storageKey = 'arrow-atlas-1', unit = 28, pad = 23;
 const modes = {
   classic: 'Classic',
@@ -276,13 +276,13 @@ function getBoard() {
     return Workshop.valid(cand) ? cand : backup;
   }
   if (!stream()) return backup;
+  if (book.mode === 'expert') return Workshop.chooseExpert(index + 8801, index, backup).board;
   const family = book.mode === 'flow' ? (index % 4 === 3 ? 'relaxing' : 'cascade')
-    : book.mode === 'expert' ? 'knot'
     : book.mode === 'mastermind' ? 'masterpiece'
     : book.mode === 'timeattack' ? 'cascade'
     : Workshop.families[index % Workshop.families.length];
   const tier = book.mode === 'endless' ? endlessTier
-    : (book.mode === 'expert' || book.mode === 'mastermind') ? 4
+    : book.mode === 'mastermind' ? 4
     : book.mode === 'timeattack' ? Math.min(3, 1 + Math.floor(index / 3))
     : Math.min(4, 1 + Math.floor(index / 4));
   return Workshop.choose(index + 4301, tier, family, backup).board;
@@ -379,11 +379,54 @@ function bound() {
   cam.y = Math.max(-lim, Math.min(lim, cam.y));
 }
 function span() { return (board.n - 1) * unit + 2 * pad; }
+let mmActive = false;
+function updateMinimap() {
+  if (!minimap || !board || !state) return;
+  const show = board.n >= 12 || cam.z > 1.05;
+  minimap.toggleAttribute('hidden', !show);
+  minimap.style.display = show ? 'block' : 'none';
+  if (!show) return;
+  const sp = span(), len = sp / cam.z;
+  const vx = (sp - len) / 2 + cam.x, vy = (sp - len) / 2 + cam.y;
+  minimap.setAttribute('viewBox', `0 0 ${sp} ${sp}`);
+  minimap.replaceChildren();
+  let d = '';
+  for (let id = 0; id < board.arrows.length; id++) {
+    if (!state.live[id]) continue;
+    const pts = arrowVisualPts(id);
+    d += 'M' + pts[0][0].toFixed(1) + ',' + pts[0][1].toFixed(1);
+    for (let i = 1; i < pts.length; i++) d += ' L' + pts[i][0].toFixed(1) + ',' + pts[i][1].toFixed(1);
+    d += ' ';
+  }
+  minimap.append(
+    svgEl('path', { d, class: 'mm-arrow' }),
+    svgEl('rect', { x: vx, y: vy, width: len, height: len, class: 'mm-vp' })
+  );
+}
+function panFromMinimap(e) {
+  const rect = minimap.getBoundingClientRect();
+  if (!rect.width || !rect.height) return;
+  if (cam.z < 1.5) cam.z = 1.75;
+  const fx = (e.clientX - rect.left) / rect.width - 0.5;
+  const fy = (e.clientY - rect.top) / rect.height - 0.5;
+  const sp = span();
+  cam.x = fx * sp;
+  cam.y = fy * sp;
+  updateCamera();
+}
+if (minimap) {
+  minimap.onpointerdown = e => { e.stopPropagation(); e.preventDefault(); mmActive = true; try { minimap.setPointerCapture?.(e.pointerId); } catch {} panFromMinimap(e); };
+  minimap.onpointermove = e => { if (!mmActive) return; e.stopPropagation(); e.preventDefault(); panFromMinimap(e); };
+  const stopMm = e => { if (!mmActive) return; e.stopPropagation(); mmActive = false; save(); };
+  minimap.onpointerup = stopMm;
+  minimap.onpointercancel = stopMm;
+}
 function updateCamera() {
   bound();
   const len = span() / cam.z;
   svg.setAttribute('viewBox', [(span() - len) / 2 + cam.x, (span() - len) / 2 + cam.y, len, len].join(' '));
   by('zoom').textContent = Math.round(cam.z * 100) + '%';
+  updateMinimap();
 }
 function point(c) { return [pad + (c % board.n) * unit, pad + Math.floor(c / board.n) * unit]; }
 function head(p) {
@@ -510,6 +553,7 @@ function drawBoard() {
 function updateMetaBadge() {
   const pill = by('metaBadge');
   if (book.mode === 'timeattack') { pill.textContent = timeLeft + 's'; return; }
+  if (book.mode === 'expert') { pill.textContent = 'Expert · ' + board.n + '×' + board.n; return; }
   if (book.mode === 'art' && activeShapeName) { pill.textContent = activeShapeName; return; }
   if (book.mode === 'adventure' && board.chapter) { pill.textContent = board.chapter.id.toUpperCase(); return; }
   if (book.mode === 'classic' && LEVELS[index]?.family) { pill.textContent = LEVELS[index].family; return; }
@@ -833,7 +877,7 @@ function achievementsModal() {
 function openStudio(tab = 'editor') {
   panel('Puzzle Studio & Editor', 'Draw boards visually, inspect dependency graphs, run the generation lab, or debug command replays.', [['Close', terminal]], target => {
     const tabs = document.createElement('div'); tabs.className = 'tabs';
-    for (const [id, name] of [['editor', 'Visual Editor'], ['solver', 'Solver Graph'], ['lab', 'Gen Lab'], ['replay', 'Replay Debugger']]) {
+    for (const [id, name] of [['editor', 'Visual Editor'], ['text', 'Text Puzzle'], ['solver', 'Solver Graph'], ['lab', 'Gen Lab'], ['replay', 'Replay Debugger']]) {
       const b = document.createElement('button');
       b.textContent = name;
       if (id === tab) b.className = 'active';
@@ -893,6 +937,39 @@ function openStudio(tab = 'editor') {
       rowBtns.append(addArrow, clearDraft, validateBtn);
       target.append(statusP, grid, rowBtns, jsonArea);
       redrawGrid();
+    } else if (tab === 'text') {
+      const lbl = document.createElement('p');
+      lbl.textContent = 'Enter 1–8 characters (A–Z, 0–9, -) to synthesize an original text-shaped puzzle mask.';
+      const txtInput = document.createElement('input'); txtInput.type = 'text'; txtInput.maxLength = 8; txtInput.value = 'ATLAS'; txtInput.setAttribute('aria-label', 'Puzzle text');
+      const statusP = document.createElement('p');
+      const preview = document.createElement('textarea'); preview.rows = 6; preview.readOnly = true;
+      let built = null;
+      const runBuild = () => {
+        try {
+          const res = Generator.generateTextPuzzle(txtInput.value, index + 707);
+          if (!res.valid) { built = null; statusP.textContent = 'Unavailable: ' + res.reason; preview.value = ''; return; }
+          built = { rules: 1, name: 'Text: ' + res.text, n: res.n, paths: res.paths };
+          statusP.textContent = `Valid "${res.text}" on ${res.n}x${res.n} grid (${res.paths.length} arrows, ${res.mask.length} glyph cells).`;
+          preview.value = JSON.stringify(built);
+        } catch (e) {
+          built = null;
+          statusP.textContent = 'Error: ' + e.message;
+          preview.value = '';
+        }
+      };
+      const rowBtns = document.createElement('div'); rowBtns.className = 'choices';
+      const genBtn = document.createElement('button'); genBtn.textContent = 'Preview & Generate'; genBtn.onclick = runBuild;
+      const playBtn = document.createElement('button'); playBtn.textContent = 'Play Text Puzzle';
+      playBtn.onclick = () => {
+        if (!built) runBuild();
+        if (!built) return;
+        const p = Workshop.decode(JSON.stringify(built));
+        delete book.sessions.custom; delete book.wins['custom/0'];
+        book.custom = p; book.mode = 'custom'; close(); load();
+      };
+      rowBtns.append(genBtn, playBtn);
+      target.append(lbl, txtInput, rowBtns, statusP, preview);
+      runBuild();
     } else if (tab === 'solver') {
       const infoP = document.createElement('p');
       if (board.rules === 2) {
