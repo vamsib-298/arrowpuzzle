@@ -17,6 +17,9 @@ const modes = {
 const themes = { light: 'Paper', night: 'Night', contrast: 'High contrast', neon: 'Neon', pastel: 'Pastel', nature: 'Nature' };
 const defaults = {
   version: 2,
+  rulesetVersion: 2,
+  generatorVersion: 2,
+  guestId: 'guest-local',
   mode: 'classic',
   sessions: {},
   wins: {},
@@ -26,6 +29,8 @@ const defaults = {
   silhouettes: {},
   dailyDates: [],
   tutorialDone: false,
+  entitlements: { adFree: false, owned: {}, pendingTxns: {}, restoredAt: 0 },
+  reminders: { enabled: false, hour: 19, minute: 0, tzOffset: 0 },
   mastery: { solved: 0, mistakes: 0, ambiguities: 0, hintsUsed: 0, bentSolved: 0, deepSolved: 0 },
   prefs: {
     theme: 'light',
@@ -37,8 +42,10 @@ const defaults = {
     reduced: false,
     fontScale: 'normal',
     personalize: true,
-    analytics: true
-  }
+    analytics: true,
+    adConsent: 'unknown'
+  },
+  schemaDigest: ''
 };
 const ACHIEVEMENTS = [
   { id: 'first_clear', name: 'First Exit', desc: 'Clear any puzzle.', xp: 25, check: b => Object.keys(b.wins).length >= 1 },
@@ -100,9 +107,27 @@ function queryHint(board, st) {
 }
 
 let book, damaged = false, lastGood = null;
+function computeSchemaDigest(obj) {
+  const copy = { ...obj };
+  delete copy.schemaDigest;
+  const s = JSON.stringify(copy);
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return 'fnv1a-' + (h >>> 0).toString(16).padStart(8, '0');
+}
+
 function migrateBook(data) {
-  if (!record(data) || ![1, 2].includes(data.version)) throw Error('Invalid save');
+  if (!record(data) || ![1, 2, 3].includes(data.version)) throw Error('Invalid save');
+  if (typeof data.schemaDigest === 'string' && /^fnv1a-[0-9a-f]{8}$/.test(data.schemaDigest) && computeSchemaDigest(data) !== data.schemaDigest) {
+    throw Error('Schema checksum mismatch');
+  }
   const out = structuredClone(defaults);
+  out.rulesetVersion = Number.isInteger(data.rulesetVersion) && data.rulesetVersion > 0 ? data.rulesetVersion : 2;
+  out.generatorVersion = Number.isInteger(data.generatorVersion) && data.generatorVersion > 0 ? data.generatorVersion : 2;
+  out.guestId = typeof data.guestId === 'string' && data.guestId.length >= 4 ? data.guestId : 'guest-' + Math.random().toString(36).slice(2, 10);
   out.sessions = record(data.sessions) ? data.sessions : {};
   out.wins = record(data.wins) ? data.wins : {};
   out.ledger = record(data.ledger) ? data.ledger : {};
@@ -111,6 +136,25 @@ function migrateBook(data) {
   out.silhouettes = record(data.silhouettes) ? data.silhouettes : {};
   out.dailyDates = Array.isArray(data.dailyDates) ? data.dailyDates.filter(d => typeof d === 'string') : [];
   out.tutorialDone = Boolean(data.tutorialDone);
+  if (record(data.entitlements)) {
+    out.entitlements = typeof AtlasServices !== 'undefined'
+      ? AtlasServices.mergeEntitlements(data.entitlements, {})
+      : {
+          adFree: Boolean(data.entitlements.adFree),
+          owned: record(data.entitlements.owned) ? data.entitlements.owned : {},
+          pendingTxns: record(data.entitlements.pendingTxns) ? data.entitlements.pendingTxns : {},
+          restoredAt: Number.isFinite(data.entitlements.restoredAt) ? data.entitlements.restoredAt : 0
+        };
+  }
+  if (record(data.reminders)) {
+    const h = Number(data.reminders.hour), m = Number(data.reminders.minute);
+    out.reminders = {
+      enabled: Boolean(data.reminders.enabled),
+      hour: Number.isInteger(h) && h >= 0 && h <= 23 ? h : 19,
+      minute: Number.isInteger(m) && m >= 0 && m <= 59 ? m : 0,
+      tzOffset: Number.isInteger(data.reminders.tzOffset) ? data.reminders.tzOffset : 0
+    };
+  }
   if (record(data.mastery)) {
     for (const k of Object.keys(out.mastery)) {
       if (Number.isInteger(data.mastery[k]) && data.mastery[k] >= 0) out.mastery[k] = data.mastery[k];
@@ -124,6 +168,7 @@ function migrateBook(data) {
   }
   if (!Object.hasOwn(themes, out.prefs.theme)) out.prefs.theme = 'light';
   if (!['normal', 'large', 'xlarge'].includes(out.prefs.fontScale)) out.prefs.fontScale = 'normal';
+  if (!['unknown', 'personalized', 'non_personalized', 'denied'].includes(out.prefs.adConsent)) out.prefs.adConsent = 'unknown';
   if (data.custom) {
     try { out.custom = Workshop.decode(JSON.stringify(data.custom)); }
     catch { damaged = true; }
@@ -167,6 +212,7 @@ function adventureLevels() { return Studio.ADVENTURE_CHAPTERS.flatMap((c, ci) =>
 
 function persist() {
   try {
+    book.schemaDigest = computeSchemaDigest(book);
     const data = JSON.stringify(book);
     if (data !== lastGood) {
       if (lastGood !== null) localStorage.setItem(storageKey + '.previous', lastGood);
@@ -180,6 +226,23 @@ function persist() {
     by('message').textContent = viewMessage;
   }
 }
+
+const purchaseMachine = typeof AtlasServices !== 'undefined' ? AtlasServices.createPurchaseStateMachine(book) : null;
+const adAdapter = typeof AtlasServices !== 'undefined' ? AtlasServices.createAdAdapter() : null;
+if (adAdapter) {
+  adAdapter.setConsent(book.prefs.adConsent || 'unknown');
+  adAdapter.setAdFree(Boolean(book.entitlements?.adFree));
+}
+window.AtlasRuntimeServices = { purchaseMachine, adAdapter };
+window.atlasReminderStatus = (granted, status) => {
+  if (!granted && book.reminders.enabled) {
+    book.reminders.enabled = false;
+    DeviceFeedback?.cancelDailyReminder?.();
+    persist();
+    viewMessage = 'Notification permission was denied (' + status + '). Daily reminders stayed off.';
+    by('message').textContent = viewMessage;
+  }
+};
 
 function grantReward(txnId, xpAmount, meta = {}) {
   if (!txnId || book.ledger[txnId]) return false;
@@ -976,6 +1039,16 @@ function settings() {
     fontSel.onchange = () => { book.prefs.fontScale = fontSel.value; persist(); render(); };
     row('Text size', fontSel);
 
+    const consentSel = document.createElement('select');
+    for (const [v, name] of [['unknown', 'Not asked'], ['non_personalized', 'Non-personalized ads'], ['personalized', 'Personalized ads'], ['denied', 'Ads disabled / No consent']]) consentSel.add(new Option(name, v));
+    consentSel.value = book.prefs.adConsent || 'unknown';
+    consentSel.onchange = () => {
+      book.prefs.adConsent = consentSel.value;
+      if (adAdapter) adAdapter.setConsent(consentSel.value);
+      persist();
+    };
+    row('Ad consent (sandbox)', consentSel);
+
     for (const [v, name] of [
       ['sound', 'Sound effects'],
       ['ambient', 'Ambient pad'],
@@ -992,11 +1065,89 @@ function settings() {
       el.onchange = () => { if (v === 'sound') book.prefs.quiet = !el.checked; else book.prefs[v] = el.checked; persist(); render(); };
       row(name, el);
     }
+
+    const remEl = document.createElement('input');
+    remEl.type = 'checkbox';
+    remEl.checked = Boolean(book.reminders?.enabled);
+    remEl.onchange = () => {
+      book.reminders = { enabled: remEl.checked, hour: 19, minute: 0, tzOffset: new Date().getTimezoneOffset() };
+      if (remEl.checked) {
+        const res = DeviceFeedback?.scheduleDailyReminder?.(19, 0);
+        if (res === 'denied') remEl.checked = book.reminders.enabled = false;
+      } else {
+        DeviceFeedback?.cancelDailyReminder?.();
+      }
+      persist();
+    };
+    row('Daily reminder (19:00)', remEl);
+
+    const actionRow = document.createElement('div'); actionRow.className = 'choices';
+    const shopBtn = document.createElement('button');
+    shopBtn.textContent = 'Shop & Sandbox Purchases';
+    shopBtn.onclick = shopModal;
+    const syncBtn = document.createElement('button');
+    syncBtn.textContent = 'Cloud & Leaderboard Status';
+    syncBtn.onclick = servicesStatusModal;
+    actionRow.append(shopBtn, syncBtn);
+    target.append(actionRow);
+
     const resetBtn = document.createElement('button');
     resetBtn.textContent = 'Reset local mastery & analytics';
     resetBtn.onclick = () => { book.mastery = structuredClone(defaults.mastery); persist(); settings(); };
     target.append(resetBtn);
   });
+}
+
+function shopModal() {
+  const pm = purchaseMachine;
+  const ownedNames = Object.values(book.entitlements?.owned || {}).filter(r => r.state === 'owned').map(r => r.sku);
+  panel('Shop & Purchases (Local Sandbox)', 'Sandbox test double for Play Billing flows. Production purchases require Play Console merchant credentials. Active entitlements: ' + (ownedNames.length ? ownedNames.join(', ') : 'None'), [
+    ['Restore sandbox purchases', () => {
+      if (pm) {
+        const prevOwned = Object.values(book.entitlements?.owned || {}).filter(r => r.state === 'owned');
+        pm.restore(prevOwned);
+        if (adAdapter) adAdapter.setAdFree(Boolean(book.entitlements.adFree));
+        persist();
+      }
+      shopModal();
+    }],
+    ['Back to Settings', settings]
+  ], target => {
+    if (!pm) return;
+    const list = document.createElement('div'); list.className = 'badge-list';
+    for (const sku of Object.values(pm.CATALOG)) {
+      const rec = book.entitlements?.owned?.[sku.id];
+      const isOwned = rec?.state === 'owned';
+      const item = document.createElement('div');
+      item.className = 'badge-item' + (isOwned ? ' done' : '');
+      const labelDiv = document.createElement('div');
+      labelDiv.innerHTML = '<b>' + sku.title + '</b><br><small>$' + sku.priceUsd.toFixed(2) + ' · State: ' + (rec?.state || 'available') + '</small>';
+      const btn = document.createElement('button');
+      btn.textContent = isOwned ? 'Refund (Test)' : 'Buy (Sandbox)';
+      btn.onclick = () => {
+        if (isOwned) {
+          pm.revokePurchase(sku.id, 'refund-' + Date.now(), 'refund');
+        } else {
+          const txn = 'txn-' + sku.id + '-' + Date.now();
+          pm.startPending(sku.id, txn);
+          pm.commitPurchase(sku.id, txn, 'sandbox-ok');
+        }
+        if (adAdapter) adAdapter.setAdFree(Boolean(book.entitlements?.adFree));
+        persist();
+        shopModal();
+      };
+      item.append(labelDiv, btn);
+      list.append(item);
+    }
+    target.append(list);
+  });
+}
+
+function servicesStatusModal() {
+  const cid = typeof AtlasServices !== 'undefined' ? AtlasServices.challengeId(today(), 1) : 'daily:' + today();
+  const adChk = adAdapter ? adAdapter.canShowInterstitial('level_complete') : { allowed: false, reason: 'unavailable' };
+  const desc = 'Guest ID: ' + book.guestId + ' · Daily Challenge ID: ' + cid + ' · Ad-free: ' + Boolean(book.entitlements?.adFree) + ' · Ad gate: ' + (adChk.allowed ? 'eligible' : adChk.reason) + '. Live cloud hosting & production Play/AdMob keys remain cleanly separated from offline play.';
+  panel('Online & Compliance Status', desc, [['Back to Settings', settings]]);
 }
 
 function achievementsModal() {

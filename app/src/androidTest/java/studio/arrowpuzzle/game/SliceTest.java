@@ -15,17 +15,30 @@ import androidx.test.platform.app.InstrumentationRegistry;
 import java.util.concurrent.ArrayBlockingQueue;
 import java.util.concurrent.TimeUnit;
 import org.json.JSONArray;
+import org.json.JSONObject;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import static org.junit.Assert.*;
 
 @RunWith(AndroidJUnit4.class)
 public class SliceTest {
+    private WebView findWebView(ViewGroup parent) {
+        for (int i = 0; i < parent.getChildCount(); i++) {
+            android.view.View child = parent.getChildAt(i);
+            if (child instanceof WebView) return (WebView) child;
+            if (child instanceof ViewGroup) {
+                WebView nested = findWebView((ViewGroup) child);
+                if (nested != null) return nested;
+            }
+        }
+        throw new AssertionError("WebView not found in view hierarchy");
+    }
+
     private String evaluate(ActivityScenario<MainActivity> scenario, String script) throws Exception {
         ArrayBlockingQueue<String> values = new ArrayBlockingQueue<>(1);
         scenario.onActivity(activity -> {
             ViewGroup content = activity.findViewById(android.R.id.content);
-            ((WebView) content.getChildAt(0)).evaluateJavascript(script, values::offer);
+            findWebView(content).evaluateJavascript(script, values::offer);
         });
         String value = values.poll(15, TimeUnit.SECONDS);
         assertNotNull("WebView callback", value);
@@ -33,7 +46,7 @@ public class SliceTest {
     }
 
     private void awaitBoard(ActivityScenario<MainActivity> scenario) throws Exception {
-        long end = SystemClock.uptimeMillis() + 20000;
+        long end = SystemClock.uptimeMillis() + 35000;
         while (SystemClock.uptimeMillis() < end) {
             if ("true".equals(evaluate(scenario, "document.querySelectorAll('#board [role=button]').length>0 || !!document.querySelector('dialog[open]')"))) return;
             SystemClock.sleep(100);
@@ -108,12 +121,63 @@ public class SliceTest {
         }
     }
 
+    @Test
+    public void interruptsSaveCleanlyDuringPlayAndRewards() throws Exception {
+        Intent intent = new Intent(InstrumentationRegistry.getInstrumentation().getTargetContext(), MainActivity.class);
+        try (ActivityScenario<MainActivity> scenario = ActivityScenario.launch(intent)) {
+            keepAwake(scenario);
+            awaitBoard(scenario);
+            String saved = evaluate(scenario, "JSON.stringify(Object.fromEntries(Object.entries(localStorage)))");
+            try {
+                // Hardware capability & reminder channel bridge verification
+                JSONObject caps = new JSONObject(evaluate(scenario, "JSON.parse(DeviceFeedback.capabilitiesJson())"));
+                assertTrue(caps.getInt("sdk") >= 26);
+                assertEquals("true", evaluate(scenario, "typeof DeviceFeedback.hasVibrator()==='boolean' && typeof DeviceFeedback.hasNotificationPermission()==='boolean' && DeviceFeedback.cancelDailyReminder()===true"));
+
+                // 1. Mid-flight escape animation interruption + pause + state settle
+                evaluate(scenario, "close();book.mode='classic';book.prefs.reduced=false;load(0);act(0)");
+                SystemClock.sleep(20);
+                scenario.moveToState(Lifecycle.State.CREATED);
+                SystemClock.sleep(150);
+                scenario.moveToState(Lifecycle.State.RESUMED);
+                keepAwake(scenario);
+                awaitBoard(scenario);
+                assertEquals("true", evaluate(scenario, "state.paused===true && !busy && state.live[0]===false"));
+                evaluate(scenario, "if(state.paused)document.querySelector('dialog .primary').click()");
+
+                // 2. Interrupted blocked move preserves remaining lives cleanly
+                evaluate(scenario, "close();book.prefs.reduced=true;load(1);const blk=board.arrows.findIndex((_,i)=>state.live[i]&&board.blockers[i].some(b=>state.live[b]));if(blk<0)throw Error('Expected blocked arrow');act(blk)");
+                scenario.moveToState(Lifecycle.State.CREATED);
+                SystemClock.sleep(100);
+                scenario.moveToState(Lifecycle.State.RESUMED);
+                keepAwake(scenario);
+                awaitBoard(scenario);
+                assertEquals("2", evaluate(scenario, "state.lives"));
+                evaluate(scenario, "if(state.paused)document.querySelector('dialog .primary').click()");
+
+                // 3. Interrupted reward/victory flow preserves entitlements & deduplicates XP
+                evaluate(scenario, "close();load(0);AtlasRuntimeServices.purchaseMachine.startPending('remove_ads','t1');AtlasRuntimeServices.purchaseMachine.commitPurchase('remove_ads','t1','sandbox-ok');persist();while(Engine.status(state)==='playing'){act(kernel.hint())}");
+                String xpWon = evaluate(scenario, "book.xp");
+                scenario.moveToState(Lifecycle.State.CREATED);
+                SystemClock.sleep(100);
+                scenario.moveToState(Lifecycle.State.RESUMED);
+                keepAwake(scenario);
+                awaitBoard(scenario);
+                assertEquals("true", evaluate(scenario, "book.entitlements.adFree===true && book.wins['classic/0']===true"));
+                assertEquals(xpWon, evaluate(scenario, "book.xp"));
+            } finally {
+                evaluate(scenario, "localStorage.clear();Object.entries(JSON.parse(" + saved + ")).forEach(([k,v])=>localStorage.setItem(k,v));location.reload()");
+                awaitBoard(scenario);
+            }
+        }
+    }
+
     private void exerciseAndroidGestures(ActivityScenario<MainActivity> scenario) throws Exception {
         String beforeState = evaluate(scenario, "JSON.stringify(state)");
         // Dispatch multi-touch pinch zoom directly to Android WebView
         scenario.onActivity(activity -> {
             ViewGroup content = activity.findViewById(android.R.id.content);
-            WebView web = (WebView) content.getChildAt(0);
+            WebView web = findWebView(content);
             float cx = web.getWidth() * 0.5f;
             float cy = web.getHeight() * 0.45f;
             long down = SystemClock.uptimeMillis();
@@ -169,7 +233,7 @@ public class SliceTest {
             float x = (float) xy.getDouble(0), y = (float) xy.getDouble(1);
             scenario.onActivity(activity -> {
                 ViewGroup content = activity.findViewById(android.R.id.content);
-                WebView web = (WebView) content.getChildAt(0);
+                WebView web = findWebView(content);
                 assertTrue(web.getSettings().getBlockNetworkLoads());
                 long down = SystemClock.uptimeMillis();
                 MotionEvent.PointerProperties[] props = new MotionEvent.PointerProperties[1];

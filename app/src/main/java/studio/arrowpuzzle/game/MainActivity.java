@@ -1,7 +1,13 @@
 package studio.arrowpuzzle.game;
 
+import android.Manifest;
 import android.app.Activity;
+import android.app.AlarmManager;
+import android.app.PendingIntent;
 import android.content.Context;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
 import android.media.AudioAttributes;
 import android.media.AudioFocusRequest;
 import android.media.AudioManager;
@@ -14,6 +20,7 @@ import android.view.HapticFeedbackConstants;
 import android.view.View;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
+import android.widget.FrameLayout;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
@@ -21,16 +28,21 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import java.io.IOException;
+import java.util.Calendar;
 import java.util.Collections;
 import org.json.JSONObject;
 
 public final class MainActivity extends Activity {
+    private FrameLayout rootContainer;
     private WebView web;
     private AudioManager audioManager;
     private AudioFocusRequest focusRequest;
     private boolean hasAudioFocus;
     private boolean vibratorSupported;
+    private boolean lastLightBg = true;
     private static final String HOST = "game.arrowatlas.invalid";
+    private static final String PREF_NOTIF = "atlas_notif";
+    private static final int REQ_NOTIF_PERMISSION = 401;
 
     private final AudioManager.OnAudioFocusChangeListener focusListener = focusChange -> {
         final String jsCall = "window.atlasAudioFocus && atlasAudioFocus(" + focusChange + ")";
@@ -46,23 +58,28 @@ public final class MainActivity extends Activity {
         super.onCreate(state);
         audioManager = (AudioManager) getSystemService(Context.AUDIO_SERVICE);
         vibratorSupported = detectVibrator();
+        ReminderReceiver.ensureChannel(this);
 
+        rootContainer = new FrameLayout(this);
+        rootContainer.setBackgroundColor(0xfff6f4eb);
         web = new WebView(this);
         web.setBackgroundColor(0xfff6f4eb);
-        applyStatusBarAppearance(true);
-        web.setOnApplyWindowInsetsListener((view, insets) -> {
+        rootContainer.addView(web, new FrameLayout.LayoutParams(
+            FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
+        rootContainer.setOnApplyWindowInsetsListener((view, insets) -> {
             if (Build.VERSION.SDK_INT >= 30) {
                 android.graphics.Insets safe = insets.getInsets(
                     WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
                 view.setPadding(safe.left, safe.top, safe.right, safe.bottom);
+                return WindowInsets.CONSUMED;
             } else {
                 view.setPadding(
                     insets.getSystemWindowInsetLeft(),
                     insets.getSystemWindowInsetTop(),
                     insets.getSystemWindowInsetRight(),
                     insets.getSystemWindowInsetBottom());
+                return insets.consumeSystemWindowInsets();
             }
-            return insets;
         });
         WebSettings settings = web.getSettings();
         settings.setJavaScriptEnabled(true);
@@ -102,7 +119,8 @@ public final class MainActivity extends Activity {
                 return new WebResourceResponse("text/plain", "UTF-8", 404, "Unavailable", Collections.emptyMap(), null);
             }
         });
-        setContentView(web);
+        setContentView(rootContainer);
+        applyStatusBarAppearance(true);
         web.loadUrl("https://" + HOST + "/index.html");
     }
 
@@ -122,17 +140,36 @@ public final class MainActivity extends Activity {
 
     @SuppressWarnings("deprecation")
     private void applyStatusBarAppearance(boolean lightBackground) {
-        if (Build.VERSION.SDK_INT >= 30) {
-            WindowInsetsController controller = getWindow().getInsetsController();
-            if (controller != null) {
-                int mask = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS;
-                controller.setSystemBarsAppearance(lightBackground ? mask : 0, mask);
+        lastLightBg = lightBackground;
+        int bg = lightBackground ? 0xfff6f4eb : 0xff101319;
+        if (rootContainer != null) rootContainer.setBackgroundColor(bg);
+        if (web != null) web.setBackgroundColor(bg);
+        View decor = getWindow().getDecorView();
+        if (decor != null) decor.setBackgroundColor(bg);
+        Runnable apply = () -> {
+            if (Build.VERSION.SDK_INT >= 30) {
+                WindowInsetsController controller = getWindow().getInsetsController();
+                if (controller != null) {
+                    int mask = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
+                        | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
+                    controller.setSystemBarsAppearance(lightBackground ? mask : 0, mask);
+                }
+            } else if (web != null) {
+                int flags = web.getSystemUiVisibility();
+                if (lightBackground) flags |= View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
+                else flags &= ~View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
+                web.setSystemUiVisibility(flags);
             }
-        } else if (web != null) {
-            int flags = web.getSystemUiVisibility();
-            if (lightBackground) flags |= View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
-            else flags &= ~View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
-            web.setSystemUiVisibility(flags);
+        };
+        apply.run();
+        if (decor != null) decor.post(apply);
+    }
+
+    @Override
+    public void onWindowFocusChanged(boolean hasFocus) {
+        super.onWindowFocusChanged(hasFocus);
+        if (hasFocus) {
+            applyStatusBarAppearance(lastLightBg);
         }
     }
 
@@ -199,6 +236,69 @@ public final class MainActivity extends Activity {
         }
 
         @JavascriptInterface
+        public boolean hasNotificationPermission() {
+            return Build.VERSION.SDK_INT < 33 ||
+                checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED;
+        }
+
+        @JavascriptInterface
+        public String scheduleDailyReminder(int hour, int minute) {
+            int safeH = Math.max(0, Math.min(23, hour));
+            int safeM = Math.max(0, Math.min(59, minute));
+            SharedPreferences sp = getSharedPreferences(PREF_NOTIF, MODE_PRIVATE);
+            sp.edit().putBoolean("enabled", true).putInt("hour", safeH).putInt("minute", safeM).apply();
+            AlarmManager am = (AlarmManager) getSystemService(Context.ALARM_SERVICE);
+            if (am != null) {
+                Calendar cal = Calendar.getInstance();
+                cal.set(Calendar.HOUR_OF_DAY, safeH);
+                cal.set(Calendar.MINUTE, safeM);
+                cal.set(Calendar.SECOND, 0);
+                cal.set(Calendar.MILLISECOND, 0);
+                if (cal.getTimeInMillis() <= System.currentTimeMillis()) {
+                    cal.add(Calendar.DAY_OF_YEAR, 1);
+                }
+                Intent intent = new Intent(MainActivity.this, ReminderReceiver.class);
+                PendingIntent pi = PendingIntent.getBroadcast(
+                    MainActivity.this, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+                am.setInexactRepeating(AlarmManager.RTC_WAKEUP, cal.getTimeInMillis(), AlarmManager.INTERVAL_DAY, pi);
+            }
+            if (!hasNotificationPermission() && Build.VERSION.SDK_INT >= 33) {
+                runOnUiThread(() -> requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, REQ_NOTIF_PERMISSION));
+                return "permission_requested";
+            }
+            return "scheduled";
+        }
+
+        @JavascriptInterface
+        public boolean cancelDailyReminder() {
+            SharedPreferences sp = getSharedPreferences(PREF_NOTIF, MODE_PRIVATE);
+            sp.edit().putBoolean("enabled", false).apply();
+            AlarmManager am = (AlarmManager) getSystemService(Context.ALARM_SERVICE);
+            if (am != null) {
+                Intent intent = new Intent(MainActivity.this, ReminderReceiver.class);
+                PendingIntent pi = PendingIntent.getBroadcast(
+                    MainActivity.this, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+                am.cancel(pi);
+            }
+            return true;
+        }
+
+        @JavascriptInterface
+        public String reminderStatusJson() {
+            SharedPreferences sp = getSharedPreferences(PREF_NOTIF, MODE_PRIVATE);
+            try {
+                return new JSONObject()
+                    .put("enabled", sp.getBoolean("enabled", false))
+                    .put("hour", sp.getInt("hour", 19))
+                    .put("minute", sp.getInt("minute", 0))
+                    .put("permissionGranted", hasNotificationPermission())
+                    .toString();
+            } catch (Exception e) {
+                return "{}";
+            }
+        }
+
+        @JavascriptInterface
         public void haptic(String kind) {
             final int code;
             if ("error".equals(kind) && Build.VERSION.SDK_INT >= 30) {
@@ -249,6 +349,19 @@ public final class MainActivity extends Activity {
         super.onResume();
         if (web != null) {
             web.onResume();
+        }
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == REQ_NOTIF_PERMISSION && web != null) {
+            boolean granted = grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED;
+            if (!granted) {
+                getSharedPreferences(PREF_NOTIF, MODE_PRIVATE).edit().putBoolean("enabled", false).apply();
+            }
+            final String js = "window.atlasReminderStatus && atlasReminderStatus(" + granted + ",'" + (granted ? "granted" : "denied") + "')";
+            runOnUiThread(() -> web.evaluateJavascript(js, null));
         }
     }
 
