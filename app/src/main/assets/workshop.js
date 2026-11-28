@@ -214,6 +214,95 @@ const Workshop = (() => {
     return { name: data.name || 'My puzzle', n: board.n, paths: board.arrows, rules: 1 };
   }
 
-  return { layout, measure, score, mutate, choose, silhouette, valid, decode, families, shapes };
+  const MAX_PREFETCH = 3;
+  const prefetchCache = new Map();
+  let worker = null, seqReq = 0, activeReqId = 0, consecutiveFailures = 0;
+  const inflight = new Map();
+
+  function ensureWorker() {
+    if (worker || typeof Worker === 'undefined') return worker;
+    try {
+      worker = new Worker('worker.js');
+      worker.onmessage = e => {
+        const msg = e.data;
+        if (!msg || !inflight.has(msg.requestId)) return;
+        const entry = inflight.get(msg.requestId);
+        inflight.delete(msg.requestId);
+        clearTimeout(entry.timer);
+        if (msg.status === 'ok' && msg.paths) {
+          consecutiveFailures = 0;
+          const board = E.compile(msg.n, msg.paths);
+          const payload = { ...msg, board, stale: msg.requestId < activeReqId };
+          if (prefetchCache.size >= MAX_PREFETCH) prefetchCache.delete(prefetchCache.keys().next().value);
+          prefetchCache.set(entry.cacheKey, payload);
+          entry.resolve(payload);
+        } else {
+          if (msg.status !== 'cancelled') consecutiveFailures++;
+          entry.resolve({ ...msg, board: null, stale: msg.requestId < activeReqId });
+        }
+      };
+      worker.onerror = () => { worker = null; };
+    } catch {
+      worker = null;
+    }
+    return worker;
+  }
+
+  function requestAsync(seed, config = {}, { timeoutMs = 2500, isActive = true } = {}) {
+    const reqId = ++seqReq;
+    if (isActive) activeReqId = reqId;
+    const key = `${seed}|${config.width || config.n || 10}|${config.count || 10}|${config.template || 'auto'}|${config.mask || 'rectangle'}`;
+    if (prefetchCache.has(key)) {
+      return Promise.resolve({ ...prefetchCache.get(key), requestId: reqId, fromCache: true, stale: reqId < activeReqId });
+    }
+    const w = ensureWorker();
+    if (!w) {
+      return new Promise(resolve => {
+        const timer = setTimeout(() => {
+          try {
+            const b = G.generateBoard(seed, config);
+            if (!b) { consecutiveFailures++; resolve({ requestId: reqId, status: 'exhausted', board: null, stale: reqId < activeReqId }); return; }
+            const sol = E.solve(b);
+            if (!sol.solved || !E.verifyOrder(b, sol.order)) { consecutiveFailures++; resolve({ requestId: reqId, status: 'invalid', board: null, stale: reqId < activeReqId }); return; }
+            consecutiveFailures = 0;
+            const out = { requestId: reqId, status: 'ok', seed, n: b.n, board: b, paths: b.arrows, solution: sol.order, stale: reqId < activeReqId };
+            if (prefetchCache.size >= MAX_PREFETCH) prefetchCache.delete(prefetchCache.keys().next().value);
+            prefetchCache.set(key, out);
+            resolve(out);
+          } catch (err) {
+            consecutiveFailures++;
+            resolve({ requestId: reqId, status: 'error', error: err.message, board: null, stale: reqId < activeReqId });
+          }
+        }, 0);
+        inflight.set(reqId, { resolve, timer, cacheKey: key });
+      });
+    }
+    return new Promise(resolve => {
+      const timer = setTimeout(() => {
+        if (!inflight.has(reqId)) return;
+        inflight.delete(reqId);
+        w.postMessage({ type: 'cancel', requestId: reqId });
+        consecutiveFailures++;
+        resolve({ requestId: reqId, status: 'timeout', board: null, stale: reqId < activeReqId });
+      }, timeoutMs);
+      inflight.set(reqId, { resolve, timer, cacheKey: key });
+      w.postMessage({ type: 'generate', requestId: reqId, seed, version: 2, rules: 1, config, timeoutMs });
+    });
+  }
+
+  function cancelAsync(reqId) {
+    if (inflight.has(reqId)) {
+      const entry = inflight.get(reqId);
+      clearTimeout(entry.timer);
+      inflight.delete(reqId);
+      if (worker) worker.postMessage({ type: 'cancel', requestId: reqId });
+      entry.resolve({ requestId: reqId, status: 'cancelled', board: null, stale: true });
+    }
+  }
+
+  return {
+    layout, measure, score, mutate, choose, silhouette, valid, decode, families, shapes,
+    background: { requestAsync, cancelAsync, stats: () => ({ queued: inflight.size, cached: prefetchCache.size, activeReqId, consecutiveFailures }) }
+  };
 })();
 if (typeof module !== 'undefined') module.exports = Workshop;

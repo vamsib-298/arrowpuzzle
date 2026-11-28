@@ -1,0 +1,76 @@
+﻿{
+  "phase": "baseline",
+  "occupancy": {
+    "small": {
+      "n": 5,
+      "arrows": 6,
+      "compileMsPerBoard": 0.0172,
+      "queryNsPerCall": 148.8,
+      "checksum": 25413
+    },
+    "medium": {
+      "n": 10,
+      "arrows": 24,
+      "compileMsPerBoard": 0.0403,
+      "queryNsPerCall": 58.4,
+      "checksum": 109099
+    },
+    "large": {
+      "n": 24,
+      "arrows": 140,
+      "compileMsPerBoard": 0.2224,
+      "queryNsPerCall": 225,
+      "checksum": 92875
+    },
+    "extreme": {
+      "n": 48,
+      "arrows": 1152,
+      "compileMsPerBoard": 4.6389,
+      "queryNsPerCall": 362.7,
+      "checksum": 78760
+    }
+  },
+  "graph": {
+    "small": {
+      "n": 5,
+      "arrows": 6,
+      "naiveMsPerOp": 0.0028
+    },
+    "medium": {
+      "n": 10,
+      "arrows": 24,
+      "naiveMsPerOp": 0.0027
+    },
+    "large": {
+      "n": 24,
+      "arrows": 140,
+      "naiveMsPerOp": 0.012
+    },
+    "extreme": {
+      "n": 48,
+      "arrows": 1152,
+      "naiveMsPerOp": 0.402
+    }
+  },
+  "generator": {
+    "heapBeforeMB": 19.47,
+    "heapAfterMB": 7.69,
+    "configs": {
+      "med_20": {
+        "runs": 40,
+        "ok": 32,
+        "msPerSeed": 0.203
+      },
+      "large_100": {
+        "runs": 25,
+        "ok": 20,
+        "msPerSeed": 3.082
+      },
+      "dense_1152": {
+        "runs": 8,
+        "ok": 8,
+        "msPerSeed": 5.836
+      }
+    }
+  }
+}

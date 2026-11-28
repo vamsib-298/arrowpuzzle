@@ -247,4 +247,135 @@ class Board(val size: Int, paths: List<List<Int>>) {
         }
         return errors
     }
+
+    /** Row & column spatial index for binary-search blocker verification without full empty-cell scanning. */
+    class SpatialOccupancyIndex(val size: Int, paths: List<List<Int>>) {
+        data class Entry(val pos: Int, val id: Int) : Comparable<Entry> {
+            override fun compareTo(other: Entry): Int = pos.compareTo(other.pos)
+        }
+        private val rows = Array(size) { mutableListOf<Entry>() }
+        private val cols = Array(size) { mutableListOf<Entry>() }
+
+        init {
+            paths.forEachIndexed { id, path ->
+                for (c in path) {
+                    val x = c % size
+                    val y = c / size
+                    rows[y].add(Entry(x, id))
+                    cols[x].add(Entry(y, id))
+                }
+            }
+            for (i in 0 until size) {
+                rows[i].sort()
+                cols[i].sort()
+            }
+        }
+
+        private fun lowerBound(list: List<Entry>, target: Int): Int {
+            var lo = 0
+            var hi = list.size
+            while (lo < hi) {
+                val mid = (lo + hi) ushr 1
+                if (list[mid].pos < target) lo = mid + 1 else hi = mid
+            }
+            return lo
+        }
+
+        fun nearestBlocker(id: Int, path: List<Int>, live: List<Boolean>): Int {
+            val head = path.last()
+            val prev = path[path.lastIndex - 1]
+            val hx = head % size
+            val hy = head / size
+            val dx = hx - prev % size
+            val dy = hy - prev / size
+            val list = if (dy == 0) rows[hy] else cols[hx]
+            val origin = if (dy == 0) hx else hy
+            val step = if (dy == 0) dx else dy
+            if (step > 0) {
+                for (i in lowerBound(list, origin + 1) until list.size) {
+                    val cid = list[i].id
+                    if (cid != id && live[cid]) return cid
+                }
+            } else {
+                for (i in (lowerBound(list, origin) - 1) downTo 0) {
+                    val cid = list[i].id
+                    if (cid != id && live[cid]) return cid
+                }
+            }
+            return -1
+        }
+    }
+
+    fun spatialIndex(): SpatialOccupancyIndex = SpatialOccupancyIndex(size, storedPaths)
+
+    /** O(deg(v)) ring-buffer incremental dependency graph for Classic rules=1 sessions. */
+    class IncrementalGraph(private val board: Board) {
+        private val pending = IntArray(board.count) { board.blockers[it].size }
+        private val live = BooleanArray(board.count) { true }
+        private val queue = IntArray(board.count)
+        private val scratchPending = IntArray(board.count)
+        var legalCount: Int = pending.count { it == 0 }
+            private set
+
+        fun remove(id: Int): Boolean {
+            if (id !in 0 until board.count || !live[id] || pending[id] != 0) return false
+            live[id] = false
+            legalCount--
+            for (dep in board.dependents[id]) {
+                if (--pending[dep] == 0 && live[dep]) legalCount++
+            }
+            return true
+        }
+
+        fun undo(id: Int): Boolean {
+            if (id !in 0 until board.count || live[id]) return false
+            live[id] = true
+            if (pending[id] == 0) legalCount++
+            for (dep in board.dependents[id]) {
+                if (live[dep] && pending[dep] == 0) legalCount--
+                pending[dep]++
+            }
+            return true
+        }
+
+        fun restore(liveMask: List<Boolean>) {
+            require(liveMask.size == board.count)
+            legalCount = 0
+            for (i in 0 until board.count) {
+                live[i] = liveMask[i]
+                pending[i] = 0
+            }
+            for (i in 0 until board.count) {
+                if (!live[i]) continue
+                var rem = 0
+                for (b in board.blockers[i]) if (live[b]) rem++
+                pending[i] = rem
+                if (rem == 0) legalCount++
+            }
+        }
+
+        fun solveRemaining(): List<Int> {
+            pending.copyInto(scratchPending)
+            var head = 0
+            var tail = 0
+            var alive = 0
+            for (i in 0 until board.count) {
+                if (live[i]) {
+                    alive++
+                    if (scratchPending[i] == 0) queue[tail++] = i
+                }
+            }
+            val out = ArrayList<Int>(alive)
+            while (head < tail) {
+                val cur = queue[head++]
+                out.add(cur)
+                for (dep in board.dependents[cur]) {
+                    if (live[dep] && --scratchPending[dep] == 0) queue[tail++] = dep
+                }
+            }
+            return if (tail == alive) out else emptyList()
+        }
+    }
+
+    fun incrementalGraph(): IncrementalGraph = IncrementalGraph(this)
 }

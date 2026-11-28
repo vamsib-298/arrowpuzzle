@@ -20,19 +20,19 @@
 | P03-F03 / P03-T03 | Event processing | VERIFIED | 8/8 | core, ui |
 | P03-F04 / P03-T04 | State-machine verification | VERIFIED | 8/8 | core |
 | P04-F01 / P04-T01 | Geometry engine | VERIFIED | 8/8 | core |
-| P04-F02 / P04-T02 | Occupancy engine | IN_PROGRESS | 6/8 | core |
+| P04-F02 / P04-T02 | Occupancy engine | VERIFIED | 8/8 | core, stress |
 | P04-F03 / P04-T03 | Escape collision algorithm | VERIFIED | 8/8 | core |
 | P04-F04 / P04-T04 | Collision verification | VERIFIED | 8/8 | core, stress |
-| P05-F01 / P05-T01 | Dependency graph | IN_PROGRESS | 5/7 | core |
+| P05-F01 / P05-T01 | Dependency graph | VERIFIED | 7/7 | core, stress |
 | P05-F02 / P05-T02 | Classic solver | VERIFIED | 8/8 | core |
 | P05-F03 / P05-T03 | Structural analysis | VERIFIED | 8/8 | core |
-| P05-F04 / P05-T04 | Solver optimization | IN_PROGRESS | 1/6 | core, stress |
+| P05-F04 / P05-T04 | Solver optimization | VERIFIED | 6/6 | core, stress |
 | P06-F01 / P06-T01 | Deterministic random generation | VERIFIED | 8/8 | generation |
 | P06-F02 / P06-T02 | Geometry synthesis | VERIFIED | 8/8 | generation |
 | P06-F03 / P06-T03 | Guaranteed-solvable reverse construction | VERIFIED | 9/9 | generation |
-| P06-F04 / P06-T04 | Graph-first generation | IN_PROGRESS | 7/8 | generation |
+| P06-F04 / P06-T04 | Graph-first generation | VERIFIED | 8/8 | generation, stress |
 | P06-F05 / P06-T05 | Silhouette generation | VERIFIED | 8/8 | generation |
-| P06-F06 / P06-T06 | Generation optimization | IN_PROGRESS | 5/8 | generation, stress |
+| P06-F06 / P06-T06 | Generation optimization | VERIFIED | 8/8 | generation, stress |
 | P06-F07 / P06-T07 | Duplicate detection | VERIFIED | 8/8 | generation |
 | P07-F01 / P07-T01 | Puzzle DNA extraction | VERIFIED | 12/12 | dna |
 | P07-F02 / P07-T02 | Puzzle personality system | VERIFIED | 10/10 | dna |
@@ -73,7 +73,7 @@
 | P16-F01 / P16-T01 | Curriculum planning | VERIFIED | 8/8 | generation |
 | P16-F02 / P16-T02 | Curated content | VERIFIED | 8/8 | generation |
 | P16-F03 / P16-T03 | Content certification | VERIFIED | 9/9 | generation |
-| P16-F04 / P16-T04 | Endless content | IN_PROGRESS | 5/6 | generation |
+| P16-F04 / P16-T04 | Endless content | VERIFIED | 6/6 | generation, ui |
 | P17-F01 / P17-T01 | Classic mode | VERIFIED | 6/6 | ui |
 | P17-F02 / P17-T02 | Zen mode | VERIFIED | 6/6 | ui |
 | P17-F03 / P17-T03 | Endless and Flow modes | VERIFIED | 6/6 | ui |

@@ -1,0 +1,182 @@
+﻿{
+  "phase": "after",
+  "occupancy": {
+    "small": {
+      "n": 5,
+      "arrows": 6,
+      "compileMsPerBoard": 0.0179,
+      "queryNsPerCall": 179.3,
+      "checksum": 25413
+    },
+    "medium": {
+      "n": 10,
+      "arrows": 24,
+      "compileMsPerBoard": 0.049,
+      "queryNsPerCall": 76.6,
+      "checksum": 109099
+    },
+    "large": {
+      "n": 24,
+      "arrows": 140,
+      "compileMsPerBoard": 0.3132,
+      "queryNsPerCall": 205.5,
+      "checksum": 63940
+    },
+    "extreme": {
+      "n": 48,
+      "arrows": 1152,
+      "compileMsPerBoard": 4.6419,
+      "queryNsPerCall": 230.5,
+      "checksum": 78760
+    }
+  },
+  "graph": {
+    "small": {
+      "n": 5,
+      "arrows": 6,
+      "naiveMsPerOp": 0.0029
+    },
+    "medium": {
+      "n": 10,
+      "arrows": 24,
+      "naiveMsPerOp": 0.0041
+    },
+    "large": {
+      "n": 24,
+      "arrows": 140,
+      "naiveMsPerOp": 0.0123
+    },
+    "extreme": {
+      "n": 48,
+      "arrows": 1152,
+      "naiveMsPerOp": 0.4402
+    }
+  },
+  "generator": {
+    "heapBeforeMB": 15.28,
+    "heapAfterMB": 18.23,
+    "configs": {
+      "med_20": {
+        "runs": 40,
+        "ok": 32,
+        "msPerSeed": 0.381
+      },
+      "large_100": {
+        "runs": 25,
+        "ok": 20,
+        "msPerSeed": 4.192
+      },
+      "dense_1152": {
+        "runs": 8,
+        "ok": 8,
+        "msPerSeed": 6.313
+      },
+      "cached_med_20": {
+        "runs": 40,
+        "ok": 32,
+        "msPerSeed": 0.0768,
+        "cacheStats": {
+          "version": 2,
+          "entries": 55,
+          "maxEntries": 128,
+          "cellsBytesEstimate": 56400,
+          "hits": 32,
+          "misses": 97,
+          "evictions": 0
+        }
+      }
+    }
+  },
+  "representations": {
+    "small": {
+      "n": 5,
+      "arrows": 6,
+      "flatPrecomputed": {
+        "nsPerQuery": 340.4,
+        "approxBytes": 262,
+        "checksum": 22000
+      },
+      "rowColIndex": {
+        "nsPerQuery": 467.4,
+        "approxBytes": 992,
+        "checksum": 22000
+      },
+      "bitsetMask": {
+        "nsPerQuery": 134.8,
+        "approxBytes": 78,
+        "checksum": 4000
+      }
+    },
+    "medium": {
+      "n": 10,
+      "arrows": 24,
+      "flatPrecomputed": {
+        "nsPerQuery": 291.9,
+        "approxBytes": 1084,
+        "checksum": 97500
+      },
+      "rowColIndex": {
+        "nsPerQuery": 121.3,
+        "approxBytes": 3376,
+        "checksum": 97500
+      },
+      "bitsetMask": {
+        "nsPerQuery": 239.4,
+        "approxBytes": 600,
+        "checksum": 2000
+      }
+    },
+    "large": {
+      "n": 24,
+      "arrows": 140,
+      "flatPrecomputed": {
+        "nsPerQuery": 106.3,
+        "approxBytes": 6368,
+        "checksum": 94973
+      },
+      "rowColIndex": {
+        "nsPerQuery": 148.2,
+        "approxBytes": 16944,
+        "checksum": 94973
+      },
+      "bitsetMask": {
+        "nsPerQuery": 710.8,
+        "approxBytes": 11304,
+        "checksum": -22
+      }
+    },
+    "extreme": {
+      "n": 48,
+      "arrows": 1152,
+      "flatPrecomputed": {
+        "nsPerQuery": 225.1,
+        "approxBytes": 94464,
+        "checksum": 306903
+      },
+      "rowColIndex": {
+        "nsPerQuery": 175.4,
+        "approxBytes": 113664,
+        "checksum": 306903
+      },
+      "bitsetMask": {
+        "nsPerQuery": 383.4,
+        "approxBytes": 336672,
+        "checksum": 734
+      }
+    }
+  },
+  "incrementalGraph": {
+    "small": {
+      "incMsPerOp": 0.0006
+    },
+    "medium": {
+      "incMsPerOp": 0.0003
+    },
+    "large": {
+      "incMsPerOp": 0.0005
+    },
+    "extreme": {
+      "incMsPerOp": 0.0027
+    }
+  }
+}

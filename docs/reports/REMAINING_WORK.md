@@ -22,19 +22,6 @@
 | P01-T03-M006 | Study collision feedback. | BLOCKED | Requires runtime access to reference Play Store binary (com.easybrain.arrow.puzzle.game). |
 | P01-T03-M007 | Study sound and haptics. | BLOCKED | Requires runtime access to reference Play Store binary (com.easybrain.arrow.puzzle.game). |
 | P01-T03-M008 | Study progression and rewards. | BLOCKED | Requires runtime access to reference Play Store binary (com.easybrain.arrow.puzzle.game). |
-| P04-T02-M006 | Implement row and column occupancy indexes. | NOT_STARTED | Local specification, implementation, or test verification pending. |
-| P04-T02-M008 | Benchmark occupancy representations. | NOT_STARTED | Local specification, implementation, or test verification pending. |
-| P05-T01-M006 | Implement incremental graph updates. | NOT_STARTED | Local specification, implementation, or test verification pending. |
-| P05-T01-M007 | Compare graph updates with full reconstruction. | NOT_STARTED | Local specification, implementation, or test verification pending. |
-| P05-T04-M001 | Implement efficient queues. | NOT_STARTED | Local specification, implementation, or test verification pending. |
-| P05-T04-M002 | Reduce repeated allocations. | NOT_STARTED | Local specification, implementation, or test verification pending. |
-| P05-T04-M003 | Benchmark large graphs. | NOT_STARTED | Local specification, implementation, or test verification pending. |
-| P05-T04-M004 | Optimize incremental updates. | NOT_STARTED | Local specification, implementation, or test verification pending. |
-| P05-T04-M005 | Establish memory limits. | NOT_STARTED | Local specification, implementation, or test verification pending. |
-| P06-T04-M007 | Investigate constraint-solving alternatives. | NOT_STARTED | Local specification, implementation, or test verification pending. |
-| P06-T06-M003 | Identify expensive generation operations. | NOT_STARTED | Local specification, implementation, or test verification pending. |
-| P06-T06-M005 | Implement candidate caching. | NOT_STARTED | Local specification, implementation, or test verification pending. |
-| P06-T06-M008 | Compare CPU and memory usage. | NOT_STARTED | Local specification, implementation, or test verification pending. |
 | P08-T03-M008 | Identify candidate levels requiring human review. | NOT_STARTED | Local specification, implementation, or test verification pending. |
 | P08-T04-M001 | Define consent-based playtesting protocol. | SPECIFIED | Consent protocol defined in docs/testing/PLAYTEST.md. |
 | P08-T04-M002 | Collect appropriate player feedback. | BLOCKED | Requires consented external human playtesting dataset. |
@@ -65,7 +52,6 @@
 | P14-T02-M013 | Optional purchase screen. | NOT_STARTED | Local specification, implementation, or test verification pending. |
 | P14-T02-M015 | Verify live Play Billing pricing and purchase sheet in production console. | BLOCKED | Requires Google Play Console billing account and active SKUs. |
 | P14-T04-M010 | Test accessibility with representative users where available. | BLOCKED | Requires representative human assistive-technology participants. |
-| P16-T04-M002 | Implement background generation. | NOT_STARTED | Local specification, implementation, or test verification pending. |
 | P17-T11-M002 | Implement Expert mode. | NOT_STARTED | Local specification, implementation, or test verification pending. |
 | P17-T11-M006 | Implement custom name or text puzzles. | NOT_STARTED | Local specification, implementation, or test verification pending. |
 | P18-T03-M001 | Implement optional daily reminders. | NOT_STARTED | Local specification, implementation, or test verification pending. |

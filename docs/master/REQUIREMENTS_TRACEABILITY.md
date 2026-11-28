@@ -137,9 +137,9 @@
 | P04-T02-M003 | Implement cell insertion. | VERIFIED | core |
 | P04-T02-M004 | Implement atomic cell removal. | VERIFIED | core |
 | P04-T02-M005 | Detect overlapping arrows. | VERIFIED | core |
-| P04-T02-M006 | Implement row and column occupancy indexes. | NOT_STARTED | Pending |
+| P04-T02-M006 | Implement row and column occupancy indexes. | VERIFIED | core, stress |
 | P04-T02-M007 | Investigate bitset optimization. | VERIFIED | core |
-| P04-T02-M008 | Benchmark occupancy representations. | NOT_STARTED | Pending |
+| P04-T02-M008 | Benchmark occupancy representations. | VERIFIED | core, stress |
 | P04-T03-M001 | Construct directional escape rays. | VERIFIED | core |
 | P04-T03-M002 | Find the nearest blocker. | VERIFIED | core |
 | P04-T03-M003 | Identify all blockers. | VERIFIED | core |
@@ -161,8 +161,8 @@
 | P05-T01-M003 | Deduplicate edges. | VERIFIED | core |
 | P05-T01-M004 | Calculate dependency counts. | VERIFIED | core |
 | P05-T01-M005 | Maintain reverse dependency indexes. | VERIFIED | core |
-| P05-T01-M006 | Implement incremental graph updates. | NOT_STARTED | Pending |
-| P05-T01-M007 | Compare graph updates with full reconstruction. | NOT_STARTED | Pending |
+| P05-T01-M006 | Implement incremental graph updates. | VERIFIED | core, stress |
+| P05-T01-M007 | Compare graph updates with full reconstruction. | VERIFIED | core, stress |
 | P05-T02-M001 | Implement Kahn's topological sorting. | VERIFIED | core |
 | P05-T02-M002 | Implement independent brute-force or reference solver for small boards. | VERIFIED | core |
 | P05-T02-M003 | Calculate currently available moves. | VERIFIED | core |
@@ -179,11 +179,11 @@
 | P05-T03-M006 | Calculate downstream influence. | VERIFIED | core |
 | P05-T03-M007 | Measure available-move distributions. | VERIFIED | core |
 | P05-T03-M008 | Identify structural bottlenecks. | VERIFIED | core |
-| P05-T04-M001 | Implement efficient queues. | NOT_STARTED | Pending |
-| P05-T04-M002 | Reduce repeated allocations. | NOT_STARTED | Pending |
-| P05-T04-M003 | Benchmark large graphs. | NOT_STARTED | Pending |
-| P05-T04-M004 | Optimize incremental updates. | NOT_STARTED | Pending |
-| P05-T04-M005 | Establish memory limits. | NOT_STARTED | Pending |
+| P05-T04-M001 | Implement efficient queues. | VERIFIED | core, stress |
+| P05-T04-M002 | Reduce repeated allocations. | VERIFIED | core, stress |
+| P05-T04-M003 | Benchmark large graphs. | VERIFIED | core, stress |
+| P05-T04-M004 | Optimize incremental updates. | VERIFIED | core, stress |
+| P05-T04-M005 | Establish memory limits. | VERIFIED | core, stress |
 | P05-T04-M006 | Verify deterministic solver results. | VERIFIED | core, stress |
 | P06-T01-M001 | Define reproducible PRNG behavior. | VERIFIED | generation |
 | P06-T01-M002 | Implement seed handling. | VERIFIED | generation |
@@ -216,7 +216,7 @@
 | P06-T04-M004 | Attempt spatial embedding. | VERIFIED | generation |
 | P06-T04-M005 | Measure intended versus actual dependencies. | VERIFIED | generation |
 | P06-T04-M006 | Reject invalid spatial embeddings. | VERIFIED | generation |
-| P06-T04-M007 | Investigate constraint-solving alternatives. | NOT_STARTED | Pending |
+| P06-T04-M007 | Investigate constraint-solving alternatives. | VERIFIED | generation, stress |
 | P06-T04-M008 | Benchmark graph-first generation against reverse construction. | VERIFIED | generation |
 | P06-T05-M001 | Define shape masks. | VERIFIED | generation |
 | P06-T05-M002 | Rasterize original vector silhouettes. | VERIFIED | generation |
@@ -228,12 +228,12 @@
 | P06-T05-M008 | Measure touch accessibility. | VERIFIED | generation |
 | P06-T06-M001 | Measure generation throughput. | VERIFIED | stress, generation |
 | P06-T06-M002 | Measure rejection rates. | VERIFIED | stress, generation |
-| P06-T06-M003 | Identify expensive generation operations. | NOT_STARTED | Pending |
+| P06-T06-M003 | Identify expensive generation operations. | VERIFIED | generation, stress |
 | P06-T06-M004 | Implement bounded retries. | VERIFIED | stress, generation |
-| P06-T06-M005 | Implement candidate caching. | NOT_STARTED | Pending |
+| P06-T06-M005 | Implement candidate caching. | VERIFIED | generation, stress |
 | P06-T06-M006 | Implement safe fallback levels. | VERIFIED | stress, generation |
 | P06-T06-M007 | Move heavy generation off the UI thread. | VERIFIED | stress, generation |
-| P06-T06-M008 | Compare CPU and memory usage. | NOT_STARTED | Pending |
+| P06-T06-M008 | Compare CPU and memory usage. | VERIFIED | generation, stress |
 | P06-T07-M001 | Create canonical level serialization. | VERIFIED | generation |
 | P06-T07-M002 | Generate exact geometry hashes. | VERIFIED | generation |
 | P06-T07-M003 | Detect translated duplicates. | VERIFIED | generation |
@@ -555,7 +555,7 @@
 | P16-T03-M008 | Validate generator and ruleset versions. | VERIFIED | generation |
 | P16-T03-M009 | Generate content manifests and checksums. | VERIFIED | generation |
 | P16-T04-M001 | Implement deterministic seed sequences. | VERIFIED | generation |
-| P16-T04-M002 | Implement background generation. | NOT_STARTED | Pending |
+| P16-T04-M002 | Implement background generation. | INTEGRATION_VERIFIED | generation, ui |
 | P16-T04-M003 | Implement certified content caching. | VERIFIED | generation |
 | P16-T04-M004 | Implement generation timeout handling. | VERIFIED | generation |
 | P16-T04-M005 | Implement fallback selection. | VERIFIED | generation |

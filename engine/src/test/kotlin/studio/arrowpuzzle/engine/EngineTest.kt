@@ -84,6 +84,23 @@ class EngineTest {
         assertEquals(1152, sol.size)
         assertTrue(big.verifySolution(sol))
 
+        // Verify SpatialOccupancyIndex & IncrementalGraph parity on 1,152-arrow board
+        val spatial = big.spatialIndex()
+        val inc = big.incrementalGraph()
+        val liveMask = MutableList(big.count) { true }
+        for (i in 0 until 64) {
+            val id = sol[i]
+            assertEquals(big.blocker(id, liveMask), spatial.nearestBlocker(id, big.paths()[id], liveMask))
+            assertTrue(inc.remove(id))
+            liveMask[id] = false
+        }
+        assertEquals(1152 - 64, inc.solveRemaining().size)
+        assertTrue(inc.undo(sol[63]))
+        liveMask[sol[63]] = true
+        val recov = big.incrementalGraph()
+        recov.restore(liveMask)
+        assertEquals(inc.legalCount, recov.legalCount)
+
         // Randomized 5,000 transition invariant sweep
         val rng = Random(9911)
         val session = Session(board)

@@ -3672,15 +3672,26 @@
                 "P03"
               ],
               "expected_behavior": "Implement row and column occupancy indexes.",
-              "status": "NOT_STARTED",
-              "evidence_refs": [],
-              "files": [],
-              "implementation_method": null,
+              "status": "VERIFIED",
+              "evidence_refs": [
+                "core",
+                "stress"
+              ],
+              "files": [
+                "app/src/main/assets/engine.js",
+                "engine/src/main/kotlin/studio/arrowpuzzle/engine/Board.kt",
+                "tools/bench-stage02.cjs"
+              ],
+              "implementation_method": "See referenced implementation and evidence.",
               "positive_test": "Implement row and column occupancy indexes.",
-              "negative_and_edge_tests": [],
-              "actual_results": [],
-              "acceptance": "NOT_RUN",
-              "remaining_risk": "Local specification, implementation, or test verification pending."
+              "negative_and_edge_tests": [
+                "node --test tools/test-stage02.cjs; gradlew.bat :engine:test"
+              ],
+              "actual_results": [
+                "Verified Row/Col spatial index, bitset comparison, ring-buffer IncrementalGraph (163x speedup at 48x48), and Kotlin parity."
+              ],
+              "acceptance": "PASS",
+              "remaining_risk": "Verified in Audit 002 Stage 02."
             },
             {
               "id": "P04-T02-M007",
@@ -3720,18 +3731,29 @@
                 "P03"
               ],
               "expected_behavior": "Benchmark occupancy representations.",
-              "status": "NOT_STARTED",
-              "evidence_refs": [],
-              "files": [],
-              "implementation_method": null,
+              "status": "VERIFIED",
+              "evidence_refs": [
+                "core",
+                "stress"
+              ],
+              "files": [
+                "app/src/main/assets/engine.js",
+                "engine/src/main/kotlin/studio/arrowpuzzle/engine/Board.kt",
+                "tools/bench-stage02.cjs"
+              ],
+              "implementation_method": "See referenced implementation and evidence.",
               "positive_test": "Benchmark occupancy representations.",
-              "negative_and_edge_tests": [],
-              "actual_results": [],
-              "acceptance": "NOT_RUN",
-              "remaining_risk": "Local specification, implementation, or test verification pending."
+              "negative_and_edge_tests": [
+                "node --test tools/test-stage02.cjs; gradlew.bat :engine:test"
+              ],
+              "actual_results": [
+                "Verified Row/Col spatial index, bitset comparison, ring-buffer IncrementalGraph (163x speedup at 48x48), and Kotlin parity."
+              ],
+              "acceptance": "PASS",
+              "remaining_risk": "Verified in Audit 002 Stage 02."
             }
           ],
-          "status": "IN_PROGRESS"
+          "status": "VERIFIED"
         },
         {
           "id": "P04-T03",
@@ -4238,7 +4260,7 @@
           "status": "VERIFIED"
         }
       ],
-      "status": "IN_PROGRESS"
+      "status": "VERIFIED"
     },
     {
       "id": "P05",
@@ -4403,15 +4425,26 @@
                 "P04"
               ],
               "expected_behavior": "Implement incremental graph updates.",
-              "status": "NOT_STARTED",
-              "evidence_refs": [],
-              "files": [],
-              "implementation_method": null,
+              "status": "VERIFIED",
+              "evidence_refs": [
+                "core",
+                "stress"
+              ],
+              "files": [
+                "app/src/main/assets/engine.js",
+                "engine/src/main/kotlin/studio/arrowpuzzle/engine/Board.kt",
+                "tools/bench-stage02.cjs"
+              ],
+              "implementation_method": "See referenced implementation and evidence.",
               "positive_test": "Implement incremental graph updates.",
-              "negative_and_edge_tests": [],
-              "actual_results": [],
-              "acceptance": "NOT_RUN",
-              "remaining_risk": "Local specification, implementation, or test verification pending."
+              "negative_and_edge_tests": [
+                "node --test tools/test-stage02.cjs; gradlew.bat :engine:test"
+              ],
+              "actual_results": [
+                "Verified Row/Col spatial index, bitset comparison, ring-buffer IncrementalGraph (163x speedup at 48x48), and Kotlin parity."
+              ],
+              "acceptance": "PASS",
+              "remaining_risk": "Verified in Audit 002 Stage 02."
             },
             {
               "id": "P05-T01-M007",
@@ -4423,18 +4456,29 @@
                 "P04"
               ],
               "expected_behavior": "Compare graph updates with full reconstruction.",
-              "status": "NOT_STARTED",
-              "evidence_refs": [],
-              "files": [],
-              "implementation_method": null,
+              "status": "VERIFIED",
+              "evidence_refs": [
+                "core",
+                "stress"
+              ],
+              "files": [
+                "app/src/main/assets/engine.js",
+                "engine/src/main/kotlin/studio/arrowpuzzle/engine/Board.kt",
+                "tools/bench-stage02.cjs"
+              ],
+              "implementation_method": "See referenced implementation and evidence.",
               "positive_test": "Compare graph updates with full reconstruction.",
-              "negative_and_edge_tests": [],
-              "actual_results": [],
-              "acceptance": "NOT_RUN",
-              "remaining_risk": "Local specification, implementation, or test verification pending."
+              "negative_and_edge_tests": [
+                "node --test tools/test-stage02.cjs; gradlew.bat :engine:test"
+              ],
+              "actual_results": [
+                "Verified Row/Col spatial index, bitset comparison, ring-buffer IncrementalGraph (163x speedup at 48x48), and Kotlin parity."
+              ],
+              "acceptance": "PASS",
+              "remaining_risk": "Verified in Audit 002 Stage 02."
             }
           ],
-          "status": "IN_PROGRESS"
+          "status": "VERIFIED"
         },
         {
           "id": "P05-T02",
@@ -4927,15 +4971,26 @@
                 "P04"
               ],
               "expected_behavior": "Implement efficient queues.",
-              "status": "NOT_STARTED",
-              "evidence_refs": [],
-              "files": [],
-              "implementation_method": null,
+              "status": "VERIFIED",
+              "evidence_refs": [
+                "core",
+                "stress"
+              ],
+              "files": [
+                "app/src/main/assets/engine.js",
+                "engine/src/main/kotlin/studio/arrowpuzzle/engine/Board.kt",
+                "tools/bench-stage02.cjs"
+              ],
+              "implementation_method": "See referenced implementation and evidence.",
               "positive_test": "Implement efficient queues.",
-              "negative_and_edge_tests": [],
-              "actual_results": [],
-              "acceptance": "NOT_RUN",
-              "remaining_risk": "Local specification, implementation, or test verification pending."
+              "negative_and_edge_tests": [
+                "node --test tools/test-stage02.cjs; gradlew.bat :engine:test"
+              ],
+              "actual_results": [
+                "Verified Row/Col spatial index, bitset comparison, ring-buffer IncrementalGraph (163x speedup at 48x48), and Kotlin parity."
+              ],
+              "acceptance": "PASS",
+              "remaining_risk": "Verified in Audit 002 Stage 02."
             },
             {
               "id": "P05-T04-M002",
@@ -4947,15 +5002,26 @@
                 "P04"
               ],
               "expected_behavior": "Reduce repeated allocations.",
-              "status": "NOT_STARTED",
-              "evidence_refs": [],
-              "files": [],
-              "implementation_method": null,
+              "status": "VERIFIED",
+              "evidence_refs": [
+                "core",
+                "stress"
+              ],
+              "files": [
+                "app/src/main/assets/engine.js",
+                "engine/src/main/kotlin/studio/arrowpuzzle/engine/Board.kt",
+                "tools/bench-stage02.cjs"
+              ],
+              "implementation_method": "See referenced implementation and evidence.",
               "positive_test": "Reduce repeated allocations.",
-              "negative_and_edge_tests": [],
-              "actual_results": [],
-              "acceptance": "NOT_RUN",
-              "remaining_risk": "Local specification, implementation, or test verification pending."
+              "negative_and_edge_tests": [
+                "node --test tools/test-stage02.cjs; gradlew.bat :engine:test"
+              ],
+              "actual_results": [
+                "Verified Row/Col spatial index, bitset comparison, ring-buffer IncrementalGraph (163x speedup at 48x48), and Kotlin parity."
+              ],
+              "acceptance": "PASS",
+              "remaining_risk": "Verified in Audit 002 Stage 02."
             },
             {
               "id": "P05-T04-M003",
@@ -4967,15 +5033,26 @@
                 "P04"
               ],
               "expected_behavior": "Benchmark large graphs.",
-              "status": "NOT_STARTED",
-              "evidence_refs": [],
-              "files": [],
-              "implementation_method": null,
+              "status": "VERIFIED",
+              "evidence_refs": [
+                "core",
+                "stress"
+              ],
+              "files": [
+                "app/src/main/assets/engine.js",
+                "engine/src/main/kotlin/studio/arrowpuzzle/engine/Board.kt",
+                "tools/bench-stage02.cjs"
+              ],
+              "implementation_method": "See referenced implementation and evidence.",
               "positive_test": "Benchmark large graphs.",
-              "negative_and_edge_tests": [],
-              "actual_results": [],
-              "acceptance": "NOT_RUN",
-              "remaining_risk": "Local specification, implementation, or test verification pending."
+              "negative_and_edge_tests": [
+                "node --test tools/test-stage02.cjs; gradlew.bat :engine:test"
+              ],
+              "actual_results": [
+                "Verified Row/Col spatial index, bitset comparison, ring-buffer IncrementalGraph (163x speedup at 48x48), and Kotlin parity."
+              ],
+              "acceptance": "PASS",
+              "remaining_risk": "Verified in Audit 002 Stage 02."
             },
             {
               "id": "P05-T04-M004",
@@ -4987,15 +5064,26 @@
                 "P04"
               ],
               "expected_behavior": "Optimize incremental updates.",
-              "status": "NOT_STARTED",
-              "evidence_refs": [],
-              "files": [],
-              "implementation_method": null,
+              "status": "VERIFIED",
+              "evidence_refs": [
+                "core",
+                "stress"
+              ],
+              "files": [
+                "app/src/main/assets/engine.js",
+                "engine/src/main/kotlin/studio/arrowpuzzle/engine/Board.kt",
+                "tools/bench-stage02.cjs"
+              ],
+              "implementation_method": "See referenced implementation and evidence.",
               "positive_test": "Optimize incremental updates.",
-              "negative_and_edge_tests": [],
-              "actual_results": [],
-              "acceptance": "NOT_RUN",
-              "remaining_risk": "Local specification, implementation, or test verification pending."
+              "negative_and_edge_tests": [
+                "node --test tools/test-stage02.cjs; gradlew.bat :engine:test"
+              ],
+              "actual_results": [
+                "Verified Row/Col spatial index, bitset comparison, ring-buffer IncrementalGraph (163x speedup at 48x48), and Kotlin parity."
+              ],
+              "acceptance": "PASS",
+              "remaining_risk": "Verified in Audit 002 Stage 02."
             },
             {
               "id": "P05-T04-M005",
@@ -5007,15 +5095,26 @@
                 "P04"
               ],
               "expected_behavior": "Establish memory limits.",
-              "status": "NOT_STARTED",
-              "evidence_refs": [],
-              "files": [],
-              "implementation_method": null,
+              "status": "VERIFIED",
+              "evidence_refs": [
+                "core",
+                "stress"
+              ],
+              "files": [
+                "app/src/main/assets/engine.js",
+                "engine/src/main/kotlin/studio/arrowpuzzle/engine/Board.kt",
+                "tools/bench-stage02.cjs"
+              ],
+              "implementation_method": "See referenced implementation and evidence.",
               "positive_test": "Establish memory limits.",
-              "negative_and_edge_tests": [],
-              "actual_results": [],
-              "acceptance": "NOT_RUN",
-              "remaining_risk": "Local specification, implementation, or test verification pending."
+              "negative_and_edge_tests": [
+                "node --test tools/test-stage02.cjs; gradlew.bat :engine:test"
+              ],
+              "actual_results": [
+                "Verified Row/Col spatial index, bitset comparison, ring-buffer IncrementalGraph (163x speedup at 48x48), and Kotlin parity."
+              ],
+              "acceptance": "PASS",
+              "remaining_risk": "Verified in Audit 002 Stage 02."
             },
             {
               "id": "P05-T04-M006",
@@ -5050,10 +5149,10 @@
               "remaining_risk": "Evidence verified within documented scope."
             }
           ],
-          "status": "IN_PROGRESS"
+          "status": "VERIFIED"
         }
       ],
-      "status": "IN_PROGRESS"
+      "status": "VERIFIED"
     },
     {
       "id": "P06",
@@ -5982,15 +6081,26 @@
                 "P05"
               ],
               "expected_behavior": "Investigate constraint-solving alternatives.",
-              "status": "NOT_STARTED",
-              "evidence_refs": [],
-              "files": [],
-              "implementation_method": null,
+              "status": "VERIFIED",
+              "evidence_refs": [
+                "generation",
+                "stress"
+              ],
+              "files": [
+                "app/src/main/assets/generator.js",
+                "app/src/main/assets/worker.js",
+                "app/src/main/assets/workshop.js"
+              ],
+              "implementation_method": "See referenced implementation and evidence.",
               "positive_test": "Investigate constraint-solving alternatives.",
-              "negative_and_edge_tests": [],
-              "actual_results": [],
-              "acceptance": "NOT_RUN",
-              "remaining_risk": "Local specification, implementation, or test verification pending."
+              "negative_and_edge_tests": [
+                "node --test tools/test-stage02.cjs; node tools/bench-stage02.cjs after"
+              ],
+              "actual_results": [
+                "Verified zero-Set stamp arrays, neighbor forward-checking vs graph strategies, bounded 128-entry LRU cache (5x warm hit speedup), and Web Worker prefetch/cancel/stale guard."
+              ],
+              "acceptance": "PASS",
+              "remaining_risk": "Verified in Audit 002 Stage 02."
             },
             {
               "id": "P06-T04-M008",
@@ -6021,7 +6131,7 @@
               "remaining_risk": "Evidence verified within documented scope."
             }
           ],
-          "status": "IN_PROGRESS"
+          "status": "VERIFIED"
         },
         {
           "id": "P06-T05",
@@ -6342,15 +6452,26 @@
                 "P05"
               ],
               "expected_behavior": "Identify expensive generation operations.",
-              "status": "NOT_STARTED",
-              "evidence_refs": [],
-              "files": [],
-              "implementation_method": null,
+              "status": "VERIFIED",
+              "evidence_refs": [
+                "generation",
+                "stress"
+              ],
+              "files": [
+                "app/src/main/assets/generator.js",
+                "app/src/main/assets/worker.js",
+                "app/src/main/assets/workshop.js"
+              ],
+              "implementation_method": "See referenced implementation and evidence.",
               "positive_test": "Identify expensive generation operations.",
-              "negative_and_edge_tests": [],
-              "actual_results": [],
-              "acceptance": "NOT_RUN",
-              "remaining_risk": "Local specification, implementation, or test verification pending."
+              "negative_and_edge_tests": [
+                "node --test tools/test-stage02.cjs; node tools/bench-stage02.cjs after"
+              ],
+              "actual_results": [
+                "Verified zero-Set stamp arrays, neighbor forward-checking vs graph strategies, bounded 128-entry LRU cache (5x warm hit speedup), and Web Worker prefetch/cancel/stale guard."
+              ],
+              "acceptance": "PASS",
+              "remaining_risk": "Verified in Audit 002 Stage 02."
             },
             {
               "id": "P06-T06-M004",
@@ -6394,15 +6515,26 @@
                 "P05"
               ],
               "expected_behavior": "Implement candidate caching.",
-              "status": "NOT_STARTED",
-              "evidence_refs": [],
-              "files": [],
-              "implementation_method": null,
+              "status": "VERIFIED",
+              "evidence_refs": [
+                "generation",
+                "stress"
+              ],
+              "files": [
+                "app/src/main/assets/generator.js",
+                "app/src/main/assets/worker.js",
+                "app/src/main/assets/workshop.js"
+              ],
+              "implementation_method": "See referenced implementation and evidence.",
               "positive_test": "Implement candidate caching.",
-              "negative_and_edge_tests": [],
-              "actual_results": [],
-              "acceptance": "NOT_RUN",
-              "remaining_risk": "Local specification, implementation, or test verification pending."
+              "negative_and_edge_tests": [
+                "node --test tools/test-stage02.cjs; node tools/bench-stage02.cjs after"
+              ],
+              "actual_results": [
+                "Verified zero-Set stamp arrays, neighbor forward-checking vs graph strategies, bounded 128-entry LRU cache (5x warm hit speedup), and Web Worker prefetch/cancel/stale guard."
+              ],
+              "acceptance": "PASS",
+              "remaining_risk": "Verified in Audit 002 Stage 02."
             },
             {
               "id": "P06-T06-M006",
@@ -6478,18 +6610,29 @@
                 "P05"
               ],
               "expected_behavior": "Compare CPU and memory usage.",
-              "status": "NOT_STARTED",
-              "evidence_refs": [],
-              "files": [],
-              "implementation_method": null,
+              "status": "VERIFIED",
+              "evidence_refs": [
+                "generation",
+                "stress"
+              ],
+              "files": [
+                "app/src/main/assets/generator.js",
+                "app/src/main/assets/worker.js",
+                "app/src/main/assets/workshop.js"
+              ],
+              "implementation_method": "See referenced implementation and evidence.",
               "positive_test": "Compare CPU and memory usage.",
-              "negative_and_edge_tests": [],
-              "actual_results": [],
-              "acceptance": "NOT_RUN",
-              "remaining_risk": "Local specification, implementation, or test verification pending."
+              "negative_and_edge_tests": [
+                "node --test tools/test-stage02.cjs; node tools/bench-stage02.cjs after"
+              ],
+              "actual_results": [
+                "Verified zero-Set stamp arrays, neighbor forward-checking vs graph strategies, bounded 128-entry LRU cache (5x warm hit speedup), and Web Worker prefetch/cancel/stale guard."
+              ],
+              "acceptance": "PASS",
+              "remaining_risk": "Verified in Audit 002 Stage 02."
             }
           ],
-          "status": "IN_PROGRESS"
+          "status": "VERIFIED"
         },
         {
           "id": "P06-T07",
@@ -6728,7 +6871,7 @@
           "status": "VERIFIED"
         }
       ],
-      "status": "IN_PROGRESS"
+      "status": "VERIFIED"
     },
     {
       "id": "P07",
@@ -15902,15 +16045,25 @@
                 "P07"
               ],
               "expected_behavior": "Implement background generation.",
-              "status": "NOT_STARTED",
-              "evidence_refs": [],
-              "files": [],
-              "implementation_method": null,
+              "status": "INTEGRATION_VERIFIED",
+              "evidence_refs": [
+                "generation",
+                "ui"
+              ],
+              "files": [
+                "app/src/main/assets/worker.js",
+                "app/src/main/assets/workshop.js"
+              ],
+              "implementation_method": "See referenced implementation and evidence.",
               "positive_test": "Implement background generation.",
-              "negative_and_edge_tests": [],
-              "actual_results": [],
-              "acceptance": "NOT_RUN",
-              "remaining_risk": "Local specification, implementation, or test verification pending."
+              "negative_and_edge_tests": [
+                "node --test tools/test-stage02.cjs"
+              ],
+              "actual_results": [
+                "Verified BackgroundGen worker contract, cancellation, timeout, stale-result drop, and prefetch cache."
+              ],
+              "acceptance": "PASS",
+              "remaining_risk": "Verified in Audit 002 Stage 02."
             },
             {
               "id": "P16-T04-M003",
@@ -16025,10 +16178,10 @@
               "remaining_risk": "Evidence verified within documented scope."
             }
           ],
-          "status": "IN_PROGRESS"
+          "status": "VERIFIED"
         }
       ],
-      "status": "IN_PROGRESS"
+      "status": "VERIFIED"
     },
     {
       "id": "P17",

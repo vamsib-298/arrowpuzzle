@@ -152,6 +152,194 @@ const Engine = (() => {
     }
     return errors;
   }
-  return {directions,inGrid,ray,compile,solve,components,scc,referenceBlocker,verifyOrder,initial,status,explainHint,hint,dispatch,checkInvariants};
+  function buildRowColIndex(n, paths) {
+    const rows = Array.from({ length: n }, () => []);
+    const cols = Array.from({ length: n }, () => []);
+    for (let id = 0; id < paths.length; id++) {
+      for (const c of paths[id]) {
+        const x = c % n, y = Math.floor(c / n);
+        rows[y].push({ pos: x, id });
+        cols[x].push({ pos: y, id });
+      }
+    }
+    const cmp = (a, b) => a.pos - b.pos;
+    for (let i = 0; i < n; i++) { rows[i].sort(cmp); cols[i].sort(cmp); }
+    return {
+      n,
+      rows,
+      cols,
+      insertCell(cell, id) {
+        const x = cell % n, y = Math.floor(cell / n);
+        const r = rows[y]; let i = 0; while (i < r.length && r[i].pos < x) i++; r.splice(i, 0, { pos: x, id });
+        const c = cols[x]; let j = 0; while (j < c.length && c[j].pos < y) j++; c.splice(j, 0, { pos: y, id });
+      },
+      removeCell(cell, id) {
+        const x = cell % n, y = Math.floor(cell / n);
+        const r = rows[y]; const ri = r.findIndex(e => e.pos === x && e.id === id); if (ri >= 0) r.splice(ri, 1);
+        const c = cols[x]; const ci = c.findIndex(e => e.pos === y && e.id === id); if (ci >= 0) c.splice(ci, 1);
+      }
+    };
+  }
+  function lowerBound(arr, target) {
+    let lo = 0, hi = arr.length;
+    while (lo < hi) { const mid = (lo + hi) >>> 1; if (arr[mid].pos < target) lo = mid + 1; else hi = mid; }
+    return lo;
+  }
+  function rayMeta(n, path) {
+    const h = path[path.length - 1], prev = path[path.length - 2];
+    return { hx: h % n, hy: Math.floor(h / n), dx: h % n - prev % n, dy: Math.floor(h / n) - Math.floor(prev / n) };
+  }
+  function queryRowColBlockers(index, n, path, selfId, live, all = false) {
+    const { hx, hy, dx, dy } = rayMeta(n, path);
+    const list = dy === 0 ? index.rows[hy] : index.cols[hx];
+    const origin = dy === 0 ? hx : hy, step = dy === 0 ? dx : dy;
+    const out = all ? [] : null, seen = all ? new Set() : null;
+    if (step > 0) {
+      for (let i = lowerBound(list, origin + 1); i < list.length; i++) {
+        const id = list[i].id;
+        if (id === selfId) continue;
+        if (!live || live[id]) {
+          if (!all) return id;
+          if (!seen.has(id)) { seen.add(id); out.push(id); }
+        }
+      }
+    } else {
+      for (let i = lowerBound(list, origin) - 1; i >= 0; i--) {
+        const id = list[i].id;
+        if (id === selfId) continue;
+        if (!live || live[id]) {
+          if (!all) return id;
+          if (!seen.has(id)) { seen.add(id); out.push(id); }
+        }
+      }
+    }
+    return all ? out : -1;
+  }
+  function benchmarkRepresentations(boards) {
+    const report = {};
+    for (const [label, b] of Object.entries(boards)) {
+      if (!b || b.rules === 2) continue;
+      const n = b.n, count = b.arrows.length, words = Math.ceil((n * n) / 32);
+      const rcIndex = buildRowColIndex(n, b.arrows);
+      const liveArr = new Uint8Array(count).fill(1);
+      // Bitset ray-mask & active-cell word masks
+      const liveCellMask = new Uint32Array(words);
+      const cellToArrow = new Int16Array(n * n).fill(-1);
+      for (let id = 0; id < count; id++) for (const c of b.arrows[id]) {
+        liveCellMask[c >>> 5] |= (1 << (c & 31));
+        cellToArrow[c] = id;
+      }
+      const rayMasks = b.arrows.map(p => {
+        const mask = new Uint32Array(words);
+        for (const c of ray(n, p)) mask[c >>> 5] |= (1 << (c & 31));
+        return mask;
+      });
+      const iters = label === 'extreme' ? 800 : label === 'large' ? 3000 : 12000;
+      let s1 = 0, s2 = 0, s3 = 0;
+      const t1 = performance.now();
+      for (let k = 0; k < iters; k++) { const id = k % count; s1 += (b.blockers[id].find(x => liveArr[x]) ?? -1); }
+      const d1 = performance.now() - t1;
+      const t2 = performance.now();
+      for (let k = 0; k < iters; k++) { const id = k % count; s2 += queryRowColBlockers(rcIndex, n, b.arrows[id], id, liveArr, false); }
+      const d2 = performance.now() - t2;
+      const t3 = performance.now();
+      for (let k = 0; k < iters; k++) {
+        const id = k % count, rm = rayMasks[id];
+        let hit = -1;
+        for (let w = 0; w < words; w++) {
+          const overlap = rm[w] & liveCellMask[w];
+          if (overlap) { const bit = Math.clz32(overlap & -overlap) ^ 31; hit = cellToArrow[(w << 5) + bit]; break; }
+        }
+        s3 += hit >= 0 ? 1 : -1;
+      }
+      const d3 = performance.now() - t3;
+      const memFlat = b.blockers.reduce((s, r) => s + r.length * 4 + 32, n * n * 2);
+      const memRowCol = n * 2 * 32 + b.arrows.reduce((s, a) => s + a.length * 2 * 24, 0);
+      const memBitset = count * words * 4 + words * 4 + n * n * 2;
+      report[label] = {
+        n, arrows: count,
+        flatPrecomputed: { nsPerQuery: Number(((d1 * 1e6) / iters).toFixed(1)), approxBytes: memFlat, checksum: s1 },
+        rowColIndex: { nsPerQuery: Number(((d2 * 1e6) / iters).toFixed(1)), approxBytes: memRowCol, checksum: s2 },
+        bitsetMask: { nsPerQuery: Number(((d3 * 1e6) / iters).toFixed(1)), approxBytes: memBitset, checksum: s3 }
+      };
+    }
+    return report;
+  }
+  // Ring-buffer incremental DAG tracker (strictly scoped to static rules=1 boards).
+  function createIncrementalGraph(board) {
+    if (!board || board.rules === 2) throw Error('Static incremental DAG requires Classic rules=1 board');
+    const count = board.arrows.length;
+    const pending = new Int32Array(count);
+    const live = new Uint8Array(count).fill(1);
+    const queue = new Int32Array(count);
+    const scratchPending = new Int32Array(count);
+    let legalCount = 0;
+    for (let i = 0; i < count; i++) {
+      pending[i] = board.blockers[i].length;
+      if (pending[i] === 0) legalCount++;
+    }
+    function reset() {
+      live.fill(1); legalCount = 0;
+      for (let i = 0; i < count; i++) {
+        pending[i] = board.blockers[i].length;
+        if (pending[i] === 0) legalCount++;
+      }
+    }
+    function remove(id) {
+      if (id < 0 || id >= count || !live[id] || pending[id] !== 0) return false;
+      live[id] = 0;
+      legalCount--;
+      for (const dep of board.unlocks[id]) {
+        if (--pending[dep] === 0 && live[dep]) legalCount++;
+      }
+      return true;
+    }
+    function undo(id) {
+      if (id < 0 || id >= count || live[id]) return false;
+      live[id] = 1;
+      if (pending[id] === 0) legalCount++;
+      for (const dep of board.unlocks[id]) {
+        if (live[dep] && pending[dep] === 0) legalCount--;
+        pending[dep]++;
+      }
+      return true;
+    }
+    function restoreFromLive(liveMask) {
+      live.fill(0); legalCount = 0; pending.fill(0);
+      for (let i = 0; i < count; i++) if (liveMask[i]) live[i] = 1;
+      for (let i = 0; i < count; i++) {
+        if (!live[i]) continue;
+        let rem = 0;
+        for (const b of board.blockers[i]) if (live[b]) rem++;
+        pending[i] = rem;
+        if (rem === 0) legalCount++;
+      }
+    }
+    function solveRemaining() {
+      scratchPending.set(pending);
+      let head = 0, tail = 0, alive = 0;
+      for (let i = 0; i < count; i++) if (live[i]) { alive++; if (scratchPending[i] === 0) queue[tail++] = i; }
+      const order = [];
+      while (head < tail) {
+        const cur = queue[head++];
+        order.push(cur);
+        for (const dep of board.unlocks[cur]) {
+          if (live[dep] && --scratchPending[dep] === 0) queue[tail++] = dep;
+        }
+      }
+      return { solved: tail === alive, order };
+    }
+    function available() {
+      const out = [];
+      for (let i = 0; i < count; i++) if (live[i] && pending[i] === 0) out.push(i);
+      return out;
+    }
+    return { pending, live, getLegalCount: () => legalCount, reset, remove, undo, restoreFromLive, solveRemaining, available };
+  }
+  return {
+    directions, inGrid, ray, compile, solve, components, scc, referenceBlocker, verifyOrder,
+    initial, status, explainHint, hint, dispatch, checkInvariants,
+    buildRowColIndex, queryRowColBlockers, benchmarkRepresentations, createIncrementalGraph
+  };
 })();
 if(typeof module!=='undefined') module.exports=Engine;

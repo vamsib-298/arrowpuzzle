@@ -100,10 +100,41 @@ const Generator = (() => {
     return cells;
   }
 
+  const VERSION = 2;
+  const MAX_CACHE_ENTRIES = 128;
+  const MAX_CACHE_CELLS = 16384;
+  const candidateCache = new Map();
+  let cacheCellsTotal = 0, cacheHits = 0, cacheMisses = 0, cacheEvictions = 0;
+
+  function cacheKey(seed, config) {
+    const w = config.width ?? config.n ?? 10, h = config.height ?? config.n ?? w;
+    const c = config.count ?? 10, minL = config.minLength ?? 2, maxL = config.maxLength ?? 6;
+    const m = Array.isArray(config.mask) ? 'arr:' + config.mask.length : (config.mask ?? 'rectangle');
+    return `${VERSION}|r${config.rules || 1}|s${seed >>> 0}|${w}x${h}|c${c}|l${minL}-${maxL}|m=${m}|t=${config.template ?? 'auto'}|b=${config.bendBias ?? 'balanced'}`;
+  }
+  function clearCandidateCache() { candidateCache.clear(); cacheCellsTotal = 0; }
+  function getCacheStats() {
+    return { version: VERSION, entries: candidateCache.size, maxEntries: MAX_CACHE_ENTRIES, cellsBytesEstimate: cacheCellsTotal * 8, hits: cacheHits, misses: cacheMisses, evictions: cacheEvictions };
+  }
+  function storeInCache(key, board) {
+    const cells = board.arrows.reduce((s, a) => s + a.length, 0);
+    if (cells > MAX_CACHE_CELLS / 2) return;
+    while (candidateCache.size >= MAX_CACHE_ENTRIES || cacheCellsTotal + cells > MAX_CACHE_CELLS) {
+      const oldestKey = candidateCache.keys().next().value;
+      if (oldestKey === undefined) break;
+      const old = candidateCache.get(oldestKey);
+      cacheCellsTotal -= old._cells || 0;
+      candidateCache.delete(oldestKey);
+      cacheEvictions++;
+    }
+    candidateCache.set(key, { board, _cells: cells });
+    cacheCellsTotal += cells;
+  }
+
   /**
    * Multidimensional dependency-guided reverse constructor.
    * Supports 2..48 grids, rectangular aspect ratios, silhouette masks, bend styles,
-   * structural templates, and up to maximum density (floor(playableCells/2)).
+   * structural templates, bounded LRU caching, and zero-Set stamp arrays.
    */
   function generateBoard(seed, config = {}, trace = null) {
     const width = config.width ?? config.n ?? 10;
@@ -111,6 +142,16 @@ const Generator = (() => {
     if (!Number.isInteger(width) || !Number.isInteger(height) || width < 2 || height < 2 || width > 48 || height > 48) {
       throw RangeError('Invalid board dimensions');
     }
+    const useCache = config.cache !== false && !trace;
+    const key = useCache ? cacheKey(seed, config) : '';
+    if (useCache && candidateCache.has(key)) {
+      const entry = candidateCache.get(key);
+      candidateCache.delete(key);
+      candidateCache.set(key, entry);
+      cacheHits++;
+      return entry.board;
+    }
+    if (useCache) cacheMisses++;
     const n = Math.max(width, height);
     const playableList = maskCells(width, height, config.mask ?? 'rectangle');
     const maxArrows = Math.floor(playableList.length / 2);
@@ -130,11 +171,13 @@ const Generator = (() => {
     const allowed = new Uint8Array(n * n);
     for (const c of playableList) allowed[c] = 1;
     const occupied = new Uint8Array(n * n);
+    const seenStamp = new Int32Array(n * n);
     const rayHits = new Uint16Array(n * n);
     const rayDirs = new Int8Array(n * n).fill(-1);
+    const rayBuf = [];
     const paths = [];
     const frontierCells = [];
-    let usedCells = 0;
+    let usedCells = 0, stamp = 1;
 
     // For ultra-dense boards (>40% arrows of playable area, up to 50% max capacity),
     // serpentine Hamiltonian packing guarantees 100% exact capacity utilization without orphaned cells.
@@ -180,19 +223,29 @@ const Generator = (() => {
       }
     }
 
-    function rayClear(cells, occupiedSet) {
+    function rayClearStamp(cells, curStamp) {
       const head = cells[cells.length - 1], prev = cells[cells.length - 2];
       const dx = head % n - prev % n, dy = Math.floor(head / n) - Math.floor(prev / n);
       let x = head % n + dx, y = Math.floor(head / n) + dy;
-      const ray = [];
+      rayBuf.length = 0;
       while (x >= 0 && y >= 0 && x < n && y < n) {
         const c = y * n + x;
-        if (occupied[c] || occupiedSet.has(c)) return null;
-        ray.push(c);
+        if (occupied[c] || seenStamp[c] === curStamp) return null;
+        rayBuf.push(c);
         x += dx;
         y += dy;
       }
-      return ray;
+      return rayBuf;
+    }
+
+    function neighborFreedom(c) {
+      const x = c % n, y = Math.floor(c / n);
+      let open = 0;
+      if (x + 1 < n && allowed[c + 1] && !occupied[c + 1]) open++;
+      if (x > 0 && allowed[c - 1] && !occupied[c - 1]) open++;
+      if (y + 1 < n && allowed[c + n] && !occupied[c + n]) open++;
+      if (y > 0 && allowed[c - n] && !occupied[c - n]) open++;
+      return open;
     }
 
     function pickStart(attempt) {
@@ -251,8 +304,9 @@ const Generator = (() => {
     for (; paths.length < count && attempts < budget; attempts++) {
       const start = pickStart(attempts);
       if (!allowed[start] || occupied[start]) continue;
+      const curStamp = ++stamp;
       const cells = [start];
-      const cellSet = new Set(cells);
+      seenStamp[start] = curStamp;
       const targetLen = attempts > budget * 0.65 ? 2 : desiredLen();
       const turnMod = rnd(2) ? 2 : 3;
       let dir = rnd(4);
@@ -262,7 +316,7 @@ const Generator = (() => {
       }
 
       while (cells.length < targetLen) {
-        let chosen = -1;
+        let chosen = -1, bestScore = -999;
         const candDir = nextDirection(dir, cells.length, turnMod);
         const tryDirs = [candDir, dir, (dir + 1) % 4, (dir + 3) % 4];
         for (const d of tryDirs) {
@@ -271,31 +325,23 @@ const Generator = (() => {
           const y = Math.floor(last / n) + E.directions[d][1];
           if (x < 0 || y < 0 || x >= n || y >= n) continue;
           const c = y * n + x;
-          if (allowed[c] && !occupied[c] && !cellSet.has(c)) {
-            if ((template === 'cascade' || template === 'knot' || template === 'gateway') && chosen === -1) {
-              chosen = c;
-              dir = d;
-              if (rayHits[c] > 0) break;
-            } else if (chosen === -1) {
-              chosen = c;
-              dir = d;
-              break;
-            } else if (rayHits[c] > rayHits[chosen]) {
-              chosen = c;
-              dir = d;
-            }
+          if (allowed[c] && !occupied[c] && seenStamp[c] !== curStamp) {
+            if (d === candDir && rayHits[c] > 0) { chosen = c; dir = d; break; }
+            const sc = (template === 'cascade' || template === 'knot' || template === 'gateway') ? rayHits[c] * 3 + (count >= 30 ? neighborFreedom(c) : 0) : rayHits[c];
+            if (chosen === -1 || sc > bestScore) { bestScore = sc; chosen = c; dir = d; }
+            if (chosen >= 0 && template !== 'cascade' && template !== 'knot' && template !== 'gateway') break;
           }
         }
         if (chosen === -1) break;
         cells.push(chosen);
-        cellSet.add(chosen);
+        seenStamp[chosen] = curStamp;
       }
 
       if (cells.length < 2) continue;
-      let ray = rayClear(cells, cellSet);
+      let ray = rayClearStamp(cells, curStamp);
       if (!ray && bendBias !== 'U') {
         const rev = cells.slice().reverse();
-        ray = rayClear(rev, cellSet);
+        ray = rayClearStamp(rev, curStamp);
         if (ray) cells.splice(0, cells.length, ...rev);
       }
       if (!ray) continue;
@@ -304,8 +350,10 @@ const Generator = (() => {
       for (const c of cells) occupied[c] = 1;
       usedCells += cells.length;
       const head = cells[cells.length - 1], prev = cells[cells.length - 2];
-      const hDir = E.directions.findIndex(([dx, dy]) => dx === (head % n - prev % n) && dy === (Math.floor(head / n) - Math.floor(prev / n)));
-      for (const rc of ray) {
+      const hx = head % n - prev % n, hy = Math.floor(head / n) - Math.floor(prev / n);
+      const hDir = hx === 1 ? 0 : hy === 1 ? 1 : hx === -1 ? 2 : 3;
+      for (let ri = 0; ri < ray.length; ri++) {
+        const rc = ray[ri];
         if (allowed[rc] && !occupied[rc]) {
           if (rayHits[rc] === 0) frontierCells.push(rc);
           rayHits[rc]++;
@@ -316,7 +364,6 @@ const Generator = (() => {
 
     if (paths.length < count && config.allowDenseFallback !== false) {
       const empties = playableList.filter(c => !occupied[c]);
-      // Try placing outward-facing dominoes around remaining empty cells (shortest ray first).
       for (let pass = 0; pass < 4 && paths.length < count; pass++) {
         let progressed = false;
         for (const c of empties) {
@@ -329,8 +376,10 @@ const Generator = (() => {
             const c2 = y * n + x;
             if (!allowed[c2] || occupied[c2]) continue;
             const cand = [c, c2];
-            const set = new Set(cand);
-            const ray = rayClear(cand, set);
+            const curS = ++stamp;
+            seenStamp[c] = curS;
+            seenStamp[c2] = curS;
+            const ray = rayClearStamp(cand, curS);
             if (ray && ray.length < bestRayLen) { bestRayLen = ray.length; bestCand = cand; }
           }
           if (bestCand) {
@@ -342,7 +391,6 @@ const Generator = (() => {
         }
         if (!progressed) break;
       }
-      // If a dense large board (>30 arrows) still stalled due to early random walk rays, retry with compact lengths.
       if (paths.length < count && count >= 30 && !config._denseRetry) {
         return generateBoard(seed, { ...config, maxLength: 2, template: 'auto', bendBias: 'balanced', _denseRetry: true }, trace);
       }
@@ -356,9 +404,35 @@ const Generator = (() => {
       });
     }
     if (paths.length !== count) return null;
-    return E.compile(n, paths);
+    const compiled = E.compile(n, paths);
+    if (useCache) storeInCache(key, compiled);
+    return compiled;
   }
 
-  return { random, generate, generateBoard, maskCells, SILHOUETTES };
+  /** Compares graph-first forward-checked templates vs unguided random reverse construction. */
+  function compareStrategies(seedBase = 5000, count = 20, width = 10, sample = 25) {
+    const out = {};
+    for (const [label, opts] of [
+      ['reverse_random', { template: 'auto', width, height: width, count, cache: false }],
+      ['graph_cascade', { template: 'cascade', width, height: width, count, cache: false }],
+      ['graph_knot', { template: 'knot', width, height: width, count, cache: false }]
+    ]) {
+      let ok = 0, depthSum = 0;
+      const t0 = performance.now();
+      for (let i = 0; i < sample; i++) {
+        const b = generateBoard(seedBase + i, opts);
+        if (b) { ok++; depthSum += E.solve(b).depth; }
+      }
+      out[label] = {
+        sample,
+        accepted: ok,
+        avgDepth: ok ? Number((depthSum / ok).toFixed(2)) : 0,
+        msTotal: Number((performance.now() - t0).toFixed(2))
+      };
+    }
+    return out;
+  }
+
+  return { random, generate, generateBoard, maskCells, SILHOUETTES, clearCandidateCache, getCacheStats, compareStrategies };
 })();
 if (typeof module !== 'undefined') module.exports = Generator;
