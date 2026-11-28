@@ -9,7 +9,7 @@
   "requiresZoomAt390pxCount": 250,
   "minCellSizePx": 22.8,
   "maxClutterScore": 0.877,
-  "avgClutterScore": 0.654,
+  "avgClutterScore": 0.65,
   "deviceAware390w": {
     "riskCounts": {
       "low": 356,
@@ -19,8 +19,8 @@
     "requiresZoomCount": 40,
     "denseExpertIntentCount": 464,
     "unusableCrampedCount": 0,
-    "avgDeviceClutterScore": 0.458,
-    "avgRenderedCellCssPx": 32.78
+    "avgDeviceClutterScore": 0.454,
+    "avgRenderedCellCssPx": 32.56
   },
   "bandSummary": {
     "1-100": {
@@ -30,8 +30,8 @@
         "high": 0
       },
       "deviceRisk": {
-        "low": 99,
-        "medium": 1,
+        "low": 100,
+        "medium": 0,
         "high": 0
       },
       "legacyZoom": 0,
@@ -44,8 +44,8 @@
         "high": 0
       },
       "deviceRisk": {
-        "low": 249,
-        "medium": 251,
+        "low": 248,
+        "medium": 252,
         "high": 0
       },
       "legacyZoom": 0,
@@ -71,11 +71,11 @@
       "viewport": "320w",
       "widthCss": 320,
       "dpr": 2,
-      "avgCellCssPx": 26.41,
+      "avgCellCssPx": 26.23,
       "minCellCssPx": 19.24,
-      "avgStrokeToEdgeGapCssPx": 22.33,
-      "avgTipGapCssPx": 29.48,
-      "avgAmbiguousTouchRatio": 0.386,
+      "avgStrokeToEdgeGapCssPx": 22.18,
+      "avgTipGapCssPx": 29.28,
+      "avgAmbiguousTouchRatio": 0.389,
       "avgMinPracticalZoom": 1.13,
       "requiresZoomCount": 532,
       "deviceRiskCounts": {
@@ -88,11 +88,11 @@
       "viewport": "360w",
       "widthCss": 360,
       "dpr": 3,
-      "avgCellCssPx": 30.05,
+      "avgCellCssPx": 29.85,
       "minCellCssPx": 21.9,
-      "avgStrokeToEdgeGapCssPx": 25.41,
-      "avgTipGapCssPx": 33.56,
-      "avgAmbiguousTouchRatio": 0.307,
+      "avgStrokeToEdgeGapCssPx": 25.24,
+      "avgTipGapCssPx": 33.33,
+      "avgAmbiguousTouchRatio": 0.306,
       "avgMinPracticalZoom": 1.04,
       "requiresZoomCount": 100,
       "deviceRiskCounts": {
@@ -105,11 +105,11 @@
       "viewport": "390w",
       "widthCss": 390,
       "dpr": 3,
-      "avgCellCssPx": 32.78,
+      "avgCellCssPx": 32.56,
       "minCellCssPx": 23.89,
-      "avgStrokeToEdgeGapCssPx": 27.72,
-      "avgTipGapCssPx": 36.6,
-      "avgAmbiguousTouchRatio": 0.27,
+      "avgStrokeToEdgeGapCssPx": 27.53,
+      "avgTipGapCssPx": 36.35,
+      "avgAmbiguousTouchRatio": 0.268,
       "avgMinPracticalZoom": 1.02,
       "requiresZoomCount": 40,
       "deviceRiskCounts": {
@@ -122,11 +122,11 @@
       "viewport": "412w_emu",
       "widthCss": 412,
       "dpr": 2.625,
-      "avgCellCssPx": 34.78,
+      "avgCellCssPx": 34.55,
       "minCellCssPx": 25.35,
-      "avgStrokeToEdgeGapCssPx": 29.41,
-      "avgTipGapCssPx": 38.84,
-      "avgAmbiguousTouchRatio": 0.197,
+      "avgStrokeToEdgeGapCssPx": 29.21,
+      "avgTipGapCssPx": 38.57,
+      "avgAmbiguousTouchRatio": 0.196,
       "avgMinPracticalZoom": 1.01,
       "requiresZoomCount": 0,
       "deviceRiskCounts": {
@@ -139,11 +139,11 @@
       "viewport": "480w",
       "widthCss": 480,
       "dpr": 2,
-      "avgCellCssPx": 37.25,
+      "avgCellCssPx": 37,
       "minCellCssPx": 27.14,
-      "avgStrokeToEdgeGapCssPx": 31.5,
-      "avgTipGapCssPx": 41.59,
-      "avgAmbiguousTouchRatio": 0.164,
+      "avgStrokeToEdgeGapCssPx": 31.29,
+      "avgTipGapCssPx": 41.31,
+      "avgAmbiguousTouchRatio": 0.163,
       "avgMinPracticalZoom": 1,
       "requiresZoomCount": 0,
       "deviceRiskCounts": {
@@ -156,11 +156,11 @@
       "viewport": "768w_tablet",
       "widthCss": 768,
       "dpr": 2,
-      "avgCellCssPx": 43.53,
+      "avgCellCssPx": 43.23,
       "minCellCssPx": 31.72,
-      "avgStrokeToEdgeGapCssPx": 36.8,
-      "avgTipGapCssPx": 48.6,
-      "avgAmbiguousTouchRatio": 0.142,
+      "avgStrokeToEdgeGapCssPx": 36.56,
+      "avgTipGapCssPx": 48.27,
+      "avgAmbiguousTouchRatio": 0.141,
       "avgMinPracticalZoom": 1,
       "requiresZoomCount": 0,
       "deviceRiskCounts": {

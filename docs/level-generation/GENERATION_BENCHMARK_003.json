@@ -1,0 +1,73 @@
+{
+  "gridSize": 10,
+  "arrowCount": 15,
+  "trialsPerStrategy": 30,
+  "strategies": [
+    {
+      "strategy": "random_single_shot",
+      "trials": 30,
+      "solvedCount": 26,
+      "solveRate": 0.867,
+      "p50Ms": 0.149,
+      "p95Ms": 0.59,
+      "meanQuality": 0.604,
+      "meanComplexity": 0.3235,
+      "meanSpacing": 0.818,
+      "meanDepth": 3.1154,
+      "meanClutterDevice": 0.4279,
+      "mapElitesBinsCovered": 5,
+      "mapElitesCoveragePct": 31.3,
+      "failureReasons": {
+        "long_trivial_endgame": 4
+      }
+    },
+    {
+      "strategy": "graph_first_serpentine_layout",
+      "trials": 30,
+      "solvedCount": 30,
+      "solveRate": 1,
+      "p50Ms": 0.095,
+      "p95Ms": 0.235,
+      "meanQuality": 0.6584,
+      "meanComplexity": 0.5572,
+      "meanSpacing": 0.7825,
+      "meanDepth": 5.4,
+      "meanClutterDevice": 0.4673,
+      "mapElitesBinsCovered": 6,
+      "mapElitesCoveragePct": 37.5,
+      "failureReasons": {}
+    },
+    {
+      "strategy": "reverse_construction_plus_mutation",
+      "trials": 30,
+      "solvedCount": 30,
+      "solveRate": 1,
+      "p50Ms": 1.556,
+      "p95Ms": 4.335,
+      "meanQuality": 0.7248,
+      "meanComplexity": 0.6274,
+      "meanSpacing": 0.7966,
+      "meanDepth": 6.2333,
+      "meanClutterDevice": 0.4364,
+      "mapElitesBinsCovered": 6,
+      "mapElitesCoveragePct": 37.5,
+      "failureReasons": {}
+    },
+    {
+      "strategy": "map_elites_diversity_archive",
+      "trials": 30,
+      "solvedCount": 30,
+      "solveRate": 1,
+      "p50Ms": 6.095,
+      "p95Ms": 10.204,
+      "meanQuality": 0.7314,
+      "meanComplexity": 0.6899,
+      "meanSpacing": 0.792,
+      "meanDepth": 6.6667,
+      "meanClutterDevice": 0.464,
+      "mapElitesBinsCovered": 9,
+      "mapElitesCoveragePct": 56.3,
+      "failureReasons": {}
+    }
+  ]
+}

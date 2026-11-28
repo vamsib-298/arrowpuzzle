@@ -32,6 +32,7 @@ const defaults = {
   entitlements: { adFree: false, owned: {}, pendingTxns: {}, restoredAt: 0 },
   reminders: { enabled: false, hour: 19, minute: 0, tzOffset: 0 },
   mastery: { solved: 0, mistakes: 0, ambiguities: 0, hintsUsed: 0, bentSolved: 0, deepSolved: 0 },
+  adaptive: { skill: 1.0, confidence: 0.35, tier: 1, recoveryPending: false, lastPerf: 0.5, recentFamilies: [] },
   prefs: {
     theme: 'light',
     thick: false,
@@ -160,6 +161,16 @@ function migrateBook(data) {
       if (Number.isInteger(data.mastery[k]) && data.mastery[k] >= 0) out.mastery[k] = data.mastery[k];
     }
   }
+  if (record(data.adaptive)) {
+    out.adaptive = {
+      skill: Number.isFinite(data.adaptive.skill) ? Math.max(0, Math.min(4, data.adaptive.skill)) : 1.0,
+      confidence: Number.isFinite(data.adaptive.confidence) ? Math.max(0.2, Math.min(0.9, data.adaptive.confidence)) : 0.35,
+      tier: Number.isInteger(data.adaptive.tier) ? Math.max(0, Math.min(4, data.adaptive.tier)) : 1,
+      recoveryPending: Boolean(data.adaptive.recoveryPending),
+      lastPerf: Number.isFinite(data.adaptive.lastPerf) ? data.adaptive.lastPerf : 0.5,
+      recentFamilies: Array.isArray(data.adaptive.recentFamilies) ? data.adaptive.recentFamilies.filter(x => typeof x === 'string').slice(0, 3) : []
+    };
+  }
   out.mode = Object.hasOwn(modes, data.mode) ? data.mode : 'classic';
   if (record(data.prefs)) {
     for (const [name, value] of Object.entries(defaults.prefs)) {
@@ -203,7 +214,7 @@ window._wavStatus = {};
 window._renderStats = { drawn: 0, culled: 0 };
 const flights = new Map(), cmdLog = [];
 const pointers = new Map();
-let gesture = null, lastTap = null, endlessTier = 1, activeShapeName = '', activeDna = null;
+let gesture = null, lastTap = null, endlessTier = 1, boardHints = 0, boardRetries = 0, activeShapeName = '', activeDna = null;
 
 function today() { return new Date().toISOString().slice(0, 10); }
 function key() { return book.mode === 'daily' ? 'daily/' + today() : book.mode; }
@@ -278,7 +289,11 @@ function save() {
     paused: state.paused,
     timeLeft: book.mode === 'timeattack' ? timeLeft : undefined
   };
-  if (book.mode === 'endless') book.sessions[sessionKey].tier = endlessTier;
+  if (book.mode === 'endless') {
+    book.sessions[sessionKey].tier = endlessTier;
+    book.sessions[sessionKey].hints = boardHints;
+    book.sessions[sessionKey].retries = boardRetries;
+  }
   if (Engine.status(state) === 'won') {
     const winKey = sessionKey + '/' + index;
     const firstWin = !book.wins[winKey];
@@ -347,6 +362,7 @@ function getBoard() {
   const family = book.mode === 'flow' ? (index % 4 === 3 ? 'relaxing' : 'cascade')
     : book.mode === 'mastermind' ? 'masterpiece'
     : book.mode === 'timeattack' ? 'cascade'
+    : book.mode === 'endless' ? PuzzleDNA.pickEndlessFamily(index, book.adaptive, Workshop.families)
     : Workshop.families[index % Workshop.families.length];
   const tier = book.mode === 'endless' ? endlessTier
     : book.mode === 'mastermind' ? 4
@@ -380,12 +396,24 @@ function load(override) {
   if (!Number.isInteger(index) || index < 0 || index > limitIndex()) { index = 0; damaged = true; }
   if (book.mode === 'endless') {
     if (override !== undefined && state && Engine.status(state) === 'won' && override === saved?.index + 1 && book.prefs.personalize) {
-      const step = state.lives === 3 ? 1 : state.lives === 1 ? -1 : 0;
-      endlessTier = Math.max(0, Math.min(4, endlessTier + step));
+      const fam = activeDna ? PuzzleDNA.classify(board, activeDna).primary : null;
+      book.adaptive = PuzzleDNA.evaluateSkillStep(book.adaptive, {
+        won: true,
+        mistakes: 3 - state.lives,
+        hints: boardHints,
+        retries: boardRetries,
+        personalize: true,
+        family: fam
+      });
+      endlessTier = book.adaptive.tier;
+    } else if (override === undefined && Number.isInteger(saved?.tier) && saved.tier >= 0 && saved.tier <= 4) {
+      endlessTier = saved.tier;
     } else {
-      endlessTier = Number.isInteger(saved?.tier) && saved.tier >= 0 && saved.tier <= 4 ? saved.tier : Math.min(4, 1 + Math.floor(index / 4));
+      endlessTier = Number.isInteger(book.adaptive?.tier) ? book.adaptive.tier : Math.min(4, 1 + Math.floor(index / 4));
     }
   }
+  boardHints = override === undefined && Number.isInteger(saved?.hints) ? saved.hints : 0;
+  boardRetries = override === undefined && Number.isInteger(saved?.retries) ? saved.retries : 0;
   lastTap = null;
   combo = 0;
   selectedMech = -1;
@@ -966,7 +994,15 @@ function panel(title, description, actions, extra) {
 }
 
 function undo() { stopMotion(); lastTap = null; command('undo'); mark = -1; hintRay = -1; recoilId = -1; combo = 0; viewMessage = 'Last attempt undone.'; save(); render(); }
-function restart() { stopMotion(); lastTap = null; command('restart'); mark = -1; hintRay = -1; recoilId = -1; timeLeft = 90; combo = 0; viewMessage = 'Puzzle restarted.'; save(); render(); startTimer(); }
+function restart() {
+  stopMotion();
+  lastTap = null;
+  if (book.mode === 'endless' && book.prefs.personalize && state && Engine.status(state) === 'lost') {
+    book.adaptive = PuzzleDNA.evaluateSkillStep(book.adaptive, { won: false, mistakes: 3, hints: boardHints, retries: boardRetries + 1, personalize: true });
+  }
+  boardRetries++;
+  command('restart'); mark = -1; hintRay = -1; recoilId = -1; timeLeft = 90; combo = 0; viewMessage = 'Puzzle restarted.'; save(); render(); startTimer();
+}
 
 function terminal() {
   const st = Engine.status(state);
@@ -1430,6 +1466,7 @@ by('hint').onclick = () => {
   const h = queryHint(board, state);
   const id = h.id ?? -1;
   if (id < 0) return;
+  boardHints++;
   if (book.prefs.analytics) book.mastery.hintsUsed++;
   if (board.rules === 2) {
     viewMessage = h.type === 'rotate' ? 'Hint: Select arrow ' + (id + 1) + ' and rotate it ↻.'

@@ -228,35 +228,67 @@ const PuzzleDNA = (() => {
     };
   }
 
-  function scoreQuality(board, targetFamily = null, knownSignatures = null) {
+  function scoreQuality(board, targetFamily = null, knownSignatures = null, opts = {}) {
     const dna = extract(board);
     const personality = classify(board, dna);
     const pacing = analyzePacing(board);
     if (!dna.solved || !E.verifyOrder(board, E.solve(board).order)) {
-      return { valid: false, quality: 0, dna, personality, pacing, reasons: ['unsolvable'] };
+      return {
+        valid: false,
+        hardValid: false,
+        hardReasons: ['unsolvable'],
+        reasons: ['unsolvable'],
+        quality: 0,
+        subscores: { complexity: 0, spacingAndTouch: 0, visualClarity: 0, structuralNovelty: 0, unlockAndEndgamePacing: 0 },
+        dna,
+        personality,
+        pacing
+      };
     }
-    const reasons = [];
-    if (dna.arrows >= 5 && dna.depth < 2) reasons.push('shallow_depth_1');
-    if (dna.endgame.cleanupRatio > 0.72) reasons.push('long_trivial_endgame');
-    if (dna.endgame.singletons > Math.ceil(dna.arrows * 0.5)) reasons.push('too_many_singletons');
+    const hardReasons = [];
+    if (dna.arrows >= 5 && dna.depth < 2) hardReasons.push('shallow_depth_1');
+    if (dna.endgame.cleanupRatio > 0.72) hardReasons.push('long_trivial_endgame');
+    if (dna.endgame.singletons > Math.ceil(dna.arrows * 0.5)) hardReasons.push('too_many_singletons');
 
+    const dev = diagnoseUsability(board, opts.viewportWidthPx || 390).device;
     const depthNorm = Math.min(1, (dna.depth - 1) / Math.max(2, Math.min(8, Math.ceil(dna.arrows * 0.5))));
-    const cleanupPenalty = dna.endgame.cleanupRatio;
-    const singletonPenalty = dna.endgame.singletons / dna.arrows;
-    const noveltyBonus = knownSignatures ? (knownSignatures.has(dna.structuralSignature) ? 0 : 1) : 0.5;
+    const breakNorm = Math.min(1, dna.unlocking.breakthroughs / Math.max(1, Math.ceil(dna.arrows * 0.35)));
+    const lockDepthTerm = Math.max(0, 1 - dna.initialLegalRatio);
+    const complexity = Number((0.55 * depthNorm + 0.25 * breakNorm + 0.20 * lockDepthTerm).toFixed(4));
+
+    const pitchComfort = Math.min(1, dev.renderedCellCssPx / 32);
+    const clearance = Math.max(0, 1 - dev.ambiguousTouchRatio * 0.65 - dev.headCrowdingRatio * 0.35);
+    const spacingAndTouch = Number((0.45 * pitchComfort + 0.55 * clearance).toFixed(4));
+
+    const visualClarity = Number(Math.max(0, Math.min(1, 0.55 * (1 - dev.clutterScore) + 0.45 * dna.touchAccessibility)).toFixed(4));
+    const structuralNovelty = Number((knownSignatures ? (knownSignatures.has(dna.structuralSignature) ? 0.15 : 1) : 0.6).toFixed(4));
+    const unlockAndEndgamePacing = Number(Math.max(0, Math.min(1,
+      0.45 * (1 - dna.endgame.cleanupRatio) +
+      0.30 * (1 - dna.endgame.singletons / dna.arrows) +
+      0.25 * pacing.pacingScore
+    )).toFixed(4));
     const familyMatch = !targetFamily || personality.primary.toLowerCase() === targetFamily.toLowerCase() || personality.traits.some(t => t.toLowerCase() === targetFamily.toLowerCase()) ? 1 : 0.25;
 
-    const quality = Math.max(0, Math.min(1,
-      0.26 * depthNorm +
-      0.20 * (1 - cleanupPenalty) +
-      0.16 * (1 - singletonPenalty) +
-      0.14 * pacing.pacingScore +
-      0.10 * dna.touchAccessibility +
-      0.06 * noveltyBonus +
+    const quality = Number(Math.max(0, Math.min(1,
+      0.28 * complexity +
+      0.22 * unlockAndEndgamePacing +
+      0.20 * spacingAndTouch +
+      0.14 * visualClarity +
+      0.08 * structuralNovelty +
       0.08 * familyMatch
-    ));
+    )).toFixed(4));
 
-    return { valid: reasons.length === 0, quality, dna, personality, pacing, reasons };
+    return {
+      valid: hardReasons.length === 0,
+      hardValid: hardReasons.length === 0,
+      hardReasons,
+      reasons: hardReasons,
+      quality,
+      subscores: { complexity, spacingAndTouch, visualClarity, structuralNovelty, unlockAndEndgamePacing },
+      dna,
+      personality,
+      pacing
+    };
   }
 
   function difficultyScore(board, dna = extract(board)) {
@@ -411,6 +443,82 @@ const PuzzleDNA = (() => {
     };
   }
 
-  return { classifyArrowShape, extract, classify, analyzePacing, scoreQuality, difficultyScore, diagnoseUsability };
+  /**
+   * Adaptive Player Skill Controller (A003-04): confidence-weighted EMA with hints/retry penalties,
+   * deadband hysteresis, volatility dampening, and guaranteed recovery after collapse.
+   */
+  function evaluateSkillStep(profile = {}, outcome = {}) {
+    const curSkill = Number.isFinite(profile.skill) ? Math.max(0, Math.min(4, profile.skill)) : 1.0;
+    const curConf = Number.isFinite(profile.confidence) ? Math.max(0.2, Math.min(0.9, profile.confidence)) : 0.35;
+    const curTier = Number.isInteger(profile.tier) ? Math.max(0, Math.min(4, profile.tier)) : Math.round(curSkill);
+    const recentFamilies = Array.isArray(profile.recentFamilies) ? profile.recentFamilies.slice(0, 3) : [];
+    const personalize = outcome.personalize !== false;
+
+    if (!personalize) {
+      return {
+        skill: Number(curSkill.toFixed(3)),
+        confidence: Number(curConf.toFixed(3)),
+        tier: curTier,
+        recoveryPending: false,
+        lastPerf: profile.lastPerf ?? 0.5,
+        recentFamilies
+      };
+    }
+
+    const won = outcome.won !== false;
+    const mistakes = Math.max(0, outcome.mistakes || 0);
+    const hints = Math.max(0, outcome.hints || 0);
+    const retries = Math.max(0, outcome.retries || 0);
+    const prefFam = typeof outcome.family === 'string' && outcome.family ? outcome.family.toLowerCase() : null;
+    const nextRecent = prefFam ? [prefFam, ...recentFamilies.filter(f => f !== prefFam)].slice(0, 3) : recentFamilies;
+
+    const perf = !won
+      ? 0.05
+      : Math.max(0.08, Math.min(1, 1.0 - mistakes * 0.26 - Math.min(2, hints) * 0.16 - Math.min(2, retries) * 0.22));
+    const targetSkill = perf * 4.0;
+    const residual = Math.abs(targetSkill - curSkill);
+
+    // Volatility dampens confidence on wild swings so erratic players stabilize mid-band instead of ratcheting to Tier 4.
+    const nextConf = (!won || mistakes >= 2 || residual >= 1.75)
+      ? Math.max(0.22, curConf * 0.82)
+      : Math.min(0.88, curConf + 0.08);
+    const alpha = (!won || mistakes >= 2)
+      ? 0.40
+      : Math.max(0.18, Math.min(0.36, 0.38 - curConf * 0.22));
+
+    const nextSkill = Math.max(0, Math.min(4, curSkill + alpha * (targetSkill - curSkill)));
+    const recoveryNeeded = !won || mistakes >= 2 || retries >= 1 || hints >= 2;
+
+    let nextTier = curTier;
+    if (recoveryNeeded || nextSkill <= curTier - 0.45) {
+      nextTier = Math.max(0, curTier - 1);
+    } else if (perf >= 0.78 && mistakes === 0 && retries === 0 && nextSkill >= curTier + 0.55) {
+      nextTier = Math.min(4, curTier + 1);
+    }
+
+    return {
+      skill: Number(nextSkill.toFixed(3)),
+      confidence: Number(nextConf.toFixed(3)),
+      tier: nextTier,
+      recoveryPending: recoveryNeeded,
+      lastPerf: Number(perf.toFixed(3)),
+      recentFamilies: nextRecent
+    };
+  }
+
+  function pickEndlessFamily(index, adaptiveProfile, familiesList = ['cascade', 'gateway', 'knot', 'island', 'relaxing', 'maze', 'spiral', 'symphony']) {
+    if (adaptiveProfile?.recoveryPending) return 'relaxing';
+    const recent = Array.isArray(adaptiveProfile?.recentFamilies) ? adaptiveProfile.recentFamilies : [];
+    for (let offset = 0; offset < familiesList.length; offset++) {
+      const candidate = familiesList[(index + offset) % familiesList.length];
+      if (!recent.includes(candidate)) return candidate;
+    }
+    return familiesList[index % familiesList.length];
+  }
+
+  return {
+    classifyArrowShape, extract, classify, analyzePacing, scoreQuality, difficultyScore,
+    diagnoseUsability, evaluateSkillStep, pickEndlessFamily
+  };
 })();
 if (typeof module !== 'undefined') module.exports = PuzzleDNA;

@@ -4,45 +4,45 @@
     "exactDuplicates": 0,
     "symmetryDuplicates": 0,
     "approxStructuralRepeats": 1,
-    "consecutiveSameFamilyCount": 276,
+    "consecutiveSameFamilyCount": 217,
     "averages": {
-      "depth": 7.418,
-      "openingRatio": 0.377,
-      "cleanupRatio": 0.1,
-      "breakthroughs": 5.621
+      "depth": 7.327,
+      "openingRatio": 0.383,
+      "cleanupRatio": 0.101,
+      "breakthroughs": 5.571
     },
     "difficultyByHundred": [
-      63.69,
-      75.24,
-      73.85,
-      74.2,
-      73.78,
+      54.87,
+      75.28,
+      73.95,
+      74.23,
+      73.75,
       80,
-      80.01,
-      80.82,
-      82.09,
-      82.02
+      80.04,
+      80.79,
+      82.06,
+      82.05
     ],
     "familyDist": {
-      "Breather": 44,
+      "Breather": 45,
       "Mixed": 2,
-      "Island": 44,
-      "Cascade": 89,
-      "Masterpiece": 216,
-      "Knot": 158,
-      "Gateway": 378,
-      "Spiral": 45,
-      "Symphony": 10,
-      "Maze": 14
+      "Island": 54,
+      "Cascade": 97,
+      "Gateway": 382,
+      "Spiral": 47,
+      "Knot": 155,
+      "Maze": 15,
+      "Masterpiece": 193,
+      "Symphony": 10
     },
     "depthDist": {
-      "2": 4,
-      "3": 15,
-      "4": 85,
-      "5": 77,
-      "6": 111,
-      "7": 187,
-      "8": 227,
+      "2": 3,
+      "3": 18,
+      "4": 104,
+      "5": 96,
+      "6": 93,
+      "7": 172,
+      "8": 220,
       "9": 170,
       "10": 73,
       "11": 32,
@@ -50,254 +50,8 @@
       "13": 3,
       "14": 3
     },
-    "weakCandidatesCount": 8,
-    "top20WeakCandidates": [
-      {
-        "index": 210,
-        "id": "atlas-0211",
-        "n": 9,
-        "arrows": 13,
-        "depth": 4,
-        "openingRatio": 0.692,
-        "cleanupRatio": 0.308,
-        "family": "Breather",
-        "quality": 0.596,
-        "weaknessScore": 3,
-        "reasons": [
-          "high_cleanup_tail",
-          "high_initial_freedom"
-        ]
-      },
-      {
-        "index": 19,
-        "id": "atlas-0020",
-        "n": 7,
-        "arrows": 7,
-        "depth": 2,
-        "openingRatio": 0.571,
-        "cleanupRatio": 0.286,
-        "family": "Breather",
-        "quality": 0.66,
-        "weaknessScore": 3,
-        "reasons": [
-          "shallow_depth"
-        ]
-      },
-      {
-        "index": 34,
-        "id": "atlas-0035",
-        "n": 8,
-        "arrows": 9,
-        "depth": 3,
-        "openingRatio": 0.556,
-        "cleanupRatio": 0.333,
-        "family": "Breather",
-        "quality": 0.64,
-        "weaknessScore": 2,
-        "reasons": [
-          "depth_3",
-          "high_cleanup_tail"
-        ]
-      },
-      {
-        "index": 225,
-        "id": "atlas-0226",
-        "n": 10,
-        "arrows": 13,
-        "depth": 4,
-        "openingRatio": 0.692,
-        "cleanupRatio": 0.077,
-        "family": "Breather",
-        "quality": 0.668,
-        "weaknessScore": 2,
-        "reasons": [
-          "high_initial_freedom"
-        ]
-      },
-      {
-        "index": 23,
-        "id": "atlas-0024",
-        "n": 8,
-        "arrows": 9,
-        "depth": 4,
-        "openingRatio": 0.667,
-        "cleanupRatio": 0.222,
-        "family": "Breather",
-        "quality": 0.7,
-        "weaknessScore": 2,
-        "reasons": [
-          "high_initial_freedom"
-        ]
-      },
-      {
-        "index": 160,
-        "id": "atlas-0161",
-        "n": 9,
-        "arrows": 12,
-        "depth": 4,
-        "openingRatio": 0.667,
-        "cleanupRatio": 0.083,
-        "family": "Breather",
-        "quality": 0.72,
-        "weaknessScore": 2,
-        "reasons": [
-          "high_initial_freedom"
-        ]
-      },
-      {
-        "index": 43,
-        "id": "atlas-0044",
-        "n": 9,
-        "arrows": 9,
-        "depth": 5,
-        "openingRatio": 0.333,
-        "cleanupRatio": 0.444,
-        "family": "Gateway",
-        "quality": 0.748,
-        "weaknessScore": 2,
-        "reasons": [
-          "high_cleanup_tail"
-        ]
-      },
-      {
-        "index": 24,
-        "id": "atlas-0025",
-        "n": 8,
-        "arrows": 9,
-        "depth": 5,
-        "openingRatio": 0.222,
-        "cleanupRatio": 0.444,
-        "family": "Knot",
-        "quality": 0.78,
-        "weaknessScore": 2,
-        "reasons": [
-          "high_cleanup_tail"
-        ]
-      }
-    ]
+    "weakCandidatesCount": 0,
+    "top20WeakCandidates": []
   },
-  "weakRegister": [
-    {
-      "index": 210,
-      "id": "atlas-0211",
-      "n": 9,
-      "arrows": 13,
-      "depth": 4,
-      "openingRatio": 0.692,
-      "cleanupRatio": 0.308,
-      "family": "Breather",
-      "quality": 0.596,
-      "weaknessScore": 3,
-      "reasons": [
-        "high_cleanup_tail",
-        "high_initial_freedom"
-      ]
-    },
-    {
-      "index": 19,
-      "id": "atlas-0020",
-      "n": 7,
-      "arrows": 7,
-      "depth": 2,
-      "openingRatio": 0.571,
-      "cleanupRatio": 0.286,
-      "family": "Breather",
-      "quality": 0.66,
-      "weaknessScore": 3,
-      "reasons": [
-        "shallow_depth"
-      ]
-    },
-    {
-      "index": 34,
-      "id": "atlas-0035",
-      "n": 8,
-      "arrows": 9,
-      "depth": 3,
-      "openingRatio": 0.556,
-      "cleanupRatio": 0.333,
-      "family": "Breather",
-      "quality": 0.64,
-      "weaknessScore": 2,
-      "reasons": [
-        "depth_3",
-        "high_cleanup_tail"
-      ]
-    },
-    {
-      "index": 225,
-      "id": "atlas-0226",
-      "n": 10,
-      "arrows": 13,
-      "depth": 4,
-      "openingRatio": 0.692,
-      "cleanupRatio": 0.077,
-      "family": "Breather",
-      "quality": 0.668,
-      "weaknessScore": 2,
-      "reasons": [
-        "high_initial_freedom"
-      ]
-    },
-    {
-      "index": 23,
-      "id": "atlas-0024",
-      "n": 8,
-      "arrows": 9,
-      "depth": 4,
-      "openingRatio": 0.667,
-      "cleanupRatio": 0.222,
-      "family": "Breather",
-      "quality": 0.7,
-      "weaknessScore": 2,
-      "reasons": [
-        "high_initial_freedom"
-      ]
-    },
-    {
-      "index": 160,
-      "id": "atlas-0161",
-      "n": 9,
-      "arrows": 12,
-      "depth": 4,
-      "openingRatio": 0.667,
-      "cleanupRatio": 0.083,
-      "family": "Breather",
-      "quality": 0.72,
-      "weaknessScore": 2,
-      "reasons": [
-        "high_initial_freedom"
-      ]
-    },
-    {
-      "index": 43,
-      "id": "atlas-0044",
-      "n": 9,
-      "arrows": 9,
-      "depth": 5,
-      "openingRatio": 0.333,
-      "cleanupRatio": 0.444,
-      "family": "Gateway",
-      "quality": 0.748,
-      "weaknessScore": 2,
-      "reasons": [
-        "high_cleanup_tail"
-      ]
-    },
-    {
-      "index": 24,
-      "id": "atlas-0025",
-      "n": 8,
-      "arrows": 9,
-      "depth": 5,
-      "openingRatio": 0.222,
-      "cleanupRatio": 0.444,
-      "family": "Knot",
-      "quality": 0.78,
-      "weaknessScore": 2,
-      "reasons": [
-        "high_cleanup_tail"
-      ]
-    }
-  ]
+  "weakRegister": []
 }

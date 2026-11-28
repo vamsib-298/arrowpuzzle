@@ -117,7 +117,8 @@ public final class PuzzleBridge {
                 return error("Advanced board has no verified solution");
             }
             this.mode = mode == null ? "adventure" : mode;
-            mechSession = new MechanicsSession(puzzle, "zen".equals(this.mode));
+            boolean isUnlimited = "zen".equals(this.mode) || "flow".equals(this.mode);
+            mechSession = new MechanicsSession(puzzle, isUnlimited);
             return mechSnapshot().toString();
         } catch (Exception e) {
             return error(e.getMessage() != null ? e.getMessage() : "Invalid advanced board");
