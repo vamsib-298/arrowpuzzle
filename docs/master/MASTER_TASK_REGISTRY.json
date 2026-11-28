@@ -1,6 +1,6 @@
 {
-  "checkpoint": 4,
-  "audit": "INDEPENDENT_AUDIT_002",
+  "checkpoint": 5,
+  "audit": "INDEPENDENT_AUDIT_003_BASELINE",
   "evidence_catalog": {
     "baseline": [
       "docs/architecture/BASELINE.md",
@@ -9337,7 +9337,7 @@
                 "P08"
               ],
               "expected_behavior": "Implement bounded difficulty adjustments.",
-              "status": "INTEGRATION_VERIFIED",
+              "status": "IMPLEMENTED_UNVERIFIED",
               "evidence_refs": [
                 "ui"
               ],
@@ -9352,8 +9352,8 @@
               "actual_results": [
                 "Chromium E2E verified Classic, Zen, Daily, Endless, Silhouettes, Adventure rules 2, Time Attack, Mastermind, Studio (4 tabs), Achievements, Tutorial, Accessibility, and v1->v2 migration."
               ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "acceptance": "REOPENED_AUDIT_003",
+              "remaining_risk": "Audit 003 A003-04: game.js tier step lacks confidence/hysteresis and hints/retry weighting."
             },
             {
               "id": "P09-T03-M003",
@@ -9365,7 +9365,7 @@
                 "P08"
               ],
               "expected_behavior": "Implement recovery levels.",
-              "status": "INTEGRATION_VERIFIED",
+              "status": "IMPLEMENTED_UNVERIFIED",
               "evidence_refs": [
                 "ui"
               ],
@@ -9380,8 +9380,8 @@
               "actual_results": [
                 "Chromium E2E verified Classic, Zen, Daily, Endless, Silhouettes, Adventure rules 2, Time Attack, Mastermind, Studio (4 tabs), Achievements, Tutorial, Accessibility, and v1->v2 migration."
               ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "acceptance": "REOPENED_AUDIT_003",
+              "remaining_risk": "Audit 003 A003-04: recovery demotion requires multi-mistake collapse without retry boost."
             },
             {
               "id": "P09-T03-M004",
@@ -9393,7 +9393,7 @@
                 "P08"
               ],
               "expected_behavior": "Implement personality diversity scheduling.",
-              "status": "INTEGRATION_VERIFIED",
+              "status": "IMPLEMENTED_UNVERIFIED",
               "evidence_refs": [
                 "ui"
               ],
@@ -9408,8 +9408,8 @@
               "actual_results": [
                 "Chromium E2E verified Classic, Zen, Daily, Endless, Silhouettes, Adventure rules 2, Time Attack, Mastermind, Studio (4 tabs), Achievements, Tutorial, Accessibility, and v1->v2 migration."
               ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "acceptance": "REOPENED_AUDIT_003",
+              "remaining_risk": "Audit 003 A003-04: verify diversity scheduling under smooth EMA tier transitions."
             },
             {
               "id": "P09-T03-M005",
@@ -9421,7 +9421,7 @@
                 "P08"
               ],
               "expected_behavior": "Implement preferred playstyle selection.",
-              "status": "INTEGRATION_VERIFIED",
+              "status": "IMPLEMENTED_UNVERIFIED",
               "evidence_refs": [
                 "ui"
               ],
@@ -9436,8 +9436,8 @@
               "actual_results": [
                 "Chromium E2E verified Classic, Zen, Daily, Endless, Silhouettes, Adventure rules 2, Time Attack, Mastermind, Studio (4 tabs), Achievements, Tutorial, Accessibility, and v1->v2 migration."
               ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "acceptance": "REOPENED_AUDIT_003",
+              "remaining_risk": "Audit 003 A003-04: verify deliberate playstyle shift adaptation speed."
             },
             {
               "id": "P09-T03-M006",
@@ -9477,7 +9477,7 @@
                 "P08"
               ],
               "expected_behavior": "Prevent repetitive recommendations.",
-              "status": "INTEGRATION_VERIFIED",
+              "status": "IMPLEMENTED_UNVERIFIED",
               "evidence_refs": [
                 "ui"
               ],
@@ -9492,8 +9492,8 @@
               "actual_results": [
                 "Chromium E2E verified Classic, Zen, Daily, Endless, Silhouettes, Adventure rules 2, Time Attack, Mastermind, Studio (4 tabs), Achievements, Tutorial, Accessibility, and v1->v2 migration."
               ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "acceptance": "REOPENED_AUDIT_003",
+              "remaining_risk": "Audit 003 A003-04: verify non-repetition across tier shifts."
             },
             {
               "id": "P09-T03-M008",
@@ -9524,7 +9524,7 @@
               "remaining_risk": "Evidence verified within documented scope."
             }
           ],
-          "status": "VERIFIED"
+          "status": "IN_PROGRESS"
         },
         {
           "id": "P09-T04",
@@ -9603,7 +9603,7 @@
                 "P08"
               ],
               "expected_behavior": "Simulate players with inconsistent performance.",
-              "status": "VERIFIED",
+              "status": "TEST_FAILED",
               "evidence_refs": [
                 "stage07"
               ],
@@ -9619,8 +9619,8 @@
               "actual_results": [
                 "Verified inconsistent cohort simulation across alternating bursts without crash or permanent stall."
               ],
-              "acceptance": "PASS",
-              "remaining_risk": "Synthetic simulation verified."
+              "acceptance": "FAIL",
+              "remaining_risk": "Audit 002 evaluation showed inconsistent cohort meanDiff 71.89 > expert 70.00 (finalTier 4)."
             },
             {
               "id": "P09-T04-M004",
@@ -9737,7 +9737,7 @@
               "remaining_risk": "Verified justification recorded."
             }
           ],
-          "status": "VERIFIED"
+          "status": "IN_PROGRESS"
         }
       ],
       "status": "IN_PROGRESS"
@@ -10001,7 +10001,7 @@
                 "P04"
               ],
               "expected_behavior": "Include arrow-head geometry.",
-              "status": "VERIFIED",
+              "status": "NOT_STARTED",
               "evidence_refs": [
                 "touch"
               ],
@@ -10016,8 +10016,8 @@
               "actual_results": [
                 "100,000 synthetic proximity cases, 61 arc-length samples, and rounded Bezier corners verified."
               ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "acceptance": "REOPENED_AUDIT_003",
+              "remaining_risk": "Audit 003 A003-02: touch.js checks segment polylines only; arrowhead triangle geometry is absent."
             },
             {
               "id": "P10-T02-M004",
@@ -10029,7 +10029,7 @@
                 "P04"
               ],
               "expected_behavior": "Implement spatial candidate indexing.",
-              "status": "VERIFIED",
+              "status": "NOT_STARTED",
               "evidence_refs": [
                 "touch"
               ],
@@ -10044,8 +10044,8 @@
               "actual_results": [
                 "100,000 synthetic proximity cases, 61 arc-length samples, and rounded Bezier corners verified."
               ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "acceptance": "REOPENED_AUDIT_003",
+              "remaining_risk": "Audit 003 A003-02: touch.js scans all traces linearly; spatial candidate index is absent."
             },
             {
               "id": "P10-T02-M005",
@@ -10057,7 +10057,7 @@
                 "P04"
               ],
               "expected_behavior": "Calculate screen-space touch tolerance.",
-              "status": "VERIFIED",
+              "status": "IMPLEMENTED_UNVERIFIED",
               "evidence_refs": [
                 "touch"
               ],
@@ -10072,8 +10072,8 @@
               "actual_results": [
                 "100,000 synthetic proximity cases, 61 arc-length samples, and rounded Bezier corners verified."
               ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "acceptance": "REOPENED_AUDIT_003",
+              "remaining_risk": "Audit 003 A003-02: touch tolerance is fixed SVG units without screen-space density/zoom normalization."
             },
             {
               "id": "P10-T02-M006",
@@ -10113,7 +10113,7 @@
                 "P04"
               ],
               "expected_behavior": "Detect ambiguous touches.",
-              "status": "VERIFIED",
+              "status": "IMPLEMENTED_UNVERIFIED",
               "evidence_refs": [
                 "touch"
               ],
@@ -10128,8 +10128,8 @@
               "actual_results": [
                 "100,000 synthetic proximity cases, 61 arc-length samples, and rounded Bezier corners verified."
               ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "acceptance": "REOPENED_AUDIT_003",
+              "remaining_risk": "Audit 003 A003-02: ambiguity detection lacks live spacing/zoom context."
             },
             {
               "id": "P10-T02-M008",
@@ -10141,7 +10141,7 @@
                 "P04"
               ],
               "expected_behavior": "Implement selection previews.",
-              "status": "VERIFIED",
+              "status": "NOT_STARTED",
               "evidence_refs": [
                 "touch"
               ],
@@ -10156,11 +10156,11 @@
               "actual_results": [
                 "100,000 synthetic proximity cases, 61 arc-length samples, and rounded Bezier corners verified."
               ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "acceptance": "REOPENED_AUDIT_003",
+              "remaining_risk": "Audit 003 A003-02: live pointerdown candidate selection preview is not implemented in game.js/touch.js."
             }
           ],
-          "status": "VERIFIED"
+          "status": "IN_PROGRESS"
         },
         {
           "id": "P10-T03",
@@ -10265,7 +10265,7 @@
                 "P04"
               ],
               "expected_behavior": "Detect long presses.",
-              "status": "INTEGRATION_VERIFIED",
+              "status": "IMPLEMENTED_UNVERIFIED",
               "evidence_refs": [
                 "ui"
               ],
@@ -10280,8 +10280,8 @@
               "actual_results": [
                 "Chromium E2E verified Classic, Zen, Daily, Endless, Silhouettes, Adventure rules 2, Time Attack, Mastermind, Studio (4 tabs), Achievements, Tutorial, Accessibility, and v1->v2 migration."
               ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "acceptance": "REOPENED_AUDIT_003",
+              "remaining_risk": "Audit 003 A003-02: long-press inspect vs tap/pan distinction lacks dedicated runtime verification."
             },
             {
               "id": "P10-T03-M005",
@@ -10396,7 +10396,7 @@
               "remaining_risk": "Evidence verified within documented scope."
             }
           ],
-          "status": "VERIFIED"
+          "status": "IN_PROGRESS"
         },
         {
           "id": "P10-T04",
@@ -10655,7 +10655,7 @@
                 "P04"
               ],
               "expected_behavior": "Simulate imprecise touch coordinates.",
-              "status": "INTEGRATION_VERIFIED",
+              "status": "IMPLEMENTED_UNVERIFIED",
               "evidence_refs": [
                 "touch",
                 "ui"
@@ -10674,8 +10674,8 @@
                 "100,000 synthetic proximity cases, 61 arc-length samples, and rounded Bezier corners verified.",
                 "Chromium E2E verified Classic, Zen, Daily, Endless, Silhouettes, Adventure rules 2, Time Attack, Mastermind, Studio (4 tabs), Achievements, Tutorial, Accessibility, and v1->v2 migration."
               ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "acceptance": "REOPENED_AUDIT_003",
+              "remaining_risk": "Audit 003 A003-02: test-touch.cjs tested synthetic 2-segment fixture, not noisy finger heatmaps on real boards."
             },
             {
               "id": "P10-T05-M002",
@@ -10687,7 +10687,7 @@
                 "P04"
               ],
               "expected_behavior": "Test adjacent arrows.",
-              "status": "INTEGRATION_VERIFIED",
+              "status": "IMPLEMENTED_UNVERIFIED",
               "evidence_refs": [
                 "touch",
                 "ui"
@@ -10706,8 +10706,8 @@
                 "100,000 synthetic proximity cases, 61 arc-length samples, and rounded Bezier corners verified.",
                 "Chromium E2E verified Classic, Zen, Daily, Endless, Silhouettes, Adventure rules 2, Time Attack, Mastermind, Studio (4 tabs), Achievements, Tutorial, Accessibility, and v1->v2 migration."
               ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "acceptance": "REOPENED_AUDIT_003",
+              "remaining_risk": "Audit 003 A003-02: dense adjacent-arrow selection accuracy not measured across levels."
             },
             {
               "id": "P10-T05-M003",
@@ -10719,7 +10719,7 @@
                 "P04"
               ],
               "expected_behavior": "Test overlapping hit regions.",
-              "status": "INTEGRATION_VERIFIED",
+              "status": "IMPLEMENTED_UNVERIFIED",
               "evidence_refs": [
                 "touch",
                 "ui"
@@ -10738,8 +10738,8 @@
                 "100,000 synthetic proximity cases, 61 arc-length samples, and rounded Bezier corners verified.",
                 "Chromium E2E verified Classic, Zen, Daily, Endless, Silhouettes, Adventure rules 2, Time Attack, Mastermind, Studio (4 tabs), Achievements, Tutorial, Accessibility, and v1->v2 migration."
               ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "acceptance": "REOPENED_AUDIT_003",
+              "remaining_risk": "Audit 003 A003-02: overlapping hit regions in compact 14x14-16x16 grids unverified."
             },
             {
               "id": "P10-T05-M004",
@@ -10843,7 +10843,7 @@
                 "P04"
               ],
               "expected_behavior": "Test small-screen devices.",
-              "status": "INTEGRATION_VERIFIED",
+              "status": "IMPLEMENTED_UNVERIFIED",
               "evidence_refs": [
                 "ui"
               ],
@@ -10858,8 +10858,8 @@
               "actual_results": [
                 "Chromium E2E verified Classic, Zen, Daily, Endless, Silhouettes, Adventure rules 2, Time Attack, Mastermind, Studio (4 tabs), Achievements, Tutorial, Accessibility, and v1->v2 migration."
               ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "acceptance": "REOPENED_AUDIT_003",
+              "remaining_risk": "Audit 003 A003-02: small-screen (320-390px) cramped boards unverified (559 high-risk, 275 requiring zoom)."
             },
             {
               "id": "P10-T05-M008",
@@ -10871,7 +10871,7 @@
                 "P04"
               ],
               "expected_behavior": "Measure false-selection and rejection rates.",
-              "status": "INTEGRATION_VERIFIED",
+              "status": "IMPLEMENTED_UNVERIFIED",
               "evidence_refs": [
                 "touch",
                 "ui"
@@ -10890,14 +10890,14 @@
                 "100,000 synthetic proximity cases, 61 arc-length samples, and rounded Bezier corners verified.",
                 "Chromium E2E verified Classic, Zen, Daily, Endless, Silhouettes, Adventure rules 2, Time Attack, Mastermind, Studio (4 tabs), Achievements, Tutorial, Accessibility, and v1->v2 migration."
               ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "acceptance": "REOPENED_AUDIT_003",
+              "remaining_risk": "Audit 003 A003-02: false-selection vs rejected-touch tradeoff not measured on 1,000-level corpus."
             }
           ],
-          "status": "VERIFIED"
+          "status": "IN_PROGRESS"
         }
       ],
-      "status": "VERIFIED"
+      "status": "IN_PROGRESS"
     },
     {
       "id": "P11",
@@ -12295,7 +12295,7 @@
                 "P11"
               ],
               "expected_behavior": "Implement animation reservations or safe scheduling.",
-              "status": "INTEGRATION_VERIFIED",
+              "status": "IMPLEMENTED_UNVERIFIED",
               "evidence_refs": [
                 "ui"
               ],
@@ -12310,8 +12310,8 @@
               "actual_results": [
                 "Chromium E2E verified Classic, Zen, Daily, Endless, Silhouettes, Adventure rules 2, Time Attack, Mastermind, Studio (4 tabs), Achievements, Tutorial, Accessibility, and v1->v2 migration."
               ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "acceptance": "REOPENED_AUDIT_003",
+              "remaining_risk": "Audit 003 A003-07: concurrent multi-flight scheduling & frame capture require upgraded visual proof."
             },
             {
               "id": "P12-T03-M004",
@@ -12323,7 +12323,7 @@
                 "P11"
               ],
               "expected_behavior": "Prevent visual arrow intersections.",
-              "status": "INTEGRATION_VERIFIED",
+              "status": "IMPLEMENTED_UNVERIFIED",
               "evidence_refs": [
                 "ui"
               ],
@@ -12338,8 +12338,8 @@
               "actual_results": [
                 "Chromium E2E verified Classic, Zen, Daily, Endless, Silhouettes, Adventure rules 2, Time Attack, Mastermind, Studio (4 tabs), Achievements, Tutorial, Accessibility, and v1->v2 migration."
               ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "acceptance": "REOPENED_AUDIT_003",
+              "remaining_risk": "Audit 003 A003-07: non-intersection flight reservation during rapid taps requires stricter proof."
             },
             {
               "id": "P12-T03-M005",
@@ -12427,7 +12427,7 @@
               "remaining_risk": "Verified in Audit 002 Stage 04."
             }
           ],
-          "status": "VERIFIED"
+          "status": "IN_PROGRESS"
         },
         {
           "id": "P12-T04",
@@ -12667,7 +12667,7 @@
           "status": "VERIFIED"
         }
       ],
-      "status": "VERIFIED"
+      "status": "IN_PROGRESS"
     },
     {
       "id": "P13",
@@ -14048,7 +14048,7 @@
                 "P11"
               ],
               "expected_behavior": "Optional purchase screen.",
-              "status": "INTEGRATION_VERIFIED",
+              "status": "IN_PROGRESS",
               "evidence_refs": [
                 "services",
                 "ui"
@@ -14066,8 +14066,8 @@
               "actual_results": [
                 "Verified optional Shop & Sandbox Purchases dialog and compliance screen cleanly separated from offline Classic play."
               ],
-              "acceptance": "PASS",
-              "remaining_risk": "Production Play Console SKU verification tracked in P14-T02-M015."
+              "acceptance": "REOPENED_AUDIT_003",
+              "remaining_risk": "Audit 003 A003-14: Settings UI exposes sandbox mock purchase buttons even in release builds."
             },
             {
               "id": "P14-T02-M014",
@@ -15513,7 +15513,7 @@
                 "P07"
               ],
               "expected_behavior": "Define learning objectives for levels 1–10.",
-              "status": "VERIFIED",
+              "status": "IN_PROGRESS",
               "evidence_refs": [
                 "generation"
               ],
@@ -15528,8 +15528,8 @@
               "actual_results": [
                 "v2 dependency-guided generator, 10 silhouette masks, bounded mutation, MAP-Elites comparison, 1,000 certified zero-duplicate levels."
               ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "acceptance": "REOPENED_AUDIT_003",
+              "remaining_risk": "Audit 003 A003-02/03: beginner slots 1-100 must guarantee zero mandatory zoom & clean first-session spacing."
             },
             {
               "id": "P16-T01-M002",
@@ -15541,7 +15541,7 @@
                 "P07"
               ],
               "expected_behavior": "Define geometry progression for levels 11–30.",
-              "status": "VERIFIED",
+              "status": "IN_PROGRESS",
               "evidence_refs": [
                 "generation"
               ],
@@ -15556,8 +15556,8 @@
               "actual_results": [
                 "v2 dependency-guided generator, 10 silhouette masks, bounded mutation, MAP-Elites comparison, 1,000 certified zero-duplicate levels."
               ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "acceptance": "REOPENED_AUDIT_003",
+              "remaining_risk": "Audit 003 A003-02/03: geometry spacing and difficulty scores missing/unbalanced across early/mid ranges."
             },
             {
               "id": "P16-T01-M003",
@@ -15728,7 +15728,7 @@
               "remaining_risk": "Evidence verified within documented scope."
             }
           ],
-          "status": "VERIFIED"
+          "status": "IN_PROGRESS"
         },
         {
           "id": "P16-T02",
@@ -15777,7 +15777,7 @@
                 "P07"
               ],
               "expected_behavior": "Generate beginner candidates.",
-              "status": "VERIFIED",
+              "status": "IN_PROGRESS",
               "evidence_refs": [
                 "generation"
               ],
@@ -15792,8 +15792,8 @@
               "actual_results": [
                 "v2 dependency-guided generator, 10 silhouette masks, bounded mutation, MAP-Elites comparison, 1,000 certified zero-duplicate levels."
               ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "acceptance": "REOPENED_AUDIT_003",
+              "remaining_risk": "Audit 003 A003-02/03: beginner candidate layouts need spacing/tip-clearance optimization."
             },
             {
               "id": "P16-T02-M003",
@@ -15805,7 +15805,7 @@
                 "P07"
               ],
               "expected_behavior": "Generate intermediate candidates.",
-              "status": "VERIFIED",
+              "status": "IN_PROGRESS",
               "evidence_refs": [
                 "generation"
               ],
@@ -15820,8 +15820,8 @@
               "actual_results": [
                 "v2 dependency-guided generator, 10 silhouette masks, bounded mutation, MAP-Elites comparison, 1,000 certified zero-duplicate levels."
               ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "acceptance": "REOPENED_AUDIT_003",
+              "remaining_risk": "Audit 003 A003-02/03: intermediate candidate layouts suffer excess clutter/cramped pitch at 390px."
             },
             {
               "id": "P16-T02-M004",
@@ -15833,7 +15833,7 @@
                 "P07"
               ],
               "expected_behavior": "Generate expert candidates.",
-              "status": "VERIFIED",
+              "status": "IN_PROGRESS",
               "evidence_refs": [
                 "generation"
               ],
@@ -15848,8 +15848,8 @@
               "actual_results": [
                 "v2 dependency-guided generator, 10 silhouette masks, bounded mutation, MAP-Elites comparison, 1,000 certified zero-duplicate levels."
               ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "acceptance": "REOPENED_AUDIT_003",
+              "remaining_risk": "Audit 003 A003-02/03: expert layouts need multi-objective pacing & touchability optimization."
             },
             {
               "id": "P16-T02-M005",
@@ -15945,7 +15945,7 @@
                 "P07"
               ],
               "expected_behavior": "Review and certify the selected library.",
-              "status": "VERIFIED",
+              "status": "IN_PROGRESS",
               "evidence_refs": [
                 "generation"
               ],
@@ -15960,11 +15960,11 @@
               "actual_results": [
                 "v2 dependency-guided generator, 10 silhouette masks, bounded mutation, MAP-Elites comparison, 1,000 certified zero-duplicate levels."
               ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "acceptance": "REOPENED_AUDIT_003",
+              "remaining_risk": "Audit 003 A003-02/03: full 1,000-level curriculum must be re-certified after layout & difficulty 2.0 optimization."
             }
           ],
-          "status": "VERIFIED"
+          "status": "IN_PROGRESS"
         },
         {
           "id": "P16-T03",
@@ -16413,7 +16413,7 @@
           "status": "VERIFIED"
         }
       ],
-      "status": "VERIFIED"
+      "status": "IN_PROGRESS"
     },
     {
       "id": "P17",
@@ -18548,7 +18548,7 @@
                 "P16"
               ],
               "expected_behavior": "Verify advanced-level solvability.",
-              "status": "VERIFIED",
+              "status": "IN_PROGRESS",
               "evidence_refs": [
                 "mechanics"
               ],
@@ -18563,8 +18563,8 @@
               "actual_results": [
                 "Locks, links, rotating, reversible arrows, portals, gates, masks, BFS/A*, and solvability classification verified."
               ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "acceptance": "REOPENED_AUDIT_003",
+              "remaining_risk": "Audit 003 A003-05/06: cross-engine parity for Flow/Rules 2 omitted unlimited flag in PuzzleBridge.startAdvanced."
             },
             {
               "id": "P17-T10-M008",
@@ -18597,7 +18597,7 @@
               "remaining_risk": "Evidence verified within documented scope."
             }
           ],
-          "status": "VERIFIED"
+          "status": "IN_PROGRESS"
         },
         {
           "id": "P17-T11",
@@ -18622,7 +18622,7 @@
                 "P16"
               ],
               "expected_behavior": "Implement optional Time Attack.",
-              "status": "INTEGRATION_VERIFIED",
+              "status": "IMPLEMENTED_UNVERIFIED",
               "evidence_refs": [
                 "ui"
               ],
@@ -18637,8 +18637,8 @@
               "actual_results": [
                 "Chromium E2E verified Classic, Zen, Daily, Endless, Silhouettes, Adventure rules 2, Time Attack, Mastermind, Studio (4 tabs), Achievements, Tutorial, Accessibility, and v1->v2 migration."
               ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "acceptance": "REOPENED_AUDIT_003",
+              "remaining_risk": "Audit 003 A003-06: Time Attack edge timing, timer pause/resume, and Kotlin parity need focused audit."
             },
             {
               "id": "P17-T11-M002",
@@ -18715,7 +18715,7 @@
                 "P16"
               ],
               "expected_behavior": "Implement Mastermind strategic mode.",
-              "status": "INTEGRATION_VERIFIED",
+              "status": "IMPLEMENTED_UNVERIFIED",
               "evidence_refs": [
                 "ui"
               ],
@@ -18730,8 +18730,8 @@
               "actual_results": [
                 "Chromium E2E verified Classic, Zen, Daily, Endless, Silhouettes, Adventure rules 2, Time Attack, Mastermind, Studio (4 tabs), Achievements, Tutorial, Accessibility, and v1->v2 migration."
               ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "acceptance": "REOPENED_AUDIT_003",
+              "remaining_risk": "Audit 003 A003-06: Mastermind strategic mode rules & dead-end recovery need focused audit."
             },
             {
               "id": "P17-T11-M005",
@@ -18857,10 +18857,10 @@
               "remaining_risk": "Evidence verified within documented scope."
             }
           ],
-          "status": "VERIFIED"
+          "status": "IN_PROGRESS"
         }
       ],
-      "status": "VERIFIED"
+      "status": "IN_PROGRESS"
     },
     {
       "id": "P18",
@@ -20123,7 +20123,7 @@
                 "P18"
               ],
               "expected_behavior": "Preserve previous ruleset behavior.",
-              "status": "INTEGRATION_VERIFIED",
+              "status": "TEST_FAILED",
               "evidence_refs": [
                 "ui"
               ],
@@ -20138,8 +20138,8 @@
               "actual_results": [
                 "Chromium E2E verified Classic, Zen, Daily, Endless, Silhouettes, Adventure rules 2, Time Attack, Mastermind, Studio (4 tabs), Achievements, Tutorial, Accessibility, and v1->v2 migration."
               ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "acceptance": "FAIL",
+              "remaining_risk": "Audit 003 A003-09: game.js discards active in-progress saves on boardSig mismatch when packaged levels change."
             },
             {
               "id": "P19-T04-M003",
@@ -20151,7 +20151,7 @@
                 "P18"
               ],
               "expected_behavior": "Preserve generator versions.",
-              "status": "INTEGRATION_VERIFIED",
+              "status": "IMPLEMENTED_UNVERIFIED",
               "evidence_refs": [
                 "ui"
               ],
@@ -20166,8 +20166,8 @@
               "actual_results": [
                 "Chromium E2E verified Classic, Zen, Daily, Endless, Silhouettes, Adventure rules 2, Time Attack, Mastermind, Studio (4 tabs), Achievements, Tutorial, Accessibility, and v1->v2 migration."
               ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "acceptance": "REOPENED_AUDIT_003",
+              "remaining_risk": "Audit 003 A003-08/09: save payload lacks contentRevision & boardSnapshot fallback for modified catalog levels."
             },
             {
               "id": "P19-T04-M004",
@@ -20209,7 +20209,7 @@
                 "P18"
               ],
               "expected_behavior": "Test upgrades from previous supported versions.",
-              "status": "INTEGRATION_VERIFIED",
+              "status": "IMPLEMENTED_UNVERIFIED",
               "evidence_refs": [
                 "ui"
               ],
@@ -20224,14 +20224,14 @@
               "actual_results": [
                 "Chromium E2E verified Classic, Zen, Daily, Endless, Silhouettes, Adventure rules 2, Time Attack, Mastermind, Studio (4 tabs), Achievements, Tutorial, Accessibility, and v1->v2 migration."
               ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "acceptance": "REOPENED_AUDIT_003",
+              "remaining_risk": "Audit 003 A003-09: upgrade compatibility test across all 71 Audit 002 modified levels missing."
             }
           ],
-          "status": "VERIFIED"
+          "status": "IN_PROGRESS"
         }
       ],
-      "status": "VERIFIED"
+      "status": "IN_PROGRESS"
     },
     {
       "id": "P20",
@@ -21084,7 +21084,7 @@
                 "P19"
               ],
               "expected_behavior": "Implement billing integration.",
-              "status": "INTEGRATION_VERIFIED",
+              "status": "IN_PROGRESS",
               "evidence_refs": [
                 "services",
                 "ui"
@@ -21102,8 +21102,8 @@
               "actual_results": [
                 "Implemented Billing-compatible sandbox state machine and Shop modal UI."
               ],
-              "acceptance": "PASS",
-              "remaining_risk": "Verified locally."
+              "acceptance": "REOPENED_AUDIT_003",
+              "remaining_risk": "Audit 003 A003-14: Billing integration UI needs build-flavor isolation between debug sandbox and production release."
             },
             {
               "id": "P20-T04-M003",
@@ -21264,7 +21264,7 @@
                 "P19"
               ],
               "expected_behavior": "Test cancellations, refunds and interrupted transactions.",
-              "status": "INTEGRATION_VERIFIED",
+              "status": "IMPLEMENTED_UNVERIFIED",
               "evidence_refs": [
                 "services",
                 "ui"
@@ -21281,8 +21281,8 @@
               "actual_results": [
                 "Verified pending cancel, refund revocation stripping adFree, and interrupted SliceTest purchase preservation."
               ],
-              "acceptance": "PASS",
-              "remaining_risk": "Verified locally."
+              "acceptance": "REOPENED_AUDIT_003",
+              "remaining_risk": "Audit 003 A003-14: sandbox refund/test controls must be hidden/disabled in production release mode."
             },
             {
               "id": "P20-T04-M009",
@@ -23503,7 +23503,7 @@
                 "P19"
               ],
               "expected_behavior": "Compare optimized collision with reference collision.",
-              "status": "VERIFIED",
+              "status": "IMPLEMENTED_UNVERIFIED",
               "evidence_refs": [
                 "stress",
                 "mutation"
@@ -23522,8 +23522,8 @@
                 "100,000-seed parity, 7-category generator stress matrix, 1,000,000 transition invariants, and 4,899,909 blocker comparisons passed.",
                 "350 metamorphic checks and 7/7 controlled mutation tests killed."
               ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "acceptance": "REOPENED_AUDIT_003",
+              "remaining_risk": "Audit 003 A003-05: cross-engine randomized Kotlin vs JS command/state/replay differential parity missing."
             },
             {
               "id": "P23-T02-M002",
@@ -23701,7 +23701,7 @@
               "remaining_risk": "Evidence verified within documented scope."
             }
           ],
-          "status": "VERIFIED"
+          "status": "IN_PROGRESS"
         },
         {
           "id": "P23-T03",
@@ -24761,7 +24761,7 @@
                 "P19"
               ],
               "expected_behavior": "Measure long-session memory growth.",
-              "status": "VERIFIED",
+              "status": "IMPLEMENTED_UNVERIFIED",
               "evidence_refs": [
                 "bench"
               ],
@@ -24777,8 +24777,8 @@
               "actual_results": [
                 "Measured 120-puzzle Chromium soak: 1,162 moves in 1,753.6ms, JS heap 2.74 MB -> 4.23 MB (+1.49 MB)."
               ],
-              "acceptance": "PASS",
-              "remaining_risk": "Verified in Audit 002 Stage 08."
+              "acceptance": "REOPENED_AUDIT_003",
+              "remaining_risk": "Audit 003 A003-10: extended cache-pressure / Worker churn / pan-zoom memory soak required."
             },
             {
               "id": "P23-T05-M009",
@@ -24994,7 +24994,7 @@
                 "P19"
               ],
               "expected_behavior": "Audit exported components.",
-              "status": "VERIFIED",
+              "status": "IN_PROGRESS",
               "evidence_refs": [
                 "build"
               ],
@@ -25009,8 +25009,8 @@
               "actual_results": [
                 "Debug APK (v2 signed), instrumentation APK, and R8-minified signed staging release APK/AAB verified."
               ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "acceptance": "REOPENED_AUDIT_003",
+              "remaining_risk": "Audit 003 A003-13/14: add explicit WebView debugging release guard & strict PuzzleBridge bounds checks."
             },
             {
               "id": "P23-T06-M004",
@@ -25282,7 +25282,7 @@
                 "P19"
               ],
               "expected_behavior": "Capture actual screenshots.",
-              "status": "INTEGRATION_VERIFIED",
+              "status": "IMPLEMENTED_UNVERIFIED",
               "evidence_refs": [
                 "ui"
               ],
@@ -25297,8 +25297,8 @@
               "actual_results": [
                 "Chromium E2E verified Classic, Zen, Daily, Endless, Silhouettes, Adventure rules 2, Time Attack, Mastermind, Studio (4 tabs), Achievements, Tutorial, Accessibility, and v1->v2 migration."
               ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "acceptance": "REOPENED_AUDIT_003",
+              "remaining_risk": "Audit 003 A003-12: only partial theme screenshots inspected; full screen matrix sweep required."
             },
             {
               "id": "P23-T07-M002",
@@ -25313,7 +25313,7 @@
                 "P19"
               ],
               "expected_behavior": "Test small screens.",
-              "status": "INTEGRATION_VERIFIED",
+              "status": "IMPLEMENTED_UNVERIFIED",
               "evidence_refs": [
                 "ui"
               ],
@@ -25328,8 +25328,8 @@
               "actual_results": [
                 "Chromium E2E verified Classic, Zen, Daily, Endless, Silhouettes, Adventure rules 2, Time Attack, Mastermind, Studio (4 tabs), Achievements, Tutorial, Accessibility, and v1->v2 migration."
               ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "acceptance": "REOPENED_AUDIT_003",
+              "remaining_risk": "Audit 003 A003-12: compact 320px/360px/390px device visual capture audit required."
             },
             {
               "id": "P23-T07-M003",
@@ -25344,7 +25344,7 @@
                 "P19"
               ],
               "expected_behavior": "Test large screens.",
-              "status": "INTEGRATION_VERIFIED",
+              "status": "IMPLEMENTED_UNVERIFIED",
               "evidence_refs": [
                 "ui"
               ],
@@ -25359,8 +25359,8 @@
               "actual_results": [
                 "Chromium E2E verified Classic, Zen, Daily, Endless, Silhouettes, Adventure rules 2, Time Attack, Mastermind, Studio (4 tabs), Achievements, Tutorial, Accessibility, and v1->v2 migration."
               ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "acceptance": "REOPENED_AUDIT_003",
+              "remaining_risk": "Audit 003 A003-12: large tablet layout screenshot verification required."
             },
             {
               "id": "P23-T07-M004",
@@ -25406,7 +25406,7 @@
                 "P19"
               ],
               "expected_behavior": "Test high contrast.",
-              "status": "INTEGRATION_VERIFIED",
+              "status": "IMPLEMENTED_UNVERIFIED",
               "evidence_refs": [
                 "ui"
               ],
@@ -25421,8 +25421,8 @@
               "actual_results": [
                 "Chromium E2E verified Classic, Zen, Daily, Endless, Silhouettes, Adventure rules 2, Time Attack, Mastermind, Studio (4 tabs), Achievements, Tutorial, Accessibility, and v1->v2 migration."
               ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "acceptance": "REOPENED_AUDIT_003",
+              "remaining_risk": "Audit 003 A003-12: Android status-bar/backdrop contrast across contrast/neon/night themes requires live verification."
             },
             {
               "id": "P23-T07-M006",
@@ -25583,7 +25583,7 @@
               "remaining_risk": "Verified visually in android-paper-clean.png."
             }
           ],
-          "status": "VERIFIED"
+          "status": "IN_PROGRESS"
         },
         {
           "id": "P23-T08",
@@ -26046,7 +26046,7 @@
                 "P23"
               ],
               "expected_behavior": "Build release APK or AAB as appropriate.",
-              "status": "VERIFIED",
+              "status": "IN_PROGRESS",
               "evidence_refs": [
                 "build"
               ],
@@ -26061,8 +26061,8 @@
               "actual_results": [
                 "Debug APK (v2 signed), instrumentation APK, and R8-minified signed staging release APK/AAB verified."
               ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "acceptance": "REOPENED_AUDIT_003",
+              "remaining_risk": "Audit 003 A003-16: release APK/AAB must be rebuilt & verified after Audit 003 fixes."
             },
             {
               "id": "P24-T01-M007",
@@ -26074,7 +26074,7 @@
                 "P23"
               ],
               "expected_behavior": "Verify release build installation where possible.",
-              "status": "INTEGRATION_VERIFIED",
+              "status": "IN_PROGRESS",
               "evidence_refs": [
                 "android",
                 "release"
@@ -26090,8 +26090,8 @@
               "actual_results": [
                 "Installed R8-minified, resource-shrunk, v2-signed app-release.apk (373,122 B) cleanly on Android 16 emulator."
               ],
-              "acceptance": "PASS",
-              "remaining_risk": "Verified in Audit 002 Stage 09."
+              "acceptance": "REOPENED_AUDIT_003",
+              "remaining_risk": "Audit 003 A003-16: release APK install verification pending post-Audit-003 rebuild."
             },
             {
               "id": "P24-T01-M008",
@@ -26103,7 +26103,7 @@
                 "P23"
               ],
               "expected_behavior": "Execute release-build smoke tests.",
-              "status": "INTEGRATION_VERIFIED",
+              "status": "IN_PROGRESS",
               "evidence_refs": [
                 "android",
                 "release"
@@ -26120,8 +26120,8 @@
               "actual_results": [
                 "Executed release APK cold launch, tap playback, lock survival, trim-memory resume, and upgrade smoke suite with @JavascriptInterface intact."
               ],
-              "acceptance": "PASS",
-              "remaining_risk": "Verified in Audit 002 Stage 09."
+              "acceptance": "REOPENED_AUDIT_003",
+              "remaining_risk": "Audit 003 A003-16: release APK E2E smoke test pending post-Audit-003 rebuild."
             },
             {
               "id": "P24-T01-M009",
@@ -26403,7 +26403,7 @@
                 "P23"
               ],
               "expected_behavior": "Compare implementation against every feature.",
-              "status": "VERIFIED",
+              "status": "IN_PROGRESS",
               "evidence_refs": [
                 "packet"
               ],
@@ -26418,8 +26418,8 @@
               "actual_results": [
                 "Master registry and Audit 002 packet reconciled from executed evidence."
               ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "acceptance": "REOPENED_AUDIT_003",
+              "remaining_risk": "Audit 003 A003-01/16: final requirements reconciliation reopened for Checkpoint 5."
             },
             {
               "id": "P24-T03-M002",
@@ -26431,7 +26431,7 @@
                 "P23"
               ],
               "expected_behavior": "Compare tasks against every microtask.",
-              "status": "VERIFIED",
+              "status": "IN_PROGRESS",
               "evidence_refs": [
                 "packet"
               ],
@@ -26446,8 +26446,8 @@
               "actual_results": [
                 "Master registry and Audit 002 packet reconciled from executed evidence."
               ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "acceptance": "REOPENED_AUDIT_003",
+              "remaining_risk": "Audit 003 A003-16: final reconciliation/audit/deliverable packet reopened for Checkpoint 5."
             },
             {
               "id": "P24-T03-M003",
@@ -26459,7 +26459,7 @@
                 "P23"
               ],
               "expected_behavior": "Verify all completion claims.",
-              "status": "VERIFIED",
+              "status": "IN_PROGRESS",
               "evidence_refs": [
                 "packet"
               ],
@@ -26474,8 +26474,8 @@
               "actual_results": [
                 "Master registry and Audit 002 packet reconciled from executed evidence."
               ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "acceptance": "REOPENED_AUDIT_003",
+              "remaining_risk": "Audit 003 A003-16: final reconciliation/audit/deliverable packet reopened for Checkpoint 5."
             },
             {
               "id": "P24-T03-M004",
@@ -26487,7 +26487,7 @@
                 "P23"
               ],
               "expected_behavior": "Verify actual test evidence.",
-              "status": "VERIFIED",
+              "status": "IN_PROGRESS",
               "evidence_refs": [
                 "packet"
               ],
@@ -26502,8 +26502,8 @@
               "actual_results": [
                 "Master registry and Audit 002 packet reconciled from executed evidence."
               ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "acceptance": "REOPENED_AUDIT_003",
+              "remaining_risk": "Audit 003 A003-16: final reconciliation/audit/deliverable packet reopened for Checkpoint 5."
             },
             {
               "id": "P24-T03-M005",
@@ -26515,7 +26515,7 @@
                 "P23"
               ],
               "expected_behavior": "Verify integration coverage.",
-              "status": "VERIFIED",
+              "status": "IN_PROGRESS",
               "evidence_refs": [
                 "packet"
               ],
@@ -26530,8 +26530,8 @@
               "actual_results": [
                 "Master registry and Audit 002 packet reconciled from executed evidence."
               ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "acceptance": "REOPENED_AUDIT_003",
+              "remaining_risk": "Audit 003 A003-16: final reconciliation/audit/deliverable packet reopened for Checkpoint 5."
             },
             {
               "id": "P24-T03-M006",
@@ -26543,7 +26543,7 @@
                 "P23"
               ],
               "expected_behavior": "Identify unresolved assumptions.",
-              "status": "VERIFIED",
+              "status": "IN_PROGRESS",
               "evidence_refs": [
                 "packet"
               ],
@@ -26558,8 +26558,8 @@
               "actual_results": [
                 "Master registry and Audit 002 packet reconciled from executed evidence."
               ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "acceptance": "REOPENED_AUDIT_003",
+              "remaining_risk": "Audit 003 A003-16: final reconciliation/audit/deliverable packet reopened for Checkpoint 5."
             },
             {
               "id": "P24-T03-M007",
@@ -26571,7 +26571,7 @@
                 "P23"
               ],
               "expected_behavior": "Identify blocked external integrations.",
-              "status": "VERIFIED",
+              "status": "IN_PROGRESS",
               "evidence_refs": [
                 "packet"
               ],
@@ -26586,8 +26586,8 @@
               "actual_results": [
                 "Master registry and Audit 002 packet reconciled from executed evidence."
               ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "acceptance": "REOPENED_AUDIT_003",
+              "remaining_risk": "Audit 003 A003-16: final reconciliation/audit/deliverable packet reopened for Checkpoint 5."
             },
             {
               "id": "P24-T03-M008",
@@ -26599,7 +26599,7 @@
                 "P23"
               ],
               "expected_behavior": "Identify features requiring real-user validation.",
-              "status": "VERIFIED",
+              "status": "IN_PROGRESS",
               "evidence_refs": [
                 "packet"
               ],
@@ -26614,8 +26614,8 @@
               "actual_results": [
                 "Master registry and Audit 002 packet reconciled from executed evidence."
               ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "acceptance": "REOPENED_AUDIT_003",
+              "remaining_risk": "Audit 003 A003-16: final reconciliation/audit/deliverable packet reopened for Checkpoint 5."
             },
             {
               "id": "P24-T03-M009",
@@ -26627,7 +26627,7 @@
                 "P23"
               ],
               "expected_behavior": "Generate final completion matrix.",
-              "status": "VERIFIED",
+              "status": "IN_PROGRESS",
               "evidence_refs": [
                 "packet"
               ],
@@ -26642,11 +26642,11 @@
               "actual_results": [
                 "Master registry and Audit 002 packet reconciled from executed evidence."
               ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "acceptance": "REOPENED_AUDIT_003",
+              "remaining_risk": "Audit 003 A003-16: final reconciliation/audit/deliverable packet reopened for Checkpoint 5."
             }
           ],
-          "status": "VERIFIED"
+          "status": "IN_PROGRESS"
         },
         {
           "id": "P24-T04",
@@ -26667,7 +26667,7 @@
                 "P23"
               ],
               "expected_behavior": "Audit architectural boundaries.",
-              "status": "VERIFIED",
+              "status": "IN_PROGRESS",
               "evidence_refs": [
                 "packet"
               ],
@@ -26682,8 +26682,8 @@
               "actual_results": [
                 "Master registry and Audit 002 packet reconciled from executed evidence."
               ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "acceptance": "REOPENED_AUDIT_003",
+              "remaining_risk": "Audit 003 A003-16: independent engineering audit reopened for Audit 003."
             },
             {
               "id": "P24-T04-M002",
@@ -26695,7 +26695,7 @@
                 "P23"
               ],
               "expected_behavior": "Audit algorithm correctness.",
-              "status": "VERIFIED",
+              "status": "IN_PROGRESS",
               "evidence_refs": [
                 "packet"
               ],
@@ -26710,8 +26710,8 @@
               "actual_results": [
                 "Master registry and Audit 002 packet reconciled from executed evidence."
               ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "acceptance": "REOPENED_AUDIT_003",
+              "remaining_risk": "Audit 003 A003-16: final reconciliation/audit/deliverable packet reopened for Checkpoint 5."
             },
             {
               "id": "P24-T04-M003",
@@ -26723,7 +26723,7 @@
                 "P23"
               ],
               "expected_behavior": "Audit mathematical invariants.",
-              "status": "VERIFIED",
+              "status": "IN_PROGRESS",
               "evidence_refs": [
                 "packet"
               ],
@@ -26738,8 +26738,8 @@
               "actual_results": [
                 "Master registry and Audit 002 packet reconciled from executed evidence."
               ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "acceptance": "REOPENED_AUDIT_003",
+              "remaining_risk": "Audit 003 A003-16: final reconciliation/audit/deliverable packet reopened for Checkpoint 5."
             },
             {
               "id": "P24-T04-M004",
@@ -26751,7 +26751,7 @@
                 "P23"
               ],
               "expected_behavior": "Audit gameplay experience.",
-              "status": "VERIFIED",
+              "status": "IN_PROGRESS",
               "evidence_refs": [
                 "packet"
               ],
@@ -26766,8 +26766,8 @@
               "actual_results": [
                 "Master registry and Audit 002 packet reconciled from executed evidence."
               ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "acceptance": "REOPENED_AUDIT_003",
+              "remaining_risk": "Audit 003 A003-16: final reconciliation/audit/deliverable packet reopened for Checkpoint 5."
             },
             {
               "id": "P24-T04-M005",
@@ -26779,7 +26779,7 @@
                 "P23"
               ],
               "expected_behavior": "Audit UI/UX.",
-              "status": "VERIFIED",
+              "status": "IN_PROGRESS",
               "evidence_refs": [
                 "packet"
               ],
@@ -26794,8 +26794,8 @@
               "actual_results": [
                 "Master registry and Audit 002 packet reconciled from executed evidence."
               ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "acceptance": "REOPENED_AUDIT_003",
+              "remaining_risk": "Audit 003 A003-16: final reconciliation/audit/deliverable packet reopened for Checkpoint 5."
             },
             {
               "id": "P24-T04-M006",
@@ -26807,7 +26807,7 @@
                 "P23"
               ],
               "expected_behavior": "Audit audio and animations.",
-              "status": "VERIFIED",
+              "status": "IN_PROGRESS",
               "evidence_refs": [
                 "packet"
               ],
@@ -26822,8 +26822,8 @@
               "actual_results": [
                 "Master registry and Audit 002 packet reconciled from executed evidence."
               ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "acceptance": "REOPENED_AUDIT_003",
+              "remaining_risk": "Audit 003 A003-16: final reconciliation/audit/deliverable packet reopened for Checkpoint 5."
             },
             {
               "id": "P24-T04-M007",
@@ -26835,7 +26835,7 @@
                 "P23"
               ],
               "expected_behavior": "Audit reliability.",
-              "status": "VERIFIED",
+              "status": "IN_PROGRESS",
               "evidence_refs": [
                 "packet"
               ],
@@ -26850,8 +26850,8 @@
               "actual_results": [
                 "Master registry and Audit 002 packet reconciled from executed evidence."
               ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "acceptance": "REOPENED_AUDIT_003",
+              "remaining_risk": "Audit 003 A003-16: final reconciliation/audit/deliverable packet reopened for Checkpoint 5."
             },
             {
               "id": "P24-T04-M008",
@@ -26863,7 +26863,7 @@
                 "P23"
               ],
               "expected_behavior": "Audit offline behavior.",
-              "status": "VERIFIED",
+              "status": "IN_PROGRESS",
               "evidence_refs": [
                 "packet"
               ],
@@ -26878,8 +26878,8 @@
               "actual_results": [
                 "Master registry and Audit 002 packet reconciled from executed evidence."
               ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "acceptance": "REOPENED_AUDIT_003",
+              "remaining_risk": "Audit 003 A003-16: final reconciliation/audit/deliverable packet reopened for Checkpoint 5."
             },
             {
               "id": "P24-T04-M009",
@@ -26891,7 +26891,7 @@
                 "P23"
               ],
               "expected_behavior": "Audit security.",
-              "status": "VERIFIED",
+              "status": "IN_PROGRESS",
               "evidence_refs": [
                 "packet"
               ],
@@ -26906,8 +26906,8 @@
               "actual_results": [
                 "Master registry and Audit 002 packet reconciled from executed evidence."
               ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "acceptance": "REOPENED_AUDIT_003",
+              "remaining_risk": "Audit 003 A003-16: final reconciliation/audit/deliverable packet reopened for Checkpoint 5."
             },
             {
               "id": "P24-T04-M010",
@@ -26919,7 +26919,7 @@
                 "P23"
               ],
               "expected_behavior": "Audit performance.",
-              "status": "VERIFIED",
+              "status": "IN_PROGRESS",
               "evidence_refs": [
                 "packet"
               ],
@@ -26934,8 +26934,8 @@
               "actual_results": [
                 "Master registry and Audit 002 packet reconciled from executed evidence."
               ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "acceptance": "REOPENED_AUDIT_003",
+              "remaining_risk": "Audit 003 A003-16: final reconciliation/audit/deliverable packet reopened for Checkpoint 5."
             },
             {
               "id": "P24-T04-M011",
@@ -26947,7 +26947,7 @@
                 "P23"
               ],
               "expected_behavior": "Audit release readiness.",
-              "status": "VERIFIED",
+              "status": "IN_PROGRESS",
               "evidence_refs": [
                 "packet"
               ],
@@ -26962,8 +26962,8 @@
               "actual_results": [
                 "Master registry and Audit 002 packet reconciled from executed evidence."
               ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "acceptance": "REOPENED_AUDIT_003",
+              "remaining_risk": "Audit 003 A003-16: final reconciliation/audit/deliverable packet reopened for Checkpoint 5."
             },
             {
               "id": "P24-T04-M012",
@@ -26975,7 +26975,7 @@
                 "P23"
               ],
               "expected_behavior": "Attempt to disprove completion claims.",
-              "status": "VERIFIED",
+              "status": "IN_PROGRESS",
               "evidence_refs": [
                 "packet"
               ],
@@ -26990,8 +26990,8 @@
               "actual_results": [
                 "Master registry and Audit 002 packet reconciled from executed evidence."
               ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "acceptance": "REOPENED_AUDIT_003",
+              "remaining_risk": "Audit 003 A003-16: final reconciliation/audit/deliverable packet reopened for Checkpoint 5."
             },
             {
               "id": "P24-T04-M013",
@@ -27003,7 +27003,7 @@
                 "P23"
               ],
               "expected_behavior": "Correct discovered defects.",
-              "status": "VERIFIED",
+              "status": "IN_PROGRESS",
               "evidence_refs": [
                 "packet"
               ],
@@ -27018,8 +27018,8 @@
               "actual_results": [
                 "Master registry and Audit 002 packet reconciled from executed evidence."
               ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "acceptance": "REOPENED_AUDIT_003",
+              "remaining_risk": "Audit 003 A003-16: final reconciliation/audit/deliverable packet reopened for Checkpoint 5."
             },
             {
               "id": "P24-T04-M014",
@@ -27031,7 +27031,7 @@
                 "P23"
               ],
               "expected_behavior": "Execute final regression tests.",
-              "status": "VERIFIED",
+              "status": "IN_PROGRESS",
               "evidence_refs": [
                 "packet"
               ],
@@ -27046,11 +27046,11 @@
               "actual_results": [
                 "Master registry and Audit 002 packet reconciled from executed evidence."
               ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "acceptance": "REOPENED_AUDIT_003",
+              "remaining_risk": "Audit 003 A003-16: final reconciliation/audit/deliverable packet reopened for Checkpoint 5."
             }
           ],
-          "status": "VERIFIED"
+          "status": "IN_PROGRESS"
         },
         {
           "id": "P24-T05",
@@ -27071,7 +27071,7 @@
                 "P23"
               ],
               "expected_behavior": "Generate FINAL_ENGINEERING_REPORT.md.",
-              "status": "VERIFIED",
+              "status": "IN_PROGRESS",
               "evidence_refs": [
                 "packet"
               ],
@@ -27086,8 +27086,8 @@
               "actual_results": [
                 "Master registry and Audit 002 packet reconciled from executed evidence."
               ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "acceptance": "REOPENED_AUDIT_003",
+              "remaining_risk": "Audit 003 A003-16: final audit packet reopened for Audit 003 deliverables."
             },
             {
               "id": "P24-T05-M002",
@@ -27099,7 +27099,7 @@
                 "P23"
               ],
               "expected_behavior": "Generate FINAL_AUDIT_PACKET.md.",
-              "status": "VERIFIED",
+              "status": "IN_PROGRESS",
               "evidence_refs": [
                 "packet"
               ],
@@ -27114,8 +27114,8 @@
               "actual_results": [
                 "Master registry and Audit 002 packet reconciled from executed evidence."
               ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "acceptance": "REOPENED_AUDIT_003",
+              "remaining_risk": "Audit 003 A003-16: final reconciliation/audit/deliverable packet reopened for Checkpoint 5."
             },
             {
               "id": "P24-T05-M003",
@@ -27127,7 +27127,7 @@
                 "P23"
               ],
               "expected_behavior": "Generate REMAINING_WORK.md.",
-              "status": "VERIFIED",
+              "status": "IN_PROGRESS",
               "evidence_refs": [
                 "packet"
               ],
@@ -27142,8 +27142,8 @@
               "actual_results": [
                 "Master registry and Audit 002 packet reconciled from executed evidence."
               ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "acceptance": "REOPENED_AUDIT_003",
+              "remaining_risk": "Audit 003 A003-16: final reconciliation/audit/deliverable packet reopened for Checkpoint 5."
             },
             {
               "id": "P24-T05-M004",
@@ -27155,7 +27155,7 @@
                 "P23"
               ],
               "expected_behavior": "Export machine-readable task registry.",
-              "status": "VERIFIED",
+              "status": "IN_PROGRESS",
               "evidence_refs": [
                 "packet"
               ],
@@ -27170,8 +27170,8 @@
               "actual_results": [
                 "Master registry and Audit 002 packet reconciled from executed evidence."
               ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "acceptance": "REOPENED_AUDIT_003",
+              "remaining_risk": "Audit 003 A003-16: final reconciliation/audit/deliverable packet reopened for Checkpoint 5."
             },
             {
               "id": "P24-T05-M005",
@@ -27183,7 +27183,7 @@
                 "P23"
               ],
               "expected_behavior": "Export requirements traceability.",
-              "status": "VERIFIED",
+              "status": "IN_PROGRESS",
               "evidence_refs": [
                 "packet"
               ],
@@ -27198,8 +27198,8 @@
               "actual_results": [
                 "Master registry and Audit 002 packet reconciled from executed evidence."
               ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "acceptance": "REOPENED_AUDIT_003",
+              "remaining_risk": "Audit 003 A003-16: final reconciliation/audit/deliverable packet reopened for Checkpoint 5."
             },
             {
               "id": "P24-T05-M006",
@@ -27211,7 +27211,7 @@
                 "P23"
               ],
               "expected_behavior": "Export executed test summary.",
-              "status": "VERIFIED",
+              "status": "IN_PROGRESS",
               "evidence_refs": [
                 "packet"
               ],
@@ -27226,8 +27226,8 @@
               "actual_results": [
                 "Master registry and Audit 002 packet reconciled from executed evidence."
               ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "acceptance": "REOPENED_AUDIT_003",
+              "remaining_risk": "Audit 003 A003-16: final reconciliation/audit/deliverable packet reopened for Checkpoint 5."
             },
             {
               "id": "P24-T05-M007",
@@ -27239,7 +27239,7 @@
                 "P23"
               ],
               "expected_behavior": "Export measured benchmark results.",
-              "status": "VERIFIED",
+              "status": "IN_PROGRESS",
               "evidence_refs": [
                 "packet"
               ],
@@ -27254,8 +27254,8 @@
               "actual_results": [
                 "Master registry and Audit 002 packet reconciled from executed evidence."
               ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "acceptance": "REOPENED_AUDIT_003",
+              "remaining_risk": "Audit 003 A003-16: final reconciliation/audit/deliverable packet reopened for Checkpoint 5."
             },
             {
               "id": "P24-T05-M008",
@@ -27267,7 +27267,7 @@
                 "P23"
               ],
               "expected_behavior": "Export bug-resolution history.",
-              "status": "VERIFIED",
+              "status": "IN_PROGRESS",
               "evidence_refs": [
                 "packet"
               ],
@@ -27282,8 +27282,8 @@
               "actual_results": [
                 "Master registry and Audit 002 packet reconciled from executed evidence."
               ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "acceptance": "REOPENED_AUDIT_003",
+              "remaining_risk": "Audit 003 A003-16: final reconciliation/audit/deliverable packet reopened for Checkpoint 5."
             },
             {
               "id": "P24-T05-M009",
@@ -27295,7 +27295,7 @@
                 "P23"
               ],
               "expected_behavior": "Export release artifact locations.",
-              "status": "VERIFIED",
+              "status": "IN_PROGRESS",
               "evidence_refs": [
                 "packet"
               ],
@@ -27310,8 +27310,8 @@
               "actual_results": [
                 "Master registry and Audit 002 packet reconciled from executed evidence."
               ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "acceptance": "REOPENED_AUDIT_003",
+              "remaining_risk": "Audit 003 A003-16: final reconciliation/audit/deliverable packet reopened for Checkpoint 5."
             },
             {
               "id": "P24-T05-M010",
@@ -27323,7 +27323,7 @@
                 "P23"
               ],
               "expected_behavior": "Produce the mandatory final copyable audit report.",
-              "status": "VERIFIED",
+              "status": "IN_PROGRESS",
               "evidence_refs": [
                 "packet"
               ],
@@ -27338,11 +27338,11 @@
               "actual_results": [
                 "Master registry and Audit 002 packet reconciled from executed evidence."
               ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "acceptance": "REOPENED_AUDIT_003",
+              "remaining_risk": "Audit 003 A003-16: final reconciliation/audit/deliverable packet reopened for Checkpoint 5."
             }
           ],
-          "status": "VERIFIED"
+          "status": "IN_PROGRESS"
         }
       ],
       "status": "IN_PROGRESS"

@@ -1,4 +1,4 @@
-# Arrow Atlas engineering checkpoint — Independent Audit 002 Final Reconciliation
+# Arrow Atlas engineering checkpoint — Independent Audit 003 (BASELINE)
 
 28 November 2026 · version 0.1.0
 
@@ -325,16 +325,16 @@
 | P09-T02-M007 | Estimate dependency-specific mastery. | INTEGRATION_VERIFIED | ui |
 | P09-T02-M008 | Store privacy-conscious local player preferences. | INTEGRATION_VERIFIED | ui |
 | P09-T03-M001 | Implement rule-based difficulty selection. | INTEGRATION_VERIFIED | ui |
-| P09-T03-M002 | Implement bounded difficulty adjustments. | INTEGRATION_VERIFIED | ui |
-| P09-T03-M003 | Implement recovery levels. | INTEGRATION_VERIFIED | ui |
-| P09-T03-M004 | Implement personality diversity scheduling. | INTEGRATION_VERIFIED | ui |
-| P09-T03-M005 | Implement preferred playstyle selection. | INTEGRATION_VERIFIED | ui |
+| P09-T03-M002 | Implement bounded difficulty adjustments. | IMPLEMENTED_UNVERIFIED | ui |
+| P09-T03-M003 | Implement recovery levels. | IMPLEMENTED_UNVERIFIED | ui |
+| P09-T03-M004 | Implement personality diversity scheduling. | IMPLEMENTED_UNVERIFIED | ui |
+| P09-T03-M005 | Implement preferred playstyle selection. | IMPLEMENTED_UNVERIFIED | ui |
 | P09-T03-M006 | Implement opt-out from personalization. | INTEGRATION_VERIFIED | ui |
-| P09-T03-M007 | Prevent repetitive recommendations. | INTEGRATION_VERIFIED | ui |
+| P09-T03-M007 | Prevent repetitive recommendations. | IMPLEMENTED_UNVERIFIED | ui |
 | P09-T03-M008 | Verify that active puzzles never change. | INTEGRATION_VERIFIED | ui |
 | P09-T04-M001 | Simulate beginner progression. | VERIFIED | stage07 |
 | P09-T04-M002 | Simulate expert progression. | VERIFIED | stage07 |
-| P09-T04-M003 | Simulate players with inconsistent performance. | VERIFIED | stage07 |
+| P09-T04-M003 | Simulate players with inconsistent performance. | TEST_FAILED | stage07 |
 | P09-T04-M004 | Detect extreme difficulty jumps. | VERIFIED | stage07 |
 | P09-T04-M005 | Detect repetitive scheduling. | VERIFIED | stage07 |
 | P09-T04-M006 | Test offline recommendation. | INTEGRATION_VERIFIED | ui |
@@ -347,16 +347,16 @@
 | P10-T01-M006 | Verify transformations at multiple orientations. | INTEGRATION_VERIFIED | ui |
 | P10-T02-M001 | Implement distance-to-segment calculation. | VERIFIED | touch |
 | P10-T02-M002 | Implement distance-to-polyline calculation. | VERIFIED | touch |
-| P10-T02-M003 | Include arrow-head geometry. | VERIFIED | touch |
-| P10-T02-M004 | Implement spatial candidate indexing. | VERIFIED | touch |
-| P10-T02-M005 | Calculate screen-space touch tolerance. | VERIFIED | touch |
+| P10-T02-M003 | Include arrow-head geometry. | NOT_STARTED | touch |
+| P10-T02-M004 | Implement spatial candidate indexing. | NOT_STARTED | touch |
+| P10-T02-M005 | Calculate screen-space touch tolerance. | IMPLEMENTED_UNVERIFIED | touch |
 | P10-T02-M006 | Rank geometric candidates. | VERIFIED | touch |
-| P10-T02-M007 | Detect ambiguous touches. | VERIFIED | touch |
-| P10-T02-M008 | Implement selection previews. | VERIFIED | touch |
+| P10-T02-M007 | Detect ambiguous touches. | IMPLEMENTED_UNVERIFIED | touch |
+| P10-T02-M008 | Implement selection previews. | NOT_STARTED | touch |
 | P10-T03-M001 | Detect tap gestures. | INTEGRATION_VERIFIED | ui |
 | P10-T03-M002 | Detect drag gestures. | INTEGRATION_VERIFIED | ui |
 | P10-T03-M003 | Detect pinch gestures. | INTEGRATION_VERIFIED | ui |
-| P10-T03-M004 | Detect long presses. | INTEGRATION_VERIFIED | ui |
+| P10-T03-M004 | Detect long presses. | IMPLEMENTED_UNVERIFIED | ui |
 | P10-T03-M005 | Handle canceled gestures. | INTEGRATION_VERIFIED | ui |
 | P10-T03-M006 | Handle simultaneous pointers. | INTEGRATION_VERIFIED | ui |
 | P10-T03-M007 | Prevent gestures from triggering unintended moves. | INTEGRATION_VERIFIED | ui |
@@ -369,14 +369,14 @@
 | P10-T04-M006 | Implement viewport persistence. | INTEGRATION_VERIFIED | ui |
 | P10-T04-M007 | Implement reset-view action. | INTEGRATION_VERIFIED | ui |
 | P10-T04-M008 | Implement large-board overview. | INTEGRATION_VERIFIED | ui |
-| P10-T05-M001 | Simulate imprecise touch coordinates. | INTEGRATION_VERIFIED | touch, ui |
-| P10-T05-M002 | Test adjacent arrows. | INTEGRATION_VERIFIED | touch, ui |
-| P10-T05-M003 | Test overlapping hit regions. | INTEGRATION_VERIFIED | touch, ui |
+| P10-T05-M001 | Simulate imprecise touch coordinates. | IMPLEMENTED_UNVERIFIED | touch, ui |
+| P10-T05-M002 | Test adjacent arrows. | IMPLEMENTED_UNVERIFIED | touch, ui |
+| P10-T05-M003 | Test overlapping hit regions. | IMPLEMENTED_UNVERIFIED | touch, ui |
 | P10-T05-M004 | Test zoom followed by tapping. | INTEGRATION_VERIFIED | ui |
 | P10-T05-M005 | Test interrupted gestures. | INTEGRATION_VERIFIED | touch, ui |
 | P10-T05-M006 | Test rapid consecutive taps. | INTEGRATION_VERIFIED | touch, ui |
-| P10-T05-M007 | Test small-screen devices. | INTEGRATION_VERIFIED | ui |
-| P10-T05-M008 | Measure false-selection and rejection rates. | INTEGRATION_VERIFIED | touch, ui |
+| P10-T05-M007 | Test small-screen devices. | IMPLEMENTED_UNVERIFIED | ui |
+| P10-T05-M008 | Measure false-selection and rejection rates. | IMPLEMENTED_UNVERIFIED | touch, ui |
 | P11-T01-M001 | Create independent board renderer. | INTEGRATION_VERIFIED | ui |
 | P11-T01-M002 | Separate renderer from puzzle rules. | INTEGRATION_VERIFIED | ui |
 | P11-T01-M003 | Create immutable rendering snapshots. | INTEGRATION_VERIFIED | ui |
@@ -423,8 +423,8 @@
 | P12-T02-M007 | Implement deterministic synchronization with the puzzle kernel. | INTEGRATION_VERIFIED | ui |
 | P12-T03-M001 | Define logical occupancy policy. | INTEGRATION_VERIFIED | ui |
 | P12-T03-M002 | Define visual occupancy policy. | INTEGRATION_VERIFIED | ui |
-| P12-T03-M003 | Implement animation reservations or safe scheduling. | INTEGRATION_VERIFIED | ui |
-| P12-T03-M004 | Prevent visual arrow intersections. | INTEGRATION_VERIFIED | ui |
+| P12-T03-M003 | Implement animation reservations or safe scheduling. | IMPLEMENTED_UNVERIFIED | ui |
+| P12-T03-M004 | Prevent visual arrow intersections. | IMPLEMENTED_UNVERIFIED | ui |
 | P12-T03-M005 | Prevent repeated removal events. | INTEGRATION_VERIFIED | ui |
 | P12-T03-M006 | Handle fast input sequences. | INTEGRATION_VERIFIED | ui |
 | P12-T03-M007 | Handle backgrounding during animation. | INTEGRATION_VERIFIED | ui |
@@ -481,7 +481,7 @@
 | P14-T02-M010 | Settings. | INTEGRATION_VERIFIED | ui |
 | P14-T02-M011 | Help and tutorial. | INTEGRATION_VERIFIED | ui |
 | P14-T02-M012 | Privacy settings. | INTEGRATION_VERIFIED | ui |
-| P14-T02-M013 | Optional purchase screen. | INTEGRATION_VERIFIED | services, ui |
+| P14-T02-M013 | Optional purchase screen. | IN_PROGRESS | services, ui |
 | P14-T02-M014 | Error and recovery screens. | INTEGRATION_VERIFIED | ui |
 | P14-T02-M015 | Verify live Play Billing pricing and purchase sheet in production console. | BLOCKED | Pending |
 | P14-T03-M001 | Implement level indicator. | INTEGRATION_VERIFIED | ui |
@@ -529,8 +529,8 @@
 | P15-T03-M005 | Implement optional Zen conversion where appropriate. | INTEGRATION_VERIFIED | ui |
 | P15-T03-M006 | Prevent duplicate deductions. | INTEGRATION_VERIFIED | core, ui |
 | P15-T03-M007 | Verify recovery after app interruption. | INTEGRATION_VERIFIED | ui |
-| P16-T01-M001 | Define learning objectives for levels 1–10. | VERIFIED | generation |
-| P16-T01-M002 | Define geometry progression for levels 11–30. | VERIFIED | generation |
+| P16-T01-M001 | Define learning objectives for levels 1–10. | IN_PROGRESS | generation |
+| P16-T01-M002 | Define geometry progression for levels 11–30. | IN_PROGRESS | generation |
 | P16-T01-M003 | Introduce dependencies. | VERIFIED | generation |
 | P16-T01-M004 | Introduce dense layouts gradually. | VERIFIED | generation |
 | P16-T01-M005 | Introduce varied personalities. | VERIFIED | generation |
@@ -538,13 +538,13 @@
 | P16-T01-M007 | Introduce milestone puzzles. | VERIFIED | generation |
 | P16-T01-M008 | Define long-term progression beyond level 1,000. | VERIFIED | generation |
 | P16-T02-M001 | Create handcrafted tutorial levels. | VERIFIED | generation |
-| P16-T02-M002 | Generate beginner candidates. | VERIFIED | generation |
-| P16-T02-M003 | Generate intermediate candidates. | VERIFIED | generation |
-| P16-T02-M004 | Generate expert candidates. | VERIFIED | generation |
+| P16-T02-M002 | Generate beginner candidates. | IN_PROGRESS | generation |
+| P16-T02-M003 | Generate intermediate candidates. | IN_PROGRESS | generation |
+| P16-T02-M004 | Generate expert candidates. | IN_PROGRESS | generation |
 | P16-T02-M005 | Generate silhouette candidates. | VERIFIED | generation |
 | P16-T02-M006 | Generate relaxing candidates. | VERIFIED | generation |
 | P16-T02-M007 | Remove duplicates. | VERIFIED | generation |
-| P16-T02-M008 | Review and certify the selected library. | VERIFIED | generation |
+| P16-T02-M008 | Review and certify the selected library. | IN_PROGRESS | generation |
 | P16-T03-M001 | Validate geometry. | VERIFIED | generation |
 | P16-T03-M002 | Validate occupancy. | VERIFIED | generation |
 | P16-T03-M003 | Validate solution proof. | VERIFIED | generation |
@@ -626,12 +626,12 @@
 | P17-T10-M004 | Define gate-switch state. | VERIFIED | mechanics |
 | P17-T10-M005 | Validate changing obstacles. | VERIFIED | mechanics |
 | P17-T10-M006 | Extend solver. | VERIFIED | mechanics |
-| P17-T10-M007 | Verify advanced-level solvability. | VERIFIED | mechanics |
+| P17-T10-M007 | Verify advanced-level solvability. | IN_PROGRESS | mechanics |
 | P17-T10-M008 | Implement understandable tutorials. | VERIFIED | mechanics |
-| P17-T11-M001 | Implement optional Time Attack. | INTEGRATION_VERIFIED | ui |
+| P17-T11-M001 | Implement optional Time Attack. | IMPLEMENTED_UNVERIFIED | ui |
 | P17-T11-M002 | Implement Expert mode. | INTEGRATION_VERIFIED | generation, ui |
 | P17-T11-M003 | Implement Adventure chapters. | INTEGRATION_VERIFIED | ui |
-| P17-T11-M004 | Implement Mastermind strategic mode. | INTEGRATION_VERIFIED | ui |
+| P17-T11-M004 | Implement Mastermind strategic mode. | IMPLEMENTED_UNVERIFIED | ui |
 | P17-T11-M005 | Implement puzzle creation. | INTEGRATION_VERIFIED | ui |
 | P17-T11-M006 | Implement custom name or text puzzles. | INTEGRATION_VERIFIED | generation, ui |
 | P17-T11-M007 | Implement safe puzzle sharing. | INTEGRATION_VERIFIED | ui |
@@ -677,10 +677,10 @@
 | P19-T03-M006 | Test low-memory conditions. | INTEGRATION_VERIFIED | android, persist |
 | P19-T03-M007 | Test app updates. | INTEGRATION_VERIFIED | android, persist |
 | P19-T04-M001 | Implement schema migrations. | INTEGRATION_VERIFIED | ui |
-| P19-T04-M002 | Preserve previous ruleset behavior. | INTEGRATION_VERIFIED | ui |
-| P19-T04-M003 | Preserve generator versions. | INTEGRATION_VERIFIED | ui |
+| P19-T04-M002 | Preserve previous ruleset behavior. | TEST_FAILED | ui |
+| P19-T04-M003 | Preserve generator versions. | IMPLEMENTED_UNVERIFIED | ui |
 | P19-T04-M004 | Preserve purchase entitlements. | INTEGRATION_VERIFIED | persist |
-| P19-T04-M005 | Test upgrades from previous supported versions. | INTEGRATION_VERIFIED | ui |
+| P19-T04-M005 | Test upgrades from previous supported versions. | IMPLEMENTED_UNVERIFIED | ui |
 | P20-T01-M001 | Define minimal backend requirements. | VERIFIED | services |
 | P20-T01-M002 | Define API contracts. | VERIFIED | services |
 | P20-T01-M003 | Define optional account behavior. | VERIFIED | services, ui |
@@ -709,13 +709,13 @@
 | P20-T03-M008 | Verify advertising never blocks offline gameplay. | VERIFIED | services |
 | P20-T03-M009 | Connect live Google AdMob production Publisher/Ad Unit IDs and UMP SDK. | BLOCKED | Pending |
 | P20-T04-M001 | Define product catalog. | INTEGRATION_VERIFIED | services, ui |
-| P20-T04-M002 | Implement billing integration. | INTEGRATION_VERIFIED | services, ui |
+| P20-T04-M002 | Implement billing integration. | IN_PROGRESS | services, ui |
 | P20-T04-M003 | Implement pending purchase handling. | INTEGRATION_VERIFIED | services |
 | P20-T04-M004 | Implement purchase verification. | INTEGRATION_VERIFIED | services |
 | P20-T04-M005 | Implement entitlement restoration. | INTEGRATION_VERIFIED | services, ui |
 | P20-T04-M006 | Implement permanent ad removal. | INTEGRATION_VERIFIED | services, ui |
 | P20-T04-M007 | Implement optional premium themes. | INTEGRATION_VERIFIED | services |
-| P20-T04-M008 | Test cancellations, refunds and interrupted transactions. | INTEGRATION_VERIFIED | services, ui |
+| P20-T04-M008 | Test cancellations, refunds and interrupted transactions. | IMPLEMENTED_UNVERIFIED | services, ui |
 | P20-T04-M009 | Verify live Google Play Billing Library SKUs against Play Console. | BLOCKED | Pending |
 | P21-T01-M001 | Implement board editing. | INTEGRATION_VERIFIED | ui |
 | P21-T01-M002 | Implement arrow drawing. | INTEGRATION_VERIFIED | ui |
@@ -783,7 +783,7 @@
 | P23-T01-M006 | Test generator reproducibility. | VERIFIED | mutation, generation |
 | P23-T01-M007 | Test progression rules. | VERIFIED | core, mutation |
 | P23-T01-M008 | Test rewards and persistence. | VERIFIED | core, mutation |
-| P23-T02-M001 | Compare optimized collision with reference collision. | VERIFIED | stress, mutation |
+| P23-T02-M001 | Compare optimized collision with reference collision. | IMPLEMENTED_UNVERIFIED | stress, mutation |
 | P23-T02-M002 | Compare graph solver with independent solver. | VERIFIED | stress, mutation |
 | P23-T02-M003 | Compare incremental graph with reconstructed graph. | VERIFIED | stress, mutation |
 | P23-T02-M004 | Compare original state with replayed state. | VERIFIED | stress, mutation |
@@ -821,14 +821,14 @@
 | P23-T05-M005 | Measure solver execution time. | VERIFIED | stress |
 | P23-T05-M006 | Measure generation time. | VERIFIED | stress |
 | P23-T05-M007 | Measure peak memory. | INTEGRATION_VERIFIED | stress, android |
-| P23-T05-M008 | Measure long-session memory growth. | VERIFIED | bench |
+| P23-T05-M008 | Measure long-session memory growth. | IMPLEMENTED_UNVERIFIED | bench |
 | P23-T05-M009 | Measure storage usage. | INTEGRATION_VERIFIED | bench |
 | P23-T05-M010 | Measure battery and thermal behavior where hardware is available. | BLOCKED | Pending |
 | P23-T05-M011 | Optimize identified bottlenecks. | VERIFIED | bench, core |
 | P23-T05-M012 | Repeat benchmarks after optimization. | VERIFIED | bench |
 | P23-T06-M001 | Audit dependency vulnerabilities. | VERIFIED | build |
 | P23-T06-M002 | Audit Android permissions. | VERIFIED | build |
-| P23-T06-M003 | Audit exported components. | VERIFIED | build |
+| P23-T06-M003 | Audit exported components. | IN_PROGRESS | build |
 | P23-T06-M004 | Validate imported puzzle data. | VERIFIED | build |
 | P23-T06-M005 | Bound resource-intensive operations. | VERIFIED | build |
 | P23-T06-M006 | Protect credentials and secrets. | VERIFIED | build |
@@ -837,11 +837,11 @@
 | P23-T06-M009 | Audit competitive replay validation. | VERIFIED | services |
 | P23-T06-M010 | Audit personal data handling. | VERIFIED | build |
 | P23-T06-M011 | Audit live production server receipt & competitive replay anti-tamper endpoints. | BLOCKED | Pending |
-| P23-T07-M001 | Capture actual screenshots. | INTEGRATION_VERIFIED | ui |
-| P23-T07-M002 | Test small screens. | INTEGRATION_VERIFIED | ui |
-| P23-T07-M003 | Test large screens. | INTEGRATION_VERIFIED | ui |
+| P23-T07-M001 | Capture actual screenshots. | IMPLEMENTED_UNVERIFIED | ui |
+| P23-T07-M002 | Test small screens. | IMPLEMENTED_UNVERIFIED | ui |
+| P23-T07-M003 | Test large screens. | IMPLEMENTED_UNVERIFIED | ui |
 | P23-T07-M004 | Test font scaling. | INTEGRATION_VERIFIED | ui |
-| P23-T07-M005 | Test high contrast. | INTEGRATION_VERIFIED | ui |
+| P23-T07-M005 | Test high contrast. | IMPLEMENTED_UNVERIFIED | ui |
 | P23-T07-M006 | Test reduced motion. | INTEGRATION_VERIFIED | ui |
 | P23-T07-M007 | Test dark and light themes. | INTEGRATION_VERIFIED | ui |
 | P23-T07-M008 | Test accessibility navigation. | INTEGRATION_VERIFIED | ui |
@@ -861,9 +861,9 @@
 | P24-T01-M003 | Verify dependency versions. | VERIFIED | build |
 | P24-T01-M004 | Verify target Android requirements. | VERIFIED | build |
 | P24-T01-M005 | Verify signing readiness. | INTEGRATION_VERIFIED | release |
-| P24-T01-M006 | Build release APK or AAB as appropriate. | VERIFIED | build |
-| P24-T01-M007 | Verify release build installation where possible. | INTEGRATION_VERIFIED | android, release |
-| P24-T01-M008 | Execute release-build smoke tests. | INTEGRATION_VERIFIED | android, release |
+| P24-T01-M006 | Build release APK or AAB as appropriate. | IN_PROGRESS | build |
+| P24-T01-M007 | Verify release build installation where possible. | IN_PROGRESS | android, release |
+| P24-T01-M008 | Execute release-build smoke tests. | IN_PROGRESS | android, release |
 | P24-T01-M009 | Sign release APK/AAB with owner private Play upload keystore and verify Play App Signing. | BLOCKED | Pending |
 | P24-T02-M001 | Create original app icon. | VERIFIED | build |
 | P24-T02-M002 | Create original feature graphic. | VERIFIED | release |
@@ -873,36 +873,36 @@
 | P24-T02-M006 | Prepare Data Safety declarations. | VERIFIED | release |
 | P24-T02-M007 | Verify asset licensing. | VERIFIED | build |
 | P24-T02-M008 | Verify applicable Google Play policies using current official documentation. | VERIFIED | release |
-| P24-T03-M001 | Compare implementation against every feature. | VERIFIED | packet |
-| P24-T03-M002 | Compare tasks against every microtask. | VERIFIED | packet |
-| P24-T03-M003 | Verify all completion claims. | VERIFIED | packet |
-| P24-T03-M004 | Verify actual test evidence. | VERIFIED | packet |
-| P24-T03-M005 | Verify integration coverage. | VERIFIED | packet |
-| P24-T03-M006 | Identify unresolved assumptions. | VERIFIED | packet |
-| P24-T03-M007 | Identify blocked external integrations. | VERIFIED | packet |
-| P24-T03-M008 | Identify features requiring real-user validation. | VERIFIED | packet |
-| P24-T03-M009 | Generate final completion matrix. | VERIFIED | packet |
-| P24-T04-M001 | Audit architectural boundaries. | VERIFIED | packet |
-| P24-T04-M002 | Audit algorithm correctness. | VERIFIED | packet |
-| P24-T04-M003 | Audit mathematical invariants. | VERIFIED | packet |
-| P24-T04-M004 | Audit gameplay experience. | VERIFIED | packet |
-| P24-T04-M005 | Audit UI/UX. | VERIFIED | packet |
-| P24-T04-M006 | Audit audio and animations. | VERIFIED | packet |
-| P24-T04-M007 | Audit reliability. | VERIFIED | packet |
-| P24-T04-M008 | Audit offline behavior. | VERIFIED | packet |
-| P24-T04-M009 | Audit security. | VERIFIED | packet |
-| P24-T04-M010 | Audit performance. | VERIFIED | packet |
-| P24-T04-M011 | Audit release readiness. | VERIFIED | packet |
-| P24-T04-M012 | Attempt to disprove completion claims. | VERIFIED | packet |
-| P24-T04-M013 | Correct discovered defects. | VERIFIED | packet |
-| P24-T04-M014 | Execute final regression tests. | VERIFIED | packet |
-| P24-T05-M001 | Generate FINAL_ENGINEERING_REPORT.md. | VERIFIED | packet |
-| P24-T05-M002 | Generate FINAL_AUDIT_PACKET.md. | VERIFIED | packet |
-| P24-T05-M003 | Generate REMAINING_WORK.md. | VERIFIED | packet |
-| P24-T05-M004 | Export machine-readable task registry. | VERIFIED | packet |
-| P24-T05-M005 | Export requirements traceability. | VERIFIED | packet |
-| P24-T05-M006 | Export executed test summary. | VERIFIED | packet |
-| P24-T05-M007 | Export measured benchmark results. | VERIFIED | packet |
-| P24-T05-M008 | Export bug-resolution history. | VERIFIED | packet |
-| P24-T05-M009 | Export release artifact locations. | VERIFIED | packet |
-| P24-T05-M010 | Produce the mandatory final copyable audit report. | VERIFIED | packet |
+| P24-T03-M001 | Compare implementation against every feature. | IN_PROGRESS | packet |
+| P24-T03-M002 | Compare tasks against every microtask. | IN_PROGRESS | packet |
+| P24-T03-M003 | Verify all completion claims. | IN_PROGRESS | packet |
+| P24-T03-M004 | Verify actual test evidence. | IN_PROGRESS | packet |
+| P24-T03-M005 | Verify integration coverage. | IN_PROGRESS | packet |
+| P24-T03-M006 | Identify unresolved assumptions. | IN_PROGRESS | packet |
+| P24-T03-M007 | Identify blocked external integrations. | IN_PROGRESS | packet |
+| P24-T03-M008 | Identify features requiring real-user validation. | IN_PROGRESS | packet |
+| P24-T03-M009 | Generate final completion matrix. | IN_PROGRESS | packet |
+| P24-T04-M001 | Audit architectural boundaries. | IN_PROGRESS | packet |
+| P24-T04-M002 | Audit algorithm correctness. | IN_PROGRESS | packet |
+| P24-T04-M003 | Audit mathematical invariants. | IN_PROGRESS | packet |
+| P24-T04-M004 | Audit gameplay experience. | IN_PROGRESS | packet |
+| P24-T04-M005 | Audit UI/UX. | IN_PROGRESS | packet |
+| P24-T04-M006 | Audit audio and animations. | IN_PROGRESS | packet |
+| P24-T04-M007 | Audit reliability. | IN_PROGRESS | packet |
+| P24-T04-M008 | Audit offline behavior. | IN_PROGRESS | packet |
+| P24-T04-M009 | Audit security. | IN_PROGRESS | packet |
+| P24-T04-M010 | Audit performance. | IN_PROGRESS | packet |
+| P24-T04-M011 | Audit release readiness. | IN_PROGRESS | packet |
+| P24-T04-M012 | Attempt to disprove completion claims. | IN_PROGRESS | packet |
+| P24-T04-M013 | Correct discovered defects. | IN_PROGRESS | packet |
+| P24-T04-M014 | Execute final regression tests. | IN_PROGRESS | packet |
+| P24-T05-M001 | Generate FINAL_ENGINEERING_REPORT.md. | IN_PROGRESS | packet |
+| P24-T05-M002 | Generate FINAL_AUDIT_PACKET.md. | IN_PROGRESS | packet |
+| P24-T05-M003 | Generate REMAINING_WORK.md. | IN_PROGRESS | packet |
+| P24-T05-M004 | Export machine-readable task registry. | IN_PROGRESS | packet |
+| P24-T05-M005 | Export requirements traceability. | IN_PROGRESS | packet |
+| P24-T05-M006 | Export executed test summary. | IN_PROGRESS | packet |
+| P24-T05-M007 | Export measured benchmark results. | IN_PROGRESS | packet |
+| P24-T05-M008 | Export bug-resolution history. | IN_PROGRESS | packet |
+| P24-T05-M009 | Export release artifact locations. | IN_PROGRESS | packet |
+| P24-T05-M010 | Produce the mandatory final copyable audit report. | IN_PROGRESS | packet |
