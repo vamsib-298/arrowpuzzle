@@ -1,0 +1,95 @@
+{
+  "results": {
+    "small_5": {
+      "n": 5,
+      "arrows": 6,
+      "drawnNodes": 6,
+      "culledNodes": 0,
+      "drawBoardMs": {
+        "samples": 20,
+        "p50": 0.2,
+        "p95": 0.2,
+        "p99": 0.3,
+        "max": 0.3
+      },
+      "rafFrameMs": {
+        "samples": 25,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "max": 16.8
+      }
+    },
+    "medium_10": {
+      "n": 10,
+      "arrows": 22,
+      "drawnNodes": 22,
+      "culledNodes": 0,
+      "drawBoardMs": {
+        "samples": 20,
+        "p50": 0.8,
+        "p95": 1.1,
+        "p99": 1.1,
+        "max": 1.1
+      },
+      "rafFrameMs": {
+        "samples": 25,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.7,
+        "max": 16.7
+      }
+    },
+    "large_24": {
+      "n": 24,
+      "arrows": 140,
+      "drawnNodes": 45,
+      "culledNodes": 95,
+      "drawBoardMs": {
+        "samples": 20,
+        "p50": 1.9,
+        "p95": 2.6,
+        "p99": 2.6,
+        "max": 2.6
+      },
+      "rafFrameMs": {
+        "samples": 25,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 50,
+        "max": 50
+      }
+    },
+    "extreme_48": {
+      "n": 48,
+      "arrows": 1152,
+      "drawnNodes": 364,
+      "culledNodes": 788,
+      "drawBoardMs": {
+        "samples": 20,
+        "p50": 7.2,
+        "p95": 10.4,
+        "p99": 10.8,
+        "max": 10.8
+      },
+      "rafFrameMs": {
+        "samples": 25,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 216.668,
+        "max": 216.668
+      }
+    }
+  },
+  "lifecycleOk": {
+    "wasBusy": true,
+    "clearedBusy": false,
+    "won": true,
+    "xpDelta": 40
+  },
+  "audioOk": {
+    "loadedCount": 6,
+    "quiet": false,
+    "ambient": true
+  }
+}

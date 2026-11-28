@@ -150,8 +150,12 @@ try {
 }
 
 let board, state, index, sessionKey, mark = -1, selectedMech = -1, hintRay = -1, raf = 0, busy = false, cam, viewMessage = '', tone = null;
-let combo = 0, activeVoices = 0, ambientOsc = null, timerInterval = 0, timeLeft = 90, recoilId = -1, recoilDelta = [0, 0];
-let breakthroughIds = new Set(), cachedBoardKey = null, staticNodes = [];
+let combo = 0, activeVoices = 0, ambientSrc = null, masterGain = null, duckScale = 1, timerInterval = 0, timeLeft = 90, recoilId = -1, recoilDelta = [0, 0];
+let breakthroughIds = new Set(), clearedRegions = new Set(), boardComps = [], cachedBoardKey = null, staticNodes = [], shapeCache = new Map();
+let terminalSerial = -1, wonSoundSerial = -1;
+const wavCache = new Map();
+window._wavStatus = {};
+window._renderStats = { drawn: 0, culled: 0 };
 const flights = new Map(), cmdLog = [];
 const pointers = new Map();
 let gesture = null, lastTap = null, endlessTier = 1, activeShapeName = '', activeDna = null;
@@ -324,9 +328,14 @@ function load(override) {
   selectedMech = -1;
   hintRay = -1;
   recoilId = -1;
+  terminalSerial = -1;
+  wonSoundSerial = -1;
   breakthroughIds.clear();
+  clearedRegions.clear();
+  shapeCache.clear();
   cachedBoardKey = null;
   board = getBoard();
+  boardComps = board.rules === 2 ? [] : Engine.components(board).filter(g => g.length >= 2);
   activeDna = board.rules === 2 ? null : PuzzleDNA.extract(board);
   state = startGame(board, unlimited() ? 'zen' : book.mode);
   cam = { z: 1, x: 0, y: 0 };
@@ -421,12 +430,17 @@ if (minimap) {
   minimap.onpointerup = stopMm;
   minimap.onpointercancel = stopMm;
 }
+let lastCullCam = { x: 0, y: 0, z: 1 };
 function updateCamera() {
   bound();
   const len = span() / cam.z;
   svg.setAttribute('viewBox', [(span() - len) / 2 + cam.x, (span() - len) / 2 + cam.y, len, len].join(' '));
   by('zoom').textContent = Math.round(cam.z * 100) + '%';
   updateMinimap();
+  if (board && (board.n >= 16 || cam.z > 1.05) && (Math.abs(cam.x - lastCullCam.x) + Math.abs(cam.y - lastCullCam.y) > unit || Math.abs(cam.z - lastCullCam.z) > 0.15)) {
+    lastCullCam = { x: cam.x, y: cam.y, z: cam.z };
+    drawBoard(true);
+  }
 }
 function point(c) { return [pad + (c % board.n) * unit, pad + Math.floor(c / board.n) * unit]; }
 function head(p) {
@@ -498,22 +512,51 @@ function ensureStaticGrid() {
   }
 }
 
-function drawBoard() {
+function getArrowGeom(id) {
+  const rev = board.rules === 2 && state.reversed && state.reversed[id] ? 1 : 0;
+  const turns = board.rules === 2 && state.turns && state.turns[id] ? state.turns[id] : 0;
+  const key = id + ':' + rev + ':' + turns;
+  if (shapeCache.has(key)) return shapeCache.get(key);
+  const pts = arrowVisualPts(id);
+  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+  for (const [px, py] of pts) {
+    if (px < minX) minX = px;
+    if (py < minY) minY = py;
+    if (px > maxX) maxX = px;
+    if (py > maxY) maxY = py;
+  }
+  const entry = { pts, d: shape(pts), midPt: pts[Math.floor(pts.length / 2)], minX: minX - unit, minY: minY - unit, maxX: maxX + unit, maxY: maxY + unit };
+  shapeCache.set(key, entry);
+  return entry;
+}
+
+function drawBoard(skipCamUpdate = false) {
   ensureStaticGrid();
   for (const el of [...svg.querySelectorAll('g[role=button], .ray-guide')]) el.remove();
   const sw = book.prefs.thick ? 4.8 : 3.5;
 
   if (hintRay >= 0 && state.live[hintRay]) {
-    const pts = arrowVisualPts(hintRay), h = pts.at(-1), a = pts.at(-2);
+    const pts = getArrowGeom(hintRay).pts, h = pts.at(-1), a = pts.at(-2);
     const dx = h[0] - a[0], dy = h[1] - a[1], len = Math.hypot(dx, dy) || 1;
     const end = [h[0] + (dx / len) * span(), h[1] + (dy / len) * span()];
     svg.append(svgEl('path', { d: 'M' + h[0] + ',' + h[1] + ' L' + end[0] + ',' + end[1], class: 'ray-guide' }));
   }
 
+  const sp = span(), len = sp / cam.z;
+  const cull = cam.z > 1.05 || board.n >= 16;
+  const vx0 = (sp - len) / 2 + cam.x - unit, vy0 = (sp - len) / 2 + cam.y - unit;
+  const vx1 = vx0 + len + unit * 2, vy1 = vy0 + len + unit * 2;
+  let drawn = 0, culled = 0;
+
   state.live.forEach((live, id) => {
     if (!live) return;
+    const geom = getArrowGeom(id);
+    if (cull && (geom.maxX < vx0 || geom.minX > vx1 || geom.maxY < vy0 || geom.minY > vy1)) {
+      culled++;
+      return;
+    }
+    drawn++;
     const g = svgEl('g', { role: 'button', tabindex: 0, 'aria-label': label(id), 'data-id': id });
-    const pts = arrowVisualPts(id);
     const isLocked = board.rules === 2 && (board.spec.locks || []).some(([a, k]) => a === id && state.live[k]);
     let cls = 'ink';
     if (id === mark) cls += ' signal';
@@ -525,9 +568,8 @@ function drawBoard() {
       g.style.setProperty('--rx', recoilDelta[0] + 'px');
       g.style.setProperty('--ry', recoilDelta[1] + 'px');
     }
-    g.append(svgEl('path', { d: shape(pts), class: cls, 'stroke-width': sw }));
+    g.append(svgEl('path', { d: geom.d, class: cls, 'stroke-width': sw }));
 
-    const midPt = pts[Math.floor(pts.length / 2)];
     let badge = '';
     if (id === mark) badge = '!';
     else if (board.rules === 2) {
@@ -536,7 +578,7 @@ function drawBoard() {
       else if ((board.spec.reversible || []).includes(id)) badge = '⇄';
     }
     if (badge) {
-      const tag = svgEl('text', { x: midPt[0], y: midPt[1] - 6, class: 'glyph' });
+      const tag = svgEl('text', { x: geom.midPt[0], y: geom.midPt[1] - 6, class: 'glyph' });
       tag.textContent = badge;
       g.append(tag);
     }
@@ -547,7 +589,8 @@ function drawBoard() {
     g.addEventListener('click', e => { if (!e.detail) act(id); });
     svg.append(g);
   });
-  updateCamera();
+  window._renderStats = { drawn, culled };
+  if (!skipCamUpdate) updateCamera();
 }
 
 function updateMetaBadge() {
@@ -563,6 +606,8 @@ function updateMetaBadge() {
 function render() {
   document.documentElement.dataset.font = book.prefs.fontScale;
   document.body.dataset.theme = book.prefs.theme;
+  if (window.DeviceFeedback?.setThemeMode) DeviceFeedback.setThemeMode(!['night', 'neon'].includes(book.prefs.theme));
+  updateAmbient();
   const mode = book.mode, remaining = state.live.filter(Boolean).length;
   by('title').textContent = mode === 'daily' ? 'Daily puzzle'
     : mode === 'custom' ? book.custom.name
@@ -594,26 +639,108 @@ function render() {
   drawBoard();
 }
 
+const WAV_MAP = {
+  tap: 'sfx_tap.wav',
+  removed: 'sfx_escape.wav',
+  blocked: 'sfx_blocked.wav',
+  breakthrough: 'sfx_breakthrough.wav',
+  won: 'sfx_won.wav',
+  ambient: 'ambient_calm.wav'
+};
+
+function ensureAudio() {
+  tone ??= new AudioContext();
+  if (!masterGain && tone) {
+    masterGain = tone.createGain();
+    masterGain.gain.value = duckScale;
+    masterGain.connect(tone.destination);
+  }
+  return tone;
+}
+
+function preloadWav(name) {
+  const file = WAV_MAP[name];
+  if (!file || wavCache.has(name) || typeof fetch !== 'function') return;
+  wavCache.set(name, null);
+  fetch(file).then(r => r.ok ? r.arrayBuffer() : null).then(buf => buf && ensureAudio().decodeAudioData(buf)).then(decoded => {
+    if (decoded) { wavCache.set(name, decoded); window._wavStatus[name] = true; }
+  }).catch(() => {});
+}
+
+function updateAmbient() {
+  if (book.prefs.quiet || !book.prefs.ambient || document.hidden || state?.paused) {
+    if (ambientSrc) { try { ambientSrc.stop(); } catch {} ambientSrc = null; }
+    return;
+  }
+  preloadWav('ambient');
+  const buf = wavCache.get('ambient');
+  if (!buf || ambientSrc) return;
+  try {
+    const ctx = ensureAudio();
+    ctx.resume().catch(() => {});
+    const src = ctx.createBufferSource();
+    src.buffer = buf;
+    src.loop = true;
+    const g = ctx.createGain();
+    g.gain.value = 0.25;
+    src.connect(g); g.connect(masterGain);
+    src.start();
+    ambientSrc = src;
+  } catch {}
+}
+
+window.atlasAudioFocus = focusChange => {
+  if (focusChange === -1 || focusChange === -2) {
+    duckScale = 0;
+    if (masterGain && tone) masterGain.gain.setTargetAtTime(0, tone.currentTime, 0.02);
+    if (ambientSrc) { try { ambientSrc.stop(); } catch {} ambientSrc = null; }
+  } else if (focusChange === -3) {
+    duckScale = 0.25;
+    if (masterGain && tone) masterGain.gain.setTargetAtTime(0.25, tone.currentTime, 0.03);
+  } else if (focusChange >= 1) {
+    duckScale = 1.0;
+    if (masterGain && tone) masterGain.gain.setTargetAtTime(1.0, tone.currentTime, 0.03);
+    updateAmbient();
+  }
+};
+
 function sound(kind) {
   if (book.prefs.haptic && window.DeviceFeedback) {
-    if (typeof DeviceFeedback.haptic === 'function') DeviceFeedback.haptic(kind);
-    else DeviceFeedback.tap();
+    if (typeof DeviceFeedback.hasVibrator !== 'function' || DeviceFeedback.hasVibrator()) {
+      if (typeof DeviceFeedback.haptic === 'function') DeviceFeedback.haptic(kind);
+      else DeviceFeedback.tap();
+    }
   }
   if (book.prefs.quiet || activeVoices >= 4) return;
+  if (window.DeviceFeedback?.requestAudioFocus) DeviceFeedback.requestAudioFocus();
   try {
-    tone ??= new AudioContext();
-    tone.resume().catch(() => {});
-    const t = tone.currentTime;
+    const ctx = ensureAudio();
+    ctx.resume().catch(() => {});
+    Object.keys(WAV_MAP).forEach(preloadWav);
+    const wavBuf = wavCache.get(kind);
+    if (wavBuf) {
+      activeVoices++;
+      const src = ctx.createBufferSource();
+      src.buffer = wavBuf;
+      const g = ctx.createGain();
+      g.gain.value = 0.75;
+      src.playbackRate.value = (kind === 'removed' && book.mode === 'flow') ? Math.pow(1.06, Math.min(8, combo)) : 1;
+      src.connect(g); g.connect(masterGain);
+      src.onended = () => { activeVoices = Math.max(0, activeVoices - 1); };
+      src.start();
+      return;
+    }
+    const t = ctx.currentTime;
     const playTone = (freqStart, freqEnd, dur, gainPeak, delay = 0) => {
       activeVoices++;
-      const o = tone.createOscillator(), g = tone.createGain();
+      const o = ctx.createOscillator(), g = ctx.createGain();
       o.type = kind === 'blocked' ? 'triangle' : 'sine';
       o.frequency.setValueAtTime(freqStart, t + delay);
       o.frequency.exponentialRampToValueAtTime(Math.max(40, freqEnd), t + delay + dur);
       g.gain.setValueAtTime(0.001, t + delay);
       g.gain.linearRampToValueAtTime(gainPeak, t + delay + 0.015);
       g.gain.exponentialRampToValueAtTime(0.001, t + delay + dur);
-      o.connect(g); g.connect(tone.destination);
+      o.connect(g); g.connect(masterGain || ctx.destination);
       o.start(t + delay); o.stop(t + delay + dur + 0.02);
       o.onended = () => { activeVoices = Math.max(0, activeVoices - 1); };
     };
@@ -707,10 +834,32 @@ function act(id, actionType = 'attempt') {
     combo++;
     const freed = board.rules === 2 ? [] : board.unlocks[id].filter(u => state.live[u] && board.blockers[u].every(b => !state.live[b]));
     freed.forEach(u => breakthroughIds.add(u));
-    viewMessage = freed.length >= 2
+    let regBox = null;
+    if (state.live.includes(true) && boardComps.length) {
+      for (let ci = 0; ci < boardComps.length; ci++) {
+        if (!clearedRegions.has(ci) && boardComps[ci].every(k => !state.live[k])) {
+          clearedRegions.add(ci);
+          let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+          for (const k of boardComps[ci]) for (const c of board.arrows[k]) {
+            const [cx, cy] = point(c);
+            if (cx < x0) x0 = cx; if (cy < y0) y0 = cy; if (cx > x1) x1 = cx; if (cy > y1) y1 = cy;
+          }
+          regBox = { x: x0 - unit * 0.4, y: y0 - unit * 0.4, w: (x1 - x0) + unit * 0.8, h: (y1 - y0) + unit * 0.8 };
+          break;
+        }
+      }
+    }
+    viewMessage = regBox
+      ? 'Region complete! Keep chaining remaining clusters.'
+      : freed.length >= 2
       ? 'Breakthrough! Arrow ' + (id + 1) + ' unlocked ' + freed.length + ' paths.'
       : 'Arrow ' + (id + 1) + ' escaped.';
-    sound(Engine.status(state) === 'won' ? 'won' : freed.length >= 2 ? 'breakthrough' : 'removed');
+    const isWin = Engine.status(state) === 'won';
+    if (isWin && wonSoundSerial !== state.serial) { wonSoundSerial = state.serial; sound('won'); }
+    else if (!isWin) sound((freed.length >= 2 || regBox) ? 'breakthrough' : 'removed');
+    if (regBox && !book.prefs.reduced && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setTimeout(() => svg.append(svgEl('rect', { x: regBox.x, y: regBox.y, width: regBox.w, height: regBox.h, rx: 8, class: 'region-pulse' })), 0);
+    }
   } else if (r.event === 'rotated' || r.event === 'reversed') {
     viewMessage = 'Arrow ' + (id + 1) + ' ' + r.event + '.';
     sound('tap');
@@ -754,6 +903,8 @@ function restart() { stopMotion(); lastTap = null; command('restart'); mark = -1
 function terminal() {
   const st = Engine.status(state);
   if (st === 'won') {
+    if (terminalSerial === state.serial) return;
+    terminalSerial = state.serial;
     stopTimer();
     panel('Board cleared', book.mode === 'daily'
       ? 'Daily challenge complete for ' + sessionKey.slice(6) + ' (' + book.dailyDates.length + ' total days).'
@@ -827,6 +978,7 @@ function settings() {
 
     for (const [v, name] of [
       ['sound', 'Sound effects'],
+      ['ambient', 'Ambient pad'],
       ['haptic', 'Haptics'],
       ['thick', 'Thicker arrows'],
       ['assist', 'Larger tap area'],
@@ -1118,11 +1270,16 @@ function back() {
   return true;
 }
 window.atlasBack = () => { if (sheet.open && state.paused) { return false; } return back(); };
-window.atlasPause = () => { clearGesture(); stopMotion(); stopTimer(); save(); pause(); if (tone) tone.suspend().catch(() => {}); };
+window.atlasPause = () => {
+  clearGesture(); stopMotion(); stopTimer(); save(); pause();
+  if (ambientSrc) { try { ambientSrc.stop(); } catch {} ambientSrc = null; }
+  if (tone) tone.suspend().catch(() => {});
+  if (window.DeviceFeedback?.abandonAudioFocus) DeviceFeedback.abandonAudioFocus();
+};
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) window.atlasPause();
   else if (book.mode === 'daily' && key() !== sessionKey) { close(); load(); }
-  else startTimer();
+  else { updateAmbient(); startTimer(); }
 });
 sheet.addEventListener('cancel', e => { e.preventDefault(); back(); });
 

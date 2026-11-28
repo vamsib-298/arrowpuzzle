@@ -35,18 +35,6 @@
 | P09-T04-M004 | Detect extreme difficulty jumps. | IMPLEMENTED_UNVERIFIED | Difficulty jump detector across sequential catalog lacked dedicated test gate. |
 | P09-T04-M005 | Detect repetitive scheduling. | IMPLEMENTED_UNVERIFIED | Consecutive-family repetition test not yet asserted separately. |
 | P09-T04-M007 | Investigate Bayesian modeling only if justified. | NOT_STARTED | Local specification, implementation, or test verification pending. |
-| P11-T03-M009 | Synchronize Android system status-bar light/dark icon appearance with active UI theme. | NOT_STARTED | Paper theme light status icons lacked dark foreground flag under API 36 edge-to-edge. |
-| P11-T04-M002 | Pool temporary graphics objects. | NOT_STARTED | Local specification, implementation, or test verification pending. |
-| P11-T04-M003 | Avoid allocations during frame rendering. | NOT_STARTED | Local specification, implementation, or test verification pending. |
-| P11-T04-M005 | Optimize large-board rendering. | NOT_STARTED | Local specification, implementation, or test verification pending. |
-| P11-T04-M007 | Test graphics across device capabilities. | NOT_STARTED | Local specification, implementation, or test verification pending. |
-| P12-T03-M007 | Handle backgrounding during animation. | NOT_STARTED | Local specification, implementation, or test verification pending. |
-| P12-T04-M006 | Implement regional completion effects. | NOT_STARTED | Local specification, implementation, or test verification pending. |
-| P13-T01-M004 | Handle audio focus. | NOT_STARTED | Browser-only Web Audio lacked native Android AudioManager audio-focus handling. |
-| P13-T02-M001 | Create or license original tap sound. | NOT_STARTED | Local specification, implementation, or test verification pending. |
-| P13-T02-M007 | Create optional ambient sound. | NOT_STARTED | Local specification, implementation, or test verification pending. |
-| P13-T02-M008 | Maintain asset licensing records. | NOT_STARTED | No audio asset provenance/licensing record checked in docs/audio. |
-| P13-T04-M005 | Detect supported device capabilities. | NOT_STARTED | Local specification, implementation, or test verification pending. |
 | P14-T02-M013 | Optional purchase screen. | NOT_STARTED | Local specification, implementation, or test verification pending. |
 | P14-T02-M015 | Verify live Play Billing pricing and purchase sheet in production console. | BLOCKED | Requires Google Play Console billing account and active SKUs. |
 | P14-T04-M010 | Test accessibility with representative users where available. | BLOCKED | Requires representative human assistive-technology participants. |

@@ -88,9 +88,11 @@ svg .gate-box{fill:var(--tint);stroke:var(--warn);stroke-width:1.8}
 svg .glyph{fill:var(--accent);font:700 8px/1 system-ui;text-anchor:middle;dominant-baseline:central;pointer-events:none}
 svg .ray-guide{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-dasharray:3 3;opacity:.75;pointer-events:none}
 @keyframes recoil-nudge{0%{transform:translate(0,0)}40%{transform:translate(var(--rx),var(--ry))}100%{transform:translate(0,0)}}
+@keyframes region-glow{0%{opacity:0;transform:scale(.96)}40%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.03)}}
 svg .recoil{animation:recoil-nudge .19s ease-out}
+svg .region-pulse{fill:var(--tint);fill-opacity:.35;stroke:var(--ok);stroke-width:2;pointer-events:none;transform-box:fill-box;transform-origin:center;animation:region-glow .55s ease-out forwards}
 .sparks{position:absolute;pointer-events:none;right:39px;top:40px}
 .sparks i{position:absolute;width:4px;height:4px;border-radius:50%;background:var(--accent);animation:spark-out .55s ease-out both}
 @keyframes spark-out{from{opacity:1;transform:rotate(var(--angle)) translateX(3px)}to{opacity:0;transform:rotate(var(--angle)) translateX(25px)}}
-@media(prefers-reduced-motion:reduce){.sparks{display:none}svg .recoil{animation:none}}
+@media(prefers-reduced-motion:reduce){.sparks{display:none}svg .recoil,svg .region-pulse{animation:none;opacity:0}}
 @media(max-height:560px) and (orientation:landscape){main{max-width:600px}#board{height:58vh}header{padding-block:4px}}

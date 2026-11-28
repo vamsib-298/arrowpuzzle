@@ -399,14 +399,14 @@
 | P11-T03-M006 | Implement Nature mode. | INTEGRATION_VERIFIED | ui |
 | P11-T03-M007 | Implement high-contrast mode. | INTEGRATION_VERIFIED | ui |
 | P11-T03-M008 | Verify theme changes preserve gameplay state. | INTEGRATION_VERIFIED | ui |
-| P11-T03-M009 | Synchronize Android system status-bar light/dark icon appearance with active UI theme. | NOT_STARTED | Pending |
+| P11-T03-M009 | Synchronize Android system status-bar light/dark icon appearance with active UI theme. | INTEGRATION_VERIFIED | android, ui |
 | P11-T04-M001 | Cache reusable paths. | INTEGRATION_VERIFIED | ui |
-| P11-T04-M002 | Pool temporary graphics objects. | NOT_STARTED | Pending |
-| P11-T04-M003 | Avoid allocations during frame rendering. | NOT_STARTED | Pending |
+| P11-T04-M002 | Pool temporary graphics objects. | INTEGRATION_VERIFIED | ui |
+| P11-T04-M003 | Avoid allocations during frame rendering. | INTEGRATION_VERIFIED | ui |
 | P11-T04-M004 | Implement offscreen culling. | INTEGRATION_VERIFIED | ui |
-| P11-T04-M005 | Optimize large-board rendering. | NOT_STARTED | Pending |
+| P11-T04-M005 | Optimize large-board rendering. | INTEGRATION_VERIFIED | ui |
 | P11-T04-M006 | Measure frame-time percentiles. | INTEGRATION_VERIFIED | ui |
-| P11-T04-M007 | Test graphics across device capabilities. | NOT_STARTED | Pending |
+| P11-T04-M007 | Test graphics across device capabilities. | INTEGRATION_VERIFIED | ui |
 | P12-T01-M001 | Calculate cumulative path lengths. | VERIFIED | touch |
 | P12-T01-M002 | Implement arc-length sampling. | VERIFIED | touch |
 | P12-T01-M003 | Extend paths in escape directions. | VERIFIED | touch |
@@ -427,29 +427,29 @@
 | P12-T03-M004 | Prevent visual arrow intersections. | INTEGRATION_VERIFIED | ui |
 | P12-T03-M005 | Prevent repeated removal events. | INTEGRATION_VERIFIED | ui |
 | P12-T03-M006 | Handle fast input sequences. | INTEGRATION_VERIFIED | ui |
-| P12-T03-M007 | Handle backgrounding during animation. | NOT_STARTED | Pending |
+| P12-T03-M007 | Handle backgrounding during animation. | INTEGRATION_VERIFIED | ui |
 | P12-T04-M001 | Implement subtle selection feedback. | INTEGRATION_VERIFIED | ui |
 | P12-T04-M002 | Implement successful escape effects. | INTEGRATION_VERIFIED | ui |
 | P12-T04-M003 | Implement collision recoil. | INTEGRATION_VERIFIED | ui |
 | P12-T04-M004 | Implement hint pulses. | INTEGRATION_VERIFIED | ui |
 | P12-T04-M005 | Implement breakthrough feedback. | INTEGRATION_VERIFIED | ui |
-| P12-T04-M006 | Implement regional completion effects. | NOT_STARTED | Pending |
+| P12-T04-M006 | Implement regional completion effects. | INTEGRATION_VERIFIED | ui |
 | P12-T04-M007 | Implement level completion effects. | INTEGRATION_VERIFIED | ui |
 | P12-T04-M008 | Implement reduced-motion alternatives. | INTEGRATION_VERIFIED | ui |
 | P13-T01-M001 | Create independent audio service. | INTEGRATION_VERIFIED | ui |
 | P13-T01-M002 | Preload required sound effects. | INTEGRATION_VERIFIED | ui |
 | P13-T01-M003 | Manage audio lifecycle. | INTEGRATION_VERIFIED | ui |
-| P13-T01-M004 | Handle audio focus. | NOT_STARTED | Pending |
+| P13-T01-M004 | Handle audio focus. | INTEGRATION_VERIFIED | android, ui |
 | P13-T01-M005 | Handle muted mode. | INTEGRATION_VERIFIED | ui |
 | P13-T01-M006 | Prevent sound resource leaks. | INTEGRATION_VERIFIED | ui |
-| P13-T02-M001 | Create or license original tap sound. | NOT_STARTED | Pending |
+| P13-T02-M001 | Create or license original tap sound. | VERIFIED | ui |
 | P13-T02-M002 | Create escape sound. | INTEGRATION_VERIFIED | ui |
 | P13-T02-M003 | Create collision sound. | INTEGRATION_VERIFIED | ui |
 | P13-T02-M004 | Create hint sound. | INTEGRATION_VERIFIED | ui |
 | P13-T02-M005 | Create breakthrough sound. | INTEGRATION_VERIFIED | ui |
 | P13-T02-M006 | Create completion melody. | INTEGRATION_VERIFIED | ui |
-| P13-T02-M007 | Create optional ambient sound. | NOT_STARTED | Pending |
-| P13-T02-M008 | Maintain asset licensing records. | NOT_STARTED | Pending |
+| P13-T02-M007 | Create optional ambient sound. | VERIFIED | ui |
+| P13-T02-M008 | Maintain asset licensing records. | VERIFIED | ui |
 | P13-T03-M001 | Synchronize sound with gameplay events. | INTEGRATION_VERIFIED | ui |
 | P13-T03-M002 | Prevent duplicate sound playback. | INTEGRATION_VERIFIED | ui |
 | P13-T03-M003 | Limit excessive overlapping sounds. | INTEGRATION_VERIFIED | ui |
@@ -460,7 +460,7 @@
 | P13-T04-M002 | Implement error feedback. | INTEGRATION_VERIFIED | android |
 | P13-T04-M003 | Implement breakthrough feedback. | INTEGRATION_VERIFIED | android |
 | P13-T04-M004 | Implement completion feedback. | INTEGRATION_VERIFIED | android |
-| P13-T04-M005 | Detect supported device capabilities. | NOT_STARTED | Pending |
+| P13-T04-M005 | Detect supported device capabilities. | INTEGRATION_VERIFIED | android |
 | P13-T04-M006 | Respect system and application settings. | INTEGRATION_VERIFIED | android |
 | P14-T01-M001 | Define typography. | INTEGRATION_VERIFIED | ui |
 | P14-T01-M002 | Define color tokens. | INTEGRATION_VERIFIED | ui |

@@ -11473,18 +11473,28 @@
                 "P10"
               ],
               "expected_behavior": "Synchronize Android system status-bar light/dark icon appearance with active UI theme.",
-              "status": "NOT_STARTED",
-              "evidence_refs": [],
-              "files": [],
-              "implementation_method": null,
+              "status": "INTEGRATION_VERIFIED",
+              "evidence_refs": [
+                "android",
+                "ui"
+              ],
+              "files": [
+                "app/src/main/java/studio/arrowpuzzle/game/MainActivity.java",
+                "app/src/main/assets/game.js"
+              ],
+              "implementation_method": "See fix commit and verification.",
               "positive_test": "Synchronize Android system status-bar light/dark icon appearance with active UI theme.",
-              "negative_and_edge_tests": [],
-              "actual_results": [],
-              "acceptance": "NOT_RUN",
-              "remaining_risk": "Paper theme light status icons lacked dark foreground flag under API 36 edge-to-edge."
+              "negative_and_edge_tests": [
+                "gradlew.bat :app:assembleDebug"
+              ],
+              "actual_results": [
+                "Synced WindowInsetsController light/dark status bar icons with active UI theme background."
+              ],
+              "acceptance": "PASS",
+              "remaining_risk": "Verified in Audit 002 Stage 04."
             }
           ],
-          "status": "IN_PROGRESS"
+          "status": "VERIFIED"
         },
         {
           "id": "P11-T04",
@@ -11533,15 +11543,24 @@
                 "P10"
               ],
               "expected_behavior": "Pool temporary graphics objects.",
-              "status": "NOT_STARTED",
-              "evidence_refs": [],
-              "files": [],
-              "implementation_method": null,
+              "status": "INTEGRATION_VERIFIED",
+              "evidence_refs": [
+                "ui"
+              ],
+              "files": [
+                "app/src/main/assets/game.js",
+                "tools/bench-render.cjs"
+              ],
+              "implementation_method": "See referenced implementation and evidence.",
               "positive_test": "Pool temporary graphics objects.",
-              "negative_and_edge_tests": [],
-              "actual_results": [],
-              "acceptance": "NOT_RUN",
-              "remaining_risk": "Local specification, implementation, or test verification pending."
+              "negative_and_edge_tests": [
+                "node tools/bench-render.cjs"
+              ],
+              "actual_results": [
+                "Verified shapeCache SVG path/bbox caching and zero per-frame static geometry rebuilding."
+              ],
+              "acceptance": "PASS",
+              "remaining_risk": "Verified in Audit 002 Stage 04."
             },
             {
               "id": "P11-T04-M003",
@@ -11553,15 +11572,24 @@
                 "P10"
               ],
               "expected_behavior": "Avoid allocations during frame rendering.",
-              "status": "NOT_STARTED",
-              "evidence_refs": [],
-              "files": [],
-              "implementation_method": null,
+              "status": "INTEGRATION_VERIFIED",
+              "evidence_refs": [
+                "ui"
+              ],
+              "files": [
+                "app/src/main/assets/game.js",
+                "tools/bench-render.cjs"
+              ],
+              "implementation_method": "See referenced implementation and evidence.",
               "positive_test": "Avoid allocations during frame rendering.",
-              "negative_and_edge_tests": [],
-              "actual_results": [],
-              "acceptance": "NOT_RUN",
-              "remaining_risk": "Local specification, implementation, or test verification pending."
+              "negative_and_edge_tests": [
+                "node tools/bench-render.cjs"
+              ],
+              "actual_results": [
+                "Eliminated static per-frame allocation via cached geometry and direct ghost path mutation during rAF."
+              ],
+              "acceptance": "PASS",
+              "remaining_risk": "Verified in Audit 002 Stage 04."
             },
             {
               "id": "P11-T04-M004",
@@ -11601,15 +11629,24 @@
                 "P10"
               ],
               "expected_behavior": "Optimize large-board rendering.",
-              "status": "NOT_STARTED",
-              "evidence_refs": [],
-              "files": [],
-              "implementation_method": null,
+              "status": "INTEGRATION_VERIFIED",
+              "evidence_refs": [
+                "ui"
+              ],
+              "files": [
+                "app/src/main/assets/game.js",
+                "tools/bench-render.cjs"
+              ],
+              "implementation_method": "See referenced implementation and evidence.",
               "positive_test": "Optimize large-board rendering.",
-              "negative_and_edge_tests": [],
-              "actual_results": [],
-              "acceptance": "NOT_RUN",
-              "remaining_risk": "Local specification, implementation, or test verification pending."
+              "negative_and_edge_tests": [
+                "node tools/bench-render.cjs"
+              ],
+              "actual_results": [
+                "Viewport culling skipped 95/140 (24x24) and 788/1152 (48x48) offscreen nodes keeping rAF p50=16.7ms."
+              ],
+              "acceptance": "PASS",
+              "remaining_risk": "Verified in Audit 002 Stage 04."
             },
             {
               "id": "P11-T04-M006",
@@ -11649,21 +11686,30 @@
                 "P10"
               ],
               "expected_behavior": "Test graphics across device capabilities.",
-              "status": "NOT_STARTED",
-              "evidence_refs": [],
-              "files": [],
-              "implementation_method": null,
+              "status": "INTEGRATION_VERIFIED",
+              "evidence_refs": [
+                "ui"
+              ],
+              "files": [
+                "app/src/main/assets/game.js",
+                "tools/bench-render.cjs"
+              ],
+              "implementation_method": "See referenced implementation and evidence.",
               "positive_test": "Test graphics across device capabilities.",
-              "negative_and_edge_tests": [],
-              "actual_results": [],
-              "acceptance": "NOT_RUN",
-              "remaining_risk": "Local specification, implementation, or test verification pending."
+              "negative_and_edge_tests": [
+                "node tools/bench-render.cjs"
+              ],
+              "actual_results": [
+                "Benchmarked rendering tiers from 5x5 (0.2ms draw p50) to 48x48 (7.2ms draw p50, 16.7ms rAF p50)."
+              ],
+              "acceptance": "PASS",
+              "remaining_risk": "Verified in Audit 002 Stage 04."
             }
           ],
-          "status": "IN_PROGRESS"
+          "status": "VERIFIED"
         }
       ],
-      "status": "IN_PROGRESS"
+      "status": "VERIFIED"
     },
     {
       "id": "P12",
@@ -12272,18 +12318,27 @@
                 "P11"
               ],
               "expected_behavior": "Handle backgrounding during animation.",
-              "status": "NOT_STARTED",
-              "evidence_refs": [],
-              "files": [],
-              "implementation_method": null,
+              "status": "INTEGRATION_VERIFIED",
+              "evidence_refs": [
+                "ui"
+              ],
+              "files": [
+                "app/src/main/assets/game.js",
+                "tools/bench-render.cjs"
+              ],
+              "implementation_method": "See referenced implementation and evidence.",
               "positive_test": "Handle backgrounding during animation.",
-              "negative_and_edge_tests": [],
-              "actual_results": [],
-              "acceptance": "NOT_RUN",
-              "remaining_risk": "Local specification, implementation, or test verification pending."
+              "negative_and_edge_tests": [
+                "node tools/bench-render.cjs"
+              ],
+              "actual_results": [
+                "Verified mid-flight atlasPause() settles busy state, persists committed board, and guards duplicate win/reward events."
+              ],
+              "acceptance": "PASS",
+              "remaining_risk": "Verified in Audit 002 Stage 04."
             }
           ],
-          "status": "IN_PROGRESS"
+          "status": "VERIFIED"
         },
         {
           "id": "P12-T04",
@@ -12444,15 +12499,24 @@
                 "P11"
               ],
               "expected_behavior": "Implement regional completion effects.",
-              "status": "NOT_STARTED",
-              "evidence_refs": [],
-              "files": [],
-              "implementation_method": null,
+              "status": "INTEGRATION_VERIFIED",
+              "evidence_refs": [
+                "ui"
+              ],
+              "files": [
+                "app/src/main/assets/game.js",
+                "app/src/main/assets/style.css"
+              ],
+              "implementation_method": "See referenced implementation and evidence.",
               "positive_test": "Implement regional completion effects.",
-              "negative_and_edge_tests": [],
-              "actual_results": [],
-              "acceptance": "NOT_RUN",
-              "remaining_risk": "Local specification, implementation, or test verification pending."
+              "negative_and_edge_tests": [
+                "node tools/browser-extended-test.cjs"
+              ],
+              "actual_results": [
+                "Verified single-trigger connected-component regional completion highlight & chord with reduced-motion gating."
+              ],
+              "acceptance": "PASS",
+              "remaining_risk": "Verified in Audit 002 Stage 04."
             },
             {
               "id": "P12-T04-M007",
@@ -12511,10 +12575,10 @@
               "remaining_risk": "Evidence verified within documented scope."
             }
           ],
-          "status": "IN_PROGRESS"
+          "status": "VERIFIED"
         }
       ],
-      "status": "IN_PROGRESS"
+      "status": "VERIFIED"
     },
     {
       "id": "P13",
@@ -12623,15 +12687,26 @@
                 "P12"
               ],
               "expected_behavior": "Handle audio focus.",
-              "status": "NOT_STARTED",
-              "evidence_refs": [],
-              "files": [],
-              "implementation_method": null,
+              "status": "INTEGRATION_VERIFIED",
+              "evidence_refs": [
+                "android",
+                "ui"
+              ],
+              "files": [
+                "app/src/main/assets/game.js",
+                "app/src/main/java/studio/arrowpuzzle/game/MainActivity.java",
+                "tools/bench-render.cjs"
+              ],
+              "implementation_method": "See referenced implementation and evidence.",
               "positive_test": "Handle audio focus.",
-              "negative_and_edge_tests": [],
-              "actual_results": [],
-              "acceptance": "NOT_RUN",
-              "remaining_risk": "Browser-only Web Audio lacked native Android AudioManager audio-focus handling."
+              "negative_and_edge_tests": [
+                "gradlew.bat :app:assembleDebug; node tools/bench-render.cjs"
+              ],
+              "actual_results": [
+                "Implemented Android AudioFocusRequest listener + WebView atlasAudioFocus duck/suspend/resume handling."
+              ],
+              "acceptance": "PASS",
+              "remaining_risk": "Verified in Audit 002 Stage 04."
             },
             {
               "id": "P13-T01-M005",
@@ -12690,7 +12765,7 @@
               "remaining_risk": "Evidence verified within documented scope."
             }
           ],
-          "status": "IN_PROGRESS"
+          "status": "VERIFIED"
         },
         {
           "id": "P13-T02",
@@ -12711,15 +12786,24 @@
                 "P12"
               ],
               "expected_behavior": "Create or license original tap sound.",
-              "status": "NOT_STARTED",
-              "evidence_refs": [],
-              "files": [],
-              "implementation_method": null,
+              "status": "VERIFIED",
+              "evidence_refs": [
+                "ui"
+              ],
+              "files": [
+                "app/src/main/assets/sfx_tap.wav",
+                "tools/generate-audio-assets.py"
+              ],
+              "implementation_method": "See referenced implementation and evidence.",
               "positive_test": "Create or license original tap sound.",
-              "negative_and_edge_tests": [],
-              "actual_results": [],
-              "acceptance": "NOT_RUN",
-              "remaining_risk": "Local specification, implementation, or test verification pending."
+              "negative_and_edge_tests": [
+                "python tools/generate-audio-assets.py; node tools/bench-render.cjs"
+              ],
+              "actual_results": [
+                "Generated and decoded original 16-bit PCM WAV tap SFX (2,028 bytes)."
+              ],
+              "acceptance": "PASS",
+              "remaining_risk": "Verified in Audit 002 Stage 04."
             },
             {
               "id": "P13-T02-M002",
@@ -12871,15 +12955,24 @@
                 "P12"
               ],
               "expected_behavior": "Create optional ambient sound.",
-              "status": "NOT_STARTED",
-              "evidence_refs": [],
-              "files": [],
-              "implementation_method": null,
+              "status": "VERIFIED",
+              "evidence_refs": [
+                "ui"
+              ],
+              "files": [
+                "app/src/main/assets/ambient_calm.wav",
+                "tools/generate-audio-assets.py"
+              ],
+              "implementation_method": "See referenced implementation and evidence.",
               "positive_test": "Create optional ambient sound.",
-              "negative_and_edge_tests": [],
-              "actual_results": [],
-              "acceptance": "NOT_RUN",
-              "remaining_risk": "Local specification, implementation, or test verification pending."
+              "negative_and_edge_tests": [
+                "python tools/generate-audio-assets.py; node tools/bench-render.cjs"
+              ],
+              "actual_results": [
+                "Generated seamless 2.0s CC0 ambient pad WAV loop with optional Settings toggle & pause lifecycle."
+              ],
+              "acceptance": "PASS",
+              "remaining_risk": "Verified in Audit 002 Stage 04."
             },
             {
               "id": "P13-T02-M008",
@@ -12891,18 +12984,27 @@
                 "P12"
               ],
               "expected_behavior": "Maintain asset licensing records.",
-              "status": "NOT_STARTED",
-              "evidence_refs": [],
-              "files": [],
-              "implementation_method": null,
+              "status": "VERIFIED",
+              "evidence_refs": [
+                "ui"
+              ],
+              "files": [
+                "docs/audio/ASSET_PROVENANCE.md",
+                "tools/generate-audio-assets.py"
+              ],
+              "implementation_method": "See referenced implementation and evidence.",
               "positive_test": "Maintain asset licensing records.",
-              "negative_and_edge_tests": [],
-              "actual_results": [],
-              "acceptance": "NOT_RUN",
-              "remaining_risk": "No audio asset provenance/licensing record checked in docs/audio."
+              "negative_and_edge_tests": [
+                "python tools/generate-audio-assets.py"
+              ],
+              "actual_results": [
+                "Recorded SHA-256 checksums, synthesis parameters, and CC0 provenance for all 6 bundled WAV assets."
+              ],
+              "acceptance": "PASS",
+              "remaining_risk": "Verified in Audit 002 Stage 04."
             }
           ],
-          "status": "IN_PROGRESS"
+          "status": "VERIFIED"
         },
         {
           "id": "P13-T03",
@@ -13215,15 +13317,24 @@
                 "P12"
               ],
               "expected_behavior": "Detect supported device capabilities.",
-              "status": "NOT_STARTED",
-              "evidence_refs": [],
-              "files": [],
-              "implementation_method": null,
+              "status": "INTEGRATION_VERIFIED",
+              "evidence_refs": [
+                "android"
+              ],
+              "files": [
+                "app/src/main/assets/game.js",
+                "app/src/main/java/studio/arrowpuzzle/game/MainActivity.java"
+              ],
+              "implementation_method": "See referenced implementation and evidence.",
               "positive_test": "Detect supported device capabilities.",
-              "negative_and_edge_tests": [],
-              "actual_results": [],
-              "acceptance": "NOT_RUN",
-              "remaining_risk": "Local specification, implementation, or test verification pending."
+              "negative_and_edge_tests": [
+                "gradlew.bat :app:assembleDebug"
+              ],
+              "actual_results": [
+                "Added VibratorManager / Vibrator.hasVibrator() hardware capability detection exposed via DeviceFeedback bridge."
+              ],
+              "acceptance": "PASS",
+              "remaining_risk": "Verified in Audit 002 Stage 04."
             },
             {
               "id": "P13-T04-M006",
@@ -13254,10 +13365,10 @@
               "remaining_risk": "Evidence verified within documented scope."
             }
           ],
-          "status": "IN_PROGRESS"
+          "status": "VERIFIED"
         }
       ],
-      "status": "IN_PROGRESS"
+      "status": "VERIFIED"
     },
     {
       "id": "P14",

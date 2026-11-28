@@ -6,8 +6,8 @@ fs.mkdirSync(out,{recursive:true});
 const browser=process.env.CHROME_BIN || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 const server=http.createServer((req,res)=>{
  const name=req.url==='/'?'index.html':req.url.slice(1);
- if(!/^[a-z]+\.(html|css|js)$/.test(name)){res.writeHead(404).end();return;}
- res.setHeader('Content-Type',({js:'application/javascript',html:'text/html',css:'text/css'})[name.split('.').at(-1)]);
+ if(!/^[a-z0-9_-]+\.(html|css|js|wav|svg)$/.test(name)){res.writeHead(404).end();return;}
+ res.setHeader('Content-Type',({js:'application/javascript',html:'text/html',css:'text/css',wav:'audio/wav',svg:'image/svg+xml'})[name.split('.').at(-1)]);
  fs.createReadStream(path.join(assets,name)).pipe(res);
 });
 let chrome;

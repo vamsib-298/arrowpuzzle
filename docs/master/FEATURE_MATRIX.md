@@ -53,16 +53,16 @@
 | P10-F05 / P10-T05 | Interaction verification | VERIFIED | 8/8 | touch, ui |
 | P11-F01 / P11-T01 | Rendering architecture | VERIFIED | 6/6 | ui |
 | P11-F02 / P11-T02 | Arrow graphics | VERIFIED | 8/8 | ui |
-| P11-F03 / P11-T03 | Themes | IN_PROGRESS | 8/9 | ui |
-| P11-F04 / P11-T04 | Graphics optimization | IN_PROGRESS | 3/7 | ui |
+| P11-F03 / P11-T03 | Themes | VERIFIED | 9/9 | android, ui |
+| P11-F04 / P11-T04 | Graphics optimization | VERIFIED | 7/7 | ui |
 | P12-F01 / P12-T01 | Path-following animation | VERIFIED | 7/7 | touch |
 | P12-F02 / P12-T02 | Animation state machine | VERIFIED | 7/7 | ui |
-| P12-F03 / P12-T03 | Concurrent movement | IN_PROGRESS | 6/7 | ui |
-| P12-F04 / P12-T04 | Satisfaction effects | IN_PROGRESS | 7/8 | ui |
-| P13-F01 / P13-T01 | Audio infrastructure | IN_PROGRESS | 5/6 | ui |
-| P13-F02 / P13-T02 | Original sound design | IN_PROGRESS | 5/8 | ui |
+| P12-F03 / P12-T03 | Concurrent movement | VERIFIED | 7/7 | ui |
+| P12-F04 / P12-T04 | Satisfaction effects | VERIFIED | 8/8 | ui |
+| P13-F01 / P13-T01 | Audio infrastructure | VERIFIED | 6/6 | android, ui |
+| P13-F02 / P13-T02 | Original sound design | VERIFIED | 8/8 | ui |
 | P13-F03 / P13-T03 | Responsive sound system | VERIFIED | 6/6 | ui |
-| P13-F04 / P13-T04 | Haptic system | IN_PROGRESS | 5/6 | android |
+| P13-F04 / P13-T04 | Haptic system | VERIFIED | 6/6 | android |
 | P14-F01 / P14-T01 | Design system | VERIFIED | 7/7 | ui |
 | P14-F02 / P14-T02 | Application screens | IN_PROGRESS | 13/15 | ui |
 | P14-F03 / P14-T03 | Gameplay interface | VERIFIED | 10/10 | ui |
