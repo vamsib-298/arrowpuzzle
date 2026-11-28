@@ -1,4 +1,4 @@
-package studio.arrowpuzzle.game;
+package com.arrowpuzzlee.app;
 
 import android.webkit.JavascriptInterface;
 import org.json.JSONArray;

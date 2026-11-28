@@ -1,6 +1,6 @@
 param(
   [string]$ApkPath = "app\build\outputs\apk\debug\app-debug.apk",
-  [string]$PackageName = "studio.arrowpuzzle.game",
+  [string]$PackageName = "com.arrowpuzzlee.app",
   [string]$OutDir = "docs\testing\evidence\audit002"
 )
 
@@ -147,7 +147,7 @@ $summary = [ordered]@{
   appDataKb = if ($dataDu -match "^(\d+)") { [int]$Matches[1] } else { $null }
   jankyFramesLine = (($gfxOut -split "`n" | Where-Object { $_ -match "Janky frames:" } | Select-Object -First 1) + "").Trim()
   p95RenderLine = (($gfxOut -split "`n" | Where-Object { $_ -match "95th percentile:" } | Select-Object -First 1) + "").Trim()
-  hasFatalOrAnr = ($anrCheck -match "FATAL EXCEPTION|ANR in studio\.arrowpuzzle\.game")
+  hasFatalOrAnr = ($anrCheck -match "FATAL EXCEPTION|ANR in com\.arrowpuzzlee\.app")
   artifacts = @(
     (Join-Path $OutDir "android-paper-clean.png"),
     (Join-Path $OutDir "android-clean-play.mp4")

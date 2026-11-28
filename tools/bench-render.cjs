@@ -65,6 +65,7 @@ async function run() {
   const results = {};
   for (const cfg of sizes) {
     const raw = await js(`(async () => {
+      const cfg_n = ${cfg.n};
       const b = cfg_n === 48
         ? Workshop.layout(404, { width: 48, height: 48, count: 1152, maxLength: 2 })
         : Generator.generateBoard(909, { width: ${cfg.n}, height: ${cfg.n}, count: ${cfg.count}, template: 'cascade' });

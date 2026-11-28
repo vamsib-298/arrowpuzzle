@@ -1,4 +1,4 @@
-package studio.arrowpuzzle.game;
+package com.arrowpuzzlee.app;
 
 import android.content.Intent;
 import android.os.Bundle;

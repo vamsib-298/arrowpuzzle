@@ -5,24 +5,29 @@ dependencies {
     androidTestImplementation 'androidx.test.ext:junit:1.2.1'
 }
 android {
-    namespace 'studio.arrowpuzzle.game'
+    namespace 'com.arrowpuzzlee.app'
     compileSdk 36
     defaultConfig {
-        applicationId 'studio.arrowpuzzle.game'
+        applicationId 'com.arrowpuzzlee.app'
         minSdk 26
         targetSdk 36
         versionCode 1
-        versionName '0.1.0'
+        versionName '1.0.0'
         testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
     }
     signingConfigs {
         release {
-            def ksPath = System.getenv('ATLAS_KEYSTORE') ?: project.findProperty('atlasKeystore')
+            def propsFile = rootProject.file('keystore.properties')
+            def props = new Properties()
+            if (propsFile.exists()) {
+                propsFile.withInputStream { props.load(it) }
+            }
+            def ksPath = System.getenv('ATLAS_KEYSTORE') ?: project.findProperty('atlasKeystore') ?: props.getProperty('storeFile')
             if (ksPath) {
-                storeFile file(ksPath)
-                storePassword(System.getenv('ATLAS_STORE_PASS') ?: project.findProperty('atlasStorePass'))
-                keyAlias(System.getenv('ATLAS_KEY_ALIAS') ?: project.findProperty('atlasKeyAlias'))
-                keyPassword(System.getenv('ATLAS_KEY_PASS') ?: project.findProperty('atlasKeyPass'))
+                storeFile rootProject.file(ksPath)
+                storePassword(System.getenv('ATLAS_STORE_PASS') ?: project.findProperty('atlasStorePass') ?: props.getProperty('storePassword'))
+                keyAlias(System.getenv('ATLAS_KEY_ALIAS') ?: project.findProperty('atlasKeyAlias') ?: props.getProperty('keyAlias'))
+                keyPassword(System.getenv('ATLAS_KEY_PASS') ?: project.findProperty('atlasKeyPass') ?: props.getProperty('keyPassword'))
             }
         }
     }
@@ -31,9 +36,7 @@ android {
             minifyEnabled true
             shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-            if (System.getenv('ATLAS_KEYSTORE') || project.findProperty('atlasKeystore')) {
-                signingConfig signingConfigs.release
-            }
+            signingConfig signingConfigs.release
         }
     }
 }

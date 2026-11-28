@@ -2,11 +2,11 @@
 -keepclassmembers class * {
     @android.webkit.JavascriptInterface <methods>;
 }
--keep class studio.arrowpuzzle.game.MainActivity$Feedback {
+-keep class com.arrowpuzzlee.app.MainActivity$Feedback {
     @android.webkit.JavascriptInterface <methods>;
 }
--keep class studio.arrowpuzzle.game.PuzzleBridge {
+-keep class com.arrowpuzzlee.app.PuzzleBridge {
     @android.webkit.JavascriptInterface <methods>;
 }
--keep class studio.arrowpuzzle.game.ReminderReceiver { *; }
+-keep class com.arrowpuzzlee.app.ReminderReceiver { *; }
 -keep class studio.arrowpuzzle.engine.** { *; }

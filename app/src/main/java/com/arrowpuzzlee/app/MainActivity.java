@@ -1,4 +1,4 @@
-package studio.arrowpuzzle.game;
+package com.arrowpuzzlee.app;
 
 import android.Manifest;
 import android.app.Activity;
@@ -7,6 +7,7 @@ import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
 import android.media.AudioAttributes;
 import android.media.AudioFocusRequest;
@@ -56,6 +57,9 @@ public final class MainActivity extends Activity {
     @Override
     public void onCreate(Bundle state) {
         super.onCreate(state);
+        boolean isDebuggable = (getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0;
+        WebView.setWebContentsDebuggingEnabled(isDebuggable);
+
         audioManager = (AudioManager) getSystemService(Context.AUDIO_SERVICE);
         vibratorSupported = detectVibrator();
         ReminderReceiver.ensureChannel(this);
