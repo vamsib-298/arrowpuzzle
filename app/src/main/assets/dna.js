@@ -268,6 +268,48 @@ const PuzzleDNA = (() => {
     return Math.round(100 * (0.32 * depthTerm + 0.26 * lockTerm + 0.16 * edgeTerm + 0.14 * visualTerm + 0.12 * densityTerm));
   }
 
-  return { classifyArrowShape, extract, classify, analyzePacing, scoreQuality, difficultyScore };
+  function diagnoseUsability(board, viewportWidthPx = 390) {
+    const n = board.n;
+    const count = board.arrows.length;
+    const cellPx = (viewportWidthPx - 48) / Math.max(1, n);
+    let minTipDistCells = Infinity;
+    let totalSegments = 0;
+    let maxSpan = 0;
+    const heads = board.arrows.map(p => [p.at(-1) % n, Math.floor(p.at(-1) / n)]);
+    for (let i = 0; i < count; i++) {
+      const p = board.arrows[i];
+      totalSegments += Math.max(1, p.length - 1);
+      let minX = n, maxX = 0, minY = n, maxY = 0;
+      for (const c of p) {
+        const x = c % n, y = Math.floor(c / n);
+        if (x < minX) minX = x; if (x > maxX) maxX = x;
+        if (y < minY) minY = y; if (y > maxY) maxY = y;
+      }
+      maxSpan = Math.max(maxSpan, maxX - minX, maxY - minY);
+      for (let j = i + 1; j < count; j++) {
+        const d = Math.hypot(heads[i][0] - heads[j][0], heads[i][1] - heads[j][1]);
+        if (d < minTipDistCells) minTipDistCells = d;
+      }
+    }
+    const minTipSpacingPx = Number(((Number.isFinite(minTipDistCells) ? minTipDistCells : 1) * cellPx).toFixed(1));
+    const cellSizePx = Number(cellPx.toFixed(1));
+    const requiresZoomAt390px = cellSizePx < 28 || minTipSpacingPx < 24;
+    const maxSpanRatio = Number((maxSpan / Math.max(1, n)).toFixed(3));
+    const clutterScore = Number(Math.min(1, (count / (n * 1.4)) * 0.55 + (1 - Math.min(1, cellSizePx / 36)) * 0.45).toFixed(3));
+    const riskBand = clutterScore >= 0.72 || cellSizePx < 20 ? 'high' : clutterScore >= 0.45 || requiresZoomAt390px ? 'medium' : 'low';
+    return {
+      gridSize: n,
+      arrows: count,
+      cellSizePx,
+      minTipSpacingPx,
+      avgSegments: Number((totalSegments / Math.max(1, count)).toFixed(2)),
+      maxSpanRatio,
+      requiresZoomAt390px,
+      clutterScore,
+      riskBand
+    };
+  }
+
+  return { classifyArrowShape, extract, classify, analyzePacing, scoreQuality, difficultyScore, diagnoseUsability };
 })();
 if (typeof module !== 'undefined') module.exports = PuzzleDNA;

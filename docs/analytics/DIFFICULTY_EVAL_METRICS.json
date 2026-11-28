@@ -1,0 +1,115 @@
+{
+  "cohorts": {
+    "beginner": {
+      "cohort": "beginner",
+      "length": 18,
+      "tiers": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "finalTier": 0,
+      "meanTier": 0.39,
+      "meanDifficulty": 56.72,
+      "maxAdjacentJump": 27,
+      "maxConsecutiveFamily": 1
+    },
+    "expert": {
+      "cohort": "expert",
+      "length": 18,
+      "tiers": [
+        1,
+        2,
+        2,
+        3,
+        4,
+        4,
+        4,
+        3,
+        4,
+        3,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "finalTier": 4,
+      "meanTier": 3.44,
+      "meanDifficulty": 70,
+      "maxAdjacentJump": 33,
+      "maxConsecutiveFamily": 1
+    },
+    "inconsistent": {
+      "cohort": "inconsistent",
+      "length": 18,
+      "tiers": [
+        1,
+        2,
+        3,
+        3,
+        3,
+        4,
+        4,
+        3,
+        3,
+        4,
+        4,
+        4,
+        4,
+        3,
+        4,
+        4,
+        3,
+        4
+      ],
+      "finalTier": 4,
+      "meanTier": 3.33,
+      "meanDifficulty": 71.89,
+      "maxAdjacentJump": 46,
+      "maxConsecutiveFamily": 1
+    }
+  },
+  "catalogProgression": {
+    "levelsChecked": 864,
+    "medianJump": 10,
+    "p95Jump": 39,
+    "maxJump": 48,
+    "maxConsecutiveFamily": 8
+  },
+  "groupedCrossValidation": {
+    "sampleCount": 250,
+    "groupKey": "family",
+    "kFolds": 5,
+    "zeroGroupLeakage": true,
+    "syntheticTargetWarning": "Synthetic difficulty proxy ONLY — zero live human playtesting labels available.",
+    "olsBaseline": {
+      "mae": 1.92,
+      "spearmanRho": 0.953
+    },
+    "deterministicRule": {
+      "mae": 4.32,
+      "spearmanRho": 0.896
+    },
+    "mlPromotedToRuntime": false,
+    "promotionReason": "Rejected for runtime promotion: no real human playtesting target dataset exists yet (P08-T04 BLOCKED); transparent deterministic PuzzleDNA.difficultyScore retained cleanly."
+  }
+}

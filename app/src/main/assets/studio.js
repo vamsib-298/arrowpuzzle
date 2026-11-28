@@ -75,6 +75,75 @@ const Studio = (() => {
     return { name: 'Ch 1-2 · Corner Chain', rules: 1, n: b.n, paths: b.arrows };
   })();
 
+  function canonicalHash(boardOrSpec, state) {
+    const payload = JSON.stringify({
+      live: state.live,
+      lives: state.lives,
+      paused: Boolean(state.paused),
+      rot: state.rot || null,
+      rev: state.rev || null,
+      mode: state.mode || 'classic'
+    });
+    let h = 2166136261;
+    for (let i = 0; i < payload.length; i++) {
+      h ^= payload.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return 'st-' + (h >>> 0).toString(16).padStart(8, '0');
+  }
+
+  function diffReplays(boardOrSpec, commandsA, commandsB) {
+    const isAdv = boardOrSpec.rules === 2;
+    const compiled = isAdv ? M.compile(boardOrSpec) : E.compile(boardOrSpec.n, boardOrSpec.paths || boardOrSpec.arrows);
+    const traceA = replayTrace(boardOrSpec, commandsA || []);
+    const traceB = replayTrace(boardOrSpec, commandsB || []);
+    const sA = traceA.steps, sB = traceB.steps;
+    const maxLen = Math.max(sA.length, sB.length);
+    let firstDivergenceStep = -1;
+    let reason = 'Identical replay outcomes';
+    let changedArrows = [];
+    for (let i = 0; i < maxLen; i++) {
+      const a = sA[i], b = sB[i];
+      if (!a || !b || a.event !== b.event || a.livesAfter !== b.livesAfter || a.remaining !== b.remaining || a.blocker !== b.blocker || a.cmd?.type !== b.cmd?.type || a.cmd?.id !== b.cmd?.id) {
+        firstDivergenceStep = i + 1;
+        reason = !a ? 'Replay B has extra command at step ' + firstDivergenceStep
+          : !b ? 'Replay A has extra command at step ' + firstDivergenceStep
+          : `Step ${firstDivergenceStep} diverged: expected (${a.cmd?.type}:${a.cmd?.id} -> ${a.event}, lives=${a.livesAfter}, rem=${a.remaining}) vs actual (${b.cmd?.type}:${b.cmd?.id} -> ${b.event}, lives=${b.livesAfter}, rem=${b.remaining})`;
+        if (a?.cmd?.id >= 0) changedArrows.push(a.cmd.id);
+        if (b?.cmd?.id >= 0 && !changedArrows.includes(b.cmd.id)) changedArrows.push(b.cmd.id);
+        break;
+      }
+    }
+    const finalHashA = canonicalHash(boardOrSpec, traceA.finalState);
+    const finalHashB = canonicalHash(boardOrSpec, traceB.finalState);
+    if (firstDivergenceStep === -1 && finalHashA !== finalHashB) {
+      firstDivergenceStep = maxLen;
+      reason = 'Final canonical state hash mismatch: ' + finalHashA + ' vs ' + finalHashB;
+    }
+    const blockerNeighborhood = isAdv ? [] : changedArrows.map(id => ({
+      arrow: id,
+      blockedBy: compiled.blockers[id] || [],
+      unlocks: compiled.unlocks[id] || []
+    }));
+    const minimalRepro = firstDivergenceStep > 0 ? {
+      n: boardOrSpec.n,
+      rules: isAdv ? 2 : 1,
+      paths: boardOrSpec.paths || boardOrSpec.arrows,
+      prefixA: (commandsA || []).slice(0, firstDivergenceStep),
+      prefixB: (commandsB || []).slice(0, firstDivergenceStep)
+    } : null;
+    return {
+      identical: firstDivergenceStep === -1,
+      firstDivergenceStep,
+      reason,
+      changedArrows,
+      finalHashA,
+      finalHashB,
+      blockerNeighborhood,
+      minimalRepro
+    };
+  }
+
   function replayTrace(boardOrSpec, commands) {
     const isAdv = boardOrSpec.rules === 2;
     const compiled = isAdv ? M.compile(boardOrSpec) : E.compile(boardOrSpec.n, boardOrSpec.paths || boardOrSpec.arrows);
@@ -148,6 +217,6 @@ const Studio = (() => {
     return { accepted, rejected, uniqueStructures: seen.size };
   }
 
-  return { ADVENTURE_CHAPTERS, replayTrace, inspectBoard, runBatchLab };
+  return { ADVENTURE_CHAPTERS, canonicalHash, diffReplays, replayTrace, inspectBoard, runBatchLab };
 })();
 if (typeof module !== 'undefined') module.exports = Studio;

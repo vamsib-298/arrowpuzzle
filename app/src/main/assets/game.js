@@ -1308,9 +1308,58 @@ function openStudio(tab = 'editor') {
       const inv = board.rules === 2 ? [] : Engine.checkInvariants(board, state);
       const p = document.createElement('p');
       p.textContent = 'Recorded commands: ' + cmdLog.length + ' · Live invariants: ' + (inv.length ? inv.join('; ') : 'PASS');
-      const pre = document.createElement('textarea'); pre.rows = 8; pre.readOnly = true;
+      const pre = document.createElement('textarea'); pre.rows = 5; pre.readOnly = true;
       pre.value = JSON.stringify({ mode: book.mode, index, serial: state.serial, lives: state.lives, commands: cmdLog.slice(-20) }, null, 2);
-      target.append(p, pre);
+
+      const diffHdr = document.createElement('p');
+      diffHdr.textContent = 'First-Divergence Replay Diff (Rules v1) & Consented Playtest Export:';
+      const defaultCmds = board.rules === 2 ? [] : [{ type: 'attempt', id: 0, seq: 1 }, { type: 'attempt', id: Math.min(1, board.arrows.length - 1), seq: 2 }];
+      const boxA = document.createElement('textarea'); boxA.rows = 3; boxA.setAttribute('aria-label', 'Expected command JSON');
+      boxA.value = JSON.stringify(defaultCmds);
+      const boxB = document.createElement('textarea'); boxB.rows = 3; boxB.setAttribute('aria-label', 'Observed command JSON');
+      boxB.value = JSON.stringify(defaultCmds.map((c, idx) => idx === 1 ? { ...c, type: 'undo' } : c));
+      const diffOut = document.createElement('textarea'); diffOut.rows = 5; diffOut.readOnly = true;
+
+      const diffBtns = document.createElement('div'); diffBtns.className = 'choices';
+      const runDiffBtn = document.createElement('button'); runDiffBtn.textContent = 'Find First Divergence';
+      runDiffBtn.onclick = () => {
+        try {
+          const seqA = JSON.parse(boxA.value), seqB = JSON.parse(boxB.value);
+          const spec = board.rules === 2 ? board.spec : { rules: 1, n: board.n, paths: board.arrows };
+          diffOut.value = JSON.stringify(Studio.diffReplays(spec, seqA, seqB), null, 2);
+        } catch (e) {
+          diffOut.value = 'Error: ' + e.message;
+        }
+      };
+      const expBtn = document.createElement('button'); expBtn.textContent = 'Export Anonymized Telemetry';
+      expBtn.onclick = () => {
+        if (!book.prefs.analytics) {
+          diffOut.value = 'Local mastery/analytics disabled by user preference.';
+          return;
+        }
+        diffOut.value = JSON.stringify({
+          schema: 'arrow-atlas-playtest-v1',
+          consented: true,
+          exportedAtIso: new Date().toISOString(),
+          deviceProfile: {
+            viewport: { w: window.innerWidth, h: window.innerHeight },
+            assist: book.prefs.assist,
+            thick: book.prefs.thick,
+            fontScale: book.prefs.fontScale,
+            theme: book.prefs.theme,
+            reduced: book.prefs.reduced
+          },
+          metrics: {
+            solved: book.mastery.solved,
+            confirmedLogicalMistakes: book.mastery.mistakes,
+            motorAmbiguityEvents: book.mastery.ambiguities,
+            hintsUsed: book.mastery.hintsUsed,
+            xp: book.xp
+          }
+        }, null, 2);
+      };
+      diffBtns.append(runDiffBtn, expBtn);
+      target.append(p, pre, diffHdr, boxA, boxB, diffBtns, diffOut);
     }
   });
 }
