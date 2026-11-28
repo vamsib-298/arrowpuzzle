@@ -22,3 +22,9 @@ google-services.json
 .codex/
 .agents/
 __pycache__/
+*emulator.log
+*.apk
+*.aab
+*.apks
+*.hprof
+secrets/

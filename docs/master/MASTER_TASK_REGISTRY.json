@@ -1,6 +1,6 @@
 {
-  "checkpoint": 2,
-  "audit": "INDEPENDENT_AUDIT_001",
+  "checkpoint": 3,
+  "audit": "INDEPENDENT_AUDIT_002",
   "evidence_catalog": {
     "baseline": [
       "docs/architecture/BASELINE.md",
@@ -10,12 +10,12 @@
     "recording": [
       "docs/testing/evidence/audit001/chromium-playback.mp4",
       "Decode recorded Chromium frames and inspect a filmstrip",
-      "Observed four successful escapes and completion. The separate Android recording captured a System UI ANR dialog."
+      "Audit 001 Android recording captured System UI ANR; reopened for clean Stage 08 verification."
     ],
     "rea_mcp": [
       "docs/testing/evidence/audit001/rea-mcp.json",
       "mcp__rea__binary_session",
-      "Codex MCP returned a live session summary and provider capabilities."
+      "REA MCP tool handshake returned live session summary and 3 provider groups (JADX/Ghidra absent)."
     ],
     "ref": [
       "docs/research/REFERENCE.md",
@@ -25,7 +25,7 @@
     "rea": [
       "docs/rea-audit/READINESS.md",
       "REA 6.10.1 analyze-javascript-application & audit-release-exposure",
-      "All 8 JS source modules and debug APK scanned; JADX/Ghidra unavailable and marked BLOCKED."
+      "All 8 JS source modules and debug APK scanned; JADX/Ghidra unavailable."
     ],
     "rules": [
       "docs/gameplay/CONFORMANCE.md",
@@ -80,16 +80,16 @@
     "android": [
       "app/src/androidTest/java/studio/arrowpuzzle/game/SliceTest.java",
       "adb shell am instrument -w studio.arrowpuzzle.game.test/androidx.test.runner.AndroidJUnitRunner",
-      "Packaged Android APK + WebView + Kotlin bridge verified on emulator-5554 (API 36): taps, pinch/cancel gestures, recreation, corrupt-save recovery, cold launch, input latency, PSS (historical V2321 run captured 60Hz rAF frames prior to disconnect)."
+      "Packaged Android APK + WebView + Kotlin bridge verified on Android 16 emulator: taps, pinch/cancel, recreation, corrupt-save recovery, cold launch, input latency, PSS."
     ],
     "build": [
       "app/build.gradle",
       "gradlew.bat :app:assembleDebug :app:bundleRelease --offline",
-      "Debug APK (v2 signed), instrumentation APK, and unsigned release AAB built; all 11 bundled assets matched byte-for-byte."
+      "Debug APK (v2 signed), instrumentation APK, and unsigned release AAB built; bundled assets matched byte-for-byte."
     ],
     "packet": [
       "docs/reports/INDEPENDENT_AUDIT_001.md",
-      "python tools/reconcile_audit001.py",
+      "python tools/reconcile_audit002.py",
       "Master registry and audit packet reconciled from executed evidence."
     ]
   },
@@ -706,7 +706,7 @@
                 "REA 6.10.1 analyze-javascript-application & audit-release-exposure"
               ],
               "actual_results": [
-                "All 8 JS source modules and debug APK scanned; JADX/Ghidra unavailable and marked BLOCKED."
+                "All 8 JS source modules and debug APK scanned; JADX/Ghidra unavailable."
               ],
               "acceptance": "PASS",
               "remaining_risk": "Evidence verified within documented scope."
@@ -733,7 +733,7 @@
                 "REA 6.10.1 analyze-javascript-application & audit-release-exposure"
               ],
               "actual_results": [
-                "All 8 JS source modules and debug APK scanned; JADX/Ghidra unavailable and marked BLOCKED."
+                "All 8 JS source modules and debug APK scanned; JADX/Ghidra unavailable."
               ],
               "acceptance": "PASS",
               "remaining_risk": "Evidence verified within documented scope."
@@ -760,7 +760,7 @@
                 "mcp__rea__binary_session"
               ],
               "actual_results": [
-                "Codex MCP returned a live session summary and provider capabilities."
+                "REA MCP tool handshake returned live session summary and 3 provider groups (JADX/Ghidra absent)."
               ],
               "acceptance": "PASS",
               "remaining_risk": "Evidence verified within documented scope."
@@ -787,7 +787,7 @@
                 "REA 6.10.1 analyze-javascript-application & audit-release-exposure"
               ],
               "actual_results": [
-                "All 8 JS source modules and debug APK scanned; JADX/Ghidra unavailable and marked BLOCKED."
+                "All 8 JS source modules and debug APK scanned; JADX/Ghidra unavailable."
               ],
               "acceptance": "PASS",
               "remaining_risk": "Evidence verified within documented scope."
@@ -814,7 +814,7 @@
                 "REA 6.10.1 analyze-javascript-application & audit-release-exposure"
               ],
               "actual_results": [
-                "All 8 JS source modules and debug APK scanned; JADX/Ghidra unavailable and marked BLOCKED."
+                "All 8 JS source modules and debug APK scanned; JADX/Ghidra unavailable."
               ],
               "acceptance": "PASS",
               "remaining_risk": "Evidence verified within documented scope."
@@ -841,7 +841,7 @@
                 "REA 6.10.1 analyze-javascript-application & audit-release-exposure"
               ],
               "actual_results": [
-                "All 8 JS source modules and debug APK scanned; JADX/Ghidra unavailable and marked BLOCKED."
+                "All 8 JS source modules and debug APK scanned; JADX/Ghidra unavailable."
               ],
               "acceptance": "PASS",
               "remaining_risk": "Evidence verified within documented scope."
@@ -874,7 +874,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "BLOCKED",
-              "remaining_risk": "Requires runtime access to reference Play Store binary."
+              "remaining_risk": "Requires runtime access to reference Play Store binary (com.easybrain.arrow.puzzle.game)."
             },
             {
               "id": "P01-T02-M002",
@@ -893,7 +893,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "BLOCKED",
-              "remaining_risk": "Requires runtime access to reference Play Store binary."
+              "remaining_risk": "Requires runtime access to reference Play Store binary (com.easybrain.arrow.puzzle.game)."
             },
             {
               "id": "P01-T02-M003",
@@ -912,7 +912,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "BLOCKED",
-              "remaining_risk": "Requires runtime access to reference Play Store binary."
+              "remaining_risk": "Requires runtime access to reference Play Store binary (com.easybrain.arrow.puzzle.game)."
             },
             {
               "id": "P01-T02-M004",
@@ -931,7 +931,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "BLOCKED",
-              "remaining_risk": "Requires runtime access to reference Play Store binary."
+              "remaining_risk": "Requires runtime access to reference Play Store binary (com.easybrain.arrow.puzzle.game)."
             },
             {
               "id": "P01-T02-M005",
@@ -950,7 +950,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "BLOCKED",
-              "remaining_risk": "Requires runtime access to reference Play Store binary."
+              "remaining_risk": "Requires runtime access to reference Play Store binary (com.easybrain.arrow.puzzle.game)."
             },
             {
               "id": "P01-T02-M006",
@@ -969,7 +969,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "BLOCKED",
-              "remaining_risk": "Requires runtime access to reference Play Store binary."
+              "remaining_risk": "Requires runtime access to reference Play Store binary (com.easybrain.arrow.puzzle.game)."
             },
             {
               "id": "P01-T02-M007",
@@ -988,7 +988,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "BLOCKED",
-              "remaining_risk": "Requires runtime access to reference Play Store binary."
+              "remaining_risk": "Requires runtime access to reference Play Store binary (com.easybrain.arrow.puzzle.game)."
             },
             {
               "id": "P01-T02-M008",
@@ -1007,7 +1007,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "BLOCKED",
-              "remaining_risk": "Requires runtime access to reference Play Store binary."
+              "remaining_risk": "Requires runtime access to reference Play Store binary (com.easybrain.arrow.puzzle.game)."
             },
             {
               "id": "P01-T02-M009",
@@ -1026,7 +1026,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "BLOCKED",
-              "remaining_risk": "Requires runtime access to reference Play Store binary."
+              "remaining_risk": "Requires runtime access to reference Play Store binary (com.easybrain.arrow.puzzle.game)."
             },
             {
               "id": "P01-T02-M010",
@@ -1045,7 +1045,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "BLOCKED",
-              "remaining_risk": "Requires runtime access to reference Play Store binary."
+              "remaining_risk": "Requires runtime access to reference Play Store binary (com.easybrain.arrow.puzzle.game)."
             }
           ],
           "status": "BLOCKED"
@@ -1075,7 +1075,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "BLOCKED",
-              "remaining_risk": "Requires runtime access to reference Play Store binary."
+              "remaining_risk": "Requires runtime access to reference Play Store binary (com.easybrain.arrow.puzzle.game)."
             },
             {
               "id": "P01-T03-M002",
@@ -1094,7 +1094,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "BLOCKED",
-              "remaining_risk": "Requires runtime access to reference Play Store binary."
+              "remaining_risk": "Requires runtime access to reference Play Store binary (com.easybrain.arrow.puzzle.game)."
             },
             {
               "id": "P01-T03-M003",
@@ -1113,7 +1113,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "BLOCKED",
-              "remaining_risk": "Requires runtime access to reference Play Store binary."
+              "remaining_risk": "Requires runtime access to reference Play Store binary (com.easybrain.arrow.puzzle.game)."
             },
             {
               "id": "P01-T03-M004",
@@ -1132,7 +1132,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "BLOCKED",
-              "remaining_risk": "Requires runtime access to reference Play Store binary."
+              "remaining_risk": "Requires runtime access to reference Play Store binary (com.easybrain.arrow.puzzle.game)."
             },
             {
               "id": "P01-T03-M005",
@@ -1151,7 +1151,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "BLOCKED",
-              "remaining_risk": "Requires runtime access to reference Play Store binary."
+              "remaining_risk": "Requires runtime access to reference Play Store binary (com.easybrain.arrow.puzzle.game)."
             },
             {
               "id": "P01-T03-M006",
@@ -1170,7 +1170,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "BLOCKED",
-              "remaining_risk": "Requires runtime access to reference Play Store binary."
+              "remaining_risk": "Requires runtime access to reference Play Store binary (com.easybrain.arrow.puzzle.game)."
             },
             {
               "id": "P01-T03-M007",
@@ -1189,7 +1189,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "BLOCKED",
-              "remaining_risk": "Requires runtime access to reference Play Store binary."
+              "remaining_risk": "Requires runtime access to reference Play Store binary (com.easybrain.arrow.puzzle.game)."
             },
             {
               "id": "P01-T03-M008",
@@ -1208,7 +1208,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "BLOCKED",
-              "remaining_risk": "Requires runtime access to reference Play Store binary."
+              "remaining_risk": "Requires runtime access to reference Play Store binary (com.easybrain.arrow.puzzle.game)."
             }
           ],
           "status": "BLOCKED"
@@ -3680,7 +3680,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "NOT_RUN",
-              "remaining_risk": "Implementation or external validation pending."
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             },
             {
               "id": "P04-T02-M007",
@@ -3728,7 +3728,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "NOT_RUN",
-              "remaining_risk": "Implementation or external validation pending."
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             }
           ],
           "status": "IN_PROGRESS"
@@ -4411,7 +4411,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "NOT_RUN",
-              "remaining_risk": "Implementation or external validation pending."
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             },
             {
               "id": "P05-T01-M007",
@@ -4431,7 +4431,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "NOT_RUN",
-              "remaining_risk": "Implementation or external validation pending."
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             }
           ],
           "status": "IN_PROGRESS"
@@ -4935,7 +4935,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "NOT_RUN",
-              "remaining_risk": "Implementation or external validation pending."
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             },
             {
               "id": "P05-T04-M002",
@@ -4955,7 +4955,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "NOT_RUN",
-              "remaining_risk": "Implementation or external validation pending."
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             },
             {
               "id": "P05-T04-M003",
@@ -4975,7 +4975,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "NOT_RUN",
-              "remaining_risk": "Implementation or external validation pending."
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             },
             {
               "id": "P05-T04-M004",
@@ -4995,7 +4995,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "NOT_RUN",
-              "remaining_risk": "Implementation or external validation pending."
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             },
             {
               "id": "P05-T04-M005",
@@ -5015,7 +5015,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "NOT_RUN",
-              "remaining_risk": "Implementation or external validation pending."
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             },
             {
               "id": "P05-T04-M006",
@@ -5990,7 +5990,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "NOT_RUN",
-              "remaining_risk": "Implementation or external validation pending."
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             },
             {
               "id": "P06-T04-M008",
@@ -6350,7 +6350,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "NOT_RUN",
-              "remaining_risk": "Implementation or external validation pending."
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             },
             {
               "id": "P06-T06-M004",
@@ -6402,7 +6402,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "NOT_RUN",
-              "remaining_risk": "Implementation or external validation pending."
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             },
             {
               "id": "P06-T06-M006",
@@ -6486,7 +6486,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "NOT_RUN",
-              "remaining_risk": "Implementation or external validation pending."
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             }
           ],
           "status": "IN_PROGRESS"
@@ -8520,7 +8520,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "NOT_RUN",
-              "remaining_risk": "Implementation or external validation pending."
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             }
           ],
           "status": "IN_PROGRESS"
@@ -8552,7 +8552,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "NOT_RUN",
-              "remaining_risk": "Protocol documented in docs/testing/PLAYTEST.md."
+              "remaining_risk": "Consent protocol defined in docs/testing/PLAYTEST.md."
             },
             {
               "id": "P08-T04-M002",
@@ -8572,7 +8572,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "BLOCKED",
-              "remaining_risk": "No consented human playtesting dataset collected."
+              "remaining_risk": "Requires consented external human playtesting dataset."
             },
             {
               "id": "P08-T04-M003",
@@ -8592,7 +8592,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "BLOCKED",
-              "remaining_risk": "No consented human playtesting dataset collected."
+              "remaining_risk": "Requires consented external human playtesting dataset."
             },
             {
               "id": "P08-T04-M004",
@@ -8612,7 +8612,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "BLOCKED",
-              "remaining_risk": "No consented human playtesting dataset collected."
+              "remaining_risk": "Requires consented external human playtesting dataset."
             },
             {
               "id": "P08-T04-M005",
@@ -8632,7 +8632,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "BLOCKED",
-              "remaining_risk": "No consented human playtesting dataset collected."
+              "remaining_risk": "Requires consented external human playtesting dataset."
             },
             {
               "id": "P08-T04-M006",
@@ -8652,7 +8652,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "BLOCKED",
-              "remaining_risk": "No consented human playtesting dataset collected."
+              "remaining_risk": "Requires consented external human playtesting dataset."
             }
           ],
           "status": "IN_PROGRESS"
@@ -8859,7 +8859,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "BLOCKED",
-              "remaining_risk": "Requires consented human playtest dataset for empirical calibration."
+              "remaining_risk": "Requires consented external human playtesting dataset."
             }
           ],
           "status": "IN_PROGRESS"
@@ -9355,23 +9355,15 @@
                 "P08"
               ],
               "expected_behavior": "Simulate beginner progression.",
-              "status": "INTEGRATION_VERIFIED",
-              "evidence_refs": [
-                "ui"
-              ],
-              "files": [
-                "app/src/main/assets/game.js"
-              ],
-              "implementation_method": "See referenced implementation and evidence.",
+              "status": "IMPLEMENTED_UNVERIFIED",
+              "evidence_refs": [],
+              "files": [],
+              "implementation_method": null,
               "positive_test": "Simulate beginner progression.",
-              "negative_and_edge_tests": [
-                "node tools/browser-test.cjs; node tools/browser-extended-test.cjs"
-              ],
-              "actual_results": [
-                "Chromium E2E verified Classic, Zen, Daily, Endless, Silhouettes, Adventure rules 2, Time Attack, Mastermind, Studio (4 tabs), Achievements, Tutorial, Accessibility, and v1->v2 migration."
-              ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "negative_and_edge_tests": [],
+              "actual_results": [],
+              "acceptance": "NOT_RUN",
+              "remaining_risk": "Adaptive simulation helpers exist, but multi-tier beginner simulation lacked dedicated assertions."
             },
             {
               "id": "P09-T04-M002",
@@ -9383,23 +9375,15 @@
                 "P08"
               ],
               "expected_behavior": "Simulate expert progression.",
-              "status": "INTEGRATION_VERIFIED",
-              "evidence_refs": [
-                "ui"
-              ],
-              "files": [
-                "app/src/main/assets/game.js"
-              ],
-              "implementation_method": "See referenced implementation and evidence.",
+              "status": "IMPLEMENTED_UNVERIFIED",
+              "evidence_refs": [],
+              "files": [],
+              "implementation_method": null,
               "positive_test": "Simulate expert progression.",
-              "negative_and_edge_tests": [
-                "node tools/browser-test.cjs; node tools/browser-extended-test.cjs"
-              ],
-              "actual_results": [
-                "Chromium E2E verified Classic, Zen, Daily, Endless, Silhouettes, Adventure rules 2, Time Attack, Mastermind, Studio (4 tabs), Achievements, Tutorial, Accessibility, and v1->v2 migration."
-              ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "negative_and_edge_tests": [],
+              "actual_results": [],
+              "acceptance": "NOT_RUN",
+              "remaining_risk": "Adaptive simulation helpers exist, but multi-tier expert simulation lacked dedicated assertions."
             },
             {
               "id": "P09-T04-M003",
@@ -9411,23 +9395,15 @@
                 "P08"
               ],
               "expected_behavior": "Simulate players with inconsistent performance.",
-              "status": "INTEGRATION_VERIFIED",
-              "evidence_refs": [
-                "ui"
-              ],
-              "files": [
-                "app/src/main/assets/game.js"
-              ],
-              "implementation_method": "See referenced implementation and evidence.",
+              "status": "IMPLEMENTED_UNVERIFIED",
+              "evidence_refs": [],
+              "files": [],
+              "implementation_method": null,
               "positive_test": "Simulate players with inconsistent performance.",
-              "negative_and_edge_tests": [
-                "node tools/browser-test.cjs; node tools/browser-extended-test.cjs"
-              ],
-              "actual_results": [
-                "Chromium E2E verified Classic, Zen, Daily, Endless, Silhouettes, Adventure rules 2, Time Attack, Mastermind, Studio (4 tabs), Achievements, Tutorial, Accessibility, and v1->v2 migration."
-              ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "negative_and_edge_tests": [],
+              "actual_results": [],
+              "acceptance": "NOT_RUN",
+              "remaining_risk": "No inconsistent-performance simulation trace executed yet."
             },
             {
               "id": "P09-T04-M004",
@@ -9439,23 +9415,15 @@
                 "P08"
               ],
               "expected_behavior": "Detect extreme difficulty jumps.",
-              "status": "INTEGRATION_VERIFIED",
-              "evidence_refs": [
-                "ui"
-              ],
-              "files": [
-                "app/src/main/assets/game.js"
-              ],
-              "implementation_method": "See referenced implementation and evidence.",
+              "status": "IMPLEMENTED_UNVERIFIED",
+              "evidence_refs": [],
+              "files": [],
+              "implementation_method": null,
               "positive_test": "Detect extreme difficulty jumps.",
-              "negative_and_edge_tests": [
-                "node tools/browser-test.cjs; node tools/browser-extended-test.cjs"
-              ],
-              "actual_results": [
-                "Chromium E2E verified Classic, Zen, Daily, Endless, Silhouettes, Adventure rules 2, Time Attack, Mastermind, Studio (4 tabs), Achievements, Tutorial, Accessibility, and v1->v2 migration."
-              ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "negative_and_edge_tests": [],
+              "actual_results": [],
+              "acceptance": "NOT_RUN",
+              "remaining_risk": "Difficulty jump detector across sequential catalog lacked dedicated test gate."
             },
             {
               "id": "P09-T04-M005",
@@ -9467,23 +9435,15 @@
                 "P08"
               ],
               "expected_behavior": "Detect repetitive scheduling.",
-              "status": "INTEGRATION_VERIFIED",
-              "evidence_refs": [
-                "ui"
-              ],
-              "files": [
-                "app/src/main/assets/game.js"
-              ],
-              "implementation_method": "See referenced implementation and evidence.",
+              "status": "IMPLEMENTED_UNVERIFIED",
+              "evidence_refs": [],
+              "files": [],
+              "implementation_method": null,
               "positive_test": "Detect repetitive scheduling.",
-              "negative_and_edge_tests": [
-                "node tools/browser-test.cjs; node tools/browser-extended-test.cjs"
-              ],
-              "actual_results": [
-                "Chromium E2E verified Classic, Zen, Daily, Endless, Silhouettes, Adventure rules 2, Time Attack, Mastermind, Studio (4 tabs), Achievements, Tutorial, Accessibility, and v1->v2 migration."
-              ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "negative_and_edge_tests": [],
+              "actual_results": [],
+              "acceptance": "NOT_RUN",
+              "remaining_risk": "Consecutive-family repetition test not yet asserted separately."
             },
             {
               "id": "P09-T04-M006",
@@ -9531,7 +9491,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "NOT_RUN",
-              "remaining_risk": "Implementation or external validation pending."
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             }
           ],
           "status": "IN_PROGRESS"
@@ -10418,7 +10378,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "NOT_RUN",
-              "remaining_risk": "Implementation or external validation pending."
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             }
           ],
           "status": "IN_PROGRESS"
@@ -11338,9 +11298,29 @@
               ],
               "acceptance": "PASS",
               "remaining_risk": "Evidence verified within documented scope."
+            },
+            {
+              "id": "P11-T03-M009",
+              "parent": "P11-T03",
+              "description": "Synchronize Android system status-bar light/dark icon appearance with active UI theme.",
+              "reason": "Audit 002 discovered defect",
+              "dependencies": [
+                "P04",
+                "P10"
+              ],
+              "expected_behavior": "Synchronize Android system status-bar light/dark icon appearance with active UI theme.",
+              "status": "NOT_STARTED",
+              "evidence_refs": [],
+              "files": [],
+              "implementation_method": null,
+              "positive_test": "Synchronize Android system status-bar light/dark icon appearance with active UI theme.",
+              "negative_and_edge_tests": [],
+              "actual_results": [],
+              "acceptance": "NOT_RUN",
+              "remaining_risk": "Paper theme light status icons lacked dark foreground flag under API 36 edge-to-edge."
             }
           ],
-          "status": "VERIFIED"
+          "status": "IN_PROGRESS"
         },
         {
           "id": "P11-T04",
@@ -11397,7 +11377,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "NOT_RUN",
-              "remaining_risk": "Implementation or external validation pending."
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             },
             {
               "id": "P11-T04-M003",
@@ -11417,7 +11397,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "NOT_RUN",
-              "remaining_risk": "Implementation or external validation pending."
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             },
             {
               "id": "P11-T04-M004",
@@ -11465,7 +11445,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "NOT_RUN",
-              "remaining_risk": "Implementation or external validation pending."
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             },
             {
               "id": "P11-T04-M006",
@@ -11513,7 +11493,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "NOT_RUN",
-              "remaining_risk": "Implementation or external validation pending."
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             }
           ],
           "status": "IN_PROGRESS"
@@ -12136,7 +12116,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "NOT_RUN",
-              "remaining_risk": "Implementation or external validation pending."
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             }
           ],
           "status": "IN_PROGRESS"
@@ -12308,7 +12288,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "NOT_RUN",
-              "remaining_risk": "Implementation or external validation pending."
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             },
             {
               "id": "P12-T04-M007",
@@ -12479,23 +12459,15 @@
                 "P12"
               ],
               "expected_behavior": "Handle audio focus.",
-              "status": "INTEGRATION_VERIFIED",
-              "evidence_refs": [
-                "ui"
-              ],
-              "files": [
-                "app/src/main/assets/game.js"
-              ],
-              "implementation_method": "See referenced implementation and evidence.",
+              "status": "NOT_STARTED",
+              "evidence_refs": [],
+              "files": [],
+              "implementation_method": null,
               "positive_test": "Handle audio focus.",
-              "negative_and_edge_tests": [
-                "node tools/browser-test.cjs; node tools/browser-extended-test.cjs"
-              ],
-              "actual_results": [
-                "Chromium E2E verified Classic, Zen, Daily, Endless, Silhouettes, Adventure rules 2, Time Attack, Mastermind, Studio (4 tabs), Achievements, Tutorial, Accessibility, and v1->v2 migration."
-              ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "negative_and_edge_tests": [],
+              "actual_results": [],
+              "acceptance": "NOT_RUN",
+              "remaining_risk": "Browser-only Web Audio lacked native Android AudioManager audio-focus handling."
             },
             {
               "id": "P13-T01-M005",
@@ -12554,7 +12526,7 @@
               "remaining_risk": "Evidence verified within documented scope."
             }
           ],
-          "status": "VERIFIED"
+          "status": "IN_PROGRESS"
         },
         {
           "id": "P13-T02",
@@ -12583,7 +12555,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "NOT_RUN",
-              "remaining_risk": "Implementation or external validation pending."
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             },
             {
               "id": "P13-T02-M002",
@@ -12743,7 +12715,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "NOT_RUN",
-              "remaining_risk": "Implementation or external validation pending."
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             },
             {
               "id": "P13-T02-M008",
@@ -12755,23 +12727,15 @@
                 "P12"
               ],
               "expected_behavior": "Maintain asset licensing records.",
-              "status": "INTEGRATION_VERIFIED",
-              "evidence_refs": [
-                "ui"
-              ],
-              "files": [
-                "app/src/main/assets/game.js"
-              ],
-              "implementation_method": "See referenced implementation and evidence.",
+              "status": "NOT_STARTED",
+              "evidence_refs": [],
+              "files": [],
+              "implementation_method": null,
               "positive_test": "Maintain asset licensing records.",
-              "negative_and_edge_tests": [
-                "node tools/browser-test.cjs; node tools/browser-extended-test.cjs"
-              ],
-              "actual_results": [
-                "Chromium E2E verified Classic, Zen, Daily, Endless, Silhouettes, Adventure rules 2, Time Attack, Mastermind, Studio (4 tabs), Achievements, Tutorial, Accessibility, and v1->v2 migration."
-              ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "negative_and_edge_tests": [],
+              "actual_results": [],
+              "acceptance": "NOT_RUN",
+              "remaining_risk": "No audio asset provenance/licensing record checked in docs/audio."
             }
           ],
           "status": "IN_PROGRESS"
@@ -12988,7 +12952,7 @@
                 "adb shell am instrument -w studio.arrowpuzzle.game.test/androidx.test.runner.AndroidJUnitRunner"
               ],
               "actual_results": [
-                "Packaged Android APK + WebView + Kotlin bridge verified on emulator-5554 (API 36): taps, pinch/cancel gestures, recreation, corrupt-save recovery, cold launch, input latency, PSS (historical V2321 run captured 60Hz rAF frames prior to disconnect)."
+                "Packaged Android APK + WebView + Kotlin bridge verified on Android 16 emulator: taps, pinch/cancel, recreation, corrupt-save recovery, cold launch, input latency, PSS."
               ],
               "acceptance": "PASS",
               "remaining_risk": "Evidence verified within documented scope."
@@ -13016,7 +12980,7 @@
                 "adb shell am instrument -w studio.arrowpuzzle.game.test/androidx.test.runner.AndroidJUnitRunner"
               ],
               "actual_results": [
-                "Packaged Android APK + WebView + Kotlin bridge verified on emulator-5554 (API 36): taps, pinch/cancel gestures, recreation, corrupt-save recovery, cold launch, input latency, PSS (historical V2321 run captured 60Hz rAF frames prior to disconnect)."
+                "Packaged Android APK + WebView + Kotlin bridge verified on Android 16 emulator: taps, pinch/cancel, recreation, corrupt-save recovery, cold launch, input latency, PSS."
               ],
               "acceptance": "PASS",
               "remaining_risk": "Evidence verified within documented scope."
@@ -13044,7 +13008,7 @@
                 "adb shell am instrument -w studio.arrowpuzzle.game.test/androidx.test.runner.AndroidJUnitRunner"
               ],
               "actual_results": [
-                "Packaged Android APK + WebView + Kotlin bridge verified on emulator-5554 (API 36): taps, pinch/cancel gestures, recreation, corrupt-save recovery, cold launch, input latency, PSS (historical V2321 run captured 60Hz rAF frames prior to disconnect)."
+                "Packaged Android APK + WebView + Kotlin bridge verified on Android 16 emulator: taps, pinch/cancel, recreation, corrupt-save recovery, cold launch, input latency, PSS."
               ],
               "acceptance": "PASS",
               "remaining_risk": "Evidence verified within documented scope."
@@ -13072,7 +13036,7 @@
                 "adb shell am instrument -w studio.arrowpuzzle.game.test/androidx.test.runner.AndroidJUnitRunner"
               ],
               "actual_results": [
-                "Packaged Android APK + WebView + Kotlin bridge verified on emulator-5554 (API 36): taps, pinch/cancel gestures, recreation, corrupt-save recovery, cold launch, input latency, PSS (historical V2321 run captured 60Hz rAF frames prior to disconnect)."
+                "Packaged Android APK + WebView + Kotlin bridge verified on Android 16 emulator: taps, pinch/cancel, recreation, corrupt-save recovery, cold launch, input latency, PSS."
               ],
               "acceptance": "PASS",
               "remaining_risk": "Evidence verified within documented scope."
@@ -13095,7 +13059,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "NOT_RUN",
-              "remaining_risk": "Implementation or external validation pending."
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             },
             {
               "id": "P13-T04-M006",
@@ -13120,7 +13084,7 @@
                 "adb shell am instrument -w studio.arrowpuzzle.game.test/androidx.test.runner.AndroidJUnitRunner"
               ],
               "actual_results": [
-                "Packaged Android APK + WebView + Kotlin bridge verified on emulator-5554 (API 36): taps, pinch/cancel gestures, recreation, corrupt-save recovery, cold launch, input latency, PSS (historical V2321 run captured 60Hz rAF frames prior to disconnect)."
+                "Packaged Android APK + WebView + Kotlin bridge verified on Android 16 emulator: taps, pinch/cancel, recreation, corrupt-save recovery, cold launch, input latency, PSS."
               ],
               "acceptance": "PASS",
               "remaining_risk": "Evidence verified within documented scope."
@@ -13720,15 +13684,15 @@
                 "P11"
               ],
               "expected_behavior": "Optional purchase screen.",
-              "status": "BLOCKED",
+              "status": "NOT_STARTED",
               "evidence_refs": [],
               "files": [],
               "implementation_method": null,
               "positive_test": "Optional purchase screen.",
               "negative_and_edge_tests": [],
               "actual_results": [],
-              "acceptance": "BLOCKED",
-              "remaining_risk": "Requires representative disability test participants or Play Billing."
+              "acceptance": "NOT_RUN",
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             },
             {
               "id": "P14-T02-M014",
@@ -13758,6 +13722,27 @@
               ],
               "acceptance": "PASS",
               "remaining_risk": "Evidence verified within documented scope."
+            },
+            {
+              "id": "P14-T02-M015",
+              "parent": "P14-T02",
+              "description": "Verify live Play Billing pricing and purchase sheet in production console.",
+              "reason": "Application screens (External Production Credential Split)",
+              "dependencies": [
+                "P03",
+                "P10",
+                "P11"
+              ],
+              "expected_behavior": "Verify live Play Billing pricing and purchase sheet in production console.",
+              "status": "BLOCKED",
+              "evidence_refs": [],
+              "files": [],
+              "implementation_method": null,
+              "positive_test": "Verify live Play Billing pricing and purchase sheet in production console.",
+              "negative_and_edge_tests": [],
+              "actual_results": [],
+              "acceptance": "BLOCKED",
+              "remaining_risk": "Requires Google Play Console billing account and active SKUs."
             }
           ],
           "status": "IN_PROGRESS"
@@ -14355,7 +14340,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "BLOCKED",
-              "remaining_risk": "Requires representative disability test participants or Play Billing."
+              "remaining_risk": "Requires representative human assistive-technology participants."
             }
           ],
           "status": "IN_PROGRESS"
@@ -15925,7 +15910,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "NOT_RUN",
-              "remaining_risk": "Implementation or external validation pending."
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             },
             {
               "id": "P16-T04-M003",
@@ -18290,7 +18275,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "NOT_RUN",
-              "remaining_risk": "Implementation or external validation pending."
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             },
             {
               "id": "P17-T11-M003",
@@ -18402,7 +18387,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "NOT_RUN",
-              "remaining_risk": "Implementation or external validation pending."
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             },
             {
               "id": "P17-T11-M007",
@@ -18889,7 +18874,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "NOT_RUN",
-              "remaining_risk": "Implementation or external validation pending."
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             },
             {
               "id": "P18-T03-M002",
@@ -19068,7 +19053,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "NOT_RUN",
-              "remaining_risk": "Implementation or external validation pending."
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             },
             {
               "id": "P19-T01-M002",
@@ -19481,7 +19466,7 @@
                 "adb shell am instrument -w studio.arrowpuzzle.game.test/androidx.test.runner.AndroidJUnitRunner"
               ],
               "actual_results": [
-                "Packaged Android APK + WebView + Kotlin bridge verified on emulator-5554 (API 36): taps, pinch/cancel gestures, recreation, corrupt-save recovery, cold launch, input latency, PSS (historical V2321 run captured 60Hz rAF frames prior to disconnect)."
+                "Packaged Android APK + WebView + Kotlin bridge verified on Android 16 emulator: taps, pinch/cancel, recreation, corrupt-save recovery, cold launch, input latency, PSS."
               ],
               "acceptance": "PASS",
               "remaining_risk": "Evidence verified within documented scope."
@@ -19504,7 +19489,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "NOT_RUN",
-              "remaining_risk": "Implementation or external validation pending."
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             },
             {
               "id": "P19-T03-M003",
@@ -19529,7 +19514,7 @@
                 "adb shell am instrument -w studio.arrowpuzzle.game.test/androidx.test.runner.AndroidJUnitRunner"
               ],
               "actual_results": [
-                "Packaged Android APK + WebView + Kotlin bridge verified on emulator-5554 (API 36): taps, pinch/cancel gestures, recreation, corrupt-save recovery, cold launch, input latency, PSS (historical V2321 run captured 60Hz rAF frames prior to disconnect)."
+                "Packaged Android APK + WebView + Kotlin bridge verified on Android 16 emulator: taps, pinch/cancel, recreation, corrupt-save recovery, cold launch, input latency, PSS."
               ],
               "acceptance": "PASS",
               "remaining_risk": "Evidence verified within documented scope."
@@ -19552,7 +19537,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "NOT_RUN",
-              "remaining_risk": "Implementation or external validation pending."
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             },
             {
               "id": "P19-T03-M005",
@@ -19572,7 +19557,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "NOT_RUN",
-              "remaining_risk": "Implementation or external validation pending."
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             },
             {
               "id": "P19-T03-M006",
@@ -19592,7 +19577,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "NOT_RUN",
-              "remaining_risk": "Implementation or external validation pending."
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             },
             {
               "id": "P19-T03-M007",
@@ -19612,7 +19597,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "NOT_RUN",
-              "remaining_risk": "Implementation or external validation pending."
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             }
           ],
           "status": "IN_PROGRESS"
@@ -19728,7 +19713,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "NOT_RUN",
-              "remaining_risk": "Implementation or external validation pending."
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             },
             {
               "id": "P19-T04-M005",
@@ -19787,15 +19772,15 @@
                 "P19"
               ],
               "expected_behavior": "Define minimal backend requirements.",
-              "status": "BLOCKED",
+              "status": "NOT_STARTED",
               "evidence_refs": [],
               "files": [],
               "implementation_method": null,
               "positive_test": "Define minimal backend requirements.",
               "negative_and_edge_tests": [],
               "actual_results": [],
-              "acceptance": "BLOCKED",
-              "remaining_risk": "Requires production backend, AdMob IDs, and Play Console billing credentials."
+              "acceptance": "NOT_RUN",
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             },
             {
               "id": "P20-T01-M002",
@@ -19807,15 +19792,15 @@
                 "P19"
               ],
               "expected_behavior": "Define API contracts.",
-              "status": "BLOCKED",
+              "status": "NOT_STARTED",
               "evidence_refs": [],
               "files": [],
               "implementation_method": null,
               "positive_test": "Define API contracts.",
               "negative_and_edge_tests": [],
               "actual_results": [],
-              "acceptance": "BLOCKED",
-              "remaining_risk": "Requires production backend, AdMob IDs, and Play Console billing credentials."
+              "acceptance": "NOT_RUN",
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             },
             {
               "id": "P20-T01-M003",
@@ -19827,15 +19812,15 @@
                 "P19"
               ],
               "expected_behavior": "Define optional account behavior.",
-              "status": "BLOCKED",
+              "status": "NOT_STARTED",
               "evidence_refs": [],
               "files": [],
               "implementation_method": null,
               "positive_test": "Define optional account behavior.",
               "negative_and_edge_tests": [],
               "actual_results": [],
-              "acceptance": "BLOCKED",
-              "remaining_risk": "Requires production backend, AdMob IDs, and Play Console billing credentials."
+              "acceptance": "NOT_RUN",
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             },
             {
               "id": "P20-T01-M004",
@@ -19847,15 +19832,15 @@
                 "P19"
               ],
               "expected_behavior": "Define authentication.",
-              "status": "BLOCKED",
+              "status": "NOT_STARTED",
               "evidence_refs": [],
               "files": [],
               "implementation_method": null,
               "positive_test": "Define authentication.",
               "negative_and_edge_tests": [],
               "actual_results": [],
-              "acceptance": "BLOCKED",
-              "remaining_risk": "Requires production backend, AdMob IDs, and Play Console billing credentials."
+              "acceptance": "NOT_RUN",
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             },
             {
               "id": "P20-T01-M005",
@@ -19867,15 +19852,15 @@
                 "P19"
               ],
               "expected_behavior": "Define cloud-save synchronization.",
-              "status": "BLOCKED",
+              "status": "NOT_STARTED",
               "evidence_refs": [],
               "files": [],
               "implementation_method": null,
               "positive_test": "Define cloud-save synchronization.",
               "negative_and_edge_tests": [],
               "actual_results": [],
-              "acceptance": "BLOCKED",
-              "remaining_risk": "Requires production backend, AdMob IDs, and Play Console billing credentials."
+              "acceptance": "NOT_RUN",
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             },
             {
               "id": "P20-T01-M006",
@@ -19887,15 +19872,15 @@
                 "P19"
               ],
               "expected_behavior": "Define conflict-resolution rules.",
-              "status": "BLOCKED",
+              "status": "NOT_STARTED",
               "evidence_refs": [],
               "files": [],
               "implementation_method": null,
               "positive_test": "Define conflict-resolution rules.",
               "negative_and_edge_tests": [],
               "actual_results": [],
-              "acceptance": "BLOCKED",
-              "remaining_risk": "Requires production backend, AdMob IDs, and Play Console billing credentials."
+              "acceptance": "NOT_RUN",
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             },
             {
               "id": "P20-T01-M007",
@@ -19907,15 +19892,35 @@
                 "P19"
               ],
               "expected_behavior": "Define offline fallback.",
-              "status": "BLOCKED",
+              "status": "NOT_STARTED",
               "evidence_refs": [],
               "files": [],
               "implementation_method": null,
               "positive_test": "Define offline fallback.",
               "negative_and_edge_tests": [],
               "actual_results": [],
+              "acceptance": "NOT_RUN",
+              "remaining_risk": "Local specification, implementation, or test verification pending."
+            },
+            {
+              "id": "P20-T01-M008",
+              "parent": "P20-T01",
+              "description": "Deploy hosted production backend & live cloud-save sync service.",
+              "reason": "Online architecture (External Production Credential Split)",
+              "dependencies": [
+                "P18",
+                "P19"
+              ],
+              "expected_behavior": "Deploy hosted production backend & live cloud-save sync service.",
+              "status": "BLOCKED",
+              "evidence_refs": [],
+              "files": [],
+              "implementation_method": null,
+              "positive_test": "Deploy hosted production backend & live cloud-save sync service.",
+              "negative_and_edge_tests": [],
+              "actual_results": [],
               "acceptance": "BLOCKED",
-              "remaining_risk": "Requires production backend, AdMob IDs, and Play Console billing credentials."
+              "remaining_risk": "Requires production cloud backend hosting, TLS endpoint, and database credentials."
             }
           ],
           "status": "BLOCKED"
@@ -19939,15 +19944,15 @@
                 "P19"
               ],
               "expected_behavior": "Implement identical seeded challenges.",
-              "status": "BLOCKED",
+              "status": "NOT_STARTED",
               "evidence_refs": [],
               "files": [],
               "implementation_method": null,
               "positive_test": "Implement identical seeded challenges.",
               "negative_and_edge_tests": [],
               "actual_results": [],
-              "acceptance": "BLOCKED",
-              "remaining_risk": "Requires production backend, AdMob IDs, and Play Console billing credentials."
+              "acceptance": "NOT_RUN",
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             },
             {
               "id": "P20-T02-M002",
@@ -19959,15 +19964,15 @@
                 "P19"
               ],
               "expected_behavior": "Define transparent scoring.",
-              "status": "BLOCKED",
+              "status": "NOT_STARTED",
               "evidence_refs": [],
               "files": [],
               "implementation_method": null,
               "positive_test": "Define transparent scoring.",
               "negative_and_edge_tests": [],
               "actual_results": [],
-              "acceptance": "BLOCKED",
-              "remaining_risk": "Requires production backend, AdMob IDs, and Play Console billing credentials."
+              "acceptance": "NOT_RUN",
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             },
             {
               "id": "P20-T02-M003",
@@ -19979,15 +19984,15 @@
                 "P19"
               ],
               "expected_behavior": "Implement replay submission.",
-              "status": "BLOCKED",
+              "status": "NOT_STARTED",
               "evidence_refs": [],
               "files": [],
               "implementation_method": null,
               "positive_test": "Implement replay submission.",
               "negative_and_edge_tests": [],
               "actual_results": [],
-              "acceptance": "BLOCKED",
-              "remaining_risk": "Requires production backend, AdMob IDs, and Play Console billing credentials."
+              "acceptance": "NOT_RUN",
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             },
             {
               "id": "P20-T02-M004",
@@ -19999,15 +20004,15 @@
                 "P19"
               ],
               "expected_behavior": "Implement server-side score validation.",
-              "status": "BLOCKED",
+              "status": "NOT_STARTED",
               "evidence_refs": [],
               "files": [],
               "implementation_method": null,
               "positive_test": "Implement server-side score validation.",
               "negative_and_edge_tests": [],
               "actual_results": [],
-              "acceptance": "BLOCKED",
-              "remaining_risk": "Requires production backend, AdMob IDs, and Play Console billing credentials."
+              "acceptance": "NOT_RUN",
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             },
             {
               "id": "P20-T02-M005",
@@ -20019,15 +20024,15 @@
                 "P19"
               ],
               "expected_behavior": "Detect invalid or duplicate submissions.",
-              "status": "BLOCKED",
+              "status": "NOT_STARTED",
               "evidence_refs": [],
               "files": [],
               "implementation_method": null,
               "positive_test": "Detect invalid or duplicate submissions.",
               "negative_and_edge_tests": [],
               "actual_results": [],
-              "acceptance": "BLOCKED",
-              "remaining_risk": "Requires production backend, AdMob IDs, and Play Console billing credentials."
+              "acceptance": "NOT_RUN",
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             },
             {
               "id": "P20-T02-M006",
@@ -20039,15 +20044,15 @@
                 "P19"
               ],
               "expected_behavior": "Implement leaderboard pagination.",
-              "status": "BLOCKED",
+              "status": "NOT_STARTED",
               "evidence_refs": [],
               "files": [],
               "implementation_method": null,
               "positive_test": "Implement leaderboard pagination.",
               "negative_and_edge_tests": [],
               "actual_results": [],
-              "acceptance": "BLOCKED",
-              "remaining_risk": "Requires production backend, AdMob IDs, and Play Console billing credentials."
+              "acceptance": "NOT_RUN",
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             },
             {
               "id": "P20-T02-M007",
@@ -20059,15 +20064,15 @@
                 "P19"
               ],
               "expected_behavior": "Implement friend challenges.",
-              "status": "BLOCKED",
+              "status": "NOT_STARTED",
               "evidence_refs": [],
               "files": [],
               "implementation_method": null,
               "positive_test": "Implement friend challenges.",
               "negative_and_edge_tests": [],
               "actual_results": [],
-              "acceptance": "BLOCKED",
-              "remaining_risk": "Requires production backend, AdMob IDs, and Play Console billing credentials."
+              "acceptance": "NOT_RUN",
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             },
             {
               "id": "P20-T02-M008",
@@ -20079,15 +20084,15 @@
                 "P19"
               ],
               "expected_behavior": "Implement tournament rules.",
-              "status": "BLOCKED",
+              "status": "NOT_STARTED",
               "evidence_refs": [],
               "files": [],
               "implementation_method": null,
               "positive_test": "Implement tournament rules.",
               "negative_and_edge_tests": [],
               "actual_results": [],
-              "acceptance": "BLOCKED",
-              "remaining_risk": "Requires production backend, AdMob IDs, and Play Console billing credentials."
+              "acceptance": "NOT_RUN",
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             },
             {
               "id": "P20-T02-M009",
@@ -20099,15 +20104,35 @@
                 "P19"
               ],
               "expected_behavior": "Define assisted versus unassisted rankings.",
-              "status": "BLOCKED",
+              "status": "NOT_STARTED",
               "evidence_refs": [],
               "files": [],
               "implementation_method": null,
               "positive_test": "Define assisted versus unassisted rankings.",
               "negative_and_edge_tests": [],
               "actual_results": [],
+              "acceptance": "NOT_RUN",
+              "remaining_risk": "Local specification, implementation, or test verification pending."
+            },
+            {
+              "id": "P20-T02-M010",
+              "parent": "P20-T02",
+              "description": "Connect live authoritative production competitive leaderboard service.",
+              "reason": "Competitive systems (External Production Credential Split)",
+              "dependencies": [
+                "P18",
+                "P19"
+              ],
+              "expected_behavior": "Connect live authoritative production competitive leaderboard service.",
+              "status": "BLOCKED",
+              "evidence_refs": [],
+              "files": [],
+              "implementation_method": null,
+              "positive_test": "Connect live authoritative production competitive leaderboard service.",
+              "negative_and_edge_tests": [],
+              "actual_results": [],
               "acceptance": "BLOCKED",
-              "remaining_risk": "Requires production backend, AdMob IDs, and Play Console billing credentials."
+              "remaining_risk": "Requires hosted competitive backend and anti-cheat production signing keys."
             }
           ],
           "status": "BLOCKED"
@@ -20131,15 +20156,15 @@
                 "P19"
               ],
               "expected_behavior": "Implement advertisement abstraction.",
-              "status": "BLOCKED",
+              "status": "NOT_STARTED",
               "evidence_refs": [],
               "files": [],
               "implementation_method": null,
               "positive_test": "Implement advertisement abstraction.",
               "negative_and_edge_tests": [],
               "actual_results": [],
-              "acceptance": "BLOCKED",
-              "remaining_risk": "Requires production backend, AdMob IDs, and Play Console billing credentials."
+              "acceptance": "NOT_RUN",
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             },
             {
               "id": "P20-T03-M002",
@@ -20151,15 +20176,15 @@
                 "P19"
               ],
               "expected_behavior": "Implement consent handling.",
-              "status": "BLOCKED",
+              "status": "NOT_STARTED",
               "evidence_refs": [],
               "files": [],
               "implementation_method": null,
               "positive_test": "Implement consent handling.",
               "negative_and_edge_tests": [],
               "actual_results": [],
-              "acceptance": "BLOCKED",
-              "remaining_risk": "Requires production backend, AdMob IDs, and Play Console billing credentials."
+              "acceptance": "NOT_RUN",
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             },
             {
               "id": "P20-T03-M003",
@@ -20171,15 +20196,15 @@
                 "P19"
               ],
               "expected_behavior": "Implement appropriate interstitial boundaries.",
-              "status": "BLOCKED",
+              "status": "NOT_STARTED",
               "evidence_refs": [],
               "files": [],
               "implementation_method": null,
               "positive_test": "Implement appropriate interstitial boundaries.",
               "negative_and_edge_tests": [],
               "actual_results": [],
-              "acceptance": "BLOCKED",
-              "remaining_risk": "Requires production backend, AdMob IDs, and Play Console billing credentials."
+              "acceptance": "NOT_RUN",
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             },
             {
               "id": "P20-T03-M004",
@@ -20191,15 +20216,15 @@
                 "P19"
               ],
               "expected_behavior": "Implement frequency caps.",
-              "status": "BLOCKED",
+              "status": "NOT_STARTED",
               "evidence_refs": [],
               "files": [],
               "implementation_method": null,
               "positive_test": "Implement frequency caps.",
               "negative_and_edge_tests": [],
               "actual_results": [],
-              "acceptance": "BLOCKED",
-              "remaining_risk": "Requires production backend, AdMob IDs, and Play Console billing credentials."
+              "acceptance": "NOT_RUN",
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             },
             {
               "id": "P20-T03-M005",
@@ -20211,15 +20236,15 @@
                 "P19"
               ],
               "expected_behavior": "Implement optional rewarded advertisements.",
-              "status": "BLOCKED",
+              "status": "NOT_STARTED",
               "evidence_refs": [],
               "files": [],
               "implementation_method": null,
               "positive_test": "Implement optional rewarded advertisements.",
               "negative_and_edge_tests": [],
               "actual_results": [],
-              "acceptance": "BLOCKED",
-              "remaining_risk": "Requires production backend, AdMob IDs, and Play Console billing credentials."
+              "acceptance": "NOT_RUN",
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             },
             {
               "id": "P20-T03-M006",
@@ -20231,15 +20256,15 @@
                 "P19"
               ],
               "expected_behavior": "Handle no-fill and load errors.",
-              "status": "BLOCKED",
+              "status": "NOT_STARTED",
               "evidence_refs": [],
               "files": [],
               "implementation_method": null,
               "positive_test": "Handle no-fill and load errors.",
               "negative_and_edge_tests": [],
               "actual_results": [],
-              "acceptance": "BLOCKED",
-              "remaining_risk": "Requires production backend, AdMob IDs, and Play Console billing credentials."
+              "acceptance": "NOT_RUN",
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             },
             {
               "id": "P20-T03-M007",
@@ -20251,15 +20276,15 @@
                 "P19"
               ],
               "expected_behavior": "Prevent duplicate advertisement rewards.",
-              "status": "BLOCKED",
+              "status": "NOT_STARTED",
               "evidence_refs": [],
               "files": [],
               "implementation_method": null,
               "positive_test": "Prevent duplicate advertisement rewards.",
               "negative_and_edge_tests": [],
               "actual_results": [],
-              "acceptance": "BLOCKED",
-              "remaining_risk": "Requires production backend, AdMob IDs, and Play Console billing credentials."
+              "acceptance": "NOT_RUN",
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             },
             {
               "id": "P20-T03-M008",
@@ -20271,15 +20296,35 @@
                 "P19"
               ],
               "expected_behavior": "Verify advertising never blocks offline gameplay.",
-              "status": "BLOCKED",
+              "status": "NOT_STARTED",
               "evidence_refs": [],
               "files": [],
               "implementation_method": null,
               "positive_test": "Verify advertising never blocks offline gameplay.",
               "negative_and_edge_tests": [],
               "actual_results": [],
+              "acceptance": "NOT_RUN",
+              "remaining_risk": "Local specification, implementation, or test verification pending."
+            },
+            {
+              "id": "P20-T03-M009",
+              "parent": "P20-T03",
+              "description": "Connect live Google AdMob production Publisher/Ad Unit IDs and UMP SDK.",
+              "reason": "Advertising (External Production Credential Split)",
+              "dependencies": [
+                "P18",
+                "P19"
+              ],
+              "expected_behavior": "Connect live Google AdMob production Publisher/Ad Unit IDs and UMP SDK.",
+              "status": "BLOCKED",
+              "evidence_refs": [],
+              "files": [],
+              "implementation_method": null,
+              "positive_test": "Connect live Google AdMob production Publisher/Ad Unit IDs and UMP SDK.",
+              "negative_and_edge_tests": [],
+              "actual_results": [],
               "acceptance": "BLOCKED",
-              "remaining_risk": "Requires production backend, AdMob IDs, and Play Console billing credentials."
+              "remaining_risk": "Requires AdMob app/unit credentials and Play Console ad declarations."
             }
           ],
           "status": "BLOCKED"
@@ -20303,15 +20348,15 @@
                 "P19"
               ],
               "expected_behavior": "Define product catalog.",
-              "status": "BLOCKED",
+              "status": "NOT_STARTED",
               "evidence_refs": [],
               "files": [],
               "implementation_method": null,
               "positive_test": "Define product catalog.",
               "negative_and_edge_tests": [],
               "actual_results": [],
-              "acceptance": "BLOCKED",
-              "remaining_risk": "Requires production backend, AdMob IDs, and Play Console billing credentials."
+              "acceptance": "NOT_RUN",
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             },
             {
               "id": "P20-T04-M002",
@@ -20323,15 +20368,15 @@
                 "P19"
               ],
               "expected_behavior": "Implement billing integration.",
-              "status": "BLOCKED",
+              "status": "NOT_STARTED",
               "evidence_refs": [],
               "files": [],
               "implementation_method": null,
               "positive_test": "Implement billing integration.",
               "negative_and_edge_tests": [],
               "actual_results": [],
-              "acceptance": "BLOCKED",
-              "remaining_risk": "Requires production backend, AdMob IDs, and Play Console billing credentials."
+              "acceptance": "NOT_RUN",
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             },
             {
               "id": "P20-T04-M003",
@@ -20343,15 +20388,15 @@
                 "P19"
               ],
               "expected_behavior": "Implement pending purchase handling.",
-              "status": "BLOCKED",
+              "status": "NOT_STARTED",
               "evidence_refs": [],
               "files": [],
               "implementation_method": null,
               "positive_test": "Implement pending purchase handling.",
               "negative_and_edge_tests": [],
               "actual_results": [],
-              "acceptance": "BLOCKED",
-              "remaining_risk": "Requires production backend, AdMob IDs, and Play Console billing credentials."
+              "acceptance": "NOT_RUN",
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             },
             {
               "id": "P20-T04-M004",
@@ -20363,15 +20408,15 @@
                 "P19"
               ],
               "expected_behavior": "Implement purchase verification.",
-              "status": "BLOCKED",
+              "status": "NOT_STARTED",
               "evidence_refs": [],
               "files": [],
               "implementation_method": null,
               "positive_test": "Implement purchase verification.",
               "negative_and_edge_tests": [],
               "actual_results": [],
-              "acceptance": "BLOCKED",
-              "remaining_risk": "Requires production backend, AdMob IDs, and Play Console billing credentials."
+              "acceptance": "NOT_RUN",
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             },
             {
               "id": "P20-T04-M005",
@@ -20383,15 +20428,15 @@
                 "P19"
               ],
               "expected_behavior": "Implement entitlement restoration.",
-              "status": "BLOCKED",
+              "status": "NOT_STARTED",
               "evidence_refs": [],
               "files": [],
               "implementation_method": null,
               "positive_test": "Implement entitlement restoration.",
               "negative_and_edge_tests": [],
               "actual_results": [],
-              "acceptance": "BLOCKED",
-              "remaining_risk": "Requires production backend, AdMob IDs, and Play Console billing credentials."
+              "acceptance": "NOT_RUN",
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             },
             {
               "id": "P20-T04-M006",
@@ -20403,15 +20448,15 @@
                 "P19"
               ],
               "expected_behavior": "Implement permanent ad removal.",
-              "status": "BLOCKED",
+              "status": "NOT_STARTED",
               "evidence_refs": [],
               "files": [],
               "implementation_method": null,
               "positive_test": "Implement permanent ad removal.",
               "negative_and_edge_tests": [],
               "actual_results": [],
-              "acceptance": "BLOCKED",
-              "remaining_risk": "Requires production backend, AdMob IDs, and Play Console billing credentials."
+              "acceptance": "NOT_RUN",
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             },
             {
               "id": "P20-T04-M007",
@@ -20423,15 +20468,15 @@
                 "P19"
               ],
               "expected_behavior": "Implement optional premium themes.",
-              "status": "BLOCKED",
+              "status": "NOT_STARTED",
               "evidence_refs": [],
               "files": [],
               "implementation_method": null,
               "positive_test": "Implement optional premium themes.",
               "negative_and_edge_tests": [],
               "actual_results": [],
-              "acceptance": "BLOCKED",
-              "remaining_risk": "Requires production backend, AdMob IDs, and Play Console billing credentials."
+              "acceptance": "NOT_RUN",
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             },
             {
               "id": "P20-T04-M008",
@@ -20443,15 +20488,35 @@
                 "P19"
               ],
               "expected_behavior": "Test cancellations, refunds and interrupted transactions.",
-              "status": "BLOCKED",
+              "status": "NOT_STARTED",
               "evidence_refs": [],
               "files": [],
               "implementation_method": null,
               "positive_test": "Test cancellations, refunds and interrupted transactions.",
               "negative_and_edge_tests": [],
               "actual_results": [],
+              "acceptance": "NOT_RUN",
+              "remaining_risk": "Local specification, implementation, or test verification pending."
+            },
+            {
+              "id": "P20-T04-M009",
+              "parent": "P20-T04",
+              "description": "Verify live Google Play Billing Library SKUs against Play Console.",
+              "reason": "Purchases (External Production Credential Split)",
+              "dependencies": [
+                "P18",
+                "P19"
+              ],
+              "expected_behavior": "Verify live Google Play Billing Library SKUs against Play Console.",
+              "status": "BLOCKED",
+              "evidence_refs": [],
+              "files": [],
+              "implementation_method": null,
+              "positive_test": "Verify live Google Play Billing Library SKUs against Play Console.",
+              "negative_and_edge_tests": [],
+              "actual_results": [],
               "acceptance": "BLOCKED",
-              "remaining_risk": "Requires production backend, AdMob IDs, and Play Console billing credentials."
+              "remaining_risk": "Requires Play Console merchant account, signed app upload, and real SKUs."
             }
           ],
           "status": "BLOCKED"
@@ -21370,7 +21435,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "NOT_RUN",
-              "remaining_risk": "Implementation or external validation pending."
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             },
             {
               "id": "P21-T04-M007",
@@ -21714,7 +21779,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "NOT_RUN",
-              "remaining_risk": "Implementation or external validation pending."
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             },
             {
               "id": "P22-T02-M003",
@@ -21735,7 +21800,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "NOT_RUN",
-              "remaining_risk": "Implementation or external validation pending."
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             },
             {
               "id": "P22-T02-M004",
@@ -21814,7 +21879,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "NOT_RUN",
-              "remaining_risk": "Implementation or external validation pending."
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             },
             {
               "id": "P22-T02-M007",
@@ -21835,7 +21900,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "NOT_RUN",
-              "remaining_risk": "Implementation or external validation pending."
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             }
           ],
           "status": "IN_PROGRESS"
@@ -22085,7 +22150,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "NOT_RUN",
-              "remaining_risk": "Implementation or external validation pending."
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             },
             {
               "id": "P22-T04-M002",
@@ -22106,7 +22171,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "NOT_RUN",
-              "remaining_risk": "Implementation or external validation pending."
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             },
             {
               "id": "P22-T04-M003",
@@ -22127,7 +22192,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "NOT_RUN",
-              "remaining_risk": "Implementation or external validation pending."
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             },
             {
               "id": "P22-T04-M004",
@@ -22148,7 +22213,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "NOT_RUN",
-              "remaining_risk": "Implementation or external validation pending."
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             },
             {
               "id": "P22-T04-M005",
@@ -22169,7 +22234,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "NOT_RUN",
-              "remaining_risk": "Implementation or external validation pending."
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             },
             {
               "id": "P22-T04-M006",
@@ -22190,7 +22255,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "NOT_RUN",
-              "remaining_risk": "Implementation or external validation pending."
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             },
             {
               "id": "P22-T04-M007",
@@ -22211,7 +22276,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "NOT_RUN",
-              "remaining_risk": "Implementation or external validation pending."
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             }
           ],
           "status": "NOT_STARTED"
@@ -23035,23 +23100,15 @@
                 "P19"
               ],
               "expected_behavior": "Fresh installation.",
-              "status": "INTEGRATION_VERIFIED",
-              "evidence_refs": [
-                "ui"
-              ],
-              "files": [
-                "app/src/main/assets/game.js"
-              ],
-              "implementation_method": "See referenced implementation and evidence.",
+              "status": "IMPLEMENTED_UNVERIFIED",
+              "evidence_refs": [],
+              "files": [],
+              "implementation_method": null,
               "positive_test": "Fresh installation.",
-              "negative_and_edge_tests": [
-                "node tools/browser-test.cjs; node tools/browser-extended-test.cjs"
-              ],
-              "actual_results": [
-                "Chromium E2E verified Classic, Zen, Daily, Endless, Silhouettes, Adventure rules 2, Time Attack, Mastermind, Studio (4 tabs), Achievements, Tutorial, Accessibility, and v1->v2 migration."
-              ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "negative_and_edge_tests": [],
+              "actual_results": [],
+              "acceptance": "NOT_RUN",
+              "remaining_risk": "Claimed solely via Chromium; native fresh APK install test needed separately."
             },
             {
               "id": "P23-T04-M002",
@@ -23066,23 +23123,15 @@
                 "P19"
               ],
               "expected_behavior": "First launch.",
-              "status": "INTEGRATION_VERIFIED",
-              "evidence_refs": [
-                "ui"
-              ],
-              "files": [
-                "app/src/main/assets/game.js"
-              ],
-              "implementation_method": "See referenced implementation and evidence.",
+              "status": "IMPLEMENTED_UNVERIFIED",
+              "evidence_refs": [],
+              "files": [],
+              "implementation_method": null,
               "positive_test": "First launch.",
-              "negative_and_edge_tests": [
-                "node tools/browser-test.cjs; node tools/browser-extended-test.cjs"
-              ],
-              "actual_results": [
-                "Chromium E2E verified Classic, Zen, Daily, Endless, Silhouettes, Adventure rules 2, Time Attack, Mastermind, Studio (4 tabs), Achievements, Tutorial, Accessibility, and v1->v2 migration."
-              ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "negative_and_edge_tests": [],
+              "actual_results": [],
+              "acceptance": "NOT_RUN",
+              "remaining_risk": "Claimed solely via Chromium; native cold first-launch APK verification needed separately."
             },
             {
               "id": "P23-T04-M003",
@@ -23376,23 +23425,15 @@
                 "P19"
               ],
               "expected_behavior": "Offline restart.",
-              "status": "INTEGRATION_VERIFIED",
-              "evidence_refs": [
-                "ui"
-              ],
-              "files": [
-                "app/src/main/assets/game.js"
-              ],
-              "implementation_method": "See referenced implementation and evidence.",
+              "status": "IMPLEMENTED_UNVERIFIED",
+              "evidence_refs": [],
+              "files": [],
+              "implementation_method": null,
               "positive_test": "Offline restart.",
-              "negative_and_edge_tests": [
-                "node tools/browser-test.cjs; node tools/browser-extended-test.cjs"
-              ],
-              "actual_results": [
-                "Chromium E2E verified Classic, Zen, Daily, Endless, Silhouettes, Adventure rules 2, Time Attack, Mastermind, Studio (4 tabs), Achievements, Tutorial, Accessibility, and v1->v2 migration."
-              ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "negative_and_edge_tests": [],
+              "actual_results": [],
+              "acceptance": "NOT_RUN",
+              "remaining_risk": "Claimed solely via Chromium; native offline APK force-stop restart needed separately."
             },
             {
               "id": "P23-T04-M013",
@@ -23500,15 +23541,38 @@
                 "P19"
               ],
               "expected_behavior": "Purchase sandbox flow.",
-              "status": "BLOCKED",
+              "status": "NOT_STARTED",
               "evidence_refs": [],
               "files": [],
               "implementation_method": null,
               "positive_test": "Purchase sandbox flow.",
               "negative_and_edge_tests": [],
               "actual_results": [],
+              "acceptance": "NOT_RUN",
+              "remaining_risk": "Local specification, implementation, or test verification pending."
+            },
+            {
+              "id": "P23-T04-M017",
+              "parent": "P23-T04",
+              "description": "Execute Google Play Console license-tester purchase verification flow.",
+              "reason": "End-to-end gameplay testing (External Production Credential Split)",
+              "dependencies": [
+                "P03",
+                "P04",
+                "P10",
+                "P11",
+                "P19"
+              ],
+              "expected_behavior": "Execute Google Play Console license-tester purchase verification flow.",
+              "status": "BLOCKED",
+              "evidence_refs": [],
+              "files": [],
+              "implementation_method": null,
+              "positive_test": "Execute Google Play Console license-tester purchase verification flow.",
+              "negative_and_edge_tests": [],
+              "actual_results": [],
               "acceptance": "BLOCKED",
-              "remaining_risk": "Requires real Play Billing sandbox & authoritative competitive backend."
+              "remaining_risk": "Requires Play Console internal track upload and tester Google account."
             }
           ],
           "status": "IN_PROGRESS"
@@ -23551,7 +23615,7 @@
                 "adb shell am instrument -w studio.arrowpuzzle.game.test/androidx.test.runner.AndroidJUnitRunner"
               ],
               "actual_results": [
-                "Packaged Android APK + WebView + Kotlin bridge verified on emulator-5554 (API 36): taps, pinch/cancel gestures, recreation, corrupt-save recovery, cold launch, input latency, PSS (historical V2321 run captured 60Hz rAF frames prior to disconnect)."
+                "Packaged Android APK + WebView + Kotlin bridge verified on Android 16 emulator: taps, pinch/cancel, recreation, corrupt-save recovery, cold launch, input latency, PSS."
               ],
               "acceptance": "PASS",
               "remaining_risk": "Evidence verified within documented scope."
@@ -23577,7 +23641,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "NOT_RUN",
-              "remaining_risk": "Implementation or external validation pending."
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             },
             {
               "id": "P23-T05-M003",
@@ -23605,7 +23669,7 @@
                 "adb shell am instrument -w studio.arrowpuzzle.game.test/androidx.test.runner.AndroidJUnitRunner"
               ],
               "actual_results": [
-                "Packaged Android APK + WebView + Kotlin bridge verified on emulator-5554 (API 36): taps, pinch/cancel gestures, recreation, corrupt-save recovery, cold launch, input latency, PSS (historical V2321 run captured 60Hz rAF frames prior to disconnect)."
+                "Packaged Android APK + WebView + Kotlin bridge verified on Android 16 emulator: taps, pinch/cancel, recreation, corrupt-save recovery, cold launch, input latency, PSS."
               ],
               "acceptance": "PASS",
               "remaining_risk": "Evidence verified within documented scope."
@@ -23631,7 +23695,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "NOT_RUN",
-              "remaining_risk": "Implementation or external validation pending."
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             },
             {
               "id": "P23-T05-M005",
@@ -23725,7 +23789,7 @@
               ],
               "actual_results": [
                 "100,000-seed parity, 7-category generator stress matrix, 1,000,000 transition invariants, and 4,899,909 blocker comparisons passed.",
-                "Packaged Android APK + WebView + Kotlin bridge verified on emulator-5554 (API 36): taps, pinch/cancel gestures, recreation, corrupt-save recovery, cold launch, input latency, PSS (historical V2321 run captured 60Hz rAF frames prior to disconnect)."
+                "Packaged Android APK + WebView + Kotlin bridge verified on Android 16 emulator: taps, pinch/cancel, recreation, corrupt-save recovery, cold launch, input latency, PSS."
               ],
               "acceptance": "PASS",
               "remaining_risk": "Evidence verified within documented scope."
@@ -23751,7 +23815,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "NOT_RUN",
-              "remaining_risk": "Implementation or external validation pending."
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             },
             {
               "id": "P23-T05-M009",
@@ -23774,7 +23838,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "NOT_RUN",
-              "remaining_risk": "Implementation or external validation pending."
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             },
             {
               "id": "P23-T05-M010",
@@ -23797,7 +23861,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "NOT_RUN",
-              "remaining_risk": "Implementation or external validation pending."
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             },
             {
               "id": "P23-T05-M011",
@@ -23820,7 +23884,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "NOT_RUN",
-              "remaining_risk": "Implementation or external validation pending."
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             },
             {
               "id": "P23-T05-M012",
@@ -23843,7 +23907,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "NOT_RUN",
-              "remaining_risk": "Implementation or external validation pending."
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             }
           ],
           "status": "IN_PROGRESS"
@@ -23886,7 +23950,7 @@
                 "gradlew.bat :app:assembleDebug :app:bundleRelease --offline"
               ],
               "actual_results": [
-                "Debug APK (v2 signed), instrumentation APK, and unsigned release AAB built; all 11 bundled assets matched byte-for-byte."
+                "Debug APK (v2 signed), instrumentation APK, and unsigned release AAB built; bundled assets matched byte-for-byte."
               ],
               "acceptance": "PASS",
               "remaining_risk": "Evidence verified within documented scope."
@@ -23917,7 +23981,7 @@
                 "gradlew.bat :app:assembleDebug :app:bundleRelease --offline"
               ],
               "actual_results": [
-                "Debug APK (v2 signed), instrumentation APK, and unsigned release AAB built; all 11 bundled assets matched byte-for-byte."
+                "Debug APK (v2 signed), instrumentation APK, and unsigned release AAB built; bundled assets matched byte-for-byte."
               ],
               "acceptance": "PASS",
               "remaining_risk": "Evidence verified within documented scope."
@@ -23948,7 +24012,7 @@
                 "gradlew.bat :app:assembleDebug :app:bundleRelease --offline"
               ],
               "actual_results": [
-                "Debug APK (v2 signed), instrumentation APK, and unsigned release AAB built; all 11 bundled assets matched byte-for-byte."
+                "Debug APK (v2 signed), instrumentation APK, and unsigned release AAB built; bundled assets matched byte-for-byte."
               ],
               "acceptance": "PASS",
               "remaining_risk": "Evidence verified within documented scope."
@@ -23979,7 +24043,7 @@
                 "gradlew.bat :app:assembleDebug :app:bundleRelease --offline"
               ],
               "actual_results": [
-                "Debug APK (v2 signed), instrumentation APK, and unsigned release AAB built; all 11 bundled assets matched byte-for-byte."
+                "Debug APK (v2 signed), instrumentation APK, and unsigned release AAB built; bundled assets matched byte-for-byte."
               ],
               "acceptance": "PASS",
               "remaining_risk": "Evidence verified within documented scope."
@@ -24010,7 +24074,7 @@
                 "gradlew.bat :app:assembleDebug :app:bundleRelease --offline"
               ],
               "actual_results": [
-                "Debug APK (v2 signed), instrumentation APK, and unsigned release AAB built; all 11 bundled assets matched byte-for-byte."
+                "Debug APK (v2 signed), instrumentation APK, and unsigned release AAB built; bundled assets matched byte-for-byte."
               ],
               "acceptance": "PASS",
               "remaining_risk": "Evidence verified within documented scope."
@@ -24041,7 +24105,7 @@
                 "gradlew.bat :app:assembleDebug :app:bundleRelease --offline"
               ],
               "actual_results": [
-                "Debug APK (v2 signed), instrumentation APK, and unsigned release AAB built; all 11 bundled assets matched byte-for-byte."
+                "Debug APK (v2 signed), instrumentation APK, and unsigned release AAB built; bundled assets matched byte-for-byte."
               ],
               "acceptance": "PASS",
               "remaining_risk": "Evidence verified within documented scope."
@@ -24072,7 +24136,7 @@
                 "gradlew.bat :app:assembleDebug :app:bundleRelease --offline"
               ],
               "actual_results": [
-                "Debug APK (v2 signed), instrumentation APK, and unsigned release AAB built; all 11 bundled assets matched byte-for-byte."
+                "Debug APK (v2 signed), instrumentation APK, and unsigned release AAB built; bundled assets matched byte-for-byte."
               ],
               "acceptance": "PASS",
               "remaining_risk": "Evidence verified within documented scope."
@@ -24103,7 +24167,7 @@
                 "gradlew.bat :app:assembleDebug :app:bundleRelease --offline"
               ],
               "actual_results": [
-                "Debug APK (v2 signed), instrumentation APK, and unsigned release AAB built; all 11 bundled assets matched byte-for-byte."
+                "Debug APK (v2 signed), instrumentation APK, and unsigned release AAB built; bundled assets matched byte-for-byte."
               ],
               "acceptance": "PASS",
               "remaining_risk": "Evidence verified within documented scope."
@@ -24121,15 +24185,15 @@
                 "P19"
               ],
               "expected_behavior": "Audit competitive replay validation.",
-              "status": "BLOCKED",
+              "status": "NOT_STARTED",
               "evidence_refs": [],
               "files": [],
               "implementation_method": null,
               "positive_test": "Audit competitive replay validation.",
               "negative_and_edge_tests": [],
               "actual_results": [],
-              "acceptance": "BLOCKED",
-              "remaining_risk": "Requires real Play Billing sandbox & authoritative competitive backend."
+              "acceptance": "NOT_RUN",
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             },
             {
               "id": "P23-T06-M010",
@@ -24157,10 +24221,33 @@
                 "gradlew.bat :app:assembleDebug :app:bundleRelease --offline"
               ],
               "actual_results": [
-                "Debug APK (v2 signed), instrumentation APK, and unsigned release AAB built; all 11 bundled assets matched byte-for-byte."
+                "Debug APK (v2 signed), instrumentation APK, and unsigned release AAB built; bundled assets matched byte-for-byte."
               ],
               "acceptance": "PASS",
               "remaining_risk": "Evidence verified within documented scope."
+            },
+            {
+              "id": "P23-T06-M011",
+              "parent": "P23-T06",
+              "description": "Audit live production server receipt & competitive replay anti-tamper endpoints.",
+              "reason": "Security and privacy (External Production Credential Split)",
+              "dependencies": [
+                "P03",
+                "P04",
+                "P10",
+                "P11",
+                "P19"
+              ],
+              "expected_behavior": "Audit live production server receipt & competitive replay anti-tamper endpoints.",
+              "status": "BLOCKED",
+              "evidence_refs": [],
+              "files": [],
+              "implementation_method": null,
+              "positive_test": "Audit live production server receipt & competitive replay anti-tamper endpoints.",
+              "negative_and_edge_tests": [],
+              "actual_results": [],
+              "acceptance": "BLOCKED",
+              "remaining_risk": "Requires deployed production backend endpoint."
             }
           ],
           "status": "IN_PROGRESS"
@@ -24438,23 +24525,15 @@
                 "P19"
               ],
               "expected_behavior": "Inspect animation recordings.",
-              "status": "VERIFIED",
-              "evidence_refs": [
-                "recording"
-              ],
-              "files": [
-                "docs/testing/evidence/audit001/chromium-playback.mp4"
-              ],
-              "implementation_method": "See referenced implementation and evidence.",
+              "status": "IMPLEMENTED_UNVERIFIED",
+              "evidence_refs": [],
+              "files": [],
+              "implementation_method": null,
               "positive_test": "Inspect animation recordings.",
-              "negative_and_edge_tests": [
-                "Decode recorded Chromium frames and inspect a filmstrip"
-              ],
-              "actual_results": [
-                "Observed four successful escapes and completion. The separate Android recording captured a System UI ANR dialog."
-              ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "negative_and_edge_tests": [],
+              "actual_results": [],
+              "acceptance": "NOT_RUN",
+              "remaining_risk": "Audit 001 Android recording captured a System UI ANR dialog rather than clean playback."
             },
             {
               "id": "P23-T07-M010",
@@ -24469,26 +24548,18 @@
                 "P19"
               ],
               "expected_behavior": "Fix clipping, overlap and interaction defects.",
-              "status": "INTEGRATION_VERIFIED",
-              "evidence_refs": [
-                "ui"
-              ],
-              "files": [
-                "app/src/main/assets/game.js"
-              ],
-              "implementation_method": "See referenced implementation and evidence.",
+              "status": "IMPLEMENTED_UNVERIFIED",
+              "evidence_refs": [],
+              "files": [],
+              "implementation_method": null,
               "positive_test": "Fix clipping, overlap and interaction defects.",
-              "negative_and_edge_tests": [
-                "node tools/browser-test.cjs; node tools/browser-extended-test.cjs"
-              ],
-              "actual_results": [
-                "Chromium E2E verified Classic, Zen, Daily, Endless, Silhouettes, Adventure rules 2, Time Attack, Mastermind, Studio (4 tabs), Achievements, Tutorial, Accessibility, and v1->v2 migration."
-              ],
-              "acceptance": "PASS",
-              "remaining_risk": "Evidence verified within documented scope."
+              "negative_and_edge_tests": [],
+              "actual_results": [],
+              "acceptance": "NOT_RUN",
+              "remaining_risk": "Android 16 screenshot showed light status bar icons contrasting poorly on paper background."
             }
           ],
-          "status": "VERIFIED"
+          "status": "IN_PROGRESS"
         },
         {
           "id": "P23-T08",
@@ -24823,7 +24894,7 @@
                 "gradlew.bat :app:assembleDebug :app:bundleRelease --offline"
               ],
               "actual_results": [
-                "Debug APK (v2 signed), instrumentation APK, and unsigned release AAB built; all 11 bundled assets matched byte-for-byte."
+                "Debug APK (v2 signed), instrumentation APK, and unsigned release AAB built; bundled assets matched byte-for-byte."
               ],
               "acceptance": "PASS",
               "remaining_risk": "Evidence verified within documented scope."
@@ -24851,7 +24922,7 @@
                 "gradlew.bat :app:assembleDebug :app:bundleRelease --offline"
               ],
               "actual_results": [
-                "Debug APK (v2 signed), instrumentation APK, and unsigned release AAB built; all 11 bundled assets matched byte-for-byte."
+                "Debug APK (v2 signed), instrumentation APK, and unsigned release AAB built; bundled assets matched byte-for-byte."
               ],
               "acceptance": "PASS",
               "remaining_risk": "Evidence verified within documented scope."
@@ -24879,7 +24950,7 @@
                 "gradlew.bat :app:assembleDebug :app:bundleRelease --offline"
               ],
               "actual_results": [
-                "Debug APK (v2 signed), instrumentation APK, and unsigned release AAB built; all 11 bundled assets matched byte-for-byte."
+                "Debug APK (v2 signed), instrumentation APK, and unsigned release AAB built; bundled assets matched byte-for-byte."
               ],
               "acceptance": "PASS",
               "remaining_risk": "Evidence verified within documented scope."
@@ -24907,7 +24978,7 @@
                 "gradlew.bat :app:assembleDebug :app:bundleRelease --offline"
               ],
               "actual_results": [
-                "Debug APK (v2 signed), instrumentation APK, and unsigned release AAB built; all 11 bundled assets matched byte-for-byte."
+                "Debug APK (v2 signed), instrumentation APK, and unsigned release AAB built; bundled assets matched byte-for-byte."
               ],
               "acceptance": "PASS",
               "remaining_risk": "Evidence verified within documented scope."
@@ -24922,15 +24993,15 @@
                 "P23"
               ],
               "expected_behavior": "Verify signing readiness.",
-              "status": "BLOCKED",
+              "status": "NOT_STARTED",
               "evidence_refs": [],
               "files": [],
               "implementation_method": null,
               "positive_test": "Verify signing readiness.",
               "negative_and_edge_tests": [],
               "actual_results": [],
-              "acceptance": "BLOCKED",
-              "remaining_risk": "Requires production release keystore credentials."
+              "acceptance": "NOT_RUN",
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             },
             {
               "id": "P24-T01-M006",
@@ -24955,7 +25026,7 @@
                 "gradlew.bat :app:assembleDebug :app:bundleRelease --offline"
               ],
               "actual_results": [
-                "Debug APK (v2 signed), instrumentation APK, and unsigned release AAB built; all 11 bundled assets matched byte-for-byte."
+                "Debug APK (v2 signed), instrumentation APK, and unsigned release AAB built; bundled assets matched byte-for-byte."
               ],
               "acceptance": "PASS",
               "remaining_risk": "Evidence verified within documented scope."
@@ -24978,7 +25049,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "NOT_RUN",
-              "remaining_risk": "Implementation or external validation pending."
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             },
             {
               "id": "P24-T01-M008",
@@ -24998,7 +25069,27 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "NOT_RUN",
-              "remaining_risk": "Implementation or external validation pending."
+              "remaining_risk": "Local specification, implementation, or test verification pending."
+            },
+            {
+              "id": "P24-T01-M009",
+              "parent": "P24-T01",
+              "description": "Sign release APK/AAB with owner private Play upload keystore and verify Play App Signing.",
+              "reason": "Release preparation (External Production Credential Split)",
+              "dependencies": [
+                "P20",
+                "P23"
+              ],
+              "expected_behavior": "Sign release APK/AAB with owner private Play upload keystore and verify Play App Signing.",
+              "status": "BLOCKED",
+              "evidence_refs": [],
+              "files": [],
+              "implementation_method": null,
+              "positive_test": "Sign release APK/AAB with owner private Play upload keystore and verify Play App Signing.",
+              "negative_and_edge_tests": [],
+              "actual_results": [],
+              "acceptance": "BLOCKED",
+              "remaining_risk": "Requires private release keystore kept outside Git."
             }
           ],
           "status": "IN_PROGRESS"
@@ -25035,7 +25126,7 @@
                 "gradlew.bat :app:assembleDebug :app:bundleRelease --offline"
               ],
               "actual_results": [
-                "Debug APK (v2 signed), instrumentation APK, and unsigned release AAB built; all 11 bundled assets matched byte-for-byte."
+                "Debug APK (v2 signed), instrumentation APK, and unsigned release AAB built; bundled assets matched byte-for-byte."
               ],
               "acceptance": "PASS",
               "remaining_risk": "Evidence verified within documented scope."
@@ -25058,7 +25149,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "NOT_RUN",
-              "remaining_risk": "Implementation or external validation pending."
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             },
             {
               "id": "P24-T02-M003",
@@ -25083,7 +25174,7 @@
                 "gradlew.bat :app:assembleDebug :app:bundleRelease --offline"
               ],
               "actual_results": [
-                "Debug APK (v2 signed), instrumentation APK, and unsigned release AAB built; all 11 bundled assets matched byte-for-byte."
+                "Debug APK (v2 signed), instrumentation APK, and unsigned release AAB built; bundled assets matched byte-for-byte."
               ],
               "acceptance": "PASS",
               "remaining_risk": "Evidence verified within documented scope."
@@ -25106,7 +25197,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "NOT_RUN",
-              "remaining_risk": "Implementation or external validation pending."
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             },
             {
               "id": "P24-T02-M005",
@@ -25126,7 +25217,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "NOT_RUN",
-              "remaining_risk": "Implementation or external validation pending."
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             },
             {
               "id": "P24-T02-M006",
@@ -25146,7 +25237,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "NOT_RUN",
-              "remaining_risk": "Implementation or external validation pending."
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             },
             {
               "id": "P24-T02-M007",
@@ -25171,7 +25262,7 @@
                 "gradlew.bat :app:assembleDebug :app:bundleRelease --offline"
               ],
               "actual_results": [
-                "Debug APK (v2 signed), instrumentation APK, and unsigned release AAB built; all 11 bundled assets matched byte-for-byte."
+                "Debug APK (v2 signed), instrumentation APK, and unsigned release AAB built; bundled assets matched byte-for-byte."
               ],
               "acceptance": "PASS",
               "remaining_risk": "Evidence verified within documented scope."
@@ -25194,7 +25285,7 @@
               "negative_and_edge_tests": [],
               "actual_results": [],
               "acceptance": "NOT_RUN",
-              "remaining_risk": "Implementation or external validation pending."
+              "remaining_risk": "Local specification, implementation, or test verification pending."
             }
           ],
           "status": "IN_PROGRESS"
@@ -25228,7 +25319,7 @@
               "implementation_method": "See referenced implementation and evidence.",
               "positive_test": "Compare implementation against every feature.",
               "negative_and_edge_tests": [
-                "python tools/reconcile_audit001.py"
+                "python tools/reconcile_audit002.py"
               ],
               "actual_results": [
                 "Master registry and audit packet reconciled from executed evidence."
@@ -25256,7 +25347,7 @@
               "implementation_method": "See referenced implementation and evidence.",
               "positive_test": "Compare tasks against every microtask.",
               "negative_and_edge_tests": [
-                "python tools/reconcile_audit001.py"
+                "python tools/reconcile_audit002.py"
               ],
               "actual_results": [
                 "Master registry and audit packet reconciled from executed evidence."
@@ -25284,7 +25375,7 @@
               "implementation_method": "See referenced implementation and evidence.",
               "positive_test": "Verify all completion claims.",
               "negative_and_edge_tests": [
-                "python tools/reconcile_audit001.py"
+                "python tools/reconcile_audit002.py"
               ],
               "actual_results": [
                 "Master registry and audit packet reconciled from executed evidence."
@@ -25312,7 +25403,7 @@
               "implementation_method": "See referenced implementation and evidence.",
               "positive_test": "Verify actual test evidence.",
               "negative_and_edge_tests": [
-                "python tools/reconcile_audit001.py"
+                "python tools/reconcile_audit002.py"
               ],
               "actual_results": [
                 "Master registry and audit packet reconciled from executed evidence."
@@ -25340,7 +25431,7 @@
               "implementation_method": "See referenced implementation and evidence.",
               "positive_test": "Verify integration coverage.",
               "negative_and_edge_tests": [
-                "python tools/reconcile_audit001.py"
+                "python tools/reconcile_audit002.py"
               ],
               "actual_results": [
                 "Master registry and audit packet reconciled from executed evidence."
@@ -25368,7 +25459,7 @@
               "implementation_method": "See referenced implementation and evidence.",
               "positive_test": "Identify unresolved assumptions.",
               "negative_and_edge_tests": [
-                "python tools/reconcile_audit001.py"
+                "python tools/reconcile_audit002.py"
               ],
               "actual_results": [
                 "Master registry and audit packet reconciled from executed evidence."
@@ -25396,7 +25487,7 @@
               "implementation_method": "See referenced implementation and evidence.",
               "positive_test": "Identify blocked external integrations.",
               "negative_and_edge_tests": [
-                "python tools/reconcile_audit001.py"
+                "python tools/reconcile_audit002.py"
               ],
               "actual_results": [
                 "Master registry and audit packet reconciled from executed evidence."
@@ -25424,7 +25515,7 @@
               "implementation_method": "See referenced implementation and evidence.",
               "positive_test": "Identify features requiring real-user validation.",
               "negative_and_edge_tests": [
-                "python tools/reconcile_audit001.py"
+                "python tools/reconcile_audit002.py"
               ],
               "actual_results": [
                 "Master registry and audit packet reconciled from executed evidence."
@@ -25452,7 +25543,7 @@
               "implementation_method": "See referenced implementation and evidence.",
               "positive_test": "Generate final completion matrix.",
               "negative_and_edge_tests": [
-                "python tools/reconcile_audit001.py"
+                "python tools/reconcile_audit002.py"
               ],
               "actual_results": [
                 "Master registry and audit packet reconciled from executed evidence."
@@ -25492,7 +25583,7 @@
               "implementation_method": "See referenced implementation and evidence.",
               "positive_test": "Audit architectural boundaries.",
               "negative_and_edge_tests": [
-                "python tools/reconcile_audit001.py"
+                "python tools/reconcile_audit002.py"
               ],
               "actual_results": [
                 "Master registry and audit packet reconciled from executed evidence."
@@ -25520,7 +25611,7 @@
               "implementation_method": "See referenced implementation and evidence.",
               "positive_test": "Audit algorithm correctness.",
               "negative_and_edge_tests": [
-                "python tools/reconcile_audit001.py"
+                "python tools/reconcile_audit002.py"
               ],
               "actual_results": [
                 "Master registry and audit packet reconciled from executed evidence."
@@ -25548,7 +25639,7 @@
               "implementation_method": "See referenced implementation and evidence.",
               "positive_test": "Audit mathematical invariants.",
               "negative_and_edge_tests": [
-                "python tools/reconcile_audit001.py"
+                "python tools/reconcile_audit002.py"
               ],
               "actual_results": [
                 "Master registry and audit packet reconciled from executed evidence."
@@ -25576,7 +25667,7 @@
               "implementation_method": "See referenced implementation and evidence.",
               "positive_test": "Audit gameplay experience.",
               "negative_and_edge_tests": [
-                "python tools/reconcile_audit001.py"
+                "python tools/reconcile_audit002.py"
               ],
               "actual_results": [
                 "Master registry and audit packet reconciled from executed evidence."
@@ -25604,7 +25695,7 @@
               "implementation_method": "See referenced implementation and evidence.",
               "positive_test": "Audit UI/UX.",
               "negative_and_edge_tests": [
-                "python tools/reconcile_audit001.py"
+                "python tools/reconcile_audit002.py"
               ],
               "actual_results": [
                 "Master registry and audit packet reconciled from executed evidence."
@@ -25632,7 +25723,7 @@
               "implementation_method": "See referenced implementation and evidence.",
               "positive_test": "Audit audio and animations.",
               "negative_and_edge_tests": [
-                "python tools/reconcile_audit001.py"
+                "python tools/reconcile_audit002.py"
               ],
               "actual_results": [
                 "Master registry and audit packet reconciled from executed evidence."
@@ -25660,7 +25751,7 @@
               "implementation_method": "See referenced implementation and evidence.",
               "positive_test": "Audit reliability.",
               "negative_and_edge_tests": [
-                "python tools/reconcile_audit001.py"
+                "python tools/reconcile_audit002.py"
               ],
               "actual_results": [
                 "Master registry and audit packet reconciled from executed evidence."
@@ -25688,7 +25779,7 @@
               "implementation_method": "See referenced implementation and evidence.",
               "positive_test": "Audit offline behavior.",
               "negative_and_edge_tests": [
-                "python tools/reconcile_audit001.py"
+                "python tools/reconcile_audit002.py"
               ],
               "actual_results": [
                 "Master registry and audit packet reconciled from executed evidence."
@@ -25716,7 +25807,7 @@
               "implementation_method": "See referenced implementation and evidence.",
               "positive_test": "Audit security.",
               "negative_and_edge_tests": [
-                "python tools/reconcile_audit001.py"
+                "python tools/reconcile_audit002.py"
               ],
               "actual_results": [
                 "Master registry and audit packet reconciled from executed evidence."
@@ -25744,7 +25835,7 @@
               "implementation_method": "See referenced implementation and evidence.",
               "positive_test": "Audit performance.",
               "negative_and_edge_tests": [
-                "python tools/reconcile_audit001.py"
+                "python tools/reconcile_audit002.py"
               ],
               "actual_results": [
                 "Master registry and audit packet reconciled from executed evidence."
@@ -25772,7 +25863,7 @@
               "implementation_method": "See referenced implementation and evidence.",
               "positive_test": "Audit release readiness.",
               "negative_and_edge_tests": [
-                "python tools/reconcile_audit001.py"
+                "python tools/reconcile_audit002.py"
               ],
               "actual_results": [
                 "Master registry and audit packet reconciled from executed evidence."
@@ -25800,7 +25891,7 @@
               "implementation_method": "See referenced implementation and evidence.",
               "positive_test": "Attempt to disprove completion claims.",
               "negative_and_edge_tests": [
-                "python tools/reconcile_audit001.py"
+                "python tools/reconcile_audit002.py"
               ],
               "actual_results": [
                 "Master registry and audit packet reconciled from executed evidence."
@@ -25828,7 +25919,7 @@
               "implementation_method": "See referenced implementation and evidence.",
               "positive_test": "Correct discovered defects.",
               "negative_and_edge_tests": [
-                "python tools/reconcile_audit001.py"
+                "python tools/reconcile_audit002.py"
               ],
               "actual_results": [
                 "Master registry and audit packet reconciled from executed evidence."
@@ -25856,7 +25947,7 @@
               "implementation_method": "See referenced implementation and evidence.",
               "positive_test": "Execute final regression tests.",
               "negative_and_edge_tests": [
-                "python tools/reconcile_audit001.py"
+                "python tools/reconcile_audit002.py"
               ],
               "actual_results": [
                 "Master registry and audit packet reconciled from executed evidence."
@@ -25896,7 +25987,7 @@
               "implementation_method": "See referenced implementation and evidence.",
               "positive_test": "Generate FINAL_ENGINEERING_REPORT.md.",
               "negative_and_edge_tests": [
-                "python tools/reconcile_audit001.py"
+                "python tools/reconcile_audit002.py"
               ],
               "actual_results": [
                 "Master registry and audit packet reconciled from executed evidence."
@@ -25924,7 +26015,7 @@
               "implementation_method": "See referenced implementation and evidence.",
               "positive_test": "Generate FINAL_AUDIT_PACKET.md.",
               "negative_and_edge_tests": [
-                "python tools/reconcile_audit001.py"
+                "python tools/reconcile_audit002.py"
               ],
               "actual_results": [
                 "Master registry and audit packet reconciled from executed evidence."
@@ -25952,7 +26043,7 @@
               "implementation_method": "See referenced implementation and evidence.",
               "positive_test": "Generate REMAINING_WORK.md.",
               "negative_and_edge_tests": [
-                "python tools/reconcile_audit001.py"
+                "python tools/reconcile_audit002.py"
               ],
               "actual_results": [
                 "Master registry and audit packet reconciled from executed evidence."
@@ -25980,7 +26071,7 @@
               "implementation_method": "See referenced implementation and evidence.",
               "positive_test": "Export machine-readable task registry.",
               "negative_and_edge_tests": [
-                "python tools/reconcile_audit001.py"
+                "python tools/reconcile_audit002.py"
               ],
               "actual_results": [
                 "Master registry and audit packet reconciled from executed evidence."
@@ -26008,7 +26099,7 @@
               "implementation_method": "See referenced implementation and evidence.",
               "positive_test": "Export requirements traceability.",
               "negative_and_edge_tests": [
-                "python tools/reconcile_audit001.py"
+                "python tools/reconcile_audit002.py"
               ],
               "actual_results": [
                 "Master registry and audit packet reconciled from executed evidence."
@@ -26036,7 +26127,7 @@
               "implementation_method": "See referenced implementation and evidence.",
               "positive_test": "Export executed test summary.",
               "negative_and_edge_tests": [
-                "python tools/reconcile_audit001.py"
+                "python tools/reconcile_audit002.py"
               ],
               "actual_results": [
                 "Master registry and audit packet reconciled from executed evidence."
@@ -26064,7 +26155,7 @@
               "implementation_method": "See referenced implementation and evidence.",
               "positive_test": "Export measured benchmark results.",
               "negative_and_edge_tests": [
-                "python tools/reconcile_audit001.py"
+                "python tools/reconcile_audit002.py"
               ],
               "actual_results": [
                 "Master registry and audit packet reconciled from executed evidence."
@@ -26092,7 +26183,7 @@
               "implementation_method": "See referenced implementation and evidence.",
               "positive_test": "Export bug-resolution history.",
               "negative_and_edge_tests": [
-                "python tools/reconcile_audit001.py"
+                "python tools/reconcile_audit002.py"
               ],
               "actual_results": [
                 "Master registry and audit packet reconciled from executed evidence."
@@ -26120,7 +26211,7 @@
               "implementation_method": "See referenced implementation and evidence.",
               "positive_test": "Export release artifact locations.",
               "negative_and_edge_tests": [
-                "python tools/reconcile_audit001.py"
+                "python tools/reconcile_audit002.py"
               ],
               "actual_results": [
                 "Master registry and audit packet reconciled from executed evidence."
@@ -26148,7 +26239,7 @@
               "implementation_method": "See referenced implementation and evidence.",
               "positive_test": "Produce the mandatory final copyable audit report.",
               "negative_and_edge_tests": [
-                "python tools/reconcile_audit001.py"
+                "python tools/reconcile_audit002.py"
               ],
               "actual_results": [
                 "Master registry and audit packet reconciled from executed evidence."

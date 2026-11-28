@@ -1,6 +1,6 @@
-# Arrow Atlas engineering checkpoint — Audit 001
+# Arrow Atlas engineering checkpoint — Audit 002 Stage 01 Recovery
 
-28 November 2026 · version 0.1.0 · local working tree without Git history
+28 November 2026 · version 0.1.0
 
 | Requirement | Requirement text | Status | Evidence ID |
 |---|---|---|---|
@@ -332,11 +332,11 @@
 | P09-T03-M006 | Implement opt-out from personalization. | INTEGRATION_VERIFIED | ui |
 | P09-T03-M007 | Prevent repetitive recommendations. | INTEGRATION_VERIFIED | ui |
 | P09-T03-M008 | Verify that active puzzles never change. | INTEGRATION_VERIFIED | ui |
-| P09-T04-M001 | Simulate beginner progression. | INTEGRATION_VERIFIED | ui |
-| P09-T04-M002 | Simulate expert progression. | INTEGRATION_VERIFIED | ui |
-| P09-T04-M003 | Simulate players with inconsistent performance. | INTEGRATION_VERIFIED | ui |
-| P09-T04-M004 | Detect extreme difficulty jumps. | INTEGRATION_VERIFIED | ui |
-| P09-T04-M005 | Detect repetitive scheduling. | INTEGRATION_VERIFIED | ui |
+| P09-T04-M001 | Simulate beginner progression. | IMPLEMENTED_UNVERIFIED | Pending |
+| P09-T04-M002 | Simulate expert progression. | IMPLEMENTED_UNVERIFIED | Pending |
+| P09-T04-M003 | Simulate players with inconsistent performance. | IMPLEMENTED_UNVERIFIED | Pending |
+| P09-T04-M004 | Detect extreme difficulty jumps. | IMPLEMENTED_UNVERIFIED | Pending |
+| P09-T04-M005 | Detect repetitive scheduling. | IMPLEMENTED_UNVERIFIED | Pending |
 | P09-T04-M006 | Test offline recommendation. | INTEGRATION_VERIFIED | ui |
 | P09-T04-M007 | Investigate Bayesian modeling only if justified. | NOT_STARTED | Pending |
 | P10-T01-M001 | Convert screen coordinates to board coordinates. | INTEGRATION_VERIFIED | ui |
@@ -399,6 +399,7 @@
 | P11-T03-M006 | Implement Nature mode. | INTEGRATION_VERIFIED | ui |
 | P11-T03-M007 | Implement high-contrast mode. | INTEGRATION_VERIFIED | ui |
 | P11-T03-M008 | Verify theme changes preserve gameplay state. | INTEGRATION_VERIFIED | ui |
+| P11-T03-M009 | Synchronize Android system status-bar light/dark icon appearance with active UI theme. | NOT_STARTED | Pending |
 | P11-T04-M001 | Cache reusable paths. | INTEGRATION_VERIFIED | ui |
 | P11-T04-M002 | Pool temporary graphics objects. | NOT_STARTED | Pending |
 | P11-T04-M003 | Avoid allocations during frame rendering. | NOT_STARTED | Pending |
@@ -438,7 +439,7 @@
 | P13-T01-M001 | Create independent audio service. | INTEGRATION_VERIFIED | ui |
 | P13-T01-M002 | Preload required sound effects. | INTEGRATION_VERIFIED | ui |
 | P13-T01-M003 | Manage audio lifecycle. | INTEGRATION_VERIFIED | ui |
-| P13-T01-M004 | Handle audio focus. | INTEGRATION_VERIFIED | ui |
+| P13-T01-M004 | Handle audio focus. | NOT_STARTED | Pending |
 | P13-T01-M005 | Handle muted mode. | INTEGRATION_VERIFIED | ui |
 | P13-T01-M006 | Prevent sound resource leaks. | INTEGRATION_VERIFIED | ui |
 | P13-T02-M001 | Create or license original tap sound. | NOT_STARTED | Pending |
@@ -448,7 +449,7 @@
 | P13-T02-M005 | Create breakthrough sound. | INTEGRATION_VERIFIED | ui |
 | P13-T02-M006 | Create completion melody. | INTEGRATION_VERIFIED | ui |
 | P13-T02-M007 | Create optional ambient sound. | NOT_STARTED | Pending |
-| P13-T02-M008 | Maintain asset licensing records. | INTEGRATION_VERIFIED | ui |
+| P13-T02-M008 | Maintain asset licensing records. | NOT_STARTED | Pending |
 | P13-T03-M001 | Synchronize sound with gameplay events. | INTEGRATION_VERIFIED | ui |
 | P13-T03-M002 | Prevent duplicate sound playback. | INTEGRATION_VERIFIED | ui |
 | P13-T03-M003 | Limit excessive overlapping sounds. | INTEGRATION_VERIFIED | ui |
@@ -480,8 +481,9 @@
 | P14-T02-M010 | Settings. | INTEGRATION_VERIFIED | ui |
 | P14-T02-M011 | Help and tutorial. | INTEGRATION_VERIFIED | ui |
 | P14-T02-M012 | Privacy settings. | INTEGRATION_VERIFIED | ui |
-| P14-T02-M013 | Optional purchase screen. | BLOCKED | Pending |
+| P14-T02-M013 | Optional purchase screen. | NOT_STARTED | Pending |
 | P14-T02-M014 | Error and recovery screens. | INTEGRATION_VERIFIED | ui |
+| P14-T02-M015 | Verify live Play Billing pricing and purchase sheet in production console. | BLOCKED | Pending |
 | P14-T03-M001 | Implement level indicator. | INTEGRATION_VERIFIED | ui |
 | P14-T03-M002 | Implement life indicator. | INTEGRATION_VERIFIED | ui |
 | P14-T03-M003 | Implement progress indicator. | INTEGRATION_VERIFIED | ui |
@@ -679,38 +681,42 @@
 | P19-T04-M003 | Preserve generator versions. | INTEGRATION_VERIFIED | ui |
 | P19-T04-M004 | Preserve purchase entitlements. | NOT_STARTED | Pending |
 | P19-T04-M005 | Test upgrades from previous supported versions. | INTEGRATION_VERIFIED | ui |
-| P20-T01-M001 | Define minimal backend requirements. | BLOCKED | Pending |
-| P20-T01-M002 | Define API contracts. | BLOCKED | Pending |
-| P20-T01-M003 | Define optional account behavior. | BLOCKED | Pending |
-| P20-T01-M004 | Define authentication. | BLOCKED | Pending |
-| P20-T01-M005 | Define cloud-save synchronization. | BLOCKED | Pending |
-| P20-T01-M006 | Define conflict-resolution rules. | BLOCKED | Pending |
-| P20-T01-M007 | Define offline fallback. | BLOCKED | Pending |
-| P20-T02-M001 | Implement identical seeded challenges. | BLOCKED | Pending |
-| P20-T02-M002 | Define transparent scoring. | BLOCKED | Pending |
-| P20-T02-M003 | Implement replay submission. | BLOCKED | Pending |
-| P20-T02-M004 | Implement server-side score validation. | BLOCKED | Pending |
-| P20-T02-M005 | Detect invalid or duplicate submissions. | BLOCKED | Pending |
-| P20-T02-M006 | Implement leaderboard pagination. | BLOCKED | Pending |
-| P20-T02-M007 | Implement friend challenges. | BLOCKED | Pending |
-| P20-T02-M008 | Implement tournament rules. | BLOCKED | Pending |
-| P20-T02-M009 | Define assisted versus unassisted rankings. | BLOCKED | Pending |
-| P20-T03-M001 | Implement advertisement abstraction. | BLOCKED | Pending |
-| P20-T03-M002 | Implement consent handling. | BLOCKED | Pending |
-| P20-T03-M003 | Implement appropriate interstitial boundaries. | BLOCKED | Pending |
-| P20-T03-M004 | Implement frequency caps. | BLOCKED | Pending |
-| P20-T03-M005 | Implement optional rewarded advertisements. | BLOCKED | Pending |
-| P20-T03-M006 | Handle no-fill and load errors. | BLOCKED | Pending |
-| P20-T03-M007 | Prevent duplicate advertisement rewards. | BLOCKED | Pending |
-| P20-T03-M008 | Verify advertising never blocks offline gameplay. | BLOCKED | Pending |
-| P20-T04-M001 | Define product catalog. | BLOCKED | Pending |
-| P20-T04-M002 | Implement billing integration. | BLOCKED | Pending |
-| P20-T04-M003 | Implement pending purchase handling. | BLOCKED | Pending |
-| P20-T04-M004 | Implement purchase verification. | BLOCKED | Pending |
-| P20-T04-M005 | Implement entitlement restoration. | BLOCKED | Pending |
-| P20-T04-M006 | Implement permanent ad removal. | BLOCKED | Pending |
-| P20-T04-M007 | Implement optional premium themes. | BLOCKED | Pending |
-| P20-T04-M008 | Test cancellations, refunds and interrupted transactions. | BLOCKED | Pending |
+| P20-T01-M001 | Define minimal backend requirements. | NOT_STARTED | Pending |
+| P20-T01-M002 | Define API contracts. | NOT_STARTED | Pending |
+| P20-T01-M003 | Define optional account behavior. | NOT_STARTED | Pending |
+| P20-T01-M004 | Define authentication. | NOT_STARTED | Pending |
+| P20-T01-M005 | Define cloud-save synchronization. | NOT_STARTED | Pending |
+| P20-T01-M006 | Define conflict-resolution rules. | NOT_STARTED | Pending |
+| P20-T01-M007 | Define offline fallback. | NOT_STARTED | Pending |
+| P20-T01-M008 | Deploy hosted production backend & live cloud-save sync service. | BLOCKED | Pending |
+| P20-T02-M001 | Implement identical seeded challenges. | NOT_STARTED | Pending |
+| P20-T02-M002 | Define transparent scoring. | NOT_STARTED | Pending |
+| P20-T02-M003 | Implement replay submission. | NOT_STARTED | Pending |
+| P20-T02-M004 | Implement server-side score validation. | NOT_STARTED | Pending |
+| P20-T02-M005 | Detect invalid or duplicate submissions. | NOT_STARTED | Pending |
+| P20-T02-M006 | Implement leaderboard pagination. | NOT_STARTED | Pending |
+| P20-T02-M007 | Implement friend challenges. | NOT_STARTED | Pending |
+| P20-T02-M008 | Implement tournament rules. | NOT_STARTED | Pending |
+| P20-T02-M009 | Define assisted versus unassisted rankings. | NOT_STARTED | Pending |
+| P20-T02-M010 | Connect live authoritative production competitive leaderboard service. | BLOCKED | Pending |
+| P20-T03-M001 | Implement advertisement abstraction. | NOT_STARTED | Pending |
+| P20-T03-M002 | Implement consent handling. | NOT_STARTED | Pending |
+| P20-T03-M003 | Implement appropriate interstitial boundaries. | NOT_STARTED | Pending |
+| P20-T03-M004 | Implement frequency caps. | NOT_STARTED | Pending |
+| P20-T03-M005 | Implement optional rewarded advertisements. | NOT_STARTED | Pending |
+| P20-T03-M006 | Handle no-fill and load errors. | NOT_STARTED | Pending |
+| P20-T03-M007 | Prevent duplicate advertisement rewards. | NOT_STARTED | Pending |
+| P20-T03-M008 | Verify advertising never blocks offline gameplay. | NOT_STARTED | Pending |
+| P20-T03-M009 | Connect live Google AdMob production Publisher/Ad Unit IDs and UMP SDK. | BLOCKED | Pending |
+| P20-T04-M001 | Define product catalog. | NOT_STARTED | Pending |
+| P20-T04-M002 | Implement billing integration. | NOT_STARTED | Pending |
+| P20-T04-M003 | Implement pending purchase handling. | NOT_STARTED | Pending |
+| P20-T04-M004 | Implement purchase verification. | NOT_STARTED | Pending |
+| P20-T04-M005 | Implement entitlement restoration. | NOT_STARTED | Pending |
+| P20-T04-M006 | Implement permanent ad removal. | NOT_STARTED | Pending |
+| P20-T04-M007 | Implement optional premium themes. | NOT_STARTED | Pending |
+| P20-T04-M008 | Test cancellations, refunds and interrupted transactions. | NOT_STARTED | Pending |
+| P20-T04-M009 | Verify live Google Play Billing Library SKUs against Play Console. | BLOCKED | Pending |
 | P21-T01-M001 | Implement board editing. | INTEGRATION_VERIFIED | ui |
 | P21-T01-M002 | Implement arrow drawing. | INTEGRATION_VERIFIED | ui |
 | P21-T01-M003 | Implement arrow deletion. | INTEGRATION_VERIFIED | ui |
@@ -791,8 +797,8 @@
 | P23-T03-M006 | Test memory growth. | VERIFIED | stress |
 | P23-T03-M007 | Test corrupted inputs. | VERIFIED | stress |
 | P23-T03-M008 | Test generator budget exhaustion. | VERIFIED | stress |
-| P23-T04-M001 | Fresh installation. | INTEGRATION_VERIFIED | ui |
-| P23-T04-M002 | First launch. | INTEGRATION_VERIFIED | ui |
+| P23-T04-M001 | Fresh installation. | IMPLEMENTED_UNVERIFIED | Pending |
+| P23-T04-M002 | First launch. | IMPLEMENTED_UNVERIFIED | Pending |
 | P23-T04-M003 | Tutorial completion. | INTEGRATION_VERIFIED | ui |
 | P23-T04-M004 | Classic gameplay. | INTEGRATION_VERIFIED | ui |
 | P23-T04-M005 | Blocked moves. | INTEGRATION_VERIFIED | ui |
@@ -802,11 +808,12 @@
 | P23-T04-M009 | Mode switching. | INTEGRATION_VERIFIED | ui |
 | P23-T04-M010 | Theme switching. | INTEGRATION_VERIFIED | ui |
 | P23-T04-M011 | Daily challenge. | INTEGRATION_VERIFIED | ui |
-| P23-T04-M012 | Offline restart. | INTEGRATION_VERIFIED | ui |
+| P23-T04-M012 | Offline restart. | IMPLEMENTED_UNVERIFIED | Pending |
 | P23-T04-M013 | Advanced mechanics. | INTEGRATION_VERIFIED | ui |
 | P23-T04-M014 | Puzzle sharing. | INTEGRATION_VERIFIED | ui |
 | P23-T04-M015 | Reward restoration. | INTEGRATION_VERIFIED | ui |
-| P23-T04-M016 | Purchase sandbox flow. | BLOCKED | Pending |
+| P23-T04-M016 | Purchase sandbox flow. | NOT_STARTED | Pending |
+| P23-T04-M017 | Execute Google Play Console license-tester purchase verification flow. | BLOCKED | Pending |
 | P23-T05-M001 | Measure cold startup. | INTEGRATION_VERIFIED | android |
 | P23-T05-M002 | Measure warm startup. | NOT_STARTED | Pending |
 | P23-T05-M003 | Measure input latency. | INTEGRATION_VERIFIED | android |
@@ -827,8 +834,9 @@
 | P23-T06-M006 | Protect credentials and secrets. | VERIFIED | build |
 | P23-T06-M007 | Audit network configuration. | VERIFIED | build |
 | P23-T06-M008 | Audit purchase and reward validation. | VERIFIED | build |
-| P23-T06-M009 | Audit competitive replay validation. | BLOCKED | Pending |
+| P23-T06-M009 | Audit competitive replay validation. | NOT_STARTED | Pending |
 | P23-T06-M010 | Audit personal data handling. | VERIFIED | build |
+| P23-T06-M011 | Audit live production server receipt & competitive replay anti-tamper endpoints. | BLOCKED | Pending |
 | P23-T07-M001 | Capture actual screenshots. | INTEGRATION_VERIFIED | ui |
 | P23-T07-M002 | Test small screens. | INTEGRATION_VERIFIED | ui |
 | P23-T07-M003 | Test large screens. | INTEGRATION_VERIFIED | ui |
@@ -837,8 +845,8 @@
 | P23-T07-M006 | Test reduced motion. | INTEGRATION_VERIFIED | ui |
 | P23-T07-M007 | Test dark and light themes. | INTEGRATION_VERIFIED | ui |
 | P23-T07-M008 | Test accessibility navigation. | INTEGRATION_VERIFIED | ui |
-| P23-T07-M009 | Inspect animation recordings. | VERIFIED | recording |
-| P23-T07-M010 | Fix clipping, overlap and interaction defects. | INTEGRATION_VERIFIED | ui |
+| P23-T07-M009 | Inspect animation recordings. | IMPLEMENTED_UNVERIFIED | Pending |
+| P23-T07-M010 | Fix clipping, overlap and interaction defects. | IMPLEMENTED_UNVERIFIED | Pending |
 | P23-T08-M001 | Review all feature requirements. | VERIFIED | core |
 | P23-T08-M002 | Identify untested code paths. | VERIFIED | core |
 | P23-T08-M003 | Identify silently ignored failures. | VERIFIED | core |
@@ -852,10 +860,11 @@
 | P24-T01-M002 | Verify release configuration. | VERIFIED | build |
 | P24-T01-M003 | Verify dependency versions. | VERIFIED | build |
 | P24-T01-M004 | Verify target Android requirements. | VERIFIED | build |
-| P24-T01-M005 | Verify signing readiness. | BLOCKED | Pending |
+| P24-T01-M005 | Verify signing readiness. | NOT_STARTED | Pending |
 | P24-T01-M006 | Build release APK or AAB as appropriate. | VERIFIED | build |
 | P24-T01-M007 | Verify release build installation where possible. | NOT_STARTED | Pending |
 | P24-T01-M008 | Execute release-build smoke tests. | NOT_STARTED | Pending |
+| P24-T01-M009 | Sign release APK/AAB with owner private Play upload keystore and verify Play App Signing. | BLOCKED | Pending |
 | P24-T02-M001 | Create original app icon. | VERIFIED | build |
 | P24-T02-M002 | Create original feature graphic. | NOT_STARTED | Pending |
 | P24-T02-M003 | Capture actual gameplay screenshots. | VERIFIED | build |

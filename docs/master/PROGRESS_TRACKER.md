@@ -1,8 +1,8 @@
-# Arrow Atlas engineering checkpoint — Audit 001
+# Arrow Atlas engineering checkpoint — Audit 002 Stage 01 Recovery
 
-28 November 2026 · version 0.1.0 · local working tree without Git history
+28 November 2026 · version 0.1.0
 
-{'VERIFIED': 442, 'NOT_APPLICABLE': 7, 'BLOCKED': 61, 'INTEGRATION_VERIFIED': 320, 'NOT_STARTED': 62, 'SPECIFIED': 1}
+{'VERIFIED': 441, 'NOT_APPLICABLE': 7, 'BLOCKED': 33, 'INTEGRATION_VERIFIED': 309, 'NOT_STARTED': 101, 'SPECIFIED': 1, 'IMPLEMENTED_UNVERIFIED': 10}
 
 | Phase | Scope | Status |
 |---|---|---|
