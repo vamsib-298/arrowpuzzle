@@ -108,17 +108,7 @@ function queryHint(board, st) {
 }
 
 let book, damaged = false, lastGood = null;
-function computeSchemaDigest(obj) {
-  const copy = { ...obj };
-  delete copy.schemaDigest;
-  const s = JSON.stringify(copy);
-  let h = 2166136261;
-  for (let i = 0; i < s.length; i++) {
-    h ^= s.charCodeAt(i);
-    h = Math.imul(h, 16777619);
-  }
-  return 'fnv1a-' + (h >>> 0).toString(16).padStart(8, '0');
-}
+const computeSchemaDigest = ProfileJournal.checksum;
 
 function migrateBook(data) {
   if (!record(data) || ![1, 2, 3].includes(data.version)) throw Error('Invalid save');
@@ -126,6 +116,7 @@ function migrateBook(data) {
     throw Error('Schema checksum mismatch');
   }
   const out = structuredClone(defaults);
+  out.saveGeneration = data.saveGeneration || 0;
   out.rulesetVersion = Number.isInteger(data.rulesetVersion) && data.rulesetVersion > 0 ? data.rulesetVersion : 2;
   out.generatorVersion = Number.isInteger(data.generatorVersion) && data.generatorVersion > 0 ? data.generatorVersion : 2;
   out.guestId = typeof data.guestId === 'string' && data.guestId.length >= 4 ? data.guestId : 'guest-' + Math.random().toString(36).slice(2, 10);
@@ -189,16 +180,10 @@ function migrateBook(data) {
 }
 
 try {
-  const raw = localStorage.getItem(storageKey);
-  try {
-    if (raw === null && localStorage.getItem(storageKey + '.previous') !== null) throw Error();
-    book = raw === null ? structuredClone(defaults) : migrateBook(JSON.parse(raw));
-    lastGood = raw;
-  } catch {
-    damaged = true;
-    lastGood = localStorage.getItem(storageKey + '.previous');
-    book = migrateBook(JSON.parse(lastGood));
-  }
+  const recovered = ProfileJournal.recover(localStorage, storageKey);
+  damaged = recovered.damaged;
+  lastGood = recovered.current?.raw ?? null;
+  book = recovered.current ? migrateBook(recovered.current.data) : structuredClone(defaults);
 } catch {
   book = structuredClone(defaults);
   lastGood = null;
@@ -208,7 +193,31 @@ try {
 let board, state, index, sessionKey, mark = -1, selectedMech = -1, hintRay = -1, raf = 0, busy = false, cam, viewMessage = '', tone = null;
 let combo = 0, activeVoices = 0, ambientSrc = null, masterGain = null, duckScale = 1, timerInterval = 0, timeLeft = 90, recoilId = -1, recoilDelta = [0, 0];
 let breakthroughIds = new Set(), clearedRegions = new Set(), boardComps = [], cachedBoardKey = null, staticNodes = [], shapeCache = new Map();
-let terminalSerial = -1, wonSoundSerial = -1;
+let terminalSerial = -1;
+let highestQuarter = 0, pendingFinale = false, clearConfetti = null, stopChime = null;
+function cancelCelebration() {
+  clearConfetti?.(); clearConfetti = null;
+  stopChime?.(); stopChime = null;
+  pendingFinale = false;
+}
+function motionAllowed() {
+  return !book.prefs.reduced && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+function celebrateQuarter(step) {
+  clearConfetti?.(); clearConfetti = null;
+  stopChime?.(); stopChime = null;
+  if (document.hidden) return;
+  if (step === 4) pendingFinale = true;
+  else if (motionAllowed()) clearConfetti = Celebration.burst(by('progressTrack'), step);
+  if (book.prefs.haptic && window.DeviceFeedback?.haptic) DeviceFeedback.haptic(step === 4 ? 'won' : 'breakthrough');
+  if (book.prefs.quiet) return;
+  try {
+    window.DeviceFeedback?.requestAudioFocus?.();
+    const ctx = ensureAudio();
+    ctx.resume().catch(() => {});
+    stopChime = Celebration.chime(ctx, masterGain, step);
+  } catch {}
+}
 const wavCache = new Map();
 window._wavStatus = {};
 window._renderStats = { drawn: 0, culled: 0 };
@@ -223,15 +232,7 @@ function adventureLevels() { return Studio.ADVENTURE_CHAPTERS.flatMap((c, ci) =>
 
 function persist() {
   try {
-    book.schemaDigest = computeSchemaDigest(book);
-    const data = JSON.stringify(book);
-    if (data !== lastGood) {
-      if (lastGood !== null) localStorage.setItem(storageKey + '.previous', lastGood);
-      localStorage.setItem(storageKey, data);
-      lastGood = data;
-    } else if (localStorage.getItem(storageKey) !== data) {
-      localStorage.setItem(storageKey, data);
-    }
+    lastGood = ProfileJournal.commit(localStorage, storageKey, book, lastGood);
   } catch {
     viewMessage = 'Device storage is unavailable. Progress will last for this session.';
     by('message').textContent = viewMessage;
@@ -272,9 +273,7 @@ function checkAchievements() {
   }
 }
 
-function boardSignature(b) {
-  return b.rules === 2 ? 'r2:' + JSON.stringify(b.spec.paths) : 'r1:' + b.n + ':' + JSON.stringify(b.arrows);
-}
+function boardSignature(b) { return ProfileJournal.signature(b); }
 
 function save() {
   if (!board || !state) return;
@@ -284,6 +283,7 @@ function save() {
   book.sessions[sessionKey] = {
     index,
     boardSig: boardSignature(board),
+    highestQuarter,
     attempts,
     cam,
     paused: state.paused,
@@ -420,12 +420,22 @@ function load(override) {
   hintRay = -1;
   recoilId = -1;
   terminalSerial = -1;
-  wonSoundSerial = -1;
+  highestQuarter = 0;
   breakthroughIds.clear();
   clearedRegions.clear();
   shapeCache.clear();
   cachedBoardKey = null;
   board = getBoard();
+  let revisionOk = true;
+  if (override === undefined && saved?.index === index) {
+    try {
+      board = ProfileJournal.resolveBoard(saved, board, (n, paths) => {
+        const pinned = Engine.compile(n, paths);
+        if (!Workshop.valid(pinned)) throw Error('Unsolvable saved board');
+        return pinned;
+      }, spec => wrapRules2(Workshop.decode(JSON.stringify(spec))));
+    } catch { revisionOk = false; damaged = true; }
+  }
   boardComps = board.rules === 2 ? [] : Engine.components(board).filter(g => g.length >= 2);
   activeDna = board.rules === 2 ? null : PuzzleDNA.extract(board);
   state = startGame(board, unlimited() ? 'zen' : book.mode);
@@ -435,11 +445,9 @@ function load(override) {
   timeLeft = (override === undefined && Number.isInteger(saved?.timeLeft)) ? saved.timeLeft : 90;
   cmdLog.length = 0;
 
-  if (override === undefined && saved) {
+  if (override === undefined && saved && revisionOk) {
     try {
-      const curSig = boardSignature(board);
-      const sigOk = !saved.boardSig || saved.boardSig === curSig;
-      if (sigOk && saved.index === index && Array.isArray(saved.attempts) && saved.attempts.length <= board.arrows.length * 4 + 6) {
+      if (saved.index === index && Array.isArray(saved.attempts) && saved.attempts.length <= board.arrows.length * 4 + 6) {
         for (const item of saved.attempts) {
           const cmd = typeof item === 'number'
             ? { seq: state.serial + 1, type: 'attempt', id: item }
@@ -449,6 +457,9 @@ function load(override) {
           state = r.state;
         }
         if (saved.cam && ['z', 'x', 'y'].every(k => Number.isFinite(saved.cam[k]))) cam = { ...saved.cam };
+        const restoredQuarter = saved.highestQuarter;
+        highestQuarter = Math.max(Celebration.quarter(state.live),
+          Number.isInteger(restoredQuarter) && restoredQuarter >= 0 && restoredQuarter <= 4 ? restoredQuarter : 0);
         if (saved.paused === true) command('pause');
       }
     } catch {
@@ -465,6 +476,7 @@ function load(override) {
 }
 
 function stopMotion() {
+  cancelCelebration();
   cancelAnimationFrame(raf);
   for (const f of flights.values()) f.ghost?.remove();
   flights.clear();
@@ -714,6 +726,7 @@ function render() {
   by('lives').textContent = unlimited() ? '∞  Unlimited' : ('♥ '.repeat(state.lives) + '♡ '.repeat(3 - state.lives)).trim();
   by('lives').setAttribute('aria-label', unlimited() ? 'Unlimited lives' : state.lives + ' lives');
   by('remaining').textContent = remaining + ' of ' + board.arrows.length + ' arrows left';
+  by('fill').parentElement.setAttribute('aria-valuenow', Math.floor(100 * (board.arrows.length - remaining) / board.arrows.length));
   by('fill').style.width = (100 * (1 - remaining / board.arrows.length)) + '%';
 
   const mechBar = by('mechActions');
@@ -951,8 +964,12 @@ function act(id, actionType = 'attempt') {
       ? 'Breakthrough! Arrow ' + (id + 1) + ' unlocked ' + freed.length + ' paths.'
       : 'Arrow ' + (id + 1) + ' escaped.';
     const isWin = Engine.status(state) === 'won';
-    if (isWin && wonSoundSerial !== state.serial) { wonSoundSerial = state.serial; sound('won'); }
-    else if (!isWin) sound((freed.length >= 2 || regBox) ? 'breakthrough' : 'removed');
+    const reached = Celebration.quarter(state.live);
+    if (reached > highestQuarter) {
+      highestQuarter = reached;
+      viewMessage = (reached * 25) + '% cleared. ' + viewMessage;
+      celebrateQuarter(reached);
+    } else if (!isWin) sound((freed.length >= 2 || regBox) ? 'breakthrough' : 'removed');
     if (regBox && !book.prefs.reduced && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setTimeout(() => svg.append(svgEl('rect', { x: regBox.x, y: regBox.y, width: regBox.w, height: regBox.h, rx: 8, class: 'region-pulse' })), 0);
     }
@@ -1001,6 +1018,8 @@ function restart() {
     book.adaptive = PuzzleDNA.evaluateSkillStep(book.adaptive, { won: false, mistakes: 3, hints: boardHints, retries: boardRetries + 1, personalize: true });
   }
   boardRetries++;
+  highestQuarter = 0;
+  clearedRegions.clear();
   command('restart'); mark = -1; hintRay = -1; recoilId = -1; timeLeft = 90; combo = 0; viewMessage = 'Puzzle restarted.'; save(); render(); startTimer();
 }
 
@@ -1019,10 +1038,8 @@ function terminal() {
         ['Play again', restart]
       ],
       target => {
-        if (book.prefs.reduced || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        const sparks = document.createElement('div'); sparks.className = 'sparks'; sparks.setAttribute('aria-hidden', 'true');
-        for (let i = 0; i < 8; i++) { const dot = document.createElement('i'); dot.style.setProperty('--angle', (45 * i) + 'deg'); sparks.append(dot); }
-        target.prepend(sparks);
+        if (pendingFinale && motionAllowed() && !document.hidden) clearConfetti = Celebration.burst(target, 4);
+        pendingFinale = false;
       });
   } else if (st === 'lost') {
     stopTimer();
@@ -1038,6 +1055,7 @@ function clearGesture() { pointers.clear(); gesture = null; }
 function pause() {
   clearGesture();
   if (sheet.open) return;
+  stopTimer();
   stopMotion();
   command('pause');
   render();

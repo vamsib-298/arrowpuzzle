@@ -57,7 +57,7 @@ const Mechanics = (() => {
     }
     for (const [cell, key] of gates) { tile(cell); index(key, count); gate.set(cell, key); }
 
-    const initial = { live: (1 << count) - 1, turns: Array(count).fill(0), reversed: Array(count).fill(0) };
+    const initial = { live: (1 << count) - 1, turns: Array(count).fill(0), reversed: Array(count).fill(false) };
     const alive = (s, id) => Boolean(s.live & (1 << id));
 
     function blockerFor(s, id, members = group[id]) {
@@ -96,16 +96,16 @@ const Mechanics = (() => {
         return { live: s.live, turns, reversed: (s.reversed || Array(count).fill(0)).slice() };
       }
       if (type === 'reverse' && flippable.has(id)) {
-        const reversed = (s.reversed || Array(count).fill(0)).slice();
-        reversed[id] = reversed[id] ? 0 : 1;
+        const reversed = (s.reversed || Array(count).fill(false)).slice();
+        reversed[id] = !reversed[id];
         return { live: s.live, turns: s.turns.slice(), reversed };
       }
       const members = group[id];
       if (type !== 'escape' || !members.every(a => clear(s, a, members))) return null;
       const turns = s.turns.slice();
-      const reversed = (s.reversed || Array(count).fill(0)).slice();
+      const reversed = (s.reversed || Array(count).fill(false)).slice();
       let live = s.live;
-      for (const a of members) { live &= ~(1 << a); turns[a] = 0; reversed[a] = 0; }
+      for (const a of members) { live &= ~(1 << a); turns[a] = 0; reversed[a] = false; }
       return { live, turns, reversed };
     }
 
@@ -117,7 +117,7 @@ const Mechanics = (() => {
   }
 
   function stateKey(s) {
-    return s.live + '/' + s.turns.join('') + '/' + (s.reversed ? s.reversed.join('') : '');
+    return s.live + '/' + s.turns.join('') + '/' + (s.reversed ? s.reversed.map(v => v ? 1 : 0).join('') : '');
   }
 
   function solve(puzzle, limit = 100000) {
@@ -290,7 +290,10 @@ const Mechanics = (() => {
           return { state: cur, event: 'removed', blocker: -1 };
         }
         const blocker = puzzle.blockerFor(raw, id);
-        if (unlimited) return { state: { ...cur, serial: cmd.seq }, event: 'blocked', blocker };
+        if (unlimited) {
+          cur = { ...cur, serial: cmd.seq };
+          return { state: cur, event: 'blocked', blocker };
+        }
         const snap = { live: cur.live.slice(), turns: cur.turns.slice(), reversed: cur.reversed.slice(), lives: cur.lives, paused: cur.paused };
         cur = { ...cur, lives: Math.max(0, cur.lives - 1), serial: cmd.seq, history: [...cur.history, { id, type: 'blocked', lives: cur.lives, snapshot: snap }] };
         return { state: cur, event: 'blocked', blocker };

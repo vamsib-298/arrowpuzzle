@@ -23,14 +23,23 @@ public final class PuzzleBridge {
         try {
             session = null;
             mechSession = null;
+            if (size < 2 || size > 48) {
+                return error("Invalid board size");
+            }
             if (paths == null || paths.length() > MAX_PAYLOAD_BYTES) {
                 return error("Board payload too large");
             }
             JSONArray data = new JSONArray(paths);
-            List<List<Integer>> arrows = new ArrayList<>();
+            if (data.length() == 0 || data.length() > 1152) {
+                return error("Invalid arrow count");
+            }
+            List<List<Integer>> arrows = new ArrayList<>(data.length());
             for (int id = 0; id < data.length(); id++) {
                 JSONArray cells = data.getJSONArray(id);
-                List<Integer> arrow = new ArrayList<>();
+                if (cells.length() < 2 || cells.length() > size * size) {
+                    return error("Invalid path length");
+                }
+                List<Integer> arrow = new ArrayList<>(cells.length());
                 for (int k = 0; k < cells.length(); k++) arrow.add(cells.getInt(k));
                 arrows.add(arrow);
             }
@@ -95,11 +104,20 @@ public final class PuzzleBridge {
             }
             JSONObject obj = new JSONObject(specJson);
             int n = obj.getInt("n");
+            if (n < 2 || n > 48) {
+                return error("Invalid board size");
+            }
             JSONArray pathsArr = obj.getJSONArray("paths");
-            List<List<Integer>> paths = new ArrayList<>();
+            if (pathsArr.length() == 0 || pathsArr.length() > 1152) {
+                return error("Invalid arrow count");
+            }
+            List<List<Integer>> paths = new ArrayList<>(pathsArr.length());
             for (int i = 0; i < pathsArr.length(); i++) {
                 JSONArray cellArr = pathsArr.getJSONArray(i);
-                List<Integer> path = new ArrayList<>();
+                if (cellArr.length() < 2 || cellArr.length() > n * n) {
+                    return error("Invalid path length");
+                }
+                List<Integer> path = new ArrayList<>(cellArr.length());
                 for (int k = 0; k < cellArr.length(); k++) path.add(cellArr.getInt(k));
                 paths.add(path);
             }
