@@ -1,0 +1,174 @@
+{
+  "totalAudited": 1000,
+  "viewportWidthPx": 390,
+  "riskCounts": {
+    "low": 59,
+    "medium": 382,
+    "high": 559
+  },
+  "requiresZoomAt390pxCount": 275,
+  "minCellSizePx": 21.4,
+  "maxClutterScore": 1,
+  "avgClutterScore": 0.73,
+  "deviceAware390w": {
+    "riskCounts": {
+      "low": 303,
+      "medium": 697,
+      "high": 0
+    },
+    "requiresZoomCount": 100,
+    "denseExpertIntentCount": 252,
+    "unusableCrampedCount": 0,
+    "avgDeviceClutterScore": 0.485,
+    "avgRenderedCellCssPx": 33.61
+  },
+  "bandSummary": {
+    "1-100": {
+      "legacyRisk": {
+        "low": 59,
+        "medium": 41,
+        "high": 0
+      },
+      "deviceRisk": {
+        "low": 83,
+        "medium": 17,
+        "high": 0
+      },
+      "legacyZoom": 0,
+      "deviceZoom": 0
+    },
+    "101-600": {
+      "legacyRisk": {
+        "low": 0,
+        "medium": 341,
+        "high": 159
+      },
+      "deviceRisk": {
+        "low": 198,
+        "medium": 302,
+        "high": 0
+      },
+      "legacyZoom": 0,
+      "deviceZoom": 0
+    },
+    "601-1000": {
+      "legacyRisk": {
+        "low": 0,
+        "medium": 0,
+        "high": 400
+      },
+      "deviceRisk": {
+        "low": 22,
+        "medium": 378,
+        "high": 0
+      },
+      "legacyZoom": 275,
+      "deviceZoom": 100
+    }
+  },
+  "deviceViewportMatrix": [
+    {
+      "viewport": "320w",
+      "widthCss": 320,
+      "dpr": 2,
+      "avgCellCssPx": 27.08,
+      "minCellCssPx": 18.04,
+      "avgStrokeToEdgeGapCssPx": 22.83,
+      "avgTipGapCssPx": 28.17,
+      "avgAmbiguousTouchRatio": 0.413,
+      "avgMinPracticalZoom": 1.13,
+      "requiresZoomCount": 400,
+      "deviceRiskCounts": {
+        "low": 191,
+        "medium": 796,
+        "high": 13
+      }
+    },
+    {
+      "viewport": "360w",
+      "widthCss": 360,
+      "dpr": 3,
+      "avgCellCssPx": 30.82,
+      "minCellCssPx": 20.53,
+      "avgStrokeToEdgeGapCssPx": 25.98,
+      "avgTipGapCssPx": 32.06,
+      "avgAmbiguousTouchRatio": 0.311,
+      "avgMinPracticalZoom": 1.06,
+      "requiresZoomCount": 150,
+      "deviceRiskCounts": {
+        "low": 266,
+        "medium": 734,
+        "high": 0
+      }
+    },
+    {
+      "viewport": "390w",
+      "widthCss": 390,
+      "dpr": 3,
+      "avgCellCssPx": 33.61,
+      "minCellCssPx": 22.4,
+      "avgStrokeToEdgeGapCssPx": 28.34,
+      "avgTipGapCssPx": 34.97,
+      "avgAmbiguousTouchRatio": 0.276,
+      "avgMinPracticalZoom": 1.03,
+      "requiresZoomCount": 100,
+      "deviceRiskCounts": {
+        "low": 303,
+        "medium": 697,
+        "high": 0
+      }
+    },
+    {
+      "viewport": "412w_emu",
+      "widthCss": 412,
+      "dpr": 2.625,
+      "avgCellCssPx": 35.67,
+      "minCellCssPx": 23.77,
+      "avgStrokeToEdgeGapCssPx": 30.08,
+      "avgTipGapCssPx": 37.11,
+      "avgAmbiguousTouchRatio": 0.229,
+      "avgMinPracticalZoom": 1.02,
+      "requiresZoomCount": 50,
+      "deviceRiskCounts": {
+        "low": 317,
+        "medium": 683,
+        "high": 0
+      }
+    },
+    {
+      "viewport": "480w",
+      "widthCss": 480,
+      "dpr": 2,
+      "avgCellCssPx": 38.2,
+      "minCellCssPx": 25.45,
+      "avgStrokeToEdgeGapCssPx": 32.21,
+      "avgTipGapCssPx": 39.74,
+      "avgAmbiguousTouchRatio": 0.187,
+      "avgMinPracticalZoom": 1.01,
+      "requiresZoomCount": 0,
+      "deviceRiskCounts": {
+        "low": 343,
+        "medium": 657,
+        "high": 0
+      }
+    },
+    {
+      "viewport": "768w_tablet",
+      "widthCss": 768,
+      "dpr": 2,
+      "avgCellCssPx": 44.63,
+      "minCellCssPx": 29.74,
+      "avgStrokeToEdgeGapCssPx": 37.63,
+      "avgTipGapCssPx": 46.43,
+      "avgAmbiguousTouchRatio": 0.162,
+      "avgMinPracticalZoom": 1,
+      "requiresZoomCount": 0,
+      "deviceRiskCounts": {
+        "low": 376,
+        "medium": 624,
+        "high": 0
+      }
+    }
+  ],
+  "sampleFlaggedBoards": []
+}

@@ -2,274 +2,173 @@
   "totalAudited": 1000,
   "viewportWidthPx": 390,
   "riskCounts": {
-    "low": 59,
-    "medium": 382,
-    "high": 559
+    "low": 100,
+    "medium": 650,
+    "high": 250
   },
-  "requiresZoomAt390pxCount": 275,
-  "minCellSizePx": 21.4,
-  "maxClutterScore": 1,
-  "avgClutterScore": 0.73,
-  "sampleFlaggedBoards": [
-    {
-      "id": "atlas-0319",
-      "family": "Masterpiece",
-      "gridSize": 9,
-      "arrows": 17,
-      "cellSizePx": 38,
-      "minTipSpacingPx": 38,
-      "avgSegments": 1.59,
-      "maxSpanRatio": 0.222,
-      "requiresZoomAt390px": false,
-      "clutterScore": 0.742,
-      "riskBand": "high"
+  "requiresZoomAt390pxCount": 250,
+  "minCellSizePx": 22.8,
+  "maxClutterScore": 0.877,
+  "avgClutterScore": 0.654,
+  "deviceAware390w": {
+    "riskCounts": {
+      "low": 356,
+      "medium": 644,
+      "high": 0
     },
-    {
-      "id": "atlas-0325",
-      "family": "Masterpiece",
-      "gridSize": 9,
-      "arrows": 17,
-      "cellSizePx": 38,
-      "minTipSpacingPx": 38,
-      "avgSegments": 1.29,
-      "maxSpanRatio": 0.222,
-      "requiresZoomAt390px": false,
-      "clutterScore": 0.742,
-      "riskBand": "high"
+    "requiresZoomCount": 40,
+    "denseExpertIntentCount": 464,
+    "unusableCrampedCount": 0,
+    "avgDeviceClutterScore": 0.458,
+    "avgRenderedCellCssPx": 32.78
+  },
+  "bandSummary": {
+    "1-100": {
+      "legacyRisk": {
+        "low": 100,
+        "medium": 0,
+        "high": 0
+      },
+      "deviceRisk": {
+        "low": 99,
+        "medium": 1,
+        "high": 0
+      },
+      "legacyZoom": 0,
+      "deviceZoom": 0
     },
-    {
-      "id": "atlas-0386",
-      "family": "Masterpiece",
-      "gridSize": 10,
-      "arrows": 18,
-      "cellSizePx": 34.2,
-      "minTipSpacingPx": 34.2,
-      "avgSegments": 2.22,
-      "maxSpanRatio": 0.4,
-      "requiresZoomAt390px": false,
-      "clutterScore": 0.73,
-      "riskBand": "high"
+    "101-600": {
+      "legacyRisk": {
+        "low": 0,
+        "medium": 500,
+        "high": 0
+      },
+      "deviceRisk": {
+        "low": 249,
+        "medium": 251,
+        "high": 0
+      },
+      "legacyZoom": 0,
+      "deviceZoom": 0
     },
-    {
-      "id": "atlas-0387",
-      "family": "Knot",
-      "gridSize": 10,
-      "arrows": 18,
-      "cellSizePx": 34.2,
-      "minTipSpacingPx": 34.2,
-      "avgSegments": 2.22,
-      "maxSpanRatio": 0.3,
-      "requiresZoomAt390px": false,
-      "clutterScore": 0.73,
-      "riskBand": "high"
-    },
-    {
-      "id": "atlas-0424",
-      "family": "Masterpiece",
-      "gridSize": 11,
-      "arrows": 19,
-      "cellSizePx": 31.1,
-      "minTipSpacingPx": 31.1,
-      "avgSegments": 2.26,
-      "maxSpanRatio": 0.364,
-      "requiresZoomAt390px": false,
-      "clutterScore": 0.74,
-      "riskBand": "high"
-    },
-    {
-      "id": "atlas-0435",
-      "family": "Gateway",
-      "gridSize": 10,
-      "arrows": 18,
-      "cellSizePx": 34.2,
-      "minTipSpacingPx": 48.4,
-      "avgSegments": 2.39,
-      "maxSpanRatio": 0.3,
-      "requiresZoomAt390px": false,
-      "clutterScore": 0.73,
-      "riskBand": "high"
-    },
-    {
-      "id": "atlas-0436",
-      "family": "Masterpiece",
-      "gridSize": 11,
-      "arrows": 20,
-      "cellSizePx": 31.1,
-      "minTipSpacingPx": 31.1,
-      "avgSegments": 2.7,
-      "maxSpanRatio": 0.364,
-      "requiresZoomAt390px": false,
-      "clutterScore": 0.776,
-      "riskBand": "high"
-    },
-    {
-      "id": "atlas-0437",
-      "family": "Island",
-      "gridSize": 10,
-      "arrows": 18,
-      "cellSizePx": 34.2,
-      "minTipSpacingPx": 34.2,
-      "avgSegments": 2.56,
-      "maxSpanRatio": 0.4,
-      "requiresZoomAt390px": false,
-      "clutterScore": 0.73,
-      "riskBand": "high"
-    },
-    {
-      "id": "atlas-0438",
-      "family": "Gateway",
-      "gridSize": 10,
-      "arrows": 18,
-      "cellSizePx": 34.2,
-      "minTipSpacingPx": 34.2,
-      "avgSegments": 2.44,
-      "maxSpanRatio": 0.3,
-      "requiresZoomAt390px": false,
-      "clutterScore": 0.73,
-      "riskBand": "high"
-    },
-    {
-      "id": "atlas-0440",
-      "family": "Gateway",
-      "gridSize": 10,
-      "arrows": 18,
-      "cellSizePx": 34.2,
-      "minTipSpacingPx": 34.2,
-      "avgSegments": 2.06,
-      "maxSpanRatio": 0.4,
-      "requiresZoomAt390px": false,
-      "clutterScore": 0.73,
-      "riskBand": "high"
-    },
-    {
-      "id": "atlas-0441",
-      "family": "Gateway",
-      "gridSize": 10,
-      "arrows": 18,
-      "cellSizePx": 34.2,
-      "minTipSpacingPx": 34.2,
-      "avgSegments": 2.83,
-      "maxSpanRatio": 0.3,
-      "requiresZoomAt390px": false,
-      "clutterScore": 0.73,
-      "riskBand": "high"
-    },
-    {
-      "id": "atlas-0443",
-      "family": "Knot",
-      "gridSize": 10,
-      "arrows": 18,
-      "cellSizePx": 34.2,
-      "minTipSpacingPx": 34.2,
-      "avgSegments": 2.22,
-      "maxSpanRatio": 0.4,
-      "requiresZoomAt390px": false,
-      "clutterScore": 0.73,
-      "riskBand": "high"
-    },
-    {
-      "id": "atlas-0444",
-      "family": "Cascade",
-      "gridSize": 10,
-      "arrows": 18,
-      "cellSizePx": 34.2,
-      "minTipSpacingPx": 34.2,
-      "avgSegments": 2.33,
-      "maxSpanRatio": 0.4,
-      "requiresZoomAt390px": false,
-      "clutterScore": 0.73,
-      "riskBand": "high"
-    },
-    {
-      "id": "atlas-0445",
-      "family": "Gateway",
-      "gridSize": 11,
-      "arrows": 20,
-      "cellSizePx": 31.1,
-      "minTipSpacingPx": 31.1,
-      "avgSegments": 2.8,
-      "maxSpanRatio": 0.364,
-      "requiresZoomAt390px": false,
-      "clutterScore": 0.776,
-      "riskBand": "high"
-    },
-    {
-      "id": "atlas-0446",
-      "family": "Cascade",
-      "gridSize": 10,
-      "arrows": 18,
-      "cellSizePx": 34.2,
-      "minTipSpacingPx": 34.2,
-      "avgSegments": 2.56,
-      "maxSpanRatio": 0.3,
-      "requiresZoomAt390px": false,
-      "clutterScore": 0.73,
-      "riskBand": "high"
-    },
-    {
-      "id": "atlas-0447",
-      "family": "Gateway",
-      "gridSize": 10,
-      "arrows": 18,
-      "cellSizePx": 34.2,
-      "minTipSpacingPx": 34.2,
-      "avgSegments": 1.94,
-      "maxSpanRatio": 0.3,
-      "requiresZoomAt390px": false,
-      "clutterScore": 0.73,
-      "riskBand": "high"
-    },
-    {
-      "id": "atlas-0449",
-      "family": "Gateway",
-      "gridSize": 10,
-      "arrows": 18,
-      "cellSizePx": 34.2,
-      "minTipSpacingPx": 48.4,
-      "avgSegments": 2.56,
-      "maxSpanRatio": 0.4,
-      "requiresZoomAt390px": false,
-      "clutterScore": 0.73,
-      "riskBand": "high"
-    },
-    {
-      "id": "atlas-0450",
-      "family": "Maze",
-      "gridSize": 10,
-      "arrows": 18,
-      "cellSizePx": 34.2,
-      "minTipSpacingPx": 34.2,
-      "avgSegments": 2.61,
-      "maxSpanRatio": 0.3,
-      "requiresZoomAt390px": false,
-      "clutterScore": 0.73,
-      "riskBand": "high"
-    },
-    {
-      "id": "atlas-0452",
-      "family": "Symphony",
-      "gridSize": 10,
-      "arrows": 18,
-      "cellSizePx": 34.2,
-      "minTipSpacingPx": 34.2,
-      "avgSegments": 2.44,
-      "maxSpanRatio": 0.2,
-      "requiresZoomAt390px": false,
-      "clutterScore": 0.73,
-      "riskBand": "high"
-    },
-    {
-      "id": "atlas-0453",
-      "family": "Gateway",
-      "gridSize": 10,
-      "arrows": 18,
-      "cellSizePx": 34.2,
-      "minTipSpacingPx": 34.2,
-      "avgSegments": 2.22,
-      "maxSpanRatio": 0.3,
-      "requiresZoomAt390px": false,
-      "clutterScore": 0.73,
-      "riskBand": "high"
+    "601-1000": {
+      "legacyRisk": {
+        "low": 0,
+        "medium": 150,
+        "high": 250
+      },
+      "deviceRisk": {
+        "low": 8,
+        "medium": 392,
+        "high": 0
+      },
+      "legacyZoom": 250,
+      "deviceZoom": 40
     }
-  ]
+  },
+  "deviceViewportMatrix": [
+    {
+      "viewport": "320w",
+      "widthCss": 320,
+      "dpr": 2,
+      "avgCellCssPx": 26.41,
+      "minCellCssPx": 19.24,
+      "avgStrokeToEdgeGapCssPx": 22.33,
+      "avgTipGapCssPx": 29.48,
+      "avgAmbiguousTouchRatio": 0.386,
+      "avgMinPracticalZoom": 1.13,
+      "requiresZoomCount": 532,
+      "deviceRiskCounts": {
+        "low": 196,
+        "medium": 804,
+        "high": 0
+      }
+    },
+    {
+      "viewport": "360w",
+      "widthCss": 360,
+      "dpr": 3,
+      "avgCellCssPx": 30.05,
+      "minCellCssPx": 21.9,
+      "avgStrokeToEdgeGapCssPx": 25.41,
+      "avgTipGapCssPx": 33.56,
+      "avgAmbiguousTouchRatio": 0.307,
+      "avgMinPracticalZoom": 1.04,
+      "requiresZoomCount": 100,
+      "deviceRiskCounts": {
+        "low": 271,
+        "medium": 729,
+        "high": 0
+      }
+    },
+    {
+      "viewport": "390w",
+      "widthCss": 390,
+      "dpr": 3,
+      "avgCellCssPx": 32.78,
+      "minCellCssPx": 23.89,
+      "avgStrokeToEdgeGapCssPx": 27.72,
+      "avgTipGapCssPx": 36.6,
+      "avgAmbiguousTouchRatio": 0.27,
+      "avgMinPracticalZoom": 1.02,
+      "requiresZoomCount": 40,
+      "deviceRiskCounts": {
+        "low": 356,
+        "medium": 644,
+        "high": 0
+      }
+    },
+    {
+      "viewport": "412w_emu",
+      "widthCss": 412,
+      "dpr": 2.625,
+      "avgCellCssPx": 34.78,
+      "minCellCssPx": 25.35,
+      "avgStrokeToEdgeGapCssPx": 29.41,
+      "avgTipGapCssPx": 38.84,
+      "avgAmbiguousTouchRatio": 0.197,
+      "avgMinPracticalZoom": 1.01,
+      "requiresZoomCount": 0,
+      "deviceRiskCounts": {
+        "low": 419,
+        "medium": 581,
+        "high": 0
+      }
+    },
+    {
+      "viewport": "480w",
+      "widthCss": 480,
+      "dpr": 2,
+      "avgCellCssPx": 37.25,
+      "minCellCssPx": 27.14,
+      "avgStrokeToEdgeGapCssPx": 31.5,
+      "avgTipGapCssPx": 41.59,
+      "avgAmbiguousTouchRatio": 0.164,
+      "avgMinPracticalZoom": 1,
+      "requiresZoomCount": 0,
+      "deviceRiskCounts": {
+        "low": 495,
+        "medium": 505,
+        "high": 0
+      }
+    },
+    {
+      "viewport": "768w_tablet",
+      "widthCss": 768,
+      "dpr": 2,
+      "avgCellCssPx": 43.53,
+      "minCellCssPx": 31.72,
+      "avgStrokeToEdgeGapCssPx": 36.8,
+      "avgTipGapCssPx": 48.6,
+      "avgAmbiguousTouchRatio": 0.142,
+      "avgMinPracticalZoom": 1,
+      "requiresZoomCount": 0,
+      "deviceRiskCounts": {
+        "low": 611,
+        "medium": 389,
+        "high": 0
+      }
+    }
+  ],
+  "sampleFlaggedBoards": []
 }

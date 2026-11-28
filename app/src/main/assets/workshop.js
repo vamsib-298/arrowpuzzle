@@ -324,8 +324,61 @@ const Workshop = (() => {
     return { board: backup, source: 'packaged', score: 0, examined };
   }
 
+  /** Topology-preserving spacer expansion (A003-02.05): inserts an extra empty row/column while stretching orthogonal segments cleanly. */
+  function expandBoard(board, targetN = board.n + 1) {
+    let cur = board;
+    while (cur && cur.n < targetN && cur.n < 48) {
+      const n = cur.n;
+      const mid = Math.floor(n / 2);
+      const nextN = n + 1;
+      const remapPath = p => {
+        const out = [];
+        for (let i = 0; i < p.length; i++) {
+          const x = p[i] % n, y = Math.floor(p[i] / n);
+          const nx = x >= mid ? x + 1 : x;
+          const ny = y >= mid ? y + 1 : y;
+          const mapped = ny * nextN + nx;
+          if (out.length) {
+            const prev = out[out.length - 1];
+            const px = prev % nextN, py = Math.floor(prev / nextN);
+            if (Math.abs(nx - px) + Math.abs(ny - py) === 2) {
+              const bridgeX = Math.round((nx + px) / 2);
+              const bridgeY = Math.round((ny + py) / 2);
+              out.push(bridgeY * nextN + bridgeX);
+            }
+          }
+          out.push(mapped);
+        }
+        return out;
+      };
+      try {
+        const nextBoard = E.compile(nextN, cur.arrows.map(remapPath));
+        if (!valid(nextBoard)) break;
+        cur = nextBoard;
+      } catch {
+        break;
+      }
+    }
+    return cur;
+  }
+
+  /** Layout optimizer (A003-02.05): selects spacing-friendly D4 orientation or topology-preserving spacer expansion when cramped. */
+  function optimizeLayout(board, { targetN = board.n, maxClutter = 0.71, viewportWidthPx = 390 } = {}) {
+    let cur = board.n < targetN ? expandBoard(board, targetN) : board;
+    if (D) {
+      let diag = D.diagnoseUsability(cur, viewportWidthPx);
+      while ((diag.clutterScore > maxClutter || diag.device.requiresZoom) && cur.n < Math.min(12, board.n + 2)) {
+        const expanded = expandBoard(cur, cur.n + 1);
+        if (!expanded || expanded.n === cur.n) break;
+        cur = expanded;
+        diag = D.diagnoseUsability(cur, viewportWidthPx);
+      }
+    }
+    return cur;
+  }
+
   return {
-    layout, measure, score, mutate, choose, chooseExpert, silhouette, valid, decode, families, shapes,
+    layout, measure, score, mutate, expandBoard, optimizeLayout, choose, chooseExpert, silhouette, valid, decode, families, shapes,
     background: { requestAsync, cancelAsync, stats: () => ({ queued: inflight.size, cached: prefetchCache.size, activeReqId, consecutiveFailures }) }
   };
 })();

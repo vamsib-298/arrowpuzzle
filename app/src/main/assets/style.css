@@ -19,7 +19,7 @@ header{display:flex;align-items:center;justify-content:space-between;padding:12p
 header button,.title button,.fit{font-size:1.25rem;min-width:44px;padding:0}
 .brand{display:flex;align-items:center;gap:10px;font-family:Georgia,serif;font-weight:bold;font-size:1.35rem;letter-spacing:-.5px}
 .mark{display:grid;place-items:center;background:var(--ink);color:var(--bg);border-radius:9px;width:33px;height:33px;font:700 23px/1 system-ui}
-main{padding:14px 20px 20px;text-align:center}
+main{padding:12px 14px 18px;text-align:center}
 .top,.title,.readout{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .top button{border:0;border-radius:20px;background:var(--tint);padding:4px 13px;font-size:.875rem}
 .top span{font-size:.875rem;font-weight:600}
@@ -30,7 +30,7 @@ main{padding:14px 20px 20px;text-align:center}
 .progress{height:5px;border-radius:8px;overflow:hidden;background:var(--line);margin:6px 0 14px}
 .progress i{display:block;background:var(--accent);height:100%;transition:width .18s ease}
 #stage{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
-#board{display:block;width:100%;height:min(48svh,455px);min-height:200px;touch-action:none;user-select:none}
+#board{display:block;width:100%;height:min(51svh,480px);min-height:200px;touch-action:none;user-select:none}
 #minimap{display:block;position:absolute;right:8px;bottom:8px;width:78px;height:78px;background:var(--card);opacity:.94;border:1.5px solid var(--accent);border-radius:10px;touch-action:none;box-shadow:0 2px 8px rgba(0,0,0,.12);z-index:3}
 #minimap[hidden]{display:none}
 #minimap .mm-arrow{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;opacity:.72}
@@ -78,6 +78,7 @@ svg g[role=button]{cursor:pointer}
 svg .ink{fill:none;stroke:var(--ink);stroke-linecap:round;stroke-linejoin:round}
 svg .ink.locked{opacity:.58;stroke-dasharray:3 3}
 svg .ink.selected{stroke:var(--ok)}
+svg .ink.preview{stroke:var(--accent);filter:drop-shadow(0 0 3px var(--accent))}
 svg .ink.signal{stroke:var(--accent);stroke-dasharray:6 2;filter:drop-shadow(0 0 2px var(--tint))}
 svg .ink.breakthrough{stroke:var(--ok);filter:drop-shadow(0 0 4px var(--ok))}
 svg .dot{fill:var(--line)}

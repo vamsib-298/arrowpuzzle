@@ -1,6 +1,6 @@
 'use strict';
 const by = id => document.getElementById(id), svg = by('board'), minimap = by('minimap'), sheet = by('sheet');
-const storageKey = 'arrow-atlas-1', unit = 28, pad = 23;
+const storageKey = 'arrow-atlas-1', unit = 28, pad = 15;
 const modes = {
   classic: 'Classic',
   zen: 'Zen',
@@ -454,7 +454,7 @@ function span() { return (board.n - 1) * unit + 2 * pad; }
 let mmActive = false;
 function updateMinimap() {
   if (!minimap || !board || !state) return;
-  const show = board.n >= 12 || cam.z > 1.05;
+  const show = cam.z > 1.05;
   minimap.toggleAttribute('hidden', !show);
   minimap.style.display = show ? 'block' : 'none';
   if (!show) return;
@@ -593,7 +593,11 @@ function getArrowGeom(id) {
   return entry;
 }
 
+let touchIndex = null, touchIndexKey = '', previewId = -1, longPressTimer = null, longPressTriggered = false, panSettleUntil = 0;
+
 function drawBoard(skipCamUpdate = false) {
+  touchIndex = null;
+  touchIndexKey = '';
   ensureStaticGrid();
   for (const el of [...svg.querySelectorAll('g[role=button], .ray-guide')]) el.remove();
   const sw = book.prefs.thick ? 4.8 : 3.5;
@@ -623,6 +627,7 @@ function drawBoard(skipCamUpdate = false) {
     const isLocked = board.rules === 2 && (board.spec.locks || []).some(([a, k]) => a === id && state.live[k]);
     let cls = 'ink';
     if (id === mark) cls += ' signal';
+    else if (id === previewId) cls += ' preview';
     else if (id === selectedMech) cls += ' selected';
     else if (breakthroughIds.has(id)) cls += ' breakthrough';
     if (isLocked) cls += ' locked';
@@ -1488,13 +1493,72 @@ function transformAnchor(p, x, y, z) { cam.z = z; updateCamera(); const after = 
 function dist(a, b) { return Math.hypot(a.x - b.x, a.y - b.y); }
 function midpoint(a, b) { return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; }
 
+function setPreview(id) {
+  if (previewId === id) return;
+  previewId = id;
+  for (const el of svg.querySelectorAll('g[role=button] path.ink')) {
+    const gId = Number(el.parentNode?.dataset?.id ?? -1);
+    el.classList.toggle('preview', gId === id);
+  }
+}
+
+function getTouchIndex() {
+  const revKey = board.rules === 2 && state?.reversed ? state.reversed.join(',') : '';
+  const turnKey = board.rules === 2 && state?.turns ? state.turns.join(',') : '';
+  const liveKey = state ? state.live.map(v => v ? '1' : '0').join('') : '';
+  const key = `${board.n}|${liveKey}|${revKey}|${turnKey}`;
+  if (touchIndex && touchIndexKey === key) return touchIndex;
+  const specs = [];
+  for (let i = 0; i < board.arrows.length; i++) {
+    if (!state.live[i]) continue;
+    const pts = arrowVisualPts(i);
+    specs.push({ id: i, lines: [pts], headTri: head(pts) });
+  }
+  touchIndex = Touch.buildIndex(specs, { pad, gap: unit });
+  touchIndexKey = key;
+  return touchIndex;
+}
+
+function resolveTouch(clientX, clientY) {
+  const p = local(clientX, clientY), scale = svg.getScreenCTM().a;
+  const cellCss = unit * scale;
+  const tolCss = book.prefs.assist
+    ? Math.max(12.5, Math.min(18, cellCss * 0.62))
+    : Math.max(8.5, Math.min(11, cellCss * 0.45));
+  const gapCss = Math.max(3, Math.min(4.8, cellCss * 0.14));
+  return Touch.pickIndexed(p.x, p.y, getTouchIndex(), tolCss / scale, gapCss / scale, { scale, headBias: 0.84 });
+}
+
+function clearLongPress() {
+  if (longPressTimer) { clearTimeout(longPressTimer); longPressTimer = null; }
+}
+
 svg.onpointerdown = e => {
   if (sheet.open) return;
   svg.setPointerCapture(e.pointerId);
   const p = { x: e.clientX, y: e.clientY };
   pointers.set(e.pointerId, p);
-  if (pointers.size === 1) gesture = { origin: p, last: p, moved: false, start: performance.now() };
+  clearLongPress();
+  longPressTriggered = false;
+  if (pointers.size === 1) {
+    gesture = { origin: p, last: p, moved: false, start: performance.now() };
+    if (performance.now() >= panSettleUntil && board && state) {
+      const hit = resolveTouch(e.clientX, e.clientY);
+      setPreview(hit.id >= 0 ? hit.id : -1);
+      if (hit.id >= 0) {
+        longPressTimer = setTimeout(() => {
+          if (!gesture || gesture.moved || gesture.multi || sheet.open) return;
+          longPressTriggered = true;
+          mark = hit.id;
+          viewMessage = label(hit.id) + '. Release or tap again to launch.';
+          if (window.DeviceFeedback?.haptic) DeviceFeedback.haptic('light');
+          render();
+        }, 380);
+      }
+    }
+  }
   if (pointers.size === 2) {
+    setPreview(-1);
     const [a, b] = pointers.values(), m = midpoint(a, b);
     gesture = { multi: true, d: dist(a, b), anchor: local(m.x, m.y), z: cam.z };
   }
@@ -1510,7 +1574,11 @@ svg.onpointermove = e => {
     }
     return;
   }
-  if (dist(p, gesture.origin) > 7) gesture.moved = true;
+  if (dist(p, gesture.origin) > 7) {
+    gesture.moved = true;
+    clearLongPress();
+    setPreview(-1);
+  }
   if (gesture.moved) {
     const a = local(gesture.last.x, gesture.last.y), b = local(p.x, p.y);
     cam.x += a.x - b.x; cam.y += a.y - b.y;
@@ -1522,20 +1590,22 @@ function end(e, cancel) {
   if (!pointers.has(e.pointerId)) return;
   const g = gesture;
   pointers.delete(e.pointerId);
+  clearLongPress();
+  setPreview(-1);
   if (!pointers.size) gesture = null;
-  if (!g || cancel || g.multi || g.moved || dist(g.origin, { x: e.clientX, y: e.clientY }) > 7) { save(); return; }
-  const p = local(e.clientX, e.clientY), scale = svg.getScreenCTM().a;
-  const traces = board.arrows.flatMap((a, i) => {
-    if (!state.live[i]) return [];
-    const pts = arrowVisualPts(i);
-    return [[i, [pts, head(pts)]]];
-  });
-  const hit = Touch.pick(p.x, p.y, traces, (book.prefs.assist ? 17 : 10) / scale, 4 / scale);
+  if (!g || cancel || g.multi || g.moved || dist(g.origin, { x: e.clientX, y: e.clientY }) > 7) {
+    if (g && (g.multi || g.moved)) panSettleUntil = performance.now() + 120;
+    save();
+    return;
+  }
+  if (performance.now() < panSettleUntil) return;
+  const hitRes = resolveTouch(e.clientX, e.clientY);
+  const hit = hitRes.id;
   if (hit === -2) {
     if (book.prefs.analytics) { book.mastery.ambiguities++; persist(); }
-    viewMessage = 'Two arrows are close. Zoom in and tap again.';
+    viewMessage = 'Two arrows are close. Pinch to zoom in and tap cleanly.';
     render();
-  } else if (hit >= 0 && performance.now() - g.start < 550) {
+  } else if (hit >= 0 && !longPressTriggered && performance.now() - g.start < 550) {
     const now = performance.now(), pt = { x: e.clientX, y: e.clientY };
     if (lastTap && now - lastTap.time < 300 && dist(lastTap, pt) <= 8) return;
     lastTap = { ...pt, time: now };

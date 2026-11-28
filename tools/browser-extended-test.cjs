@@ -129,7 +129,9 @@ async function run() {
   // Expert mode + Minimap overview pan isolation + Custom Text Puzzle Studio tab
   await click('mode'); await btn('Expert');
   assert.equal(await js('book.mode'), 'expert');
-  assert.ok(await js('board.n >= 12 && !by("minimap").hasAttribute("hidden") && by("minimap").getBoundingClientRect().width > 20'));
+  assert.ok(await js('board.n >= 12 && by("minimap").hasAttribute("hidden")')); // Hidden at 1x to prevent arrow occlusion!
+  await click('fit');
+  assert.ok(await js('cam.z > 1.05 && !by("minimap").hasAttribute("hidden") && by("minimap").getBoundingClientRect().width > 20'));
   const expSerialBefore = await js('state.serial');
   const expShot = await send('Page.captureScreenshot', { format: 'png' });
   fs.writeFileSync(path.join(__dirname, '../docs/testing/evidence/audit002/chromium-expert-minimap.png'), Buffer.from(expShot.data, 'base64'));

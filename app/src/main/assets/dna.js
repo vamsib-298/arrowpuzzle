@@ -268,17 +268,38 @@ const PuzzleDNA = (() => {
     return Math.round(100 * (0.32 * depthTerm + 0.26 * lockTerm + 0.16 * edgeTerm + 0.14 * visualTerm + 0.12 * densityTerm));
   }
 
-  function diagnoseUsability(board, viewportWidthPx = 390) {
+  function diagnoseUsability(board, viewportOrOpts = 390) {
+    const opts = typeof viewportOrOpts === 'number'
+      ? { width: viewportOrOpts }
+      : (viewportOrOpts || {});
+    const vw = opts.width || 390;
+    const vh = opts.height || 800;
+    const dpr = opts.dpr || 3;
+    const safeTop = opts.safeTopPx || 0;
+    const safeBottom = opts.safeBottomPx || 0;
+    const zoom = opts.zoom || 1;
+    const svgPad = opts.svgPadUnits !== undefined ? opts.svgPadUnits : 15;
+    const gridGap = opts.gridGapUnits || 28;
+    const stagePadPx = opts.stagePadPx !== undefined ? opts.stagePadPx : 30;
+    const stageVhFrac = opts.stageVhFrac || 0.51;
+    const stageMaxCss = opts.stageMaxCss || 480;
+
     const n = board.n;
     const count = board.arrows.length;
-    const cellPx = (viewportWidthPx - 48) / Math.max(1, n);
+
+    // 1. Unchanged Audit 002 Legacy Baseline Formula (preserved for apples-to-apples comparison)
+    const cellPx = (vw - 48) / Math.max(1, n);
     let minTipDistCells = Infinity;
     let totalSegments = 0;
     let maxSpan = 0;
+    let occupiedCells = 0;
+    const cellOwner = new Int16Array(n * n).fill(-1);
     const heads = board.arrows.map(p => [p.at(-1) % n, Math.floor(p.at(-1) / n)]);
     for (let i = 0; i < count; i++) {
       const p = board.arrows[i];
       totalSegments += Math.max(1, p.length - 1);
+      occupiedCells += p.length;
+      for (const c of p) cellOwner[c] = i;
       let minX = n, maxX = 0, minY = n, maxY = 0;
       for (const c of p) {
         const x = c % n, y = Math.floor(c / n);
@@ -291,12 +312,69 @@ const PuzzleDNA = (() => {
         if (d < minTipDistCells) minTipDistCells = d;
       }
     }
-    const minTipSpacingPx = Number(((Number.isFinite(minTipDistCells) ? minTipDistCells : 1) * cellPx).toFixed(1));
+    const legacyTipCells = Number.isFinite(minTipDistCells) ? minTipDistCells : 1;
+    const minTipSpacingPx = Number((legacyTipCells * cellPx).toFixed(1));
     const cellSizePx = Number(cellPx.toFixed(1));
     const requiresZoomAt390px = cellSizePx < 28 || minTipSpacingPx < 24;
     const maxSpanRatio = Number((maxSpan / Math.max(1, n)).toFixed(3));
     const clutterScore = Number(Math.min(1, (count / (n * 1.4)) * 0.55 + (1 - Math.min(1, cellSizePx / 36)) * 0.45).toFixed(3));
     const riskBand = clutterScore >= 0.72 || cellSizePx < 20 ? 'high' : clutterScore >= 0.45 || requiresZoomAt390px ? 'medium' : 'low';
+
+    // 2. Device-Aware True Rendered Geometry & Spacing Metrics (A003-02.01 / 02.02)
+    const spanUnits = 2 * svgPad + Math.max(1, n - 1) * gridGap;
+    const stageWidthCss = Math.max(180, Math.min(vw, 540) - stagePadPx);
+    const stageHeightCss = Math.min(Math.max(200, (vh - safeTop - safeBottom) * stageVhFrac - 2), stageMaxCss - 2);
+    const boxCss = Math.min(stageWidthCss, stageHeightCss) * zoom;
+    const scaleCssPerUnit = boxCss / spanUnits;
+    const renderedCellCssPx = Number((gridGap * scaleCssPerUnit).toFixed(2));
+    const strokeUnits = n >= 16 ? 3.5 : n >= 12 ? 4.0 : 4.6;
+    const renderedStrokeCssPx = Number((strokeUnits * scaleCssPerUnit).toFixed(2));
+    const renderedHeadWidthCssPx = Number((10 * scaleCssPerUnit).toFixed(2));
+
+    let tightAdjacentCells = 0;
+    let tightHeads = 0;
+    const dirs4 = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+    for (let i = 0; i < count; i++) {
+      const p = board.arrows[i];
+      const headCell = p[p.length - 1];
+      let headAdjOther = false;
+      for (const c of p) {
+        const cx = c % n, cy = Math.floor(c / n);
+        let hasOther = false;
+        for (const [dx, dy] of dirs4) {
+          const nx = cx + dx, ny = cy + dy;
+          if (nx < 0 || ny < 0 || nx >= n || ny >= n) continue;
+          const owner = cellOwner[ny * n + nx];
+          if (owner >= 0 && owner !== i) {
+            hasOther = true;
+            if (c === headCell) headAdjOther = true;
+          }
+        }
+        if (hasOther) tightAdjacentCells++;
+      }
+      if (headAdjOther) tightHeads++;
+    }
+
+    const occupancy = occupiedCells / (n * n);
+    const tightAdjRatio = tightAdjacentCells / Math.max(1, occupiedCells);
+    const headCrowdingRatio = tightHeads / Math.max(1, count);
+    const renderedGapCssPx = Number(Math.max(0, renderedCellCssPx - renderedStrokeCssPx).toFixed(2));
+    const minTipGapCssPx = Number((legacyTipCells * renderedCellCssPx).toFixed(2));
+    const ambiguousTouchRatio = Number((tightAdjRatio * (renderedCellCssPx < 24 ? 1 : renderedCellCssPx < 30 ? 0.55 : 0.22)).toFixed(3));
+    const minPracticalZoom = Number(Math.max(1, 28 / Math.max(1, renderedCellCssPx)).toFixed(2));
+    const requiresZoom = renderedCellCssPx < 25 || minTipGapCssPx < 22;
+    const deviceClutterScore = Number(Math.min(1,
+      Math.max(0, 1 - renderedCellCssPx / 34) * 0.42 +
+      Math.min(1, occupancy / 0.65) * 0.30 +
+      Math.min(1, tightAdjRatio * 0.7 + headCrowdingRatio * 0.3) * 0.28
+    ).toFixed(3));
+    const denseExpertIntent = n >= 12 && count >= 18 && occupancy <= 0.62 && minPracticalZoom <= 1.65;
+    const deviceRiskBand = (renderedCellCssPx < 20.5 && !denseExpertIntent) || deviceClutterScore >= 0.72
+      ? 'high'
+      : deviceClutterScore >= 0.44 || requiresZoom
+        ? 'medium'
+        : 'low';
+
     return {
       gridSize: n,
       arrows: count,
@@ -306,7 +384,30 @@ const PuzzleDNA = (() => {
       maxSpanRatio,
       requiresZoomAt390px,
       clutterScore,
-      riskBand
+      riskBand,
+      device: {
+        viewportWidthPx: vw,
+        viewportHeightPx: vh,
+        dpr,
+        stageWidthCss: Number(stageWidthCss.toFixed(1)),
+        stageHeightCss: Number(stageHeightCss.toFixed(1)),
+        boardCoverageRatio: Number(((n - 1) * gridGap / spanUnits).toFixed(3)),
+        renderedCellCssPx,
+        renderedStrokeCssPx,
+        renderedHeadWidthCssPx,
+        renderedGapCssPx,
+        minTipSpacingCells: Number(legacyTipCells.toFixed(2)),
+        minTipGapCssPx,
+        occupancy: Number(occupancy.toFixed(3)),
+        tightAdjRatio: Number(tightAdjRatio.toFixed(3)),
+        headCrowdingRatio: Number(headCrowdingRatio.toFixed(3)),
+        ambiguousTouchRatio,
+        minPracticalZoom,
+        requiresZoom,
+        denseExpertIntent,
+        clutterScore: deviceClutterScore,
+        riskBand: deviceRiskBand
+      }
     };
   }
 
