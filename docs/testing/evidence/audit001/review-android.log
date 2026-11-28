@@ -1,0 +1,10 @@
+
+studio.arrowpuzzle.game.SliceTest:
+Playback {"board":481,"over20ms":74,"pointerUpToNextRafMs":{"max":1037.7000000000116,"p50":267.5999999999767,"p95":1037.7000000000116,"p99":1037.7000000000116,"samples":19},"rafIntervalMs":{"max":7916.800000000003,"p50":133.3399999999965,"p95":783.3000000000011,"p99":7916.800000000003,"samples":79}} appPssKiB=80517
+.
+
+Time: 226.024
+
+OK (1 test)
+
+

@@ -1,0 +1,25 @@
+plugins { id 'org.jetbrains.kotlin.jvm' version '2.2.20' }
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
+}
+kotlin.compilerOptions.jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_1_8
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'com.google.code.gson:gson:2.11.0'
+}
+test {
+    exclude '**/SeedParityTest*'
+    def catalog = rootProject.file('app/src/main/assets/levels.js')
+    inputs.file(catalog)
+    systemProperty 'atlas.catalog', catalog.absolutePath
+}
+tasks.register('seedTest', Test) {
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+    include '**/SeedParityTest*'
+    workingDir rootProject.projectDir
+    inputs.files(rootProject.files('tools/witness-stream.cjs', 'tools/content.cjs',
+        'app/src/main/assets/engine.js', 'app/src/main/assets/generator.js'))
+}

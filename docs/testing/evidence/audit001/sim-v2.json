@@ -1,0 +1,71 @@
+﻿{
+  "sample": 1000,
+  "exhausted": 0,
+  "generated": 1000,
+  "families": {
+    "Breather": 973,
+    "Spiral": 2,
+    "Island": 10,
+    "Mixed": 2,
+    "Cascade": 5,
+    "Gateway": 8
+  },
+  "models": {
+    "solver": {
+      "won": 1000,
+      "lost": 0,
+      "effort": 9000,
+      "hints": 0,
+      "errors": 0
+    },
+    "random": {
+      "won": 613,
+      "lost": 387,
+      "effort": 8139,
+      "hints": 0,
+      "errors": 1584
+    },
+    "edge": {
+      "won": 1000,
+      "lost": 0,
+      "effort": 11426,
+      "hints": 0,
+      "errors": 0
+    },
+    "scanner": {
+      "won": 1000,
+      "lost": 0,
+      "effort": 12028,
+      "hints": 0,
+      "errors": 0
+    },
+    "impatient": {
+      "won": 953,
+      "lost": 47,
+      "effort": 10866,
+      "hints": 0,
+      "errors": 370
+    },
+    "expert": {
+      "won": 1000,
+      "lost": 0,
+      "effort": 30000,
+      "hints": 0,
+      "errors": 0
+    },
+    "assisted": {
+      "won": 1000,
+      "lost": 0,
+      "effort": 9000,
+      "hints": 9000,
+      "errors": 0
+    },
+    "imprecise": {
+      "won": 998,
+      "lost": 2,
+      "effort": 11304,
+      "hints": 0,
+      "errors": 169
+    }
+  }
+}

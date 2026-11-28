@@ -1,0 +1,2 @@
+# Feedback assets
+The audio effects are synthesized from original oscillator envelopes in game.js. The code maps removed, blocked, hinted and won events to pitch changes. Sound is off by default and haptics are independently selectable. Native haptics delegate to Android performHapticFeedback. No third-party audio samples or ambient track are bundled. Hardware playback, focus interruption and latency remain unverified.

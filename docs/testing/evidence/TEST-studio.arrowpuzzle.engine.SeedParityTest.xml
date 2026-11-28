@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="studio.arrowpuzzle.engine.SeedParityTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-11-27T17:26:30.073Z" hostname="VAMSI-PC" time="11.766">
+  <properties/>
+  <testcase name="replayGeneratedBoardsThroughAndroidRules" classname="studio.arrowpuzzle.engine.SeedParityTest" time="11.766"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

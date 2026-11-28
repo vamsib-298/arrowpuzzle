@@ -1,0 +1,10 @@
+# Classic conformance supplement
+Cell index is y*n+x on a square board of side 2–48. Cell coordinates and IDs are integers. IDs are assigned in the persisted array order starting at 0. Reserved obstacles are not present in v1. A board with obstacles needs a separate ruleset and must never be admitted to the Classic library by the content producer.
+
+Compile rejects invalid segment length, a repeated cell, off-grid coordinates, empty sets, overlaps and self-facing exit rays. An arrow can have any number of bends within its cell budget. Use the head direction irrespective of how the body curves. nearest blocker is the first distinct live ID along the ray. Hints rank legal arrows by the number of other live arrows immediately unblocked; ties use lowest ID.
+
+Initialize all arrows live, lives=3, serial=0, empty history, unpaused. The host translates a confirmed selection to an attempt. Attempts, undo, restart, pause and resume carry monotonically increasing serial numbers. Accept the next serial only. An ignored action does not advance the serial. The reducer returns the resulting state, an event name and nearest blocker or -1. Life change and terminal events are derived from before/after state. Hints and previews are queries with no mutation.
+
+Undo reverts the latest state-changing attempt even after completion or loss. A blocked Zen attempt leaves no undo entry. On restart, restore the same geometry and mode with fresh lives and empty history. Mode, rules version, level identity and day participate in persistence. Pausing holds the live board; only resume or restart can resume play. Accepted removals commit immediately. The host serializes input during travel. Empty-space, cancellation and ambiguous hits never reach the reducer.
+
+Fixture (n=5, ordered paths [[0,1],[7,2],[23,22,17]]): attempting ID 0 yields blocked, blocker 1, two lives. Removing 1 then 0 then 2 clears the board. Undo restores 2. Fixture [[0,1],[4,3]] is a cycle. Static Classic cannot produce a new blocker after a legal move. See tools/test-engine.cjs and tools/test-lab.cjs.

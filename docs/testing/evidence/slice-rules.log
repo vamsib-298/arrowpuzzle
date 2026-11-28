@@ -1,0 +1,4 @@
+PASS geometry, cycle, independent replay, life budget, undo, restart, pause, victory, duplicate delivery and Zen
+{"smallSolvable":811,"smallUnsolvable":189,"strongComponent":true,"simulationReplay":true}
+{"touchCases":100000,"ambiguous":5399,"empty":32091,"lengthChecks":61}
+PASS experimental locks, links, rotations, portal redirection, gates, silhouette masks, deadlock and bounded search

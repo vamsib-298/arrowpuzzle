@@ -1,0 +1,2 @@
+# Regression runs
+See the scripts under tools and actual outputs under docs/testing/evidence. test-engine.cjs covers deterministic fixtures; stress.cjs cross-checks active blocker identities as each solution is replayed; test-lab.cjs includes both solvable and cyclic geometry; test-touch.cjs measures boundary and ambiguity behavior. browser-test.cjs sends actual browser input for arrows and gestures, follows a complete level, verifies recovery from malformed storage, and captures the UI. Native instrumentation, Play Billing and accessibility device testing remain open.

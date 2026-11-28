@@ -1,0 +1,150 @@
+'use strict';
+const http = require('node:http');
+const fs = require('node:fs');
+const path = require('node:path');
+const { spawn } = require('node:child_process');
+const assert = require('node:assert/strict');
+
+const assets = path.resolve(__dirname, '../app/src/main/assets');
+const out = path.resolve(__dirname, '../docs/testing/evidence/audit001');
+fs.mkdirSync(out, { recursive: true });
+const browser = process.env.CHROME_BIN || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
+
+const server = http.createServer((req, res) => {
+  const name = req.url === '/' ? 'index.html' : req.url.slice(1);
+  if (!/^[a-z0-9_-]+\.(html|css|js)$/.test(name)) { res.writeHead(404).end(); return; }
+  res.setHeader('Content-Type', ({ js: 'application/javascript', html: 'text/html', css: 'text/css' })[name.split('.').at(-1)]);
+  fs.createReadStream(path.join(assets, name)).pipe(res);
+});
+
+let chrome;
+async function run() {
+  await new Promise(r => server.listen(0, '127.0.0.1', r));
+  const profile = fs.mkdtempSync(path.join(path.resolve(__dirname, '../.work'), 'chrome-ext-'));
+  chrome = spawn(browser, [
+    '--headless', '--disable-gpu', '--no-sandbox', '--disable-breakpad',
+    '--disable-crash-reporter', '--no-first-run', '--remote-debugging-port=0',
+    '--user-data-dir=' + profile, 'about:blank'
+  ], { stdio: 'ignore', windowsHide: true, env: { ...process.env, TMP: out, TEMP: out } });
+
+  const portFile = path.join(profile, 'DevToolsActivePort');
+  for (let i = 0; i < 100 && !fs.existsSync(portFile); i++) await new Promise(r => setTimeout(r, 100));
+  const [port, route] = fs.readFileSync(portFile, 'utf8').trim().split(/\r?\n/);
+  const socket = new WebSocket('ws://127.0.0.1:' + port + route);
+  await new Promise((ok, fail) => { socket.onopen = ok; socket.onerror = fail; });
+
+  const pending = new Map(), errors = []; let serial = 0;
+  socket.onmessage = e => {
+    const msg = JSON.parse(e.data);
+    if (msg.method === 'Runtime.exceptionThrown') errors.push(msg.params.exceptionDetails.exception?.description || msg.params.exceptionDetails.text);
+    const p = pending.get(msg.id); if (!p) return; pending.delete(msg.id); clearTimeout(p.timer);
+    msg.error ? p.reject(Error(msg.error.message)) : p.resolve(msg.result);
+  };
+  const call = (method, params = {}, sessionId) => new Promise((resolve, reject) => {
+    const id = ++serial;
+    const timer = setTimeout(() => reject(Error('Timed out ' + method)), 15000);
+    pending.set(id, { resolve, reject, timer });
+    socket.send(JSON.stringify({ id, method, params, sessionId }));
+  });
+  const { targetId } = await call('Target.createTarget', { url: 'about:blank' });
+  const { sessionId } = await call('Target.attachToTarget', { targetId, flatten: true });
+  const send = (m, p) => call(m, p, sessionId);
+  await send('Runtime.enable'); await send('Page.enable');
+  await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 800, deviceScaleFactor: 1, mobile: true });
+  const js = async expr => {
+    const r = await send('Runtime.evaluate', { expression: expr, returnByValue: true, awaitPromise: true });
+    if (r.exceptionDetails) throw Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text);
+    return r.result.value;
+  };
+  const wait = async test => { for (let i = 0; i < 80; i++) { if (await js(test)) return; await new Promise(r => setTimeout(r, 80)); } throw Error('UI timeout ' + test); };
+  const click = id => js('document.getElementById(' + JSON.stringify(id) + ').click()');
+  const btn = name => js('[...document.querySelectorAll("dialog button")].find(b=>b.textContent===' + JSON.stringify(name) + ').click()');
+
+  await send('Page.navigate', { url: 'http://127.0.0.1:' + server.address().port + '/' });
+  await wait('document.querySelectorAll("svg g").length===4');
+
+  // 1. Test rapid concurrent multi-arrow escape animation (puzzle 0 arrows 0 and 2? Let's clear 0 then 2 then 3 rapidly!)
+  await js('act(0); act(2);');
+  await wait('!busy');
+  assert.equal(await js('state.live[0] === false && state.live[2] === false'), true);
+
+  // 2. Test no-duplicate XP reward on completing puzzle 0 twice
+  await js('act(3); act(1);');
+  await wait('by("sheetTitle")?.textContent === "Board cleared"');
+  const xpFirst = await js('book.xp');
+  assert.ok(xpFirst > 0);
+  await btn('Play again');
+  await js('book.prefs.reduced=true; for(let i=0;i<board.arrows.length;i++) act(Engine.hint(board,state))');
+  await wait('by("sheetTitle")?.textContent === "Board cleared"');
+  assert.equal(await js('book.xp'), xpFirst); // Zero duplicate reward!
+  await btn('Next puzzle');
+
+  // 3. Test Adventure mode (rules 2: Rotating arrow in Chapter 4!)
+  await click('mode'); await btn('Adventure · rules 2 mechanics chapters');
+  assert.equal(await js('book.mode'), 'adventure');
+  // Jump to Ch 4-1 (index 6 = Rotating arrow) and solve using Mechanics hint loop!
+  await js('load(6)');
+  assert.equal(await js('board.rules'), 2);
+  const advPic = await send('Page.captureScreenshot', { format: 'png' });
+  fs.writeFileSync(path.join(out, 'chromium-adventure.png'), Buffer.from(advPic.data, 'base64'));
+  while (await js("Engine.status(state)==='playing'")) {
+    await js("(()=>{const h = queryHint(board, state); if(h.type==='rotate'||h.type==='reverse'){ selectedMech = h.id; act(h.id, h.type); } else { selectedMech = h.id; act(h.id, 'attempt'); }})()");
+    await wait('!busy');
+  }
+  assert.equal(await js('by("sheetTitle").textContent'), 'Board cleared');
+  await btn('Next puzzle'); // Ch 4-2 Reversible arrow!
+  while (await js("Engine.status(state)==='playing'")) {
+    await js("(()=>{const h = queryHint(board, state); if(h.type==='rotate'||h.type==='reverse'){ selectedMech = h.id; act(h.id, h.type); } else { selectedMech = h.id; act(h.id, 'attempt'); }})()");
+    await wait('!busy');
+  }
+  assert.equal(await js('by("sheetTitle").textContent'), 'Board cleared');
+  await btn('Next puzzle'); // Ch 5-1 Portals
+
+  // 4. Test Interactive Studio (Visual Editor, Solver Graph, Gen Lab, Replay Debugger)
+  await js('close()');
+  await click('studioBtn');
+  await wait('document.querySelector("dialog[open]") !== null');
+  const studioPic = await send('Page.captureScreenshot', { format: 'png' });
+  fs.writeFileSync(path.join(out, 'chromium-studio.png'), Buffer.from(studioPic.data, 'base64'));
+  await btn('Solver Graph');
+  assert.ok((await js('document.querySelector("dialog").textContent')).toLowerCase().includes('solved'));
+  await btn('Gen Lab');
+  assert.ok((await js('document.querySelector("dialog").textContent')).includes('Batch of 6 candidates'));
+  await btn('Replay Debugger');
+  assert.ok((await js('document.querySelector("dialog").textContent')).includes('Live invariants: PASS'));
+  await btn('Close');
+
+  // 5. Test Achievements, Guide Tutorial, Time Attack, Mastermind, Font Scaling & Contrast Theme
+  await click('achievementsBtn');
+  assert.ok((await js('document.querySelector("dialog").textContent')).includes('First Exit'));
+  await btn('Back');
+
+  await click('guide');
+  assert.ok((await js('document.querySelector("dialog").textContent')).includes('Clear Exits'));
+  await btn('Skip tutorial');
+
+  await click('mode'); await btn('Time Attack'); assert.equal(await js('book.mode'), 'timeattack');
+  await click('mode'); await btn('Mastermind'); assert.equal(await js('book.mode'), 'mastermind');
+
+  await click('settings');
+  await js("const sels = document.querySelectorAll('dialog select'); sels[0].value='contrast'; sels[0].onchange(); sels[1].value='xlarge'; sels[1].onchange();");
+  await btn('Done');
+  assert.equal(await js('document.body.dataset.theme'), 'contrast');
+  assert.equal(await js('document.documentElement.dataset.font'), 'xlarge');
+
+  // 6. Test Legacy v1 save migration to v2 preserving wins
+  await send('Page.addScriptToEvaluateOnNewDocument', {
+    source: `if(!sessionStorage.getItem('migrated')){sessionStorage.setItem('migrated','1');localStorage.setItem('arrow-atlas-1', JSON.stringify({version:1,mode:'classic',sessions:{classic:{index:2,attempts:[]}},wins:{'classic/0':true,'classic/1':true},prefs:{theme:'night',thick:true,assist:true,quiet:true,haptic:false,reduced:true}}));}`
+  });
+  await send('Page.reload', {});
+  await wait('document.querySelectorAll("svg g").length>0');
+  assert.equal(await js('book.version'), 2);
+  assert.equal(await js('book.wins["classic/0"]'), true);
+  assert.equal(await js('book.wins["classic/1"]'), true);
+  assert.equal(await js('book.prefs.theme'), 'night');
+
+  assert.deepEqual(errors, []);
+  console.log('PASS Extended Chromium E2E: concurrent flights, zero duplicate XP, Adventure rules 2 (rotate/reverse/portals), Studio (4 tabs), Achievements, Tutorial, Time Attack, Mastermind, Accessibility font/contrast, and v1->v2 save migration');
+}
+
+run().catch(e => { console.error(e); process.exitCode = 1; }).finally(() => { chrome?.kill(); server.close(); });

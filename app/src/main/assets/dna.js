@@ -1,0 +1,273 @@
+'use strict';
+const PuzzleDNA = (() => {
+  const E = typeof module === 'undefined' ? Engine : require('./engine.js');
+
+  function classifyArrowShape(path, n) {
+    let bends = 0, dirChanges = [];
+    for (let i = 2; i < path.length; i++) {
+      const d1x = (path[i - 1] % n) - (path[i - 2] % n);
+      const d1y = Math.floor(path[i - 1] / n) - Math.floor(path[i - 2] / n);
+      const d2x = (path[i] % n) - (path[i - 1] % n);
+      const d2y = Math.floor(path[i] / n) - Math.floor(path[i - 1] / n);
+      if (d1x !== d2x || d1y !== d2y) {
+        bends++;
+        const cross = d1x * d2y - d1y * d2x; // +1 right turn, -1 left turn
+        dirChanges.push(cross);
+      }
+    }
+    if (bends === 0) return { bends, shape: 'straight' };
+    if (bends === 1) return { bends, shape: 'L' };
+    if (bends === 2 && dirChanges[0] === dirChanges[1]) return { bends, shape: 'U' };
+    if (bends >= 2 && dirChanges.some((v, idx) => idx > 0 && v !== dirChanges[idx - 1])) return { bends, shape: 'zigzag' };
+    return { bends, shape: 'long' };
+  }
+
+  function percentile(sorted, q) {
+    if (!sorted.length) return 0;
+    return sorted[Math.max(0, Math.min(sorted.length - 1, Math.ceil(sorted.length * q) - 1))];
+  }
+
+  function extract(board, playableArea = board.n * board.n) {
+    const count = board.arrows.length, n = board.n;
+    const lengths = [], bends = [], shapeCounts = { straight: 0, L: 0, U: 0, zigzag: 0, long: 0 };
+    const directionCounts = [0, 0, 0, 0];
+    const owner = new Int16Array(n * n).fill(-1);
+    let occupiedCells = 0, totalRayLen = 0;
+
+    board.arrows.forEach((p, id) => {
+      lengths.push(p.length);
+      occupiedCells += p.length;
+      for (const c of p) owner[c] = id;
+      const cls = classifyArrowShape(p, n);
+      bends.push(cls.bends);
+      shapeCounts[cls.shape]++;
+      const head = p.at(-1), prev = p.at(-2);
+      const dx = head % n - prev % n, dy = Math.floor(head / n) - Math.floor(prev / n);
+      const dIdx = E.directions.findIndex(([vx, vy]) => vx === dx && vy === dy);
+      if (dIdx >= 0) directionCounts[dIdx]++;
+      totalRayLen += E.ray(n, p).length;
+    });
+
+    const sortedLen = lengths.slice().sort((a, b) => a - b);
+    const totalBends = bends.reduce((a, b) => a + b, 0);
+    const graph = E.solve(board);
+    const comps = E.components(board);
+    const nonTrivialComps = comps.filter(g => g.length > 1);
+    const singletons = comps.filter(g => g.length === 1).length;
+    const edges = board.blockers.reduce((s, v) => s + v.length, 0);
+    const freeAtStart = board.blockers.filter(v => !v.length).length;
+    const initialLegalRatio = freeAtStart / count;
+    const maxUnlock = Math.max(0, ...board.unlocks.map(v => v.length));
+    const breakthroughs = board.unlocks.filter(v => v.length >= 2).length;
+
+    // Direction Shannon entropy normalized to [0, 1]
+    let entropy = 0;
+    for (const c of directionCounts) {
+      if (c > 0) {
+        const p = c / count;
+        entropy -= p * Math.log2(p);
+      }
+    }
+    const directionEntropy = entropy / 2;
+
+    // Touch accessibility: fraction of arrow cells touching an orthogonal DIFFERENT arrow (tight packing)
+    let adjacentContacts = 0;
+    for (let id = 0; id < count; id++) {
+      for (const c of board.arrows[id]) {
+        const x = c % n, y = Math.floor(c / n);
+        for (const [dx, dy] of E.directions) {
+          const nx = x + dx, ny = y + dy;
+          if (nx >= 0 && ny >= 0 && nx < n && ny < n) {
+            const other = owner[ny * n + nx];
+            if (other >= 0 && other !== id) adjacentContacts++;
+          }
+        }
+      }
+    }
+    const crowdingRatio = adjacentContacts / Math.max(1, occupiedCells * 2);
+    const touchAccessibility = Math.max(0, Math.min(1, 1 - crowdingRatio));
+
+    // Endgame cleanup length along solver order
+    const availablePerMove = [];
+    let s = E.initial(board);
+    while (E.status(s) === 'playing') {
+      const legal = s.live.filter((live, i) => live && board.blockers[i].every(b => !s.live[b])).length;
+      if (!legal) break;
+      availablePerMove.push(legal);
+      const id = E.hint(board, s);
+      if (id < 0) break;
+      s = E.dispatch(board, s, { type: 'attempt', id, seq: s.serial + 1 }).state;
+    }
+    let cleanupLength = 0;
+    for (let j = availablePerMove.length - 1; j >= 0 && availablePerMove[j] === count - j; j--) {
+      cleanupLength++;
+    }
+
+    const density = occupiedCells / Math.max(1, playableArea);
+    const meanLength = occupiedCells / count;
+    const meanBends = totalBends / count;
+    const visualSearchComplexity = Math.min(1,
+      0.30 * directionEntropy +
+      0.25 * Math.min(1, meanBends / 2) +
+      0.25 * Math.min(1, (totalRayLen / count) / Math.max(1, n)) +
+      0.20 * Math.min(1, edges / (count * 1.5))
+    );
+
+    const degreeProfile = board.arrows.map((_, id) => board.blockers[id].length + ':' + board.unlocks[id].length).sort().join(',');
+    const structuralSignature = `${count}|d${graph.depth}|c${comps.length}|${degreeProfile}`;
+
+    return {
+      arrows: count,
+      n,
+      density,
+      occupiedCells,
+      lengths: { min: sortedLen[0], max: sortedLen.at(-1), mean: meanLength, p50: percentile(sortedLen, 0.5), p95: percentile(sortedLen, 0.95) },
+      bends: { total: totalBends, mean: meanBends, max: Math.max(0, ...bends), ...shapeCounts },
+      directions: { counts: directionCounts, entropy: directionEntropy },
+      depth: graph.solved ? graph.depth : 0,
+      solved: graph.solved,
+      initialLegalRatio,
+      unlocking: { maxUnlock, meanUnlock: edges / count, breakthroughs, edges, edgeDensity: edges / Math.max(1, count * (count - 1)) },
+      visualSearchComplexity,
+      structuralSignature,
+      touchAccessibility,
+      endgame: { cleanupLength, cleanupRatio: cleanupLength / count, singletons, components: comps.length, nonTrivialComponents: nonTrivialComps.length },
+      availablePerMove
+    };
+  }
+
+  function classify(board, dna = extract(board)) {
+    const traits = [];
+    const a = dna.arrows;
+    if (!dna.solved) return { primary: 'Deadlock', traits: ['Deadlock'] };
+    const epa = dna.unlocking.edges / a;
+    if (dna.initialLegalRatio >= 0.52 && dna.depth <= 4) traits.push('Breather');
+    if (epa >= 1.15 && dna.initialLegalRatio <= 0.34) traits.push('Knot');
+    if (dna.unlocking.maxUnlock >= 3 && dna.initialLegalRatio <= 0.55) traits.push('Gateway');
+    if (dna.bends.mean >= 1.10 && dna.lengths.mean >= 3.5) traits.push('Maze');
+    if (dna.directions.entropy >= 0.88 && (dna.bends.U + dna.bends.zigzag) >= Math.max(2, Math.ceil(a * 0.22))) traits.push('Spiral');
+    if (dna.endgame.nonTrivialComponents >= 2 && dna.endgame.singletons <= Math.floor(a * 0.25)) traits.push('Island');
+    if (dna.depth >= Math.max(4, Math.ceil(a * 0.32))) traits.push('Cascade');
+    if (dna.unlocking.breakthroughs >= 2 && dna.depth >= 4 && dna.endgame.cleanupRatio <= 0.42) traits.push('Symphony');
+    if (dna.depth >= 6 && dna.initialLegalRatio <= 0.30 && dna.endgame.cleanupRatio <= 0.30 && dna.endgame.singletons <= 1 && dna.unlocking.breakthroughs >= 2) traits.push('Masterpiece');
+
+    // Rank primary by specificity/strength rather than letting Symphony swallow everything.
+    const scores = {
+      Masterpiece: traits.includes('Masterpiece') ? 10 : 0,
+      Breather: traits.includes('Breather') ? 9 + dna.initialLegalRatio : 0,
+      Knot: traits.includes('Knot') ? 8.5 + (epa - 1) : 0,
+      Gateway: traits.includes('Gateway') ? 8 + (dna.unlocking.maxUnlock - 2) * 0.4 : 0,
+      Maze: traits.includes('Maze') ? 7.5 + (dna.bends.mean - 1) : 0,
+      Spiral: traits.includes('Spiral') ? 7 + dna.directions.entropy : 0,
+      Island: traits.includes('Island') ? 6.5 + dna.endgame.nonTrivialComponents * 0.3 : 0,
+      Cascade: traits.includes('Cascade') ? 6 + dna.depth / Math.max(1, a) : 0,
+      Symphony: traits.includes('Symphony') ? 5 + dna.unlocking.breakthroughs * 0.1 : 0
+    };
+    let primary = 'Mixed', best = 0;
+    for (const [k, v] of Object.entries(scores)) {
+      if (v > best) { best = v; primary = k; }
+    }
+    if (!traits.length) traits.push('Mixed');
+    return { primary, traits };
+  }
+
+  function analyzePacing(board) {
+    const n = board.arrows.length;
+    if (!E.solve(board).solved) return { valid: false, pacingScore: 0, breakthroughs: 0, trivialRunMax: n, pathVariation: 0 };
+
+    function runPolicy(pickFn) {
+      let s = E.initial(board);
+      const order = [], effort = [];
+      let curTrivialRun = 0, maxTrivialRun = 0, breakthroughs = 0;
+      while (E.status(s) === 'playing') {
+        const legal = [];
+        for (let i = 0; i < n; i++) if (s.live[i] && board.blockers[i].every(b => !s.live[b])) legal.push(i);
+        if (!legal.length) break;
+        const id = pickFn(legal, s);
+        const unlockedNow = board.unlocks[id].filter(u => s.live[u] && board.blockers[u].every(b => b === id || !s.live[b])).length;
+        if (unlockedNow >= 2) breakthroughs++;
+        const allLeftFree = legal.length === s.live.filter(Boolean).length;
+        if (allLeftFree) { curTrivialRun++; if (curTrivialRun > maxTrivialRun) maxTrivialRun = curTrivialRun; }
+        else curTrivialRun = 0;
+        effort.push(1 / legal.length);
+        order.push(id);
+        s = E.dispatch(board, s, { type: 'attempt', id, seq: s.serial + 1 }).state;
+      }
+      return { order, effort, breakthroughs, maxTrivialRun };
+    }
+
+    const hintRun = runPolicy((_, s) => E.hint(board, s));
+    const minUnlockRun = runPolicy((legal, s) => legal.reduce((best, id) => {
+      const u = board.unlocks[id].filter(x => s.live[x]).length;
+      const bu = board.unlocks[best].filter(x => s.live[x]).length;
+      return u < bu ? id : best;
+    }, legal[0]));
+    const reverseRun = runPolicy(legal => legal[legal.length - 1]);
+
+    // Position difference across sampled solution orders
+    let diffs = 0;
+    for (let i = 0; i < n; i++) if (hintRun.order[i] !== minUnlockRun.order[i]) diffs++;
+    for (let i = 0; i < n; i++) if (hintRun.order[i] !== reverseRun.order[i]) diffs++;
+    const pathVariation = diffs / (2 * n);
+
+    const meanEffort = hintRun.effort.reduce((a, b) => a + b, 0) / n;
+    const pacingScore = Math.max(0, Math.min(1,
+      0.35 * Math.min(1, hintRun.breakthroughs / Math.max(1, n * 0.25)) +
+      0.30 * (1 - hintRun.maxTrivialRun / n) +
+      0.20 * Math.min(1, meanEffort * 2) +
+      0.15 * pathVariation
+    ));
+
+    return {
+      valid: true,
+      pacingScore,
+      breakthroughs: hintRun.breakthroughs,
+      trivialRunMax: hintRun.maxTrivialRun,
+      pathVariation,
+      meanEffort
+    };
+  }
+
+  function scoreQuality(board, targetFamily = null, knownSignatures = null) {
+    const dna = extract(board);
+    const personality = classify(board, dna);
+    const pacing = analyzePacing(board);
+    if (!dna.solved || !E.verifyOrder(board, E.solve(board).order)) {
+      return { valid: false, quality: 0, dna, personality, pacing, reasons: ['unsolvable'] };
+    }
+    const reasons = [];
+    if (dna.arrows >= 5 && dna.depth < 2) reasons.push('shallow_depth_1');
+    if (dna.endgame.cleanupRatio > 0.72) reasons.push('long_trivial_endgame');
+    if (dna.endgame.singletons > Math.ceil(dna.arrows * 0.5)) reasons.push('too_many_singletons');
+
+    const depthNorm = Math.min(1, (dna.depth - 1) / Math.max(2, Math.min(8, Math.ceil(dna.arrows * 0.5))));
+    const cleanupPenalty = dna.endgame.cleanupRatio;
+    const singletonPenalty = dna.endgame.singletons / dna.arrows;
+    const noveltyBonus = knownSignatures ? (knownSignatures.has(dna.structuralSignature) ? 0 : 1) : 0.5;
+    const familyMatch = !targetFamily || personality.primary.toLowerCase() === targetFamily.toLowerCase() || personality.traits.some(t => t.toLowerCase() === targetFamily.toLowerCase()) ? 1 : 0.25;
+
+    const quality = Math.max(0, Math.min(1,
+      0.26 * depthNorm +
+      0.20 * (1 - cleanupPenalty) +
+      0.16 * (1 - singletonPenalty) +
+      0.14 * pacing.pacingScore +
+      0.10 * dna.touchAccessibility +
+      0.06 * noveltyBonus +
+      0.08 * familyMatch
+    ));
+
+    return { valid: reasons.length === 0, quality, dna, personality, pacing, reasons };
+  }
+
+  function difficultyScore(board, dna = extract(board)) {
+    const depthTerm = Math.min(1, (dna.depth - 1) / 6);
+    const lockTerm = 1 - dna.initialLegalRatio;
+    const densityTerm = Math.min(1, dna.density / 0.65);
+    const edgeTerm = Math.min(1, dna.unlocking.edges / Math.max(1, dna.arrows * 1.4));
+    const visualTerm = dna.visualSearchComplexity;
+    return Math.round(100 * (0.32 * depthTerm + 0.26 * lockTerm + 0.16 * edgeTerm + 0.14 * visualTerm + 0.12 * densityTerm));
+  }
+
+  return { classifyArrowShape, extract, classify, analyzePacing, scoreQuality, difficultyScore };
+})();
+if (typeof module !== 'undefined') module.exports = PuzzleDNA;

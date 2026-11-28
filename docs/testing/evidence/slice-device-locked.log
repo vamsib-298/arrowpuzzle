@@ -1,0 +1,23 @@
+
+studio.arrowpuzzle.game.SliceTest:
+Error in packagedAppUsesKotlinAndRecoversFromRecreation(studio.arrowpuzzle.game.SliceTest):
+java.lang.AssertionError: Activity never becomes requested state "[RESUMED]" (last lifecycle transition = "STOPPED")
+	at androidx.test.core.app.ActivityScenario.waitForActivityToBecomeAnyOf(ActivityScenario.java:454)
+	at androidx.test.core.app.ActivityScenario.moveToState(ActivityScenario.java:689)
+	at androidx.test.core.app.ActivityScenario.recreate(ActivityScenario.java:718)
+	at studio.arrowpuzzle.game.SliceTest.packagedAppUsesKotlinAndRecoversFromRecreation(SliceTest.java:54)
+
+
+Time: 62.194
+There was 1 failure:
+1) packagedAppUsesKotlinAndRecoversFromRecreation(studio.arrowpuzzle.game.SliceTest)
+java.lang.AssertionError: Activity never becomes requested state "[RESUMED]" (last lifecycle transition = "STOPPED")
+	at androidx.test.core.app.ActivityScenario.waitForActivityToBecomeAnyOf(ActivityScenario.java:454)
+	at androidx.test.core.app.ActivityScenario.moveToState(ActivityScenario.java:689)
+	at androidx.test.core.app.ActivityScenario.recreate(ActivityScenario.java:718)
+	at studio.arrowpuzzle.game.SliceTest.packagedAppUsesKotlinAndRecoversFromRecreation(SliceTest.java:54)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+

@@ -1,0 +1,4 @@
+# Dependency order
+Baseline and public-reference research inform the rules. The rules define the kernel and geometry. Geometry supports graph construction; graph construction and an independent replay oracle gate the generator. The approved corpus supplies the renderer, hints, modes, progress storage and simulations. Advanced movement needs its own search model. Human calibration depends on consented play sessions. Online competitive validation depends on a real authoritative service. Release depends on Android device execution, accessibility review, production configuration and reconciliation of the registry.
+
+Within the registry each microtask inherits its containing task and phase. Cross-phase prerequisites are listed on each task. Work on independent algorithms can proceed when a device or external service is unavailable.

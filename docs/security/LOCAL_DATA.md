@@ -1,0 +1,2 @@
+# Local data review
+The app declares no Android permissions. One launcher Activity is exported. The WebView permits only bundled JS/CSS/HTML in its resource interceptor and blocks navigation. File/content access is disabled. The JavaScript bridge exposes one system haptic operation. Local progress, completed board identifiers and settings use a single origin. The game includes no trackers, advert SDK, payment code, accounts, leaderboard or cloud save. These statements describe this build. A dependency vulnerability audit and store Data Safety review remain open.

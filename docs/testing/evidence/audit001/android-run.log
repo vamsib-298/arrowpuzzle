@@ -1,0 +1,23 @@
+
+studio.arrowpuzzle.game.SliceTest:
+Error in packagedAppUsesKotlinAndRecoversFromRecreation(studio.arrowpuzzle.game.SliceTest):
+java.lang.AssertionError: Touch or animation stalled on arrow 0
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at studio.arrowpuzzle.game.SliceTest.measurePlayback(SliceTest.java:103)
+	at studio.arrowpuzzle.game.SliceTest.packagedAppUsesKotlinAndRecoversFromRecreation(SliceTest.java:64)
+
+
+Time: 100.091
+There was 1 failure:
+1) packagedAppUsesKotlinAndRecoversFromRecreation(studio.arrowpuzzle.game.SliceTest)
+java.lang.AssertionError: Touch or animation stalled on arrow 0
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at studio.arrowpuzzle.game.SliceTest.measurePlayback(SliceTest.java:103)
+	at studio.arrowpuzzle.game.SliceTest.packagedAppUsesKotlinAndRecoversFromRecreation(SliceTest.java:64)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+

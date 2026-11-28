@@ -1,0 +1,1119 @@
+'use strict';
+const by = id => document.getElementById(id), svg = by('board'), sheet = by('sheet');
+const storageKey = 'arrow-atlas-1', unit = 28, pad = 23;
+const modes = {
+  classic: 'Classic',
+  zen: 'Zen',
+  daily: 'Daily',
+  endless: 'Endless',
+  flow: 'Flow',
+  expert: 'Expert',
+  art: 'Silhouettes',
+  adventure: 'Adventure',
+  timeattack: 'Time Attack',
+  mastermind: 'Mastermind',
+  custom: 'Workshop'
+};
+const themes = { light: 'Paper', night: 'Night', contrast: 'High contrast', neon: 'Neon', pastel: 'Pastel', nature: 'Nature' };
+const defaults = {
+  version: 2,
+  mode: 'classic',
+  sessions: {},
+  wins: {},
+  ledger: {},
+  achievements: {},
+  xp: 0,
+  silhouettes: {},
+  dailyDates: [],
+  tutorialDone: false,
+  mastery: { solved: 0, mistakes: 0, ambiguities: 0, hintsUsed: 0, bentSolved: 0, deepSolved: 0 },
+  prefs: {
+    theme: 'light',
+    thick: false,
+    assist: true,
+    quiet: true,
+    ambient: false,
+    haptic: false,
+    reduced: false,
+    fontScale: 'normal',
+    personalize: true,
+    analytics: true
+  }
+};
+const ACHIEVEMENTS = [
+  { id: 'first_clear', name: 'First Exit', desc: 'Clear any puzzle.', xp: 25, check: b => Object.keys(b.wins).length >= 1 },
+  { id: 'ten_clears', name: 'Wayfinder', desc: 'Clear 10 puzzles across any mode.', xp: 60, check: b => Object.keys(b.wins).length >= 10 },
+  { id: 'deep_chain', name: 'Chain Thinker', desc: 'Solve 5 deep dependency puzzles (depth 4+).', xp: 75, check: b => b.mastery.deepSolved >= 5 },
+  { id: 'bent_master', name: 'Corner Navigator', desc: 'Clear 5 multi-bend puzzles.', xp: 50, check: b => b.mastery.bentSolved >= 5 },
+  { id: 'silhouette_3', name: 'Shape Collector', desc: 'Complete 3 unique Silhouette shapes.', xp: 80, check: b => Object.keys(b.silhouettes).length >= 3 },
+  { id: 'daily_3', name: 'Steady Habit', desc: 'Complete 3 Daily challenges.', xp: 70, check: b => b.dailyDates.length >= 3 },
+  { id: 'adv_1', name: 'Mechanic Explorer', desc: 'Clear an Adventure rules-2 chapter puzzle.', xp: 90, check: b => Object.keys(b.wins).some(k => k.startsWith('adventure/')) }
+];
+const record = v => v !== null && typeof v === 'object' && !Array.isArray(v);
+const kernel = window.PuzzleKernel;
+
+function startGame(board, mode) {
+  if (board.rules === 2) {
+    if (kernel && typeof kernel.startAdvanced === 'function') {
+      const res = JSON.parse(kernel.startAdvanced(JSON.stringify(board.spec), mode));
+      if (res.error) throw Error(res.error);
+      return res;
+    }
+    const ms = Mechanics.createSession(board.mech, ['zen', 'flow'].includes(mode));
+    board._mechSession = ms;
+    return ms.getState();
+  }
+  if (kernel) {
+    const res = JSON.parse(kernel.start(board.n, JSON.stringify(board.arrows), mode));
+    if (res.error) throw Error(res.error);
+    return res;
+  }
+  return Engine.initial(board, mode);
+}
+
+function dispatchGame(board, st, cmd) {
+  if (board.rules === 2) {
+    if (kernel && typeof kernel.moveAdvanced === 'function') {
+      const res = JSON.parse(kernel.moveAdvanced(cmd.seq, cmd.type, Number.isInteger(cmd.id) ? cmd.id : -1));
+      if (res.error) return { state: st, event: 'ignored', blocker: -1 };
+      return res;
+    }
+    return board._mechSession.dispatch(cmd);
+  }
+  if (!kernel) return Engine.dispatch(board, st, cmd);
+  const id = Number.isInteger(cmd.id) && cmd.id >= 0 && cmd.id < board.arrows.length ? cmd.id : -1;
+  const res = JSON.parse(kernel.move(cmd.seq, cmd.type, id));
+  if (res.error) return { state: st, event: 'ignored', blocker: -1 };
+  return res;
+}
+
+function queryHint(board, st) {
+  if (board.rules === 2) {
+    if (kernel && typeof kernel.hintAdvanced === 'function') return JSON.parse(kernel.hintAdvanced());
+    return board._mechSession.hint();
+  }
+  if (kernel) {
+    if (typeof kernel.explainHint === 'function') return JSON.parse(kernel.explainHint());
+    return { id: kernel.hint(), unlocks: [], reason: '' };
+  }
+  return Engine.explainHint(board, st);
+}
+
+let book, damaged = false, lastGood = null;
+function migrateBook(data) {
+  if (!record(data) || ![1, 2].includes(data.version)) throw Error('Invalid save');
+  const out = structuredClone(defaults);
+  out.sessions = record(data.sessions) ? data.sessions : {};
+  out.wins = record(data.wins) ? data.wins : {};
+  out.ledger = record(data.ledger) ? data.ledger : {};
+  out.achievements = record(data.achievements) ? data.achievements : {};
+  out.xp = Number.isInteger(data.xp) && data.xp >= 0 ? data.xp : 0;
+  out.silhouettes = record(data.silhouettes) ? data.silhouettes : {};
+  out.dailyDates = Array.isArray(data.dailyDates) ? data.dailyDates.filter(d => typeof d === 'string') : [];
+  out.tutorialDone = Boolean(data.tutorialDone);
+  if (record(data.mastery)) {
+    for (const k of Object.keys(out.mastery)) {
+      if (Number.isInteger(data.mastery[k]) && data.mastery[k] >= 0) out.mastery[k] = data.mastery[k];
+    }
+  }
+  out.mode = Object.hasOwn(modes, data.mode) ? data.mode : 'classic';
+  if (record(data.prefs)) {
+    for (const [name, value] of Object.entries(defaults.prefs)) {
+      if (typeof data.prefs[name] === typeof value) out.prefs[name] = data.prefs[name];
+    }
+  }
+  if (!Object.hasOwn(themes, out.prefs.theme)) out.prefs.theme = 'light';
+  if (!['normal', 'large', 'xlarge'].includes(out.prefs.fontScale)) out.prefs.fontScale = 'normal';
+  if (data.custom) {
+    try { out.custom = Workshop.decode(JSON.stringify(data.custom)); }
+    catch { damaged = true; }
+  }
+  if (out.mode === 'custom' && !out.custom) { out.mode = 'classic'; damaged = true; }
+  return out;
+}
+
+try {
+  const raw = localStorage.getItem(storageKey);
+  try {
+    if (raw === null && localStorage.getItem(storageKey + '.previous') !== null) throw Error();
+    book = raw === null ? structuredClone(defaults) : migrateBook(JSON.parse(raw));
+    lastGood = raw;
+  } catch {
+    damaged = true;
+    lastGood = localStorage.getItem(storageKey + '.previous');
+    book = migrateBook(JSON.parse(lastGood));
+  }
+} catch {
+  book = structuredClone(defaults);
+  lastGood = null;
+  damaged = true;
+}
+
+let board, state, index, sessionKey, mark = -1, selectedMech = -1, hintRay = -1, raf = 0, busy = false, cam, viewMessage = '', tone = null;
+let combo = 0, activeVoices = 0, ambientOsc = null, timerInterval = 0, timeLeft = 90, recoilId = -1, recoilDelta = [0, 0];
+let breakthroughIds = new Set(), cachedBoardKey = null, staticNodes = [];
+const flights = new Map(), cmdLog = [];
+const pointers = new Map();
+let gesture = null, lastTap = null, endlessTier = 1, activeShapeName = '', activeDna = null;
+
+function today() { return new Date().toISOString().slice(0, 10); }
+function key() { return book.mode === 'daily' ? 'daily/' + today() : book.mode; }
+function dailyIndex() { return Math.floor(Date.parse(today() + 'T00:00:00Z') / 86400000) % LEVELS.length; }
+function adventureLevels() { return Studio.ADVENTURE_CHAPTERS.flatMap((c, ci) => c.levels.map((l, li) => ({ ...l, chapter: c, chapterIdx: ci, levelIdx: li }))); }
+
+function persist() {
+  try {
+    const data = JSON.stringify(book);
+    if (data !== lastGood) {
+      if (lastGood !== null) localStorage.setItem(storageKey + '.previous', lastGood);
+      localStorage.setItem(storageKey, data);
+      lastGood = data;
+    } else if (localStorage.getItem(storageKey) !== data) {
+      localStorage.setItem(storageKey, data);
+    }
+  } catch {
+    viewMessage = 'Device storage is unavailable. Progress will last for this session.';
+    by('message').textContent = viewMessage;
+  }
+}
+
+function grantReward(txnId, xpAmount, meta = {}) {
+  if (!txnId || book.ledger[txnId]) return false;
+  book.ledger[txnId] = { ts: Date.now(), xp: xpAmount, ...meta };
+  book.xp += xpAmount;
+  return true;
+}
+
+function checkAchievements() {
+  for (const a of ACHIEVEMENTS) {
+    if (!book.achievements[a.id] && a.check(book)) {
+      if (grantReward('ach:' + a.id, a.xp, { achievement: a.id })) {
+        book.achievements[a.id] = Date.now();
+      }
+    }
+  }
+}
+
+function boardSignature(b) {
+  return b.rules === 2 ? 'r2:' + JSON.stringify(b.spec.paths) : 'r1:' + b.n + ':' + JSON.stringify(b.arrows);
+}
+
+function save() {
+  if (!board || !state) return;
+  const attempts = board.rules === 2
+    ? (state.history || []).map(a => ({ type: a.type, id: a.id }))
+    : (state.history || []).map(a => a.id);
+  book.sessions[sessionKey] = {
+    index,
+    boardSig: boardSignature(board),
+    attempts,
+    cam,
+    paused: state.paused,
+    timeLeft: book.mode === 'timeattack' ? timeLeft : undefined
+  };
+  if (book.mode === 'endless') book.sessions[sessionKey].tier = endlessTier;
+  if (Engine.status(state) === 'won') {
+    const winKey = sessionKey + '/' + index;
+    const firstWin = !book.wins[winKey];
+    book.wins[winKey] = true;
+    grantReward('win:' + winKey, board.rules === 2 ? 30 : 15, { mode: book.mode, index });
+    if (book.mode === 'daily') {
+      const d = today();
+      if (!book.dailyDates.includes(d)) book.dailyDates.push(d);
+      grantReward('daily:' + d, 40, { date: d });
+    }
+    if (book.mode === 'art' && activeShapeName) {
+      book.silhouettes[activeShapeName] = (book.silhouettes[activeShapeName] || 0) + 1;
+      grantReward('shape:' + activeShapeName, 35, { shape: activeShapeName });
+    }
+    if (firstWin && book.analytics !== false && book.prefs.analytics) {
+      book.mastery.solved++;
+      if (activeDna && activeDna.bends.total >= 3) book.mastery.bentSolved++;
+      if (activeDna && activeDna.depth >= 4) book.mastery.deepSolved++;
+    }
+    checkAchievements();
+  }
+  persist();
+}
+
+function unlimited() { return ['zen', 'flow'].includes(book.mode); }
+function stream() { return ['endless', 'flow', 'expert', 'art', 'timeattack', 'mastermind'].includes(book.mode); }
+function limitIndex() {
+  if (book.mode === 'adventure') return adventureLevels().length - 1;
+  if (stream()) return 2147483646;
+  return book.mode === 'custom' ? 0 : LEVELS.length - 1;
+}
+
+function wrapRules2(spec) {
+  const mech = Mechanics.compile(spec);
+  return {
+    rules: 2,
+    n: spec.n,
+    spec,
+    mech,
+    arrows: mech.board.arrows,
+    blockers: mech.board.blockers,
+    unlocks: mech.board.unlocks,
+    name: spec.name || 'Adventure'
+  };
+}
+
+function getBoard() {
+  const level = LEVELS[index % LEVELS.length];
+  const backup = Engine.compile(level.n, level.paths);
+  activeShapeName = '';
+  if (book.mode === 'custom') {
+    return book.custom.rules === 2 ? wrapRules2(book.custom) : Engine.compile(book.custom.n, book.custom.paths);
+  }
+  if (book.mode === 'adventure') {
+    const adv = adventureLevels()[index % adventureLevels().length];
+    return adv.rules === 2 ? wrapRules2(adv) : { ...Engine.compile(adv.n, adv.paths), name: adv.name, chapter: adv.chapter };
+  }
+  if (book.mode === 'art') {
+    const shape = Workshop.shapes[index % Workshop.shapes.length];
+    activeShapeName = shape;
+    const cand = Workshop.silhouette(index + 123, shape, 6 + (index % 5), Math.min(4, 1 + Math.floor(index / 4)));
+    return Workshop.valid(cand) ? cand : backup;
+  }
+  if (!stream()) return backup;
+  const family = book.mode === 'flow' ? (index % 4 === 3 ? 'relaxing' : 'cascade')
+    : book.mode === 'expert' ? 'knot'
+    : book.mode === 'mastermind' ? 'masterpiece'
+    : book.mode === 'timeattack' ? 'cascade'
+    : Workshop.families[index % Workshop.families.length];
+  const tier = book.mode === 'endless' ? endlessTier
+    : (book.mode === 'expert' || book.mode === 'mastermind') ? 4
+    : book.mode === 'timeattack' ? Math.min(3, 1 + Math.floor(index / 3))
+    : Math.min(4, 1 + Math.floor(index / 4));
+  return Workshop.choose(index + 4301, tier, family, backup).board;
+}
+
+function stopTimer() { clearInterval(timerInterval); timerInterval = 0; }
+function startTimer() {
+  stopTimer();
+  if (book.mode !== 'timeattack' || Engine.status(state) !== 'playing') return;
+  timerInterval = setInterval(() => {
+    if (sheet.open || state.paused || Engine.status(state) !== 'playing') return;
+    timeLeft = Math.max(0, timeLeft - 1);
+    updateMetaBadge();
+    if (timeLeft === 0) {
+      stopTimer();
+      panel('Time expired', '90-second Time Attack finished. Try again or continue in Classic.', [['Retry Time Attack', restart], ['Switch to Classic', () => { book.mode = 'classic'; load(); }]]);
+    }
+  }, 1000);
+}
+
+function load(override) {
+  clearGesture();
+  stopMotion();
+  stopTimer();
+  sessionKey = key();
+  const saved = book.sessions[sessionKey];
+  index = override ?? (book.mode === 'daily' ? dailyIndex() : saved?.index ?? 0);
+  if (!Number.isInteger(index) || index < 0 || index > limitIndex()) { index = 0; damaged = true; }
+  if (book.mode === 'endless') {
+    if (override !== undefined && state && Engine.status(state) === 'won' && override === saved?.index + 1 && book.prefs.personalize) {
+      const step = state.lives === 3 ? 1 : state.lives === 1 ? -1 : 0;
+      endlessTier = Math.max(0, Math.min(4, endlessTier + step));
+    } else {
+      endlessTier = Number.isInteger(saved?.tier) && saved.tier >= 0 && saved.tier <= 4 ? saved.tier : Math.min(4, 1 + Math.floor(index / 4));
+    }
+  }
+  lastTap = null;
+  combo = 0;
+  selectedMech = -1;
+  hintRay = -1;
+  recoilId = -1;
+  breakthroughIds.clear();
+  cachedBoardKey = null;
+  board = getBoard();
+  activeDna = board.rules === 2 ? null : PuzzleDNA.extract(board);
+  state = startGame(board, unlimited() ? 'zen' : book.mode);
+  cam = { z: 1, x: 0, y: 0 };
+  mark = -1;
+  viewMessage = '';
+  timeLeft = (override === undefined && Number.isInteger(saved?.timeLeft)) ? saved.timeLeft : 90;
+  cmdLog.length = 0;
+
+  if (override === undefined && saved) {
+    try {
+      const curSig = boardSignature(board);
+      const sigOk = !saved.boardSig || saved.boardSig === curSig;
+      if (sigOk && saved.index === index && Array.isArray(saved.attempts) && saved.attempts.length <= board.arrows.length * 4 + 6) {
+        for (const item of saved.attempts) {
+          const cmd = typeof item === 'number'
+            ? { seq: state.serial + 1, type: 'attempt', id: item }
+            : { seq: state.serial + 1, type: item.type, id: item.id };
+          const r = dispatchGame(board, state, cmd);
+          if (!['removed', 'blocked', 'rotated', 'reversed'].includes(r.event)) throw Error();
+          state = r.state;
+        }
+        if (saved.cam && ['z', 'x', 'y'].every(k => Number.isFinite(saved.cam[k]))) cam = { ...saved.cam };
+        if (saved.paused === true) command('pause');
+      }
+    } catch {
+      state = startGame(board, unlimited() ? 'zen' : book.mode);
+      damaged = true;
+    }
+  }
+  bound();
+  if (damaged) { viewMessage = 'We recovered this puzzle after a damaged save.'; damaged = false; }
+  save();
+  render();
+  startTimer();
+  if (state.paused) showPause(); else terminal();
+}
+
+function stopMotion() {
+  cancelAnimationFrame(raf);
+  for (const f of flights.values()) f.ghost?.remove();
+  flights.clear();
+  busy = false;
+  raf = 0;
+}
+
+function bound() {
+  cam.z = Math.max(1, Math.min(3.5, cam.z));
+  const lim = span() * (1 - 1 / cam.z) / 2;
+  cam.x = Math.max(-lim, Math.min(lim, cam.x));
+  cam.y = Math.max(-lim, Math.min(lim, cam.y));
+}
+function span() { return (board.n - 1) * unit + 2 * pad; }
+function updateCamera() {
+  bound();
+  const len = span() / cam.z;
+  svg.setAttribute('viewBox', [(span() - len) / 2 + cam.x, (span() - len) / 2 + cam.y, len, len].join(' '));
+  by('zoom').textContent = Math.round(cam.z * 100) + '%';
+}
+function point(c) { return [pad + (c % board.n) * unit, pad + Math.floor(c / board.n) * unit]; }
+function head(p) {
+  const h = p.at(-1), a = p.at(-2), dx = h[0] - a[0], dy = h[1] - a[1], len = Math.hypot(dx, dy) || 1;
+  const vx = dx / len, vy = dy / len;
+  return [[h[0] - vx * 7 - vy * 5, h[1] - vy * 7 + vx * 5], h, [h[0] - vx * 7 + vy * 5, h[1] - vy * 7 - vx * 5]];
+}
+function path(p) { return 'M' + p.map(v => v.join(',')).join(' L'); }
+function shape(p) { return Touch.roundedPolyline(p, 7.5) + ' ' + path(head(p)); }
+function svgEl(name, attrs) { const e = document.createElementNS('http://www.w3.org/2000/svg', name); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); return e; }
+
+function arrowVisualPts(id) {
+  let pts = board.arrows[id].map(point);
+  if (board.rules !== 2) return pts;
+  if (state.reversed && state.reversed[id]) pts = pts.slice().reverse();
+  const turns = (state.turns && state.turns[id]) || 0;
+  if (turns) {
+    const h = pts.at(-1), p = pts.at(-2);
+    let dx = h[0] - p[0], dy = h[1] - p[1];
+    for (let i = 0; i < turns; i++) [dx, dy] = [-dy, dx];
+    // Draw a crisp bent tip extension showing rotated exit orientation
+    const ext = [h[0] + dx * 0.25, h[1] + dy * 0.25];
+    pts = [...pts, ext];
+  }
+  return pts;
+}
+
+function label(id) {
+  const p = board.arrows[id], a = p.at(-2), b = p.at(-1);
+  const dir = b === a + board.n ? 'down' : b === a - board.n ? 'up' : b > a ? 'right' : 'left';
+  return 'Arrow ' + (id + 1) + ', ' + dir + ', row ' + (Math.floor(b / board.n) + 1) + ', column ' + (b % board.n + 1);
+}
+
+function ensureStaticGrid() {
+  const bKey = boardSignature(board);
+  if (cachedBoardKey === bKey && staticNodes.length) return;
+  cachedBoardKey = bKey;
+  svg.replaceChildren();
+  staticNodes = [];
+  const maskSet = board.rules === 2 && board.spec.mask ? new Set(board.spec.mask) : null;
+  let dotD = '';
+  for (let c = 0; c < board.n * board.n; c++) {
+    if (maskSet && !maskSet.has(c)) continue;
+    const [cx, cy] = point(c);
+    dotD += 'M' + cx.toFixed(1) + ',' + cy.toFixed(1) + ' h0.01 ';
+  }
+  const dots = svgEl('path', { d: dotD, class: 'dot-grid', 'stroke-width': 2.2, 'aria-hidden': 'true' });
+  svg.append(dots);
+  staticNodes.push(dots);
+  if (board.rules === 2) {
+    for (const [pi, pair] of (board.spec.portals || []).entries()) {
+      for (const c of pair) {
+        const [cx, cy] = point(c);
+        const ring = svgEl('circle', { cx, cy, r: 7, class: 'portal-ring' });
+        const t = svgEl('text', { x: cx, y: cy, class: 'glyph' });
+        t.textContent = String.fromCharCode(65 + pi);
+        svg.append(ring, t);
+        staticNodes.push(ring, t);
+      }
+    }
+    for (const [c, keyId] of (board.spec.gates || [])) {
+      const [cx, cy] = point(c);
+      const box = svgEl('rect', { x: cx - 6, y: cy - 6, width: 12, height: 12, rx: 3, class: 'gate-box' });
+      const t = svgEl('text', { x: cx, y: cy, class: 'glyph' });
+      t.textContent = 'G' + (keyId + 1);
+      svg.append(box, t);
+      staticNodes.push(box, t);
+    }
+  }
+}
+
+function drawBoard() {
+  ensureStaticGrid();
+  for (const el of [...svg.querySelectorAll('g[role=button], .ray-guide')]) el.remove();
+  const sw = book.prefs.thick ? 4.8 : 3.5;
+
+  if (hintRay >= 0 && state.live[hintRay]) {
+    const pts = arrowVisualPts(hintRay), h = pts.at(-1), a = pts.at(-2);
+    const dx = h[0] - a[0], dy = h[1] - a[1], len = Math.hypot(dx, dy) || 1;
+    const end = [h[0] + (dx / len) * span(), h[1] + (dy / len) * span()];
+    svg.append(svgEl('path', { d: 'M' + h[0] + ',' + h[1] + ' L' + end[0] + ',' + end[1], class: 'ray-guide' }));
+  }
+
+  state.live.forEach((live, id) => {
+    if (!live) return;
+    const g = svgEl('g', { role: 'button', tabindex: 0, 'aria-label': label(id), 'data-id': id });
+    const pts = arrowVisualPts(id);
+    const isLocked = board.rules === 2 && (board.spec.locks || []).some(([a, k]) => a === id && state.live[k]);
+    let cls = 'ink';
+    if (id === mark) cls += ' signal';
+    else if (id === selectedMech) cls += ' selected';
+    else if (breakthroughIds.has(id)) cls += ' breakthrough';
+    if (isLocked) cls += ' locked';
+    if (id === recoilId) {
+      g.classList.add('recoil');
+      g.style.setProperty('--rx', recoilDelta[0] + 'px');
+      g.style.setProperty('--ry', recoilDelta[1] + 'px');
+    }
+    g.append(svgEl('path', { d: shape(pts), class: cls, 'stroke-width': sw }));
+
+    const midPt = pts[Math.floor(pts.length / 2)];
+    let badge = '';
+    if (id === mark) badge = '!';
+    else if (board.rules === 2) {
+      if (isLocked) badge = 'L';
+      else if ((board.spec.rotating || []).includes(id)) badge = '↻';
+      else if ((board.spec.reversible || []).includes(id)) badge = '⇄';
+    }
+    if (badge) {
+      const tag = svgEl('text', { x: midPt[0], y: midPt[1] - 6, class: 'glyph' });
+      tag.textContent = badge;
+      g.append(tag);
+    }
+
+    g.addEventListener('keydown', e => {
+      if (['Enter', ' '].includes(e.key)) { e.preventDefault(); if (!e.repeat) act(id); }
+    });
+    g.addEventListener('click', e => { if (!e.detail) act(id); });
+    svg.append(g);
+  });
+  updateCamera();
+}
+
+function updateMetaBadge() {
+  const pill = by('metaBadge');
+  if (book.mode === 'timeattack') { pill.textContent = timeLeft + 's'; return; }
+  if (book.mode === 'art' && activeShapeName) { pill.textContent = activeShapeName; return; }
+  if (book.mode === 'adventure' && board.chapter) { pill.textContent = board.chapter.id.toUpperCase(); return; }
+  if (book.mode === 'classic' && LEVELS[index]?.family) { pill.textContent = LEVELS[index].family; return; }
+  pill.textContent = '';
+}
+
+function render() {
+  document.documentElement.dataset.font = book.prefs.fontScale;
+  document.body.dataset.theme = book.prefs.theme;
+  const mode = book.mode, remaining = state.live.filter(Boolean).length;
+  by('title').textContent = mode === 'daily' ? 'Daily puzzle'
+    : mode === 'custom' ? book.custom.name
+    : mode === 'adventure' ? board.name
+    : 'Puzzle ' + String(index + 1).padStart(2, '0');
+  by('mode').textContent = modes[mode] + ' ▾';
+  updateMetaBadge();
+  by('lives').textContent = unlimited() ? '∞  Unlimited' : ('♥ '.repeat(state.lives) + '♡ '.repeat(3 - state.lives)).trim();
+  by('lives').setAttribute('aria-label', unlimited() ? 'Unlimited lives' : state.lives + ' lives');
+  by('remaining').textContent = remaining + ' of ' + board.arrows.length + ' arrows left';
+  by('fill').style.width = (100 * (1 - remaining / board.arrows.length)) + '%';
+
+  const mechBar = by('mechActions');
+  const showMech = board.rules === 2 && selectedMech >= 0 && state.live[selectedMech];
+  mechBar.hidden = !showMech;
+  if (showMech) {
+    by('mechRotate').disabled = !(board.spec.rotating || []).includes(selectedMech);
+    by('mechReverse').disabled = !(board.spec.reversible || []).includes(selectedMech);
+  }
+
+  const lesson = [
+    'Tap an arrow with a clear path beyond its tip.',
+    'Trace the last segment to see which way an arrow leaves.',
+    'Use Hint to find a clear arrow. Tap Hint again to see why.'
+  ];
+  const role = mode === 'classic' || mode === 'zen' ? LEVELS[index].role : 'standard';
+  by('message').textContent = viewMessage || (role === 'tutorial' ? lesson[index] : role === 'milestone' ? 'Milestone puzzle. Trace the dependency chain carefully.' : 'Find a clear exit.');
+  by('undo').disabled = !state.history.length;
+  drawBoard();
+}
+
+function sound(kind) {
+  if (book.prefs.haptic && window.DeviceFeedback) {
+    if (typeof DeviceFeedback.haptic === 'function') DeviceFeedback.haptic(kind);
+    else DeviceFeedback.tap();
+  }
+  if (book.prefs.quiet || activeVoices >= 4) return;
+  try {
+    tone ??= new AudioContext();
+    tone.resume().catch(() => {});
+    const t = tone.currentTime;
+    const playTone = (freqStart, freqEnd, dur, gainPeak, delay = 0) => {
+      activeVoices++;
+      const o = tone.createOscillator(), g = tone.createGain();
+      o.type = kind === 'blocked' ? 'triangle' : 'sine';
+      o.frequency.setValueAtTime(freqStart, t + delay);
+      o.frequency.exponentialRampToValueAtTime(Math.max(40, freqEnd), t + delay + dur);
+      g.gain.setValueAtTime(0.001, t + delay);
+      g.gain.linearRampToValueAtTime(gainPeak, t + delay + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.001, t + delay + dur);
+      o.connect(g); g.connect(tone.destination);
+      o.start(t + delay); o.stop(t + delay + dur + 0.02);
+      o.onended = () => { activeVoices = Math.max(0, activeVoices - 1); };
+    };
+    const scaleStep = book.mode === 'flow' ? Math.pow(1.06, Math.min(8, combo)) : 1;
+    if (kind === 'removed') playTone(440 * scaleStep, 600 * scaleStep, 0.13, 0.035);
+    else if (kind === 'breakthrough') { playTone(520, 680, 0.12, 0.04, 0); playTone(780, 960, 0.14, 0.03, 0.05); }
+    else if (kind === 'blocked') playTone(185, 130, 0.14, 0.04);
+    else if (kind === 'hint') playTone(600, 740, 0.12, 0.03);
+    else if (kind === 'won') { playTone(523, 523, 0.12, 0.035, 0); playTone(659, 659, 0.12, 0.035, 0.09); playTone(784, 987, 0.22, 0.04, 0.18); }
+    else playTone(380, 420, 0.08, 0.02);
+  } catch {}
+}
+
+function command(type, id) {
+  const cmd = { type, id, seq: state.serial + 1 };
+  const r = dispatchGame(board, state, cmd);
+  state = r.state;
+  cmdLog.push({ cmd, event: r.event, blocker: r.blocker ?? -1, lives: state.lives, serial: state.serial });
+  if (cmdLog.length > 500) cmdLog.shift();
+  return r;
+}
+
+function startFlight(id, pts) {
+  const rayCells = board.rules === 2 ? [] : Engine.ray(board.n, board.arrows[id]);
+  const myCells = new Set([...board.arrows[id], ...rayCells]);
+  // Prevent visual intersection if a new escaping arrow crosses an in-flight ghost's cells.
+  for (const [fid, f] of flights.entries()) {
+    if ([...f.cells].some(c => myCells.has(c))) {
+      f.ghost?.remove();
+      flights.delete(fid);
+    }
+  }
+  const h = pts.at(-1), a = pts.at(-2);
+  const distance = span() * 2 + unit * pts.length;
+  const extended = [...pts, [h[0] + (h[0] - a[0]) * distance / unit, h[1] + (h[1] - a[1]) * distance / unit]];
+  const ghost = svgEl('path', { class: 'ink', 'stroke-width': book.prefs.thick ? 4.8 : 3.5, 'pointer-events': 'none', 'aria-hidden': 'true' });
+  const travel = Touch.prepareTravel(extended);
+  svg.append(ghost);
+  const start = performance.now();
+  flights.set(id, { ghost, start, distance, travel, cells: myCells });
+  busy = true;
+  if (!raf) {
+    const tick = now => {
+      for (const [fid, f] of flights.entries()) {
+        const frac = Math.min(1, (now - f.start) / 360);
+        f.ghost.setAttribute('d', shape(f.travel(f.distance * frac * frac)));
+        if (frac >= 1) {
+          f.ghost.remove();
+          flights.delete(fid);
+        }
+      }
+      if (flights.size) {
+        raf = requestAnimationFrame(tick);
+      } else {
+        busy = false;
+        raf = 0;
+        terminal();
+      }
+    };
+    raf = requestAnimationFrame(tick);
+  }
+}
+
+function act(id, actionType = 'attempt') {
+  if (sheet.open || Engine.status(state) !== 'playing' || flights.has(id)) return;
+  if (board.rules === 2 && actionType === 'attempt' && ((board.spec.rotating || []).includes(id) || (board.spec.reversible || []).includes(id)) && selectedMech !== id) {
+    selectedMech = id;
+    viewMessage = 'Arrow ' + (id + 1) + ' selected. Tap again to exit, or use Rotate / Flip below.';
+    sound('tap');
+    render();
+    return;
+  }
+  const r = command(actionType, id);
+  if (r.event === 'ignored') return;
+  selectedMech = (actionType === 'rotate' || actionType === 'reverse') ? id : -1;
+  hintRay = -1;
+  mark = r.blocker >= 0 ? r.blocker : -1;
+  recoilId = -1;
+  breakthroughIds.clear();
+
+  if (r.event === 'blocked') {
+    combo = 0;
+    if (book.prefs.analytics) book.mastery.mistakes++;
+    viewMessage = r.blocker >= 0
+      ? 'Blocked by arrow ' + (r.blocker + 1) + '. Its dashed outline marks the blocker.'
+      : 'Path is blocked by a lock, gate, or loop.';
+    const pts = arrowVisualPts(id), h = pts.at(-1), a = pts.at(-2), len = Math.hypot(h[0] - a[0], h[1] - a[1]) || 1;
+    recoilId = id;
+    recoilDelta = [((h[0] - a[0]) / len) * 6, ((h[1] - a[1]) / len) * 6];
+  } else if (r.event === 'removed') {
+    combo++;
+    const freed = board.rules === 2 ? [] : board.unlocks[id].filter(u => state.live[u] && board.blockers[u].every(b => !state.live[b]));
+    freed.forEach(u => breakthroughIds.add(u));
+    viewMessage = freed.length >= 2
+      ? 'Breakthrough! Arrow ' + (id + 1) + ' unlocked ' + freed.length + ' paths.'
+      : 'Arrow ' + (id + 1) + ' escaped.';
+    sound(Engine.status(state) === 'won' ? 'won' : freed.length >= 2 ? 'breakthrough' : 'removed');
+  } else if (r.event === 'rotated' || r.event === 'reversed') {
+    viewMessage = 'Arrow ' + (id + 1) + ' ' + r.event + '.';
+    sound('tap');
+  }
+
+  save();
+  render();
+  if (r.event === 'blocked') sound('blocked');
+
+  if (r.event === 'removed' && !book.prefs.reduced && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    startFlight(id, arrowVisualPts(id));
+  } else {
+    terminal();
+  }
+}
+
+function close() { if (sheet.open) sheet.close(); }
+function panel(title, description, actions, extra) {
+  lastTap = null;
+  if (busy) { stopMotion(); drawBoard(); }
+  close();
+  const target = by('sheetContent');
+  target.replaceChildren();
+  const h = document.createElement('h2'); h.id = 'sheetTitle'; h.textContent = title; target.append(h);
+  if (description) { const p = document.createElement('p'); p.textContent = description; target.append(p); }
+  if (extra) extra(target);
+  const rows = document.createElement('div'); rows.className = 'rows'; target.append(rows);
+  actions.forEach(([name, fn], i) => {
+    const b = document.createElement('button');
+    b.textContent = name;
+    if (i === 0) b.className = 'primary';
+    b.onclick = () => { close(); fn(); };
+    rows.append(b);
+  });
+  sheet.showModal();
+}
+
+function undo() { stopMotion(); lastTap = null; command('undo'); mark = -1; hintRay = -1; recoilId = -1; combo = 0; viewMessage = 'Last attempt undone.'; save(); render(); }
+function restart() { stopMotion(); lastTap = null; command('restart'); mark = -1; hintRay = -1; recoilId = -1; timeLeft = 90; combo = 0; viewMessage = 'Puzzle restarted.'; save(); render(); startTimer(); }
+
+function terminal() {
+  const st = Engine.status(state);
+  if (st === 'won') {
+    stopTimer();
+    panel('Board cleared', book.mode === 'daily'
+      ? 'Daily challenge complete for ' + sessionKey.slice(6) + ' (' + book.dailyDates.length + ' total days).'
+      : 'All ' + board.arrows.length + ' arrows found their exit.',
+      [
+        ...(book.mode !== 'daily' && index < limitIndex() ? [['Next puzzle', () => load(index + 1)]] : []),
+        ['Puzzle library', library],
+        ['Play again', restart]
+      ],
+      target => {
+        if (book.prefs.reduced || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const sparks = document.createElement('div'); sparks.className = 'sparks'; sparks.setAttribute('aria-hidden', 'true');
+        for (let i = 0; i < 8; i++) { const dot = document.createElement('i'); dot.style.setProperty('--angle', (45 * i) + 'deg'); sparks.append(dot); }
+        target.prepend(sparks);
+      });
+  } else if (st === 'lost') {
+    stopTimer();
+    panel('Out of lives', 'Undo the last attempt, retry this board, or switch to Zen mode.', [
+      ['Undo last attempt', undo],
+      ['Retry puzzle', restart],
+      ['Continue in Zen mode', () => { book.mode = 'zen'; load(index); }]
+    ]);
+  }
+}
+
+function clearGesture() { pointers.clear(); gesture = null; }
+function pause() {
+  clearGesture();
+  if (sheet.open) return;
+  stopMotion();
+  command('pause');
+  render();
+  if (state.paused) { save(); showPause(); } else terminal();
+}
+function showPause() {
+  panel('Paused', 'Your board is saved on this device.', [
+    ['Resume', () => { command('resume'); save(); render(); startTimer(); }],
+    ['Restart puzzle', restart]
+  ]);
+}
+
+function library() {
+  panel('Puzzle library', Object.keys(book.wins).length + ' completed entries on this device.', [
+    ['Open puzzle', () => {
+      const v = Number(input.value);
+      if (!Number.isInteger(v) || v < 1 || v > LEVELS.length) { library(); return; }
+      if (!['classic', 'zen'].includes(book.mode)) book.mode = 'classic';
+      load(v - 1);
+    }],
+    ['Back', terminal]
+  ], target => {
+    const l = document.createElement('label'); l.textContent = 'Puzzle (1–1,000)'; l.append(input); target.append(l); input.value = index + 1;
+  });
+}
+const input = document.createElement('input'); input.type = 'number'; input.min = 1; input.max = 1000;
+
+function settings() {
+  panel('Settings & Accessibility', 'Preferences and privacy settings are saved locally on this device.', [['Done', () => { render(); terminal(); }]], target => {
+    const row = (text, el) => { const l = document.createElement('label'); l.textContent = text; l.append(el); target.append(l); };
+    const select = document.createElement('select');
+    for (const [v, name] of Object.entries(themes)) select.add(new Option(name, v));
+    select.value = book.prefs.theme;
+    select.onchange = () => { book.prefs.theme = select.value; persist(); render(); };
+    row('Theme', select);
+
+    const fontSel = document.createElement('select');
+    for (const [v, name] of [['normal', 'Standard'], ['large', 'Large'], ['xlarge', 'Extra large']]) fontSel.add(new Option(name, v));
+    fontSel.value = book.prefs.fontScale;
+    fontSel.onchange = () => { book.prefs.fontScale = fontSel.value; persist(); render(); };
+    row('Text size', fontSel);
+
+    for (const [v, name] of [
+      ['sound', 'Sound effects'],
+      ['haptic', 'Haptics'],
+      ['thick', 'Thicker arrows'],
+      ['assist', 'Larger tap area'],
+      ['reduced', 'Reduce motion'],
+      ['personalize', 'Adaptive difficulty'],
+      ['analytics', 'Local mastery stats']
+    ]) {
+      const el = document.createElement('input');
+      el.type = 'checkbox';
+      el.checked = v === 'sound' ? !book.prefs.quiet : !!book.prefs[v];
+      el.onchange = () => { if (v === 'sound') book.prefs.quiet = !el.checked; else book.prefs[v] = el.checked; persist(); render(); };
+      row(name, el);
+    }
+    const resetBtn = document.createElement('button');
+    resetBtn.textContent = 'Reset local mastery & analytics';
+    resetBtn.onclick = () => { book.mastery = structuredClone(defaults.mastery); persist(); settings(); };
+    target.append(resetBtn);
+  });
+}
+
+function achievementsModal() {
+  checkAchievements();
+  panel('Mastery & Achievements', book.xp + ' XP · ' + Object.keys(book.wins).length + ' clears · ' + book.dailyDates.length + ' Daily challenges', [['Back', terminal]], target => {
+    const grid = document.createElement('div'); grid.className = 'stat-grid';
+    for (const [k, v] of [
+      ['Logical clears', book.mastery.solved],
+      ['Mistakes', book.mastery.mistakes],
+      ['Near-miss taps', book.mastery.ambiguities],
+      ['Shapes mastered', Object.keys(book.silhouettes).length + '/' + Workshop.shapes.length]
+    ]) {
+      const c = document.createElement('div'); c.className = 'stat-card';
+      c.innerHTML = '<span>' + k + '</span><strong>' + v + '</strong>';
+      grid.append(c);
+    }
+    target.append(grid);
+    const list = document.createElement('div'); list.className = 'badge-list';
+    for (const a of ACHIEVEMENTS) {
+      const item = document.createElement('div');
+      const done = Boolean(book.achievements[a.id]);
+      item.className = 'badge-item' + (done ? ' done' : '');
+      item.innerHTML = '<div><b>' + a.name + '</b><br><small>' + a.desc + '</small></div><span>' + (done ? '✓ ' + a.xp + ' XP' : a.xp + ' XP') + '</span>';
+      list.append(item);
+    }
+    target.append(list);
+  });
+}
+
+function openStudio(tab = 'editor') {
+  panel('Puzzle Studio & Editor', 'Draw boards visually, inspect dependency graphs, run the generation lab, or debug command replays.', [['Close', terminal]], target => {
+    const tabs = document.createElement('div'); tabs.className = 'tabs';
+    for (const [id, name] of [['editor', 'Visual Editor'], ['solver', 'Solver Graph'], ['lab', 'Gen Lab'], ['replay', 'Replay Debugger']]) {
+      const b = document.createElement('button');
+      b.textContent = name;
+      if (id === tab) b.className = 'active';
+      b.onclick = () => openStudio(id);
+      tabs.append(b);
+    }
+    target.append(tabs);
+
+    if (tab === 'editor') {
+      let edN = 6, edPaths = [], draft = [];
+      const statusP = document.createElement('p');
+      const grid = document.createElement('div'); grid.className = 'grid-editor';
+      const jsonArea = document.createElement('textarea'); jsonArea.rows = 4;
+      jsonArea.value = JSON.stringify({ rules: 1, name: 'My puzzle', n: board.n, paths: board.arrows });
+
+      const redrawGrid = () => {
+        grid.style.gridTemplateColumns = 'repeat(' + edN + ', 1fr)';
+        grid.replaceChildren();
+        const occ = new Set(edPaths.flat());
+        for (let c = 0; c < edN * edN; c++) {
+          const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'grid-cell';
+          if (draft.includes(c)) { btn.classList.add('active'); btn.textContent = draft.indexOf(c) + 1; }
+          else if (occ.has(c)) { btn.classList.add('occ'); btn.textContent = '•'; }
+          else btn.textContent = String(c);
+          btn.onclick = () => {
+            if (occ.has(c)) return;
+            if (draft.length) {
+              const last = draft.at(-1);
+              const d = Math.abs(c % edN - last % edN) + Math.abs(Math.floor(c / edN) - Math.floor(last / edN));
+              if (d !== 1 || draft.includes(c)) return;
+            }
+            draft.push(c);
+            redrawGrid();
+          };
+          grid.append(btn);
+        }
+        statusP.textContent = 'Arrows: ' + edPaths.length + ' · Draft cells: ' + draft.length;
+        if (edPaths.length) jsonArea.value = JSON.stringify({ rules: 1, name: 'Visual edit', n: edN, paths: edPaths });
+      };
+
+      const rowBtns = document.createElement('div'); rowBtns.className = 'choices';
+      const addArrow = document.createElement('button'); addArrow.textContent = 'Add arrow';
+      addArrow.onclick = () => {
+        if (draft.length < 2) { statusP.textContent = 'Select at least 2 adjacent cells.'; return; }
+        edPaths.push(draft.slice()); draft = []; redrawGrid();
+      };
+      const clearDraft = document.createElement('button'); clearDraft.textContent = 'Clear draft';
+      clearDraft.onclick = () => { draft = []; redrawGrid(); };
+      const validateBtn = document.createElement('button'); validateBtn.textContent = 'Validate & Play';
+      validateBtn.onclick = () => {
+        try {
+          const p = Workshop.decode(jsonArea.value);
+          if (JSON.stringify(book.custom) !== JSON.stringify(p)) { delete book.sessions.custom; delete book.wins['custom/0']; }
+          book.custom = p; book.mode = 'custom'; close(); load();
+        } catch (e) { statusP.textContent = 'Error: ' + e.message; }
+      };
+      rowBtns.append(addArrow, clearDraft, validateBtn);
+      target.append(statusP, grid, rowBtns, jsonArea);
+      redrawGrid();
+    } else if (tab === 'solver') {
+      const infoP = document.createElement('p');
+      if (board.rules === 2) {
+        const res = Mechanics.solveAStar(board.mech, 20000);
+        infoP.textContent = 'Rules v2 Solver: ' + res.status + ' (' + res.actions.length + ' steps, ' + res.visited + ' visited states)';
+        const pre = document.createElement('textarea'); pre.rows = 7; pre.readOnly = true;
+        pre.value = JSON.stringify(res.actions, null, 2);
+        target.append(infoP, pre);
+      } else {
+        const info = Studio.inspectBoard(board);
+        infoP.textContent = 'Solved: ' + info.solved + ' · Depth: ' + info.dna.depth + ' · Personality: ' + info.personality.primary + ' · Cleanup: ' + Math.round(info.dna.endgame.cleanupRatio * 100) + '%';
+        const pre = document.createElement('textarea'); pre.rows = 8; pre.readOnly = true;
+        pre.value = JSON.stringify({ solution: info.solution, legalNow: info.legalNow, critical: info.critical.slice(0, 5), edges: info.edges }, null, 2);
+        target.append(infoP, pre);
+      }
+    } else if (tab === 'lab') {
+      const res = Studio.runBatchLab({ seed: index + 500, width: 10, height: 10, count: 13, template: 'cascade', batch: 6 });
+      const info = document.createElement('p');
+      info.textContent = 'Batch of 6 candidates: ' + res.accepted.length + ' accepted, ' + res.uniqueStructures + ' unique structures.';
+      target.append(info);
+      const list = document.createElement('div'); list.className = 'rows';
+      res.accepted.slice(0, 4).forEach(item => {
+        const b = document.createElement('button');
+        b.textContent = 'Seed ' + item.seed + ' · ' + item.personality + ' · Depth ' + item.depth + ' · Q=' + item.quality;
+        b.onclick = () => {
+          book.custom = { rules: 1, name: 'Lab ' + item.seed, n: item.board.n, paths: item.board.arrows };
+          book.mode = 'custom'; close(); load();
+        };
+        list.append(b);
+      });
+      target.append(list);
+    } else if (tab === 'replay') {
+      const inv = board.rules === 2 ? [] : Engine.checkInvariants(board, state);
+      const p = document.createElement('p');
+      p.textContent = 'Recorded commands: ' + cmdLog.length + ' · Live invariants: ' + (inv.length ? inv.join('; ') : 'PASS');
+      const pre = document.createElement('textarea'); pre.rows = 8; pre.readOnly = true;
+      pre.value = JSON.stringify({ mode: book.mode, index, serial: state.serial, lives: state.lives, commands: cmdLog.slice(-20) }, null, 2);
+      target.append(p, pre);
+    }
+  });
+}
+
+function workshop() {
+  const field = document.createElement('textarea'), error = document.createElement('p');
+  field.rows = 7; field.maxLength = 65536;
+  field.setAttribute('aria-label', 'Puzzle JSON');
+  field.value = JSON.stringify(book.custom || { rules: 1, name: 'My puzzle', n: board.n, paths: board.arrows });
+  function show() {
+    panel('Puzzle workshop', 'Edit or paste rules 1 or rules 2 puzzle JSON to play or share.', [
+      ['Play this puzzle', () => {
+        try {
+          const puzzle = Workshop.decode(field.value);
+          if (JSON.stringify(book.custom) !== JSON.stringify(puzzle)) { delete book.sessions.custom; delete book.wins['custom/0']; }
+          book.custom = puzzle; book.mode = 'custom'; load();
+        } catch (e) { error.textContent = e.message; show(); }
+      }],
+      ['Visual Editor & Studio', () => openStudio('editor')],
+      ['Select text to copy', () => { show(); field.focus(); field.select(); }],
+      ['Back', terminal]
+    ], target => { target.append(field, error); });
+  }
+  show();
+}
+
+function tutorialModal(step = 0) {
+  const steps = [
+    { t: '1 · Clear Exits', d: 'Follow the last segment of an arrow past its tip. If every cell to the board edge is empty, tap it to escape!' },
+    { t: '2 · Blocked Paths & Lives', d: 'In Classic mode you have 3 lives. Tapping a blocked arrow highlights its nearest blocker with a dashed accent outline.' },
+    { t: '3 · Zoom, Hints & Undo', d: 'Pinch to zoom, drag to pan, hold an arrow for 550ms to inspect it, tap Hint for an educational suggestion, or Undo anytime.' },
+    { t: '4 · Advanced Mechanics', d: 'Adventure chapters introduce Locks (keys), Links (groups), Rotations (↻), Reversals (⇄), Portals (A/B), and Gates.' }
+  ];
+  const cur = steps[step];
+  panel('Tutorial · ' + cur.t, cur.d, [
+    ...(step < steps.length - 1 ? [['Next tip', () => tutorialModal(step + 1)]] : [['Start playing', () => { book.tutorialDone = true; persist(); terminal(); }]]),
+    ['Skip tutorial', () => { book.tutorialDone = true; persist(); terminal(); }]
+  ]);
+}
+
+by('settings').onclick = settings;
+by('achievementsBtn').onclick = achievementsModal;
+by('library').onclick = library;
+by('pause').onclick = pause;
+by('undo').onclick = undo;
+by('studioBtn').onclick = () => openStudio('editor');
+by('guide').onclick = () => tutorialModal(0);
+by('mechEscape').onclick = () => { if (selectedMech >= 0) act(selectedMech, 'escape'); };
+by('mechRotate').onclick = () => { if (selectedMech >= 0) act(selectedMech, 'rotate'); };
+by('mechReverse').onclick = () => { if (selectedMech >= 0) act(selectedMech, 'reverse'); };
+by('mode').onclick = () => panel('Choose a mode', 'Each mode keeps its own progress.', [
+  ['Classic · three lives', () => { book.mode = 'classic'; load(); }],
+  ['Zen · unlimited lives', () => { book.mode = 'zen'; load(); }],
+  ['Daily · same board all day (UTC)', () => { book.mode = 'daily'; load(); }],
+  ['Adventure · rules 2 mechanics chapters', () => { book.mode = 'adventure'; load(); }],
+  ...['endless', 'flow', 'expert', 'art', 'timeattack', 'mastermind'].map(m => [modes[m], () => { book.mode = m; load(); }]),
+  ['Puzzle workshop', workshop],
+  ['Back', terminal]
+]);
+
+by('hint').onclick = () => {
+  if (sheet.open || Engine.status(state) !== 'playing') return;
+  const h = queryHint(board, state);
+  const id = h.id ?? -1;
+  if (id < 0) return;
+  if (book.prefs.analytics) book.mastery.hintsUsed++;
+  if (board.rules === 2) {
+    viewMessage = h.type === 'rotate' ? 'Hint: Select arrow ' + (id + 1) + ' and rotate it ↻.'
+      : h.type === 'reverse' ? 'Hint: Select arrow ' + (id + 1) + ' and flip its direction ⇄.'
+      : 'Hint: Arrow ' + (id + 1) + ' can escape now.';
+  } else {
+    const next = board.unlocks[id].filter(a => state.live[a] && board.blockers[a].every(b => b === id || !state.live[b]));
+    viewMessage = mark === id
+      ? (h.reason || (next.length ? 'Removing this arrow opens the exit for arrow ' + (next[0] + 1) + '.' : 'Follow its final segment to the edge. Every cell ahead is empty.'))
+      : label(id) + '. Its exit line is clear.';
+  }
+  mark = id;
+  hintRay = id;
+  render();
+  sound('hint');
+};
+
+by('fit').onclick = () => { cam = cam.z === 1 ? { z: 2, x: 0, y: 0 } : { z: 1, x: 0, y: 0 }; updateCamera(); save(); };
+
+// Keyboard board navigation shortcuts for accessibility (TalkBack / hardware keyboards)
+document.addEventListener('keydown', e => {
+  if (sheet.open) return;
+  if (e.key === 'h' || e.key === 'H') by('hint').click();
+  else if (e.key === 'u' || e.key === 'U') by('undo').click();
+  else if (e.key === '[' || e.key === ']') {
+    const buttons = [...svg.querySelectorAll('g[role=button]')];
+    if (!buttons.length) return;
+    const idx = buttons.indexOf(document.activeElement);
+    const next = e.key === ']' ? (idx + 1) % buttons.length : (idx - 1 + buttons.length) % buttons.length;
+    buttons[next].focus();
+  }
+});
+
+function back() {
+  if (sheet.open) {
+    close();
+    if (state.paused) { command('resume'); save(); }
+    render();
+    terminal();
+    return true;
+  }
+  pause();
+  return true;
+}
+window.atlasBack = () => { if (sheet.open && state.paused) { return false; } return back(); };
+window.atlasPause = () => { clearGesture(); stopMotion(); stopTimer(); save(); pause(); if (tone) tone.suspend().catch(() => {}); };
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) window.atlasPause();
+  else if (book.mode === 'daily' && key() !== sessionKey) { close(); load(); }
+  else startTimer();
+});
+sheet.addEventListener('cancel', e => { e.preventDefault(); back(); });
+
+function local(x, y) { const p = svg.createSVGPoint(); p.x = x; p.y = y; return p.matrixTransform(svg.getScreenCTM().inverse()); }
+function transformAnchor(p, x, y, z) { cam.z = z; updateCamera(); const after = local(x, y); cam.x += p.x - after.x; cam.y += p.y - after.y; updateCamera(); }
+function dist(a, b) { return Math.hypot(a.x - b.x, a.y - b.y); }
+function midpoint(a, b) { return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; }
+
+svg.onpointerdown = e => {
+  if (sheet.open) return;
+  svg.setPointerCapture(e.pointerId);
+  const p = { x: e.clientX, y: e.clientY };
+  pointers.set(e.pointerId, p);
+  if (pointers.size === 1) gesture = { origin: p, last: p, moved: false, start: performance.now() };
+  if (pointers.size === 2) {
+    const [a, b] = pointers.values(), m = midpoint(a, b);
+    gesture = { multi: true, d: dist(a, b), anchor: local(m.x, m.y), z: cam.z };
+  }
+};
+svg.onpointermove = e => {
+  if (!pointers.has(e.pointerId) || !gesture) return;
+  const p = { x: e.clientX, y: e.clientY };
+  pointers.set(e.pointerId, p);
+  if (gesture.multi) {
+    if (pointers.size === 2) {
+      const [a, b] = pointers.values(), m = midpoint(a, b);
+      transformAnchor(gesture.anchor, m.x, m.y, gesture.z * dist(a, b) / Math.max(1, gesture.d));
+    }
+    return;
+  }
+  if (dist(p, gesture.origin) > 7) gesture.moved = true;
+  if (gesture.moved) {
+    const a = local(gesture.last.x, gesture.last.y), b = local(p.x, p.y);
+    cam.x += a.x - b.x; cam.y += a.y - b.y;
+    updateCamera();
+  }
+  gesture.last = p;
+};
+function end(e, cancel) {
+  if (!pointers.has(e.pointerId)) return;
+  const g = gesture;
+  pointers.delete(e.pointerId);
+  if (!pointers.size) gesture = null;
+  if (!g || cancel || g.multi || g.moved || dist(g.origin, { x: e.clientX, y: e.clientY }) > 7) { save(); return; }
+  const p = local(e.clientX, e.clientY), scale = svg.getScreenCTM().a;
+  const traces = board.arrows.flatMap((a, i) => {
+    if (!state.live[i]) return [];
+    const pts = arrowVisualPts(i);
+    return [[i, [pts, head(pts)]]];
+  });
+  const hit = Touch.pick(p.x, p.y, traces, (book.prefs.assist ? 17 : 10) / scale, 4 / scale);
+  if (hit === -2) {
+    if (book.prefs.analytics) { book.mastery.ambiguities++; persist(); }
+    viewMessage = 'Two arrows are close. Zoom in and tap again.';
+    render();
+  } else if (hit >= 0 && performance.now() - g.start < 550) {
+    const now = performance.now(), pt = { x: e.clientX, y: e.clientY };
+    if (lastTap && now - lastTap.time < 300 && dist(lastTap, pt) <= 8) return;
+    lastTap = { ...pt, time: now };
+    act(hit);
+  } else if (hit >= 0) {
+    mark = hit;
+    viewMessage = label(hit) + '. Tap to try its exit.';
+    render();
+  }
+}
+svg.onpointerup = e => end(e, false);
+svg.onpointercancel = e => end(e, true);
+svg.onlostpointercapture = e => end(e, true);
+
+load();

@@ -1,0 +1,2 @@
+# Escape motion
+A successful command commits before animation. Render a noninteractive ghost by sampling a constant-length moving window along the ordered body and an extension of the head. Reject further board taps while this ghost travels. Modal actions or interruption discard the transient drawing. The recovery save contains the committed gameplay state. The reduced-motion path renders the final state immediately. Device frame and input latency measurements remain open.

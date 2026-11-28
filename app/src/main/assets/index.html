@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Arrow Atlas</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span aria-hidden="true" class="mark">↱</span> Arrow Atlas</div>
+  <div class="header-actions">
+    <button id="achievementsBtn" aria-label="Achievements and mastery" title="Mastery &amp; Achievements">★</button>
+    <button id="settings" aria-label="Settings">⚙</button>
+  </div>
+</header>
+<main>
+  <div class="top">
+    <button id="mode">Classic ▾</button>
+    <span id="metaBadge" class="meta-pill"></span>
+    <span id="lives"></span>
+  </div>
+  <div class="title">
+    <h1 id="title">Puzzle 01</h1>
+    <button id="library" aria-label="Puzzle library">▦</button>
+  </div>
+  <div class="progress"><i id="fill"></i></div>
+  <div id="stage">
+    <svg id="board" viewBox="0 0 100 100" role="group" aria-label="Puzzle board"></svg>
+    <div id="mechActions" class="mech-bar" hidden>
+      <button id="mechEscape">Exit ↗</button>
+      <button id="mechRotate">Rotate ↻</button>
+      <button id="mechReverse">Flip ⇄</button>
+    </div>
+  </div>
+  <div class="readout">
+    <span id="remaining"></span>
+    <button id="fit" aria-label="Toggle board zoom"><span id="zoom"></span> ⌖</button>
+  </div>
+  <p id="message" role="status" aria-live="polite"></p>
+  <div class="toolbar">
+    <button id="hint"><b>✧</b> Hint</button>
+    <button id="undo"><b>↶</b> Undo</button>
+    <button id="pause"><b>Ⅱ</b> Pause</button>
+  </div>
+  <div class="footer-links">
+    <button class="text" id="guide">How to play</button>
+    <button class="text" id="studioBtn">Studio &amp; Editor</button>
+  </div>
+</main>
+<dialog id="sheet" aria-labelledby="sheetTitle"><div id="sheetContent"></div></dialog>
+<script src="engine.js"></script>
+<script src="mechanics.js"></script>
+<script src="generator.js"></script>
+<script src="dna.js"></script>
+<script src="workshop.js"></script>
+<script src="studio.js"></script>
+<script src="levels.js"></script>
+<script src="touch.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

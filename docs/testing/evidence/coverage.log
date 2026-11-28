@@ -1,0 +1,31 @@
+PASS geometry, cycle, independent replay, life budget, undo, restart, pause, victory, duplicate delivery and Zen
+✔ tools\test-engine.cjs (1277.5419ms)
+{"smallSolvable":811,"smallUnsolvable":189,"strongComponent":true,"simulationReplay":true}
+✔ tools\test-lab.cjs (1394.9472ms)
+{"touchCases":100000,"ambiguous":5399,"empty":32091,"lengthChecks":61}
+✔ tools\test-touch.cjs (1180.9305ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1631.5554
+ℹ start of coverage report
+ℹ ----------------------------------------------------------------
+ℹ file            | line % | branch % | funcs % | uncovered lines
+ℹ ----------------------------------------------------------------
+ℹ app             |        |          |         | 
+ℹ  src            |        |          |         | 
+ℹ   main          |        |          |         | 
+ℹ    assets       |        |          |         | 
+ℹ     engine.js   | 100.00 |    98.00 |  100.00 | 
+ℹ     touch.js    |  97.14 |    91.30 |  100.00 | 26
+ℹ tools           |        |          |         | 
+ℹ  content.cjs    |  45.24 |    93.94 |   72.73 | 30-47 54-81
+ℹ  lab.cjs        |  81.44 |    83.33 |   80.00 | 77-84 86-95
+ℹ ----------------------------------------------------------------
+ℹ all files       |  79.37 |    92.59 |   89.71 | 
+ℹ ----------------------------------------------------------------
+ℹ end of coverage report

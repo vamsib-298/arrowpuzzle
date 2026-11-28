@@ -1,0 +1,23 @@
+{
+  "results": [
+    {},
+    {}
+  ],
+  "checkedUtc": "2026-11-28T02:03:04.5706463Z",
+  "queries": [
+    {
+      "version": "2.2.20",
+      "package": {
+        "name": "org.jetbrains.kotlin:kotlin-stdlib",
+        "ecosystem": "Maven"
+      }
+    },
+    {
+      "version": "13.0",
+      "package": {
+        "name": "org.jetbrains:annotations",
+        "ecosystem": "Maven"
+      }
+    }
+  ]
+}

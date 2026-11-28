@@ -1,0 +1,2 @@
+# Host benchmark
+The 100,000-seed run recorded generation and certification distributions in docs/testing/evidence/stress.json. Generation p50 0.043 ms, p95 0.124 ms, p99 1.328 ms, worst 220.760 ms. Certification p50 0.039 ms, p95 0.107 ms, p99 1.044 ms, worst 306.471 ms. These host wall-clock distributions include scheduler noise. Certification includes graph solving and two independent geometry replays. The seed run used tiers 0–4 with seed modulo 5. Simulator data and timings are not hardware render benchmarks.

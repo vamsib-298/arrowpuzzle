@@ -1,0 +1,1 @@
+{"id":"ev_85879a244c1a9e29de9e073a905f8caf4e32727d6f5f67e77824911f93e4496a","statistics":{"relevant_files":7,"nested_asar_containers":0,"text_bytes_read":5326,"invalid_utf8_files":0,"parsed_javascript_files":1,"skipped_javascript_files":0,"visited_ast_nodes":1390,"findings":1,"modules":0,"parse_failures":0},"selection":{"requested_paths":["engine.js"],"unselected_files":6}}

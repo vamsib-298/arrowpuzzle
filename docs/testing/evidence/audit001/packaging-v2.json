@@ -1,0 +1,72 @@
+{
+  "artifacts": {
+    "app-debug.apk": {
+      "bytes": 1122127,
+      "sha256": "55a7b625e8e40581f329366c0a7a0e7699afd5bf7d5a4defb966b5ae930eb6b4"
+    },
+    "app-release.aab": {
+      "bytes": 846181,
+      "sha256": "7a377765d4dbef18f366bf1d82c4fc3f16ce4736fcdd975c74f93b26e4c7d7bf"
+    }
+  },
+  "assets_checked": [
+    "dna.js",
+    "engine.js",
+    "game.js",
+    "generator.js",
+    "index.html",
+    "levels.js",
+    "mechanics.js",
+    "studio.js",
+    "style.css",
+    "touch.js",
+    "workshop.js"
+  ],
+  "asset_details": {
+    "dna.js": {
+      "bytes": 12746,
+      "sha256": "09d2157a5c024249d5631dc9894d580206c70e03dcbb427d5677f084b26af8ee"
+    },
+    "engine.js": {
+      "bytes": 7926,
+      "sha256": "fabb7b77b54f8e46eae0bdeb774e056300b382eee4a788749bbb1ec1ed2469f5"
+    },
+    "game.js": {
+      "bytes": 49372,
+      "sha256": "3c708e47ee67da81ebc3521c1796f6beda0adfd5749e87f74078f1251f0cc782"
+    },
+    "generator.js": {
+      "bytes": 16148,
+      "sha256": "930b2e4b6c859ce63f35e61b13d4a0e64f023d87ecb19afd93f63e1e88062415"
+    },
+    "index.html": {
+      "bytes": 2378,
+      "sha256": "188c281d58e72d8d29d8e508b45137aafd550d564766c2d07f08cdeaa1bd6041"
+    },
+    "levels.js": {
+      "bytes": 585436,
+      "sha256": "e27819462f9aae5b0667c294233e1cb4272a6db4fb203bc588faa0684ad9fc8a"
+    },
+    "mechanics.js": {
+      "bytes": 15363,
+      "sha256": "6410cf632c907f5554f843901d9f6cfba834ab4053408a940fc71dd279a490b8"
+    },
+    "studio.js": {
+      "bytes": 6551,
+      "sha256": "acefcffb4eccbafb053b6cfb397a89f8ced63a777b75a1b46bfa9559fa0d8f79"
+    },
+    "style.css": {
+      "bytes": 7455,
+      "sha256": "5cf5ae6b072ec096968da690bacd818545321dc0f8c9f063992f9483ec1ec00d"
+    },
+    "touch.js": {
+      "bytes": 3379,
+      "sha256": "15e8931ae1811c8ea6e4e66f27290d5f868d23e4a43f6626915380e33eae96ae"
+    },
+    "workshop.js": {
+      "bytes": 10310,
+      "sha256": "5a66e370317607abb86b2e23c39d1cda2debc685c6656977e8f8cf3e40929337"
+    }
+  },
+  "result": "All 11 bundled assets match source bytes in APK and AAB."
+}

@@ -1,0 +1,3 @@
+# Real-player calibration protocol
+Status: NOT_RUN. No players were recruited or observed.
+With explicit consent, test the same fixed board set in counterbalanced order. Record device class, assistance settings, confirmed mistakes, ambiguous touches, hint use, completion time and optional difficulty rating. Permit withdrawal and anonymous local note-taking. Separate motor-selection errors from reasoning errors. Fit calibration parameters only to the training boards and participants. Evaluate error and ranking on held-out boards and new participants. Preserve observed counts, missing observations and sample size before making experience claims.

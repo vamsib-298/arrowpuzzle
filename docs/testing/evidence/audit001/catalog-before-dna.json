@@ -1,0 +1,56 @@
+{
+  "catalogBefore": {
+    "count": 1000,
+    "families": {
+      "Breather": 400,
+      "Mixed": 64,
+      "Island": 190,
+      "Gateway": 229,
+      "Spiral": 29,
+      "Cascade": 27,
+      "Symphony": 59,
+      "Maze": 2
+    },
+    "depths": {
+      "2": 314,
+      "3": 498,
+      "4": 161,
+      "5": 26,
+      "6": 1
+    },
+    "sizes": {
+      "5": 1,
+      "6": 9,
+      "7": 20,
+      "8": 40,
+      "9": 80,
+      "10": 850
+    },
+    "avgCleanupRatio": 0.485,
+    "avgSingletons": 4.274,
+    "difficultyByHundred": [
+      35.75,
+      40.88,
+      40.24,
+      39.82,
+      42.13,
+      41.87,
+      42.22,
+      42.23,
+      41.27,
+      41.8
+    ]
+  },
+  "generatorComparison200Seeds": {
+    "v1": {
+      "accepted": 200,
+      "avgDepth": 2.675,
+      "avgCleanupRatio": 0.559
+    },
+    "v2Cascade": {
+      "accepted": 197,
+      "avgDepth": 5.589,
+      "avgCleanupRatio": 0.184
+    }
+  }
+}

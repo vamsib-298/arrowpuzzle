@@ -1,0 +1,6 @@
+# Architecture decisions
+1. Package an offline application as a Java Android Activity hosting local web assets. Native Android owns the window, insets, back navigation and system haptic feedback. The web renderer gives browser and Android the same puzzle engine. Real WebView compatibility and lifecycle require separate testing.
+2. Keep engine.js pure. Compile paths once to static blocker lists. Keep session history and the live mask separate from immutable level geometry. A legal move can only remove blockers.
+3. Generate levels in the build-time content tool. Package certified geometry so the first tap never waits for generation. Bound generation attempts and keep unsuccessful candidates out of the archive.
+4. Use original synthesized sound and vector graphics. The app requests no Internet permission. Store version-one progress locally in a single serialized record per app origin. Mode sessions are independent. Daily identity is based on UTC.
+5. Start with a deterministic selection schedule. The first sample of 1,000 procedural boards was dominated by generous openings. After puzzle 30, select by opening ratio, gateway degree and chain depth to vary play. These descriptors have not been calibrated against player experience.

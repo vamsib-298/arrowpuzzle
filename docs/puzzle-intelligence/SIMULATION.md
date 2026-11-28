@@ -1,0 +1,4 @@
+# Interpreting the evidence
+The laboratory compared eight policies on 1,000 generated boards. Edge-first and scanning policies inspect candidate geometry until they find an exit. Random makes no legality check. Impatient examines at most two candidates. Assisted requests a legal hint each turn. The expert and perfect baselines currently share the same policy, so they give no independent evidence of expertise. The imprecise policy occasionally substitutes a randomly selected arrow; this is a mistake proxy rather than a physical touch model.
+
+The random policy cleared 613 boards and the two-candidate policy cleared 953. Distinct policies do respond to the structures differently. There were zero human participants. Absolute difficulty, enjoyment and skill estimates remain uncalibrated. Inspect docs/testing/evidence/sim.json for exact counts, efforts and errors.

@@ -1,0 +1,15 @@
+{
+  "artifacts": {
+    "app-debug.apk": "6e8678ea7193b8b89533b551196a3d5eeaa6a296f9761c23a14e69a4f7ade184",
+    "app-release.aab": "d4fd772acd812cf76c223e6ea465024bdc6b62b0d1b515a03d310d5d4c4d4c8e"
+  },
+  "assets_checked": [
+    "index.html",
+    "engine.js",
+    "touch.js",
+    "game.js",
+    "levels.js",
+    "style.css"
+  ],
+  "result": "All bundled assets match source bytes in APK and AAB."
+}

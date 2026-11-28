@@ -1,0 +1,2 @@
+# Accessibility checkpoint
+The board exposes focusable labeled arrows with direction, row and column. Enter and space attempt a move. Text accompanies life changes, blocker highlights and hints. Settings include thick strokes, a high-contrast palette, larger geometric tolerance, independent sounds/haptics and reduced motion. The game honors the OS reduced-motion query. Synthetic hit tests and Chromium checks cover only the listed scenarios. TalkBack, switch access, large font sizes and assistive use on real hardware remain open.

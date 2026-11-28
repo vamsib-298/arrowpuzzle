@@ -1,0 +1,85 @@
+{
+  "healthy": true,
+  "environment_healthy": false,
+  "scope": {
+    "mode": "explicit",
+    "clients": [
+      "codex"
+    ],
+    "providers": [],
+    "skill": false,
+    "target": null
+  },
+  "checks": [
+    {
+      "name": "node",
+      "ok": true,
+      "classification": "healthy"
+    },
+    {
+      "name": "host",
+      "ok": true,
+      "classification": "healthy"
+    },
+    {
+      "name": "hopper",
+      "ok": false,
+      "classification": "missing_analysis_engine"
+    },
+    {
+      "name": "ghidra",
+      "ok": false,
+      "classification": "missing_analysis_engine"
+    },
+    {
+      "name": "ida-registration",
+      "ok": false,
+      "classification": "missing_analysis_engine"
+    },
+    {
+      "name": "jadx",
+      "ok": false,
+      "classification": "missing_analysis_engine"
+    },
+    {
+      "name": "kuna-installation",
+      "ok": false,
+      "classification": "missing_analysis_engine"
+    },
+    {
+      "name": "registration:antigravity",
+      "ok": false,
+      "classification": "config_drift"
+    },
+    {
+      "name": "registration:claude_code",
+      "ok": false,
+      "classification": "config_drift"
+    },
+    {
+      "name": "registration:claude_desktop",
+      "ok": false,
+      "classification": "unknown"
+    },
+    {
+      "name": "registration:copilot_cli",
+      "ok": false,
+      "classification": "config_drift"
+    },
+    {
+      "name": "registration:gemini_cli",
+      "ok": false,
+      "classification": "config_drift"
+    },
+    {
+      "name": "registration:kiro",
+      "ok": false,
+      "classification": "config_drift"
+    },
+    {
+      "name": "registration:vscode",
+      "ok": false,
+      "classification": "config_drift"
+    }
+  ]
+}

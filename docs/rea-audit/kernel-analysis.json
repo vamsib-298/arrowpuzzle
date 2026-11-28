@@ -1,0 +1,50 @@
+{
+  "evidence_id": "ev_e00e18fe314a05d49cc4227278f46d264916a24c4affb3e6434941c11f272360",
+  "provider": {
+    "id": "rea-javascript-application",
+    "name": "REA JavaScript application analyzer",
+    "version": "1"
+  },
+  "parameters": {
+    "format": "directory",
+    "integrity_policy": "fail",
+    "source_paths": [
+      "engine.js"
+    ]
+  },
+  "observations": [
+    {
+      "semantic_role": "source-module",
+      "source_sha256": "9fb84a01b92bf13475b94728f11a42a150fd93f4f8dc95c3918101b91b3bad42",
+      "path": "engine.js",
+      "logical_module_key": "engine.js",
+      "module_format": "commonjs",
+      "import_relationships": 0,
+      "type_relationships": 0,
+      "export_relationships": 1,
+      "export_names": [
+        "default"
+      ],
+      "type_export_names": [],
+      "omitted_export_names": 0
+    },
+    {
+      "semantic_role": "export-binding",
+      "module_path": "engine.js",
+      "relationship_kind": "commonjs-export",
+      "exported_name": "default",
+      "local_name": "Engine",
+      "imported_name": null,
+      "declared_specifier": null
+    }
+  ],
+  "limitations": [
+    "Caller-selected source analysis leaves 4 inventoried files outside analysis scope. Inventory identity covers the complete artifact; relationships through unselected sources remain unknown.",
+    "CommonJS and ESM binding relationships were recovered from inert syntax and resolved only within the inventoried artifact container.",
+    "Graph coverage is incomplete; unavailable facts remain explicit and must not be read as absence.",
+    "JavaScript and HTML were parsed as inert text; bundle bootstrap code was never executed.",
+    "Static imports, entrypoints, workers, endpoints, and storage relationships do not prove runtime execution.",
+    "Static paths and relationships may remain unresolved when expressions are dynamic or obfuscated.",
+    "Webpack/Rspack factories were recovered from AST literals; REA did not invoke push handlers or bundle bootstrap code."
+  ]
+}

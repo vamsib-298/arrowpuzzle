@@ -1,0 +1,14 @@
+PASS geometry, cycle, independent replay, life budget, undo, restart, pause, victory, duplicate delivery and Zen
+Γ£ö tools\test-engine.cjs (217.1776ms)
+{"smallSolvable":811,"smallUnsolvable":189,"strongComponent":true,"simulationReplay":true}
+Γ£ö tools\test-lab.cjs (332.1949ms)
+{"touchCases":100000,"ambiguous":5399,"empty":32091,"lengthChecks":61}
+Γ£ö tools\test-touch.cjs (222.9834ms)
+Γä╣ tests 3
+Γä╣ suites 0
+Γä╣ pass 3
+Γä╣ fail 0
+Γä╣ cancelled 0
+Γä╣ skipped 0
+Γä╣ todo 0
+Γä╣ duration_ms 405.64

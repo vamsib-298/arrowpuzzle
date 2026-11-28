@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="studio.arrowpuzzle.engine.EngineTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-11-27T17:26:22.067Z" hostname="VAMSI-PC" time="2.375">
+  <properties/>
+  <testcase name="adversarialLargeBoardAndInvariants" classname="studio.arrowpuzzle.engine.EngineTest" time="0.479"/>
+  <testcase name="rejectInvalidGeometryAndDetectCycles" classname="studio.arrowpuzzle.engine.EngineTest" time="0.024"/>
+  <testcase name="replayEveryPackagedWitnessAndHint" classname="studio.arrowpuzzle.engine.EngineTest" time="1.808"/>
+  <testcase name="mechanicsRulesV2ContractsAndSolvers" classname="studio.arrowpuzzle.engine.EngineTest" time="0.056"/>
+  <testcase name="commandAndReplayContract" classname="studio.arrowpuzzle.engine.EngineTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

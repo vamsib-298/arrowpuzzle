@@ -1,0 +1,250 @@
+package studio.arrowpuzzle.engine
+
+import kotlin.math.abs
+
+data class HintExplanation(
+    val id: Int,
+    val immediateUnlocks: List<Int>,
+    val reason: String
+)
+
+/** Coordinates use row-major cells and paths run from tail to head. */
+class Board(val size: Int, paths: List<List<Int>>) {
+    val count = paths.size
+    private val storedPaths: List<List<Int>>
+    private val blockers: List<List<Int>>
+    private val dependents: List<List<Int>>
+
+    init {
+        require(size in 2..48 && count in 1..size * size / 2) {
+            "Unsupported board dimensions or arrow count"
+        }
+        val owner = IntArray(size * size) { -1 }
+        val normalized = ArrayList<List<Int>>(count)
+        for ((id, path) in paths.withIndex()) {
+            require(path.size in 2..size * size) { "Invalid arrow path length" }
+            for ((i, cell) in path.withIndex()) {
+                require(cell in owner.indices && owner[cell] == -1) { "Invalid occupancy" }
+                if (i > 0) {
+                    val prev = path[i - 1]
+                    val distance = abs(cell % size - prev % size) + abs(cell / size - prev / size)
+                    require(distance == 1) { "Invalid segment" }
+                }
+                owner[cell] = id
+            }
+            normalized.add(path.toList())
+        }
+        storedPaths = normalized.toList()
+        blockers = storedPaths.mapIndexed { id, path ->
+            val head = path.last()
+            val previous = path[path.lastIndex - 1]
+            val dx = head % size - previous % size
+            val dy = head / size - previous / size
+            var x = head % size + dx
+            var y = head / size + dy
+            val ordered = linkedSetOf<Int>()
+            while (x in 0 until size && y in 0 until size) {
+                val occupant = owner[y * size + x]
+                require(occupant != id) { "Arrow faces itself" }
+                if (occupant >= 0) ordered.add(occupant)
+                x += dx
+                y += dy
+            }
+            ordered.toList()
+        }
+        val outgoing = List(count) { mutableListOf<Int>() }
+        blockers.forEachIndexed { arrow, obstacles -> obstacles.forEach { outgoing[it].add(arrow) } }
+        dependents = outgoing.map { it.toList() }
+    }
+
+    fun paths(): List<List<Int>> = storedPaths
+    fun blockersOf(id: Int): List<Int> = blockers[id]
+    fun dependentsOf(id: Int): List<Int> = dependents[id]
+
+    /** Returns the nearest live blocker, or -1 for a clear exit. */
+    fun blocker(id: Int, live: List<Boolean>): Int {
+        if (id !in 0 until count || live.size != count) return -1
+        return blockers[id].firstOrNull { live[it] } ?: -1
+    }
+
+    /** Independent coordinate-oracle blocker lookup without using precomputed rays or occupancy matrix. */
+    fun referenceBlocker(id: Int, live: List<Boolean>): Int {
+        if (id !in 0 until count || live.size != count || !live[id]) return -1
+        val path = storedPaths[id]
+        val head = path.last()
+        val prev = path[path.lastIndex - 1]
+        val hx = head % size
+        val hy = head / size
+        val dx = hx - prev % size
+        val dy = hy - prev / size
+        var best = Int.MAX_VALUE
+        var found = -1
+        for (other in 0 until count) {
+            if (other == id || !live[other]) continue
+            for (cell in storedPaths[other]) {
+                val x = cell % size - hx
+                val y = cell / size - hy
+                val forward = x * dx + y * dy
+                if (x * dy == y * dx && forward > 0 && forward < best) {
+                    best = forward
+                    found = other
+                }
+            }
+        }
+        return found
+    }
+
+    /** A partial order shorter than count is a deadlock certificate. */
+    fun solution(): List<Int> {
+        val pending = IntArray(count) { blockers[it].size }
+        val order = ArrayList<Int>(count)
+        for (id in pending.indices) if (pending[id] == 0) order.add(id)
+        var cursor = 0
+        while (cursor < order.size) {
+            for (next in dependents[order[cursor++]]) if (--pending[next] == 0) order.add(next)
+        }
+        return order
+    }
+
+    /** Longest dependency chain depth in the DAG, or 0 if cyclic. */
+    fun longestChainDepth(): Int {
+        val pending = IntArray(count) { blockers[it].size }
+        val depth = IntArray(count) { 1 }
+        val queue = ArrayList<Int>(count)
+        for (id in pending.indices) if (pending[id] == 0) queue.add(id)
+        var cursor = 0
+        while (cursor < queue.size) {
+            val id = queue[cursor++]
+            for (next in dependents[id]) {
+                if (depth[id] + 1 > depth[next]) depth[next] = depth[id] + 1
+                if (--pending[next] == 0) queue.add(next)
+            }
+        }
+        return if (queue.size == count) depth.maxOrNull() ?: 0 else 0
+    }
+
+    /** Undirected dependency components (islands). */
+    fun connectedComponents(): List<List<Int>> {
+        val seen = BooleanArray(count)
+        val components = mutableListOf<List<Int>>()
+        for (root in 0 until count) {
+            if (seen[root]) continue
+            val group = mutableListOf<Int>()
+            val queue = ArrayDeque<Int>()
+            seen[root] = true
+            queue.add(root)
+            while (queue.isNotEmpty()) {
+                val v = queue.removeFirst()
+                group.add(v)
+                for (w in blockers[v]) if (!seen[w]) { seen[w] = true; queue.add(w) }
+                for (w in dependents[v]) if (!seen[w]) { seen[w] = true; queue.add(w) }
+            }
+            components.add(group)
+        }
+        return components
+    }
+
+    /** Tarjan strongly connected components for deadlock cycle diagnosis. */
+    fun stronglyConnectedComponents(): List<List<Int>> {
+        var seq = 0
+        val index = IntArray(count) { -1 }
+        val low = IntArray(count)
+        val onStack = BooleanArray(count)
+        val stack = ArrayDeque<Int>()
+        val groups = mutableListOf<List<Int>>()
+
+        fun visit(v: Int) {
+            index[v] = seq
+            low[v] = seq++
+            stack.addLast(v)
+            onStack[v] = true
+            for (w in dependents[v]) {
+                if (index[w] == -1) {
+                    visit(w)
+                    low[v] = minOf(low[v], low[w])
+                } else if (onStack[w]) {
+                    low[v] = minOf(low[v], index[w])
+                }
+            }
+            if (low[v] == index[v]) {
+                val group = mutableListOf<Int>()
+                while (true) {
+                    val w = stack.removeLast()
+                    onStack[w] = false
+                    group.add(w)
+                    if (w == v) break
+                }
+                groups.add(group)
+            }
+        }
+
+        for (v in 0 until count) if (index[v] == -1) visit(v)
+        return groups
+    }
+
+    /** Independently replays a candidate removal order using the coordinate oracle. */
+    fun verifySolution(order: List<Int>): Boolean {
+        if (order.size != count) return false
+        val live = BooleanArray(count) { true }.toMutableList()
+        for (id in order) {
+            if (id !in 0 until count || !live[id]) return false
+            if (referenceBlocker(id, live) != -1) return false
+            live[id] = false
+        }
+        return live.none { it }
+    }
+
+    fun hint(state: State): Int = explainHint(state).id
+
+    fun explainHint(state: State): HintExplanation {
+        if (!state.playing || state.live.size != count) {
+            return HintExplanation(-1, emptyList(), "No active move available.")
+        }
+        val legal = state.live.indices.filter { state.live[it] && blocker(it, state.live) == -1 }
+        if (legal.isEmpty()) {
+            return HintExplanation(-1, emptyList(), "No clear arrow remains.")
+        }
+        var bestId = -1
+        var bestUnlocks: List<Int> = emptyList()
+        var bestScore = -1
+        for (id in legal) {
+            val unlocks = dependents[id].filter { next ->
+                state.live[next] && blockers[next].all { it == id || !state.live[it] }
+            }
+            if (unlocks.size > bestScore) {
+                bestScore = unlocks.size
+                bestId = id
+                bestUnlocks = unlocks
+            }
+        }
+        val reason = if (bestUnlocks.isNotEmpty()) {
+            "Removing arrow ${bestId + 1} clears the exit for arrow ${bestUnlocks.first() + 1}."
+        } else {
+            "Arrow ${bestId + 1} has an unobstructed path to the board edge."
+        }
+        return HintExplanation(bestId, bestUnlocks, reason)
+    }
+
+    /** Verifies structural and live-state mathematical invariants. */
+    fun checkInvariants(state: State): List<String> {
+        val errors = mutableListOf<String>()
+        if (state.live.size != count) errors.add("Live mask size mismatch")
+        if (state.lives < 0) errors.add("Negative lives: ${state.lives}")
+        if (state.serial < 0) errors.add("Negative serial: ${state.serial}")
+        if (errors.isNotEmpty()) return errors
+
+        val seenCells = HashSet<Int>()
+        for (id in 0 until count) {
+            if (!state.live[id]) continue
+            for (cell in storedPaths[id]) {
+                if (!seenCells.add(cell)) errors.add("Overlapping live cell $cell on arrow $id")
+            }
+            val fastBlocker = blocker(id, state.live)
+            val oracleBlocker = referenceBlocker(id, state.live)
+            if (fastBlocker != oracleBlocker) {
+                errors.add("Blocker mismatch on arrow $id: fast=$fastBlocker oracle=$oracleBlocker")
+            }
+        }
+        return errors
+    }
+}

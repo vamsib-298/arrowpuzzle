@@ -1,0 +1,219 @@
+'use strict';
+const Workshop = (() => {
+  const E = typeof module === 'undefined' ? Engine : require('./engine.js');
+  const G = typeof module === 'undefined' ? Generator : require('./generator.js');
+  const D = typeof module === 'undefined' ? (typeof PuzzleDNA !== 'undefined' ? PuzzleDNA : null) : require('./dna.js');
+  const M = typeof module === 'undefined' ? (typeof Mechanics !== 'undefined' ? Mechanics : null) : require('./mechanics.js');
+
+  const families = ['cascade', 'gateway', 'knot', 'island', 'relaxing', 'maze', 'spiral', 'symphony'];
+  const shapes = G.SILHOUETTES.filter(s => s !== 'rectangle');
+
+  function measure(board) {
+    if (D) {
+      const dna = D.extract(board);
+      return {
+        depth: dna.depth,
+        opening: dna.initialLegalRatio,
+        breadth: dna.unlocking.maxUnlock,
+        islands: dna.endgame.components,
+        edges: dna.unlocking.edges,
+        bends: dna.bends.mean,
+        cleanupRatio: dna.endgame.cleanupRatio,
+        singletons: dna.endgame.singletons
+      };
+    }
+    const solution = E.solve(board), count = board.arrows.length;
+    const edges = board.blockers.reduce((sum, ids) => sum + ids.length, 0);
+    const opening = board.blockers.filter(ids => !ids.length).length / count;
+    const breadth = Math.max(...board.unlocks.map(ids => ids.length));
+    const comps = E.components(board);
+    return { depth: solution.depth, opening, breadth, islands: comps.length, edges };
+  }
+
+  function score(d, family, count) {
+    switch (family) {
+      case 'relaxing':
+      case 'breather': return d.opening;
+      case 'cascade': return d.depth / count;
+      case 'gateway': return d.breadth / count;
+      case 'knot': return d.edges / (count * count) + (1 - d.opening) * 0.5;
+      case 'island': return (d.islands === count ? 0 : d.islands / count);
+      case 'maze': return (d.bends || 0) * 0.5 + (1 - (d.cleanupRatio || 0)) * 0.5;
+      case 'spiral': return (d.bends || 0) * 0.4 + d.depth / count;
+      case 'symphony': return d.depth / count + (1 - (d.cleanupRatio || 0)) * 0.6;
+      case 'masterpiece': return (d.depth / count) + (1 - d.opening) * 0.5 + (1 - (d.cleanupRatio || 0)) * 0.5;
+      default: throw Error('Unknown family');
+    }
+  }
+
+  // Pack consecutive segments of a serpentine walk. Every escape ray can
+  // encounter only later segments, so reverse insertion order is a witness.
+  function layout(seed, { width, height, count, mask = 'rectangle', maxLength = 6 }) {
+    if (![width, height, count, maxLength].every(Number.isSafeInteger) || width < 2 || height < 2 ||
+       width > 48 || height > 48 || count < 1 || count > 1152 || maxLength < 2 || maxLength > 2304) {
+      throw RangeError('Invalid layout configuration');
+    }
+    const n = Math.max(width, height), rnd = G.random(seed), runs = [];
+    const allowedSet = new Set(G.maskCells(width, height, mask));
+    let run = [];
+    for (let y = 0; y < height; y++) for (let col = 0; col < width; col++) {
+      const x = y % 2 ? width - 1 - col : col;
+      const cell = y * n + x;
+      if (allowedSet.has(cell)) run.push(cell);
+      else if (run.length) { runs.push(run); run = []; }
+    }
+    if (run.length) runs.push(run);
+    let capacity = runs.reduce((v, r) => v + Math.floor(r.length / 2), 0);
+    if (capacity < count) return null;
+    const paths = [], flip = rnd(2), rotate = rnd(4);
+    function orient(c) {
+      let x = c % n, y = Math.floor(c / n); if (flip) x = n - 1 - x;
+      for (let i = 0; i < rotate; i++) [x, y] = [n - 1 - y, x];
+      return y * n + x;
+    }
+    for (const cells of runs) {
+      capacity -= Math.floor(cells.length / 2);
+      const remaining = count - paths.length;
+      const need = Math.max(0, remaining - capacity);
+      const limit = Math.min(remaining, Math.floor(cells.length / 2));
+      const take = need + rnd(limit - need + 1);
+      let at = 0;
+      for (let i = 0; i < take; i++) {
+        const spare = cells.length - at - 2 * (take - i);
+        at += rnd(1 + Math.min(3, spare));
+        const available = cells.length - at - 2 * (take - i - 1);
+        const len = 2 + rnd(Math.min(maxLength, available) - 1);
+        paths.push(cells.slice(at, at + len).map(orient));
+        at += len;
+      }
+    }
+    return E.compile(n, paths);
+  }
+
+  function valid(board) {
+    if (!board) return false;
+    const plan = E.solve(board);
+    return plan.solved && E.verifyOrder(board, plan.order);
+  }
+
+  /** Bounded mutation operator: removes 1-2 low-coupling arrows and inserts coupled replacements. */
+  function mutate(board, seed) {
+    const rnd = G.random(seed), n = board.n, count = board.arrows.length;
+    if (count < 4) return null;
+    // Identify weakest arrows (zero blockers AND zero unlocks = singletons, or low degree)
+    const ranked = board.arrows.map((_, id) => ({
+      id,
+      degree: board.blockers[id].length + board.unlocks[id].length
+    })).sort((a, b) => a.degree - b.degree);
+    const dropCount = Math.min(2, Math.max(1, ranked.filter(r => r.degree === 0).length));
+    const dropIds = new Set(ranked.slice(0, dropCount).map(r => r.id));
+
+    // Preserve remaining arrows in topological reverse removal order so new arrows go in front!
+    const sol = E.solve(board);
+    if (!sol.solved) return null;
+    const kept = sol.order.filter(id => !dropIds.has(id)).reverse().map(id => board.arrows[id].slice());
+    const occupied = new Uint8Array(n * n);
+    for (const p of kept) for (const c of p) occupied[c] = 1;
+
+    // Collect cells along existing arrows' exit rays so replacements actually couple into the DAG!
+    const rayCells = [];
+    for (const p of kept) {
+      for (const c of E.ray(n, p)) if (!occupied[c]) rayCells.push(c);
+    }
+
+    for (let added = 0; added < dropCount; added++) {
+      let placed = null;
+      for (let attempt = 0; attempt < 90 && !placed; attempt++) {
+        const start = rayCells.length ? rayCells[rnd(rayCells.length)] : rnd(n * n);
+        if (occupied[start]) continue;
+        const cells = [start], set = new Set(cells);
+        const len = 2 + rnd(4);
+        let dir = rnd(4);
+        while (cells.length < len) {
+          if (cells.length % 2 === 0) dir = (dir + 1 + 2 * rnd(2)) % 4;
+          const last = cells[cells.length - 1];
+          const x = last % n + E.directions[dir][0], y = Math.floor(last / n) + E.directions[dir][1];
+          if (!E.inGrid(n, x, y)) break;
+          const c = y * n + x;
+          if (occupied[c] || set.has(c)) break;
+          cells.push(c); set.add(c);
+        }
+        if (cells.length < 2) continue;
+        if (!E.ray(n, cells).some(c => occupied[c] || set.has(c))) placed = cells;
+        else {
+          const rev = cells.slice().reverse();
+          if (!E.ray(n, rev).some(c => occupied[c] || set.has(c))) placed = rev;
+        }
+      }
+      if (!placed) return null;
+      kept.push(placed);
+      for (const c of placed) occupied[c] = 1;
+    }
+    const candidate = E.compile(n, kept);
+    return valid(candidate) ? candidate : null;
+  }
+
+  function choose(seed, tier, family, backup, limit = 6) {
+    if (!Number.isInteger(limit) || limit < 0 || limit > 24) throw RangeError('Invalid candidate budget');
+    const n = 6 + tier, target = 5 + 2 * tier;
+    let board = null, best = -Infinity, examined = 0;
+    const signatures = new Set();
+    const template = family === 'relaxing' ? 'breather' : family;
+
+    for (let i = 0; i < limit; i++) {
+      const s = (seed + Math.imul(i, 2654435761)) >>> 0;
+      const candidate = G.generateBoard(s, { width: n, height: n, count: target, maxLength: 3 + tier, template, budget: 360 }) || G.generate(s, tier);
+      if (!candidate) continue;
+      const d = measure(candidate), sig = JSON.stringify([d.depth, d.edges, d.islands]);
+      if (signatures.has(sig)) continue;
+      signatures.add(sig);
+      examined++;
+      const quality = D ? D.scoreQuality(candidate, family).quality : score(d, family, candidate.arrows.length);
+      if (quality > best) { board = candidate; best = quality; }
+    }
+    // Bounded mutation polish on the best candidate
+    if (board && D) {
+      const m = mutate(board, (seed ^ 0x9e3779b9) >>> 0);
+      if (m) {
+        const mq = D.scoreQuality(m, family).quality;
+        if (mq > best) { board = m; best = mq; }
+      }
+    }
+    if (valid(board)) return { board, source: 'generated', score: best, examined };
+    if (!valid(backup)) throw Error('No certified fallback');
+    return { board: backup, source: 'packaged', score: D ? D.scoreQuality(backup, family).quality : score(measure(backup), family, backup.arrows.length), examined };
+  }
+
+  function silhouette(seed, shapeName, count, tier = 2) {
+    const n = Math.max(8, 7 + tier);
+    const mask = shapes.includes(shapeName) ? shapeName : 'diamond';
+    const cand = G.generateBoard(seed, { width: n, height: n, count, mask, maxLength: 4 + tier, template: 'cascade', budget: 480 });
+    if (valid(cand)) return cand;
+    return layout(seed, { width: n, height: n, count: Math.min(count, 8), mask });
+  }
+
+  function decode(text) {
+    if (typeof text !== 'string' || text.length > 262144) throw Error('Use a puzzle under 256 KiB');
+    const data = JSON.parse(text);
+    if (!data || !Array.isArray(data.paths)) throw Error('Expected paths array');
+    if (data.name !== undefined && (typeof data.name !== 'string' || data.name.length > 64)) {
+      throw Error('Use a name up to 64 characters');
+    }
+    if (data.rules === 2) {
+      if (!M) throw Error('Advanced rules engine unavailable');
+      const puzzle = M.compile(data);
+      const sol = M.solveAStar(puzzle, 50000);
+      if (sol.status !== 'solved') throw Error('Advanced puzzle has no verified solution');
+      return { ...data, rules: 2, name: data.name || 'Advanced puzzle', solution: sol.actions };
+    }
+    if (data.rules !== 1 || !Object.keys(data).every(k => ['rules', 'n', 'paths', 'name'].includes(k))) {
+      throw Error('Expected rules (1 or 2), n and paths');
+    }
+    const board = E.compile(data.n, data.paths);
+    if (!valid(board)) throw Error('Puzzle has no complete solution');
+    return { name: data.name || 'My puzzle', n: board.n, paths: board.arrows, rules: 1 };
+  }
+
+  return { layout, measure, score, mutate, choose, silhouette, valid, decode, families, shapes };
+})();
+if (typeof module !== 'undefined') module.exports = Workshop;

@@ -1,0 +1,38 @@
+﻿PASS geometry, cycle, independent replay, life budget, undo, restart, pause, victory, duplicate delivery, invariants, SCC and Zen
+✔ tools\test-engine.cjs (522.0896ms)
+{"smallSolvable":811,"smallUnsolvable":189,"strongComponent":true,"simulationReplay":true}
+✔ tools\test-lab.cjs (1308.5641ms)
+PASS experimental locks, links, rotations, portal redirection, gates, silhouette masks, deadlock and bounded search
+✔ tools\test-mechanics.cjs (513.1758ms)
+{"touchCases":100000,"ambiguous":5399,"empty":32091,"lengthChecks":61}
+✔ tools\test-touch.cjs (774.7025ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1402.2603
+ℹ start of coverage report
+ℹ ----------------------------------------------------------------------------------------------------------
+ℹ file              | line % | branch % | funcs % | uncovered lines
+ℹ ----------------------------------------------------------------------------------------------------------
+ℹ app               |        |          |         | 
+ℹ  src              |        |          |         | 
+ℹ   main            |        |          |         | 
+ℹ    assets         |        |          |         | 
+ℹ     dna.js        |  86.45 |    89.93 |   90.91 | 22 232-260 263-269
+ℹ     engine.js     |  95.54 |    95.17 |   97.06 | 145-147 149-152
+ℹ     generator.js  |  13.74 |    82.14 |   75.00 | 40-101 109-360
+ℹ     mechanics.js  |  46.41 |    82.08 |   81.82 | 99-102 152-192 195-227 230-330
+ℹ     touch.js      |  74.39 |    88.46 |   90.00 | 58-78
+ℹ     workshop.js   |  14.61 |    42.86 |   20.00 | 12-31 34-47 52-91 94-97 101-154 157-185 188-193 196-215
+ℹ tools             |        |          |         | 
+ℹ  content.cjs      |   8.70 |    50.00 |    0.00 | 11-17 19-33 35-38 40-89 91-93 95-204
+ℹ  lab.cjs          |  64.78 |    75.00 |   62.50 | 81-83 85-92 111-134 137-157
+ℹ  mechanics.cjs    |  60.00 |    50.00 |  100.00 | 6-9
+ℹ ----------------------------------------------------------------------------------------------------------
+ℹ all files         |  44.93 |    87.07 |   77.70 | 
+ℹ ----------------------------------------------------------------------------------------------------------
+ℹ end of coverage report
