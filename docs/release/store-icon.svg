@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <marker id="headCream" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#f6f4eb"/>
+    </marker>
+    <marker id="headAmber" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#e27147"/>
+    </marker>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="#18222f"/>
+  <rect x="44" y="44" width="424" height="424" rx="82" fill="none" stroke="#f6f4eb" stroke-opacity="0.14" stroke-width="4"/>
+  <path d="M 140 364 L 140 212 L 266 212" fill="none" stroke="#e27147" stroke-width="28" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#headAmber)"/>
+  <path d="M 272 368 L 368 368 L 368 154" fill="none" stroke="#f6f4eb" stroke-width="28" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#headCream)"/>
+  <circle cx="140" cy="144" r="14" fill="#f6f4eb" fill-opacity="0.4"/>
+  <circle cx="256" cy="144" r="14" fill="#f6f4eb" fill-opacity="0.4"/>
+</svg>

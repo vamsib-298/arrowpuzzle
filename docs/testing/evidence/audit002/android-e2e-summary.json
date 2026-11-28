@@ -1,0 +1,30 @@
+﻿{
+    "device":  "emulator-5554          device product:sdk_gphone64_x86_64 model:sdk_gphone64_x86_64 device:emu64xa transport_id:5",
+    "package":  "studio.arrowpuzzle.game",
+    "apkBytes":  372722,
+    "freshInstallOk":  true,
+    "coldStartMs":  {
+                        "WaitTime":  6856,
+                        "TotalTime":  6792
+                    },
+    "warmStartMs":  {
+                        "WaitTime":  128,
+                        "TotalTime":  0
+                    },
+    "recoveryStartMs":  {
+                            "TotalTime":  null
+                        },
+    "upgradePreservedOk":  true,
+    "resumedAfterScreenUnlock":  true,
+    "totalPssKb":  49021,
+    "appDataKb":  null,
+    "jankyFramesLine":  "Janky frames: 0 (0.00%)",
+    "p95RenderLine":  "95th percentile: 4950ms",
+    "hasFatalOrAnr":  [
+
+                      ],
+    "artifacts":  [
+                      "docs\\testing\\evidence\\audit002\\android-paper-clean.png",
+                      "docs\\testing\\evidence\\audit002\\android-clean-play.mp4"
+                  ]
+}

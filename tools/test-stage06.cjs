@@ -126,6 +126,17 @@ describe('Stage 06 P20 Local Backend, Competitive Validation, Ads & Storefront C
       assert.equal(page.data.entries.length, 1);
       assert.equal(page.data.entries[0].guestId, 'g-pro');
 
+      // Friend challenge + tournament rule tie-breakers (P20-T02-M007, M008)
+      const fc = S.createFriendChallenge(20261128, 'host-1', 10, 16);
+      assert.match(fc.challengeId, /^fc-[a-z0-9]+-10x16$/);
+      assert.equal(S.TOURNAMENT_RULES.rounds, 3);
+      const ranked = S.evaluateTournamentStandings([
+        { guestId: 'b', score: 900, wrongMoves: 1, commandCount: 20, ts: 200 },
+        { guestId: 'a', score: 900, wrongMoves: 0, commandCount: 19, ts: 300 },
+        { guestId: 'c', score: 950, wrongMoves: 0, commandCount: 16, ts: 100 }
+      ]);
+      assert.deepEqual(ranked.map(x => x.guestId), ['c', 'a', 'b']);
+
       // 3. P20-T04 Purchase verification endpoint
       const pvOk = await reqJson(base, '/v1/purchases/verify', 'POST', { sku: 'remove_ads', txnId: 'tx-v1', token: 'sandbox-ok' });
       assert.equal(pvOk.data.verified, true);

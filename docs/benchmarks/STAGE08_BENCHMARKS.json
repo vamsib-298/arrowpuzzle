@@ -1,0 +1,14 @@
+{
+  "warmDomReadyMs": 803.8,
+  "soak120Puzzles": {
+    "clears": 120,
+    "moves": 1162,
+    "totalMs": 1753.6,
+    "storeBytes": 24681,
+    "shapeCacheSize": 11
+  },
+  "heapBeforeMb": 2.74,
+  "heapAfterMb": 4.23,
+  "heapGrowthMb": 1.49,
+  "processRssMb": 49.65
+}

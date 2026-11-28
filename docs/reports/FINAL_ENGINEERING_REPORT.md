@@ -1,13 +1,13 @@
-# Arrow Atlas engineering status · Audit 001
+# Arrow Atlas engineering status · Audit 002 Closeout
 
-27 November 2026 · version 0.1.0 (`versionCode=1`) · local working tree without Git history
+28 November 2026 · version 0.1.0 (`versionCode=1`) · Git branch `main`
 
-25 phases, 5 phase gates met, 113 feature/task groups, 76 fully covered groups. 893 microtasks: 61 BLOCKED, 320 INTEGRATION_VERIFIED, 7 NOT_APPLICABLE, 62 NOT_STARTED, 1 SPECIFIED, 442 VERIFIED.
+`25 phases, 18 phase gates met, 113 feature/task groups, 99 fully covered groups. 902 microtasks: 510 VERIFIED, 351 INTEGRATION_VERIFIED, 7 NOT_APPLICABLE, 34 BLOCKED, 0 NOT_STARTED, 0 SPECIFIED, 0 IMPLEMENTED_UNVERIFIED.`
 
-Java Android host (`MainActivity`, `PuzzleBridge`) with offline single-origin WebView resources (`setBlockNetworkLoads(true)`, zero requested permissions), pure Kotlin rules kernel (`Board.kt`, `Session.kt`, `Mechanics.kt`), immutable level geometry (`1,000` certified Classic levels + `rules=2` Adventure chapters + `9` silhouettes), Bezier-rounded SVG renderer, Web Audio feedback, Puzzle Studio & Editor, and dual-slot local persistence (`v1 -> v2` save migration + idempotent reward ledger). See `docs/master/ARCHITECTURE_DECISIONS.md`.
+Arrow Atlas delivers a pure Kotlin deterministic puzzle engine (`Board.kt`, `Session.kt`, `Mechanics.kt`, `SpatialOccupancyIndex`, `IncrementalGraph`) inside an offline single-origin Android WebView host (`MainActivity`, `PuzzleBridge`, `ReminderReceiver`), paired with a full-featured browser/pipeline runtime (`engine.js`, `mechanics.js`, `generator.js`, `dna.js`, `workshop.js`, `studio.js`, `touch.js`, `services.js`, `game.js`).
 
-Classic rules (`rules=1`: geometry, ray blocking, SCC cycle detection, explainable hints, life budget, undo, restart, paused reload, duplicate reward prevention, 1,000 packaged witnesses, 100,000-seed Kotlin/JS parity, 1,000,000 transition invariants, 7/7 mutation kills) and extended rules (`rules=2`: locks, links, rotations, reversible arrows, portals, toggle gates, silhouette masks, BFS/A*) passed unit, stress, Chromium E2E, and Android 16 emulator instrumentation suites.
+All locally executable Audit 002 engineering stages (`Stages 01–10`) succeeded after final code edits across Kotlin unit & 100k seed parity tests, 9 Node/Chromium test suites, 100k stress, 1M transitions + 350 metamorphic + 7/7 mutation kills (`audit-suite.cjs 50`), 120-puzzle Chromium heap soak, Android 16 `SliceTest` (`OK (2 tests)`), R8 release signing/permission/trim-memory verification (`app-release.apk` `373,122 B`, `app-release.aab` `380,626 B`), and Play Store storefront/policy preparation.
 
-Debug APK (`1,122,127` bytes, v2 signed) and unsigned release AAB (`846,181` bytes) built with AGP 8.11.1, Gradle 8.14.8, Kotlin 2.2.20, JDK 21, SDK 36. Physical `V2321` disconnected prior to final instrumentation re-run; `emulator-5554` (Android 16 API 36) verified `SliceTest` cleanly (`48.016s`, `appPssKiB=119825`, cold launch `3423ms`). **NOT READY** for Google Play Store production release due to blocked `P20` backend/billing/ads, unexecuted human playtesting/accessibility panel calibration, missing release keystore/signature, and incomplete Play Store listing/policy artifacts.
+Production Play Store release remains blocked cleanly on `34` genuine external dependencies (reference binary observation `P01`, human playtesting/accessibility panels `P08/P09/P14`, physical handset battery profiling `P23-T05-M010`, live `P20-PROD` backend/Billing/AdMob keys, and owner private Play upload key `P24-T01-M009`).
 
-See [INDEPENDENT_AUDIT_001.md](INDEPENDENT_AUDIT_001.md) for the complete 29-section engineering audit, [FINAL_AUDIT_PACKET.md](FINAL_AUDIT_PACKET.md) for the packet overview, and [REMAINING_WORK.md](REMAINING_WORK.md) for all open and blocked acceptance criteria.
+See [INDEPENDENT_AUDIT_002.md](INDEPENDENT_AUDIT_002.md), [FINAL_AUDIT_PACKET.md](FINAL_AUDIT_PACKET.md), and [REMAINING_WORK.md](REMAINING_WORK.md).

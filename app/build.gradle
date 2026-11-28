@@ -15,4 +15,25 @@ android {
         versionName '0.1.0'
         testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
     }
+    signingConfigs {
+        release {
+            def ksPath = System.getenv('ATLAS_KEYSTORE') ?: project.findProperty('atlasKeystore')
+            if (ksPath) {
+                storeFile file(ksPath)
+                storePassword(System.getenv('ATLAS_STORE_PASS') ?: project.findProperty('atlasStorePass'))
+                keyAlias(System.getenv('ATLAS_KEY_ALIAS') ?: project.findProperty('atlasKeyAlias'))
+                keyPassword(System.getenv('ATLAS_KEY_PASS') ?: project.findProperty('atlasKeyPass'))
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            if (System.getenv('ATLAS_KEYSTORE') || project.findProperty('atlasKeystore')) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
 }

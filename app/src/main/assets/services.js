@@ -163,6 +163,33 @@ const AtlasServices = (() => {
     return `daily:${dateStr}:v${version}`;
   }
 
+  function createFriendChallenge(seed, hostId = 'guest-local', width = 9, count = 14) {
+    if (!Number.isInteger(seed) || seed < 0) throw RangeError('Invalid friend challenge seed');
+    const token = 'fc-' + (seed >>> 0).toString(36) + '-' + width + 'x' + count;
+    return {
+      challengeId: token,
+      seed,
+      hostId,
+      width,
+      count,
+      shareUrl: `https://game.arrowatlas.invalid/challenge/${token}`
+    };
+  }
+
+  const TOURNAMENT_RULES = Object.freeze({
+    id: 'weekly_triad_v1',
+    rounds: 3,
+    grids: [8, 10, 12],
+    scoring: 'unassisted_1x_assisted_0.5x',
+    tieBreaker: ['totalWrongMovesAsc', 'totalCommandsAsc', 'earliestSubmitTsAsc']
+  });
+
+  function evaluateTournamentStandings(submissions = []) {
+    return submissions
+      .slice()
+      .sort((a, b) => (b.score - a.score) || ((a.wrongMoves || 0) - (b.wrongMoves || 0)) || ((a.commandCount || 0) - (b.commandCount || 0)) || ((a.ts || 0) - (b.ts || 0)));
+  }
+
   function validateReplay(board, commands, { assisted = false, clientScore = null } = {}) {
     if (!E) throw Error('Engine unavailable');
     if (!Array.isArray(commands) || !commands.length) return { valid: false, reason: 'empty_replay' };
@@ -186,6 +213,6 @@ const AtlasServices = (() => {
     return { valid: true, score: serverScore, wrongMoves, bracket: assisted ? 'assisted' : 'unassisted', serial: st.serial };
   }
 
-  return { CATALOG, mergeProfiles, mergeEntitlements, createPurchaseStateMachine, createAdAdapter, challengeId, validateReplay };
+  return { CATALOG, mergeProfiles, mergeEntitlements, createPurchaseStateMachine, createAdAdapter, challengeId, createFriendChallenge, TOURNAMENT_RULES, evaluateTournamentStandings, validateReplay };
 })();
 if (typeof module !== 'undefined') module.exports = AtlasServices;

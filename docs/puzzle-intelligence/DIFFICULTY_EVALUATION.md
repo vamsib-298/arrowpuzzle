@@ -12,3 +12,7 @@
 - **OLS Linear Baseline (held-out folds)**: MAE = `1.92`, Spearman rho = `0.953`
 - **Deterministic Runtime Formula (`PuzzleDNA.difficultyScore`)**: MAE = `4.32`, Spearman rho = `0.896`
 - **Runtime Promotion Decision (`P22-T04-M007`)**: **NOT PROMOTED**. Because live human data (`P08-T04`) is genuinely unavailable, promoting an OLS/ML model trained only on synthetic targets would overfit our own generator heuristics without empirical validity. The transparent deterministic rule remains active at runtime.
+
+## 3. Bayesian Skill Modeling Investigation (`P09-T04-M007`)
+- **Decision**: Bayesian Item Response Theory / Elo skill posteriors (`theta_player` vs `beta_board`) are **NOT justified for runtime activation in v0.1.0**.
+- **Reason**: Fitting empirical Bayesian priors without consented human playtesting outcomes (`P08-T04` blocked) requires hallucinating discrimination and guessing priors (`a_i, c_i`). The existing bounding-tier heuristic in `game.js` (`state.lives === 3 ? +1 : state.lives === 1 ? -1 : 0`) is simple, inspectable, deterministic, and sufficient until empirical playtest distributions exist.

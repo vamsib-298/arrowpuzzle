@@ -1,10 +1,14 @@
-# Android build artifacts · 27 November 2026
+# Android & Storefront Build Artifacts · 28 November 2026 (`Audit 002`)
 
 | Artifact | Configuration | Bytes | SHA-256 |
 |---|---|---|---|
-| `app/build/outputs/apk/debug/app-debug.apk` | Debug-signed (APK Signature Scheme v2 verified), installed & exercised on Android 16 emulator (`emulator-5554`) | `1,122,127` | `55a7b625e8e40581f329366c0a7a0e7699afd5bf7d5a4defb966b5ae930eb6b4` |
-| `app/build/outputs/bundle/release/app-release.aab` | Unsigned distribution candidate (verified against 11 bundled asset SHA-256s) | `846,181` | `7a377765d4dbef18f366bf1d82c4fc3f16ce4736fcdd975c74f93b26e4c7d7bf` |
+| `app/build/outputs/apk/debug/app-debug.apk` | Debug APK (v2 signed), tested via `SliceTest` (`OK (2 tests)`) on `emulator-5554` | `1,297,703` | `f1680d1d691cb0ce9acbacd4f4face32ea66c1d78c9eed8a82db6f451e32fb77` |
+| `app/build/outputs/apk/release/app-release.apk` | R8-minified, resource-shrunk release APK (staging v2 key outside Git) | `373,122` | `e59f02d4b198437a027048dd99ae7eedb84a9d026aacc213958e4d071e8b16e0` |
+| `app/build/outputs/bundle/release/app-release.aab` | R8-minified release Android App Bundle (staging key outside Git) | `380,626` | `5422b37dbe3891e6ce984245e0e7e58ea5bb2e8f288616d28936f5f4ac12b495` |
+| `docs/release/feature-graphic.png` | Original Google Play Feature Graphic (`1024x500`, vector-rendered) | Rendered PNG | Verified visually |
+| `docs/release/store-icon.png` | Original Store App Icon (`512x512`, vector-rendered) | Rendered PNG | Verified visually |
 
-Arrow Atlas retains application ID `studio.arrowpuzzle.game`, `versionCode 1` (`versionName 0.1.0`), `minSdkVersion 26` and `targetSdkVersion 36` (`compileSdkVersion 36`). Build with `gradlew.bat :app:assembleDebug :app:bundleRelease --offline`. All 11 files in `app/src/main/assets/` match byte-for-byte inside both `app-debug.apk` and `app-release.aab` ([packaging-v2.json](../testing/evidence/audit001/packaging-v2.json)).
+Arrow Atlas retains application ID `studio.arrowpuzzle.game`, `versionCode 1`, `versionName 0.1.0`, `minSdkVersion 26`, and `targetSdkVersion 36`.
 
-For historical pre-Audit-001 physical device testing on vivo `V2321` (Android 15, offline at audit close), see [slice-device.log](../testing/evidence/slice-device.log). For Audit 001 Android 16 verification (`SliceTest`, cold launch, signature, permissions, badging), see [emulator-instrumentation.log](../testing/evidence/audit001/emulator-instrumentation.log), [emulator-cold-launch.log](../testing/evidence/audit001/emulator-cold-launch.log), [signature-v2.log](../testing/evidence/audit001/signature-v2.log), [apk-permissions.txt](../testing/evidence/audit001/apk-permissions.txt), and [apk-badging.txt](../testing/evidence/audit001/apk-badging.txt). Production Play Console release requires a private release keystore (`P24-T01-M005`), release-signed APK/AAB smoke testing, store Store graphic/Policy compliance, and resolution of `P20` online/monetization requirements (see [Production qualification backlog](BACKLOG.md)).
+- Staging signing key `.work/staging-test.jks` stays outside version control (`.gitignore`). Production Google Play release requires owner private Play upload key & Play App Signing (`P24-T01-M009`) plus external `P20-*-M008..M010` backend/billing/AdMob production credentials (see [REMAINING_WORK.md](../reports/REMAINING_WORK.md) and [BACKLOG.md](BACKLOG.md)).
+- Clean Android runtime captures: [android-paper-clean.png](../testing/evidence/audit002/android-paper-clean.png), [android-clean-play.mp4](../testing/evidence/audit002/android-clean-play.mp4), [android-video-frame.png](../testing/evidence/audit002/android-video-frame.png), and [android-e2e-summary.json](../testing/evidence/audit002/android-e2e-summary.json).
