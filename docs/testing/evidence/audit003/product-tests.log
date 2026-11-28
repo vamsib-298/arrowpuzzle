@@ -1,0 +1,23 @@
+PASS geometry, cycle, independent replay, life budget, undo, restart, pause, victory, duplicate delivery, invariants, SCC, RowCol, IncrementalDAG and Zen
+✔ tools\test-engine.cjs (709.8849ms)
+{"smallSolvable":811,"smallUnsolvable":189,"strongComponent":true,"simulationReplay":true}
+✔ tools\test-lab.cjs (867.2871ms)
+PASS Stage 02: RowCol occupancy, IncrementalDAG, Generator LRU cache, and BackgroundGen worker contracts
+✔ tools\test-stage02.cjs (670.724ms)
+PASS Stage 03: Quality upgrades, Expert mode (up to 24x24), and Text glyph puzzle generation
+✔ tools\test-stage03.cjs (490.884ms)
+▶ Stage 07 Replay Debugger Diff, Usability Diagnostics, & Adaptive Evaluation
+  ✔ detects exact first-divergence step, blocker graph, and minimal repro in Studio.diffReplays (10.7713ms)
+  ✔ computes mobile viewport usability diagnostics across small and large grids (5.8951ms)
+  ✔ verifies Replay Diff & Anonymized Playtest Export in Chromium Studio UI (12074.3731ms)
+✔ Stage 07 Replay Debugger Diff, Usability Diagnostics, & Adaptive Evaluation (12093.4746ms)
+{"touchCases":100000,"ambiguous":5399,"empty":32091,"lengthChecks":61,"indexedBuckets":8,"headTriangleAndAmbiguityPass":true}
+✔ tools\test-touch.cjs (571.6866ms)
+ℹ tests 8
+ℹ suites 1
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15443.0806

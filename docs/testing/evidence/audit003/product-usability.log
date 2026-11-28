@@ -1,0 +1,62 @@
+{
+  "totalAudited": 1000,
+  "legacyRiskCounts": {
+    "low": 100,
+    "medium": 650,
+    "high": 250
+  },
+  "legacyRequiresZoom": 250,
+  "avgClutterScore": 0.65,
+  "deviceRiskCounts": {
+    "low": 356,
+    "medium": 644,
+    "high": 0
+  },
+  "deviceRequiresZoom": 40,
+  "unusableCrampedCount": 0,
+  "avgDeviceClutterScore": 0.454,
+  "bandSummary": {
+    "1-100": {
+      "legacyRisk": {
+        "low": 100,
+        "medium": 0,
+        "high": 0
+      },
+      "deviceRisk": {
+        "low": 100,
+        "medium": 0,
+        "high": 0
+      },
+      "legacyZoom": 0,
+      "deviceZoom": 0
+    },
+    "101-600": {
+      "legacyRisk": {
+        "low": 0,
+        "medium": 500,
+        "high": 0
+      },
+      "deviceRisk": {
+        "low": 248,
+        "medium": 252,
+        "high": 0
+      },
+      "legacyZoom": 0,
+      "deviceZoom": 0
+    },
+    "601-1000": {
+      "legacyRisk": {
+        "low": 0,
+        "medium": 150,
+        "high": 250
+      },
+      "deviceRisk": {
+        "low": 8,
+        "medium": 392,
+        "high": 0
+      },
+      "legacyZoom": 250,
+      "deviceZoom": 40
+    }
+  }
+}

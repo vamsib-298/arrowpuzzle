@@ -1,0 +1,53 @@
+{
+  "hasIndexedHeadTouch": true,
+  "allStratified200_390w": {
+    "viewportWidthPx": 390,
+    "levelsTested": 200,
+    "totalTaps": 27032,
+    "intendedHitRate": 0.9904,
+    "wrongArrowRate": 0.0006,
+    "ambiguousRejectRate": 0.009,
+    "missRejectRate": 0,
+    "stageAmbiguousFraction": 0.0241
+  },
+  "beginner100_360w": {
+    "viewportWidthPx": 360,
+    "levelsTested": 100,
+    "totalTaps": 6624,
+    "intendedHitRate": 0.9998,
+    "wrongArrowRate": 0,
+    "ambiguousRejectRate": 0.0002,
+    "missRejectRate": 0,
+    "stageAmbiguousFraction": 0.0077
+  },
+  "mid100_390w": {
+    "viewportWidthPx": 390,
+    "levelsTested": 100,
+    "totalTaps": 12272,
+    "intendedHitRate": 0.9981,
+    "wrongArrowRate": 0,
+    "ambiguousRejectRate": 0.0019,
+    "missRejectRate": 0,
+    "stageAmbiguousFraction": 0.0118
+  },
+  "expert100_390w": {
+    "viewportWidthPx": 390,
+    "levelsTested": 100,
+    "totalTaps": 16656,
+    "intendedHitRate": 0.9819,
+    "wrongArrowRate": 0.001,
+    "ambiguousRejectRate": 0.0171,
+    "missRejectRate": 0,
+    "stageAmbiguousFraction": 0.041
+  },
+  "allStratified200_320w": {
+    "viewportWidthPx": 320,
+    "levelsTested": 200,
+    "totalTaps": 27032,
+    "intendedHitRate": 0.9592,
+    "wrongArrowRate": 0.0082,
+    "ambiguousRejectRate": 0.0288,
+    "missRejectRate": 0.0038,
+    "stageAmbiguousFraction": 0.0385
+  }
+}

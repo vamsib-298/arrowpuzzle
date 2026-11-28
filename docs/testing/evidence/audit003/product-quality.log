@@ -1,0 +1,54 @@
+{
+  "total": 1000,
+  "exactDuplicates": 0,
+  "symmetryDuplicates": 0,
+  "approxStructuralRepeats": 1,
+  "consecutiveSameFamilyCount": 217,
+  "averages": {
+    "depth": 7.327,
+    "openingRatio": 0.383,
+    "cleanupRatio": 0.101,
+    "breakthroughs": 5.571
+  },
+  "difficultyByHundred": [
+    54.87,
+    75.28,
+    73.95,
+    74.23,
+    73.75,
+    80,
+    80.04,
+    80.79,
+    82.06,
+    82.05
+  ],
+  "familyDist": {
+    "Breather": 45,
+    "Mixed": 2,
+    "Island": 54,
+    "Cascade": 97,
+    "Gateway": 382,
+    "Spiral": 47,
+    "Knot": 155,
+    "Maze": 15,
+    "Masterpiece": 193,
+    "Symphony": 10
+  },
+  "depthDist": {
+    "2": 3,
+    "3": 18,
+    "4": 104,
+    "5": 96,
+    "6": 93,
+    "7": 172,
+    "8": 220,
+    "9": 170,
+    "10": 73,
+    "11": 32,
+    "12": 13,
+    "13": 3,
+    "14": 3
+  },
+  "weakCandidatesCount": 0,
+  "top20WeakCandidates": []
+}

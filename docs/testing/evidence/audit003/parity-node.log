@@ -1,0 +1,17 @@
+{"chaptersChecked":11,"clockworkExploredStates":36,"deadEndBranchesCaught":1,"linkedGroupVerified":true,"flowRules2Unlimited":true,"portalDeadlockDetected":true,"shareDecodeVerified":true}
+✔ tools\test-mechanics-exhaustive.cjs (680.2762ms)
+▶ Stage 05 Persistence, Migration & Entitlements
+  ✔ verifies FNV-1a checksum tampering recovery, v1/v2/v3 save migration, and entitlement preservation in Chrome (20760.6851ms)
+✔ Stage 05 Persistence, Migration & Entitlements (20792.8976ms)
+▶ Stage 06 P20 Local Backend, Competitive Validation, Ads & Storefront Contracts
+  ✔ verifies cloud sync conflict merge, competitive anti-cheat validation, and purchase receipt endpoint (177.7856ms)
+  ✔ verifies ad abstraction policies, purchase state transitions, and Shop/Compliance dialogs in Chromium (15487.916ms)
+✔ Stage 06 P20 Local Backend, Competitive Validation, Ads & Storefront Contracts (15669.9668ms)
+ℹ tests 4
+ℹ suites 2
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 24372.9103
