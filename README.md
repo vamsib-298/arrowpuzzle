@@ -8,6 +8,8 @@ Modes: **Classic (3 lives, 1,000 packaged boards, then [offline generated puzzle
 
 **V5 investigation:** [Product inventory and measured baseline](docs/research/PRODUCT_SIMPLIFICATION_REPORT.md) · [Competitor evidence](docs/research/COMPETITOR_BLACKBOX_RESEARCH.md) · [Release gates, screenshots and artifact hashes](docs/reports/V5_RELEASE_READINESS.md). These are investigation results, not a V5 release.
 
+**V6 competitive source research & surgical fixes:** [Competitive source audit](docs/research/COMPETITIVE_SOURCE_AUDIT.md) · [Advantage matrix](docs/research/COMPETITIVE_ADVANTAGE_MATRIX.md) · [Android emulator evidence](docs/reports/ACTUAL_ANDROID_EVIDENCE.md) · [V6 release readiness](docs/reports/V6_RELEASE_READINESS.md).
+
 | Verification / Benchmark Suite | Command from project root |
 |---|---|
 | Geometry, Row/Col & Incremental DAG, `rules=2`, and 1,000 witnesses | `.\gradlew.bat :engine:test --offline` |

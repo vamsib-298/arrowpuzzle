@@ -1,0 +1,56 @@
+﻿Applications Memory Usage (in Kilobytes):
+Uptime: 92618666 Realtime: 92618666
+
+** MEMINFO in pid 12087 [com.arrowpuzzlee.app] **
+                   Pss  Private  Private  SwapPss      Rss     Heap     Heap     Heap
+                 Total    Dirty    Clean    Dirty    Total     Size    Alloc     Free
+                ------   ------   ------   ------   ------   ------   ------   ------
+  Native Heap    17790    17764       12       33    18652    33280    26123     2317
+  Dalvik Heap     1818     1780       24      101     2596     5119     2560     2559
+ Dalvik Other     4426     3300        4        2     5848                           
+        Stack     1444     1444        0        0     1456                           
+       Ashmem      356      224        0        0     1088                           
+    Other dev       19        8        8        0      316                           
+     .so mmap     8460      456     5696       16    38328                           
+    .jar mmap     7161        0     3912        0    45112                           
+    .apk mmap    40450      480    21676        0    64456                           
+    .dex mmap       77        0       12        0      996                           
+    .oat mmap      119        0       16        0     1712                           
+    .art mmap    11073     8956     1680      107    25332                           
+   Other mmap     3917       76     3144        0     5248                           
+      Unknown     9400     9384       12        5     9872                           
+        TOTAL   106774    43872    36196      264   221012    38399    28683     4876
+ 
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    12416                          27928
+         Native Heap:    17764                          18652
+                Code:    32368                         152968
+               Stack:     1444                           1456
+            Graphics:        0                              0
+       Private Other:    16076
+              System:    26706
+             Unknown:                                   20008
+ 
+           TOTAL PSS:   106774            TOTAL RSS:   221012       TOTAL SWAP PSS:      264
+ 
+ Objects
+               Views:        6         ViewRootImpl:        1
+         AppContexts:        6           Activities:        1
+              Assets:       25        AssetManagers:        0
+       Local Binders:       51        Proxy Binders:       67
+       Parcel memory:       12         Parcel count:       48
+    Death Recipients:        3             WebViews:        1
+ 
+ Native Allocations
+                         Count                       Total(kB)
+                        ------                         ------
+    Other (malloced):      334                             30
+ Other (nonmalloced):      130                             85
+ 
+ SQL
+         MEMORY_USED:        0
+  PAGECACHE_OVERFLOW:        0          MALLOC_SIZE:        0
+ 
+ 

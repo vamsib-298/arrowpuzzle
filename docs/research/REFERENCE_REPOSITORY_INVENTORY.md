@@ -124,3 +124,10 @@ I compared [`GameGenerator.kt` (HIST)](https://github.com/robmat/arrows_game/blo
 - Asset provenance and licensing (shapes, 26 win videos, audio, translations) were not audited.
 - Balance, difficulty and play quality were not assessed.
 - The local clone already existed under `.work/reference-skein` at an older commit ("rel: 1.12", 5104c7ee). I fetched it and detached it at MAIN. It is ignored and left in place.
+
+## 8. Follow-up resolution (2026-11-29 — sibling `release-tools`, size breakdown & screenshots)
+
+- **Sibling `release-tools` resolved:** Cloned `https://github.com/robmat/release-tools.git` at `4e76ea3588bb2c18c2ebd2ccbe2f1edcf862a8bf` into `.work/ref/release-tools` alongside `.work/ref/arrows_game` (`ab05eb29fbbf996d442d30626c92e47a8d24a829`). Resolved exact catalog pins from `gradle/libs.versions.toml`: AGP `9.4.1`, Kotlin `2.4.10`, KSP `2.3.12`, `arrowsComposeBom = 2026.02.01`, Room `2.8.4`, Koin `4.0.0`, Appyx `1.7.1`, Konfetti `2.0.5`, Google UMP `4.0.0`, `play-services-ads` strictly `25.0.0`, `androidx.work:work-runtime` `2.10.1`.
+- **Exact file & byte inventory (`ab05eb29`):** `314` tracked files, `94,866,601` bytes (`94.87 MB`) working tree (`151` `.kt` = `0.48 MB`, `26` `.mp4` celebration videos = **`86.916 MB` / `91.6%`**, `38` `.wav` = `2.05 MB`, `31` `.png` = `0.576 MB`, `26` `.xml` = `0.107 MB`, `4` `.mp3` = `0.152 MB`).
+- **Four repository screenshots directly inspected:** `Screenshot_20260827_172837.png` (Home), `Screenshot_20260827_163522.png` (Level 1 + pulsing intro finger), `Screenshot_20260827_172821.png` (dense wrench silhouette), and `Screenshot_20260827_163629.png` (Custom Generator). Visual findings are recorded in [`UI_UX_COMPARISON.md`](./UI_UX_COMPARISON.md).
+- **Local Gradle execution remains blocked:** Running `.\gradlew.bat -p .work\ref\arrows_game :domain:test --no-daemon` hung/timed out downloading Gradle `9.9.3` (`networkTimeout=10000`). Local Android SDK platforms `android-34`, `35`, `36`, `36.1`, and `37.0` are present; JDK `25.0.5.1` is installed. Skein tests remain `0 executed`.

@@ -1,0 +1,539 @@
+{
+  "timestamp": "2026-11-29T14:59:21.382Z",
+  "node": "v26.13.0",
+  "generatorBenchmark": {
+    "small_6x6": {
+      "atlas": {
+        "timeMs": {
+          "n": 25,
+          "mean": 0.46,
+          "p50": 0.243,
+          "p95": 0.51,
+          "p99": 0.695,
+          "max": 5.178
+        },
+        "solvedRate": "25/25",
+        "meanArrows": 8,
+        "meanOccupancy": 0.553,
+        "meanDepth": 4,
+        "meanDilworthWidth": 4.08,
+        "uniqueStructuralSigs": 24
+      },
+      "frontierSkeinContractModel": {
+        "timeMs": {
+          "n": 25,
+          "mean": 0.928,
+          "p50": 0.732,
+          "p95": 1.33,
+          "p99": 1.373,
+          "max": 4.598
+        },
+        "solvedRate": "25/25",
+        "budgetExhausted": 0,
+        "meanArrows": 8.96,
+        "meanOccupancy": 0.933,
+        "meanDepth": 3.92
+      },
+      "frontierAtlasContractMatched": {
+        "timeMs": {
+          "n": 25,
+          "mean": 0.591,
+          "p50": 0.476,
+          "p95": 0.99,
+          "p99": 0.999,
+          "max": 2.073
+        },
+        "solvedRate": "25/25",
+        "budgetExhausted": 0,
+        "meanArrows": 7.36,
+        "meanOccupancy": 0.79,
+        "meanDepth": 2.84
+      }
+    },
+    "medium_10x10": {
+      "atlas": {
+        "timeMs": {
+          "n": 25,
+          "mean": 0.619,
+          "p50": 0.435,
+          "p95": 1.053,
+          "p99": 2.487,
+          "max": 2.663
+        },
+        "solvedRate": "23/25",
+        "meanArrows": 16,
+        "meanOccupancy": 0.593,
+        "meanDepth": 5.739,
+        "meanDilworthWidth": 7.783,
+        "uniqueStructuralSigs": 23
+      },
+      "frontierSkeinContractModel": {
+        "timeMs": {
+          "n": 25,
+          "mean": 1.31,
+          "p50": 1.11,
+          "p95": 1.681,
+          "p99": 3.039,
+          "max": 5.182
+        },
+        "solvedRate": "25/25",
+        "budgetExhausted": 0,
+        "meanArrows": 16.96,
+        "meanOccupancy": 0.925,
+        "meanDepth": 5.4
+      },
+      "frontierAtlasContractMatched": {
+        "timeMs": {
+          "n": 25,
+          "mean": 1.489,
+          "p50": 1.353,
+          "p95": 2.037,
+          "p99": 2.22,
+          "max": 4.996
+        },
+        "solvedRate": "25/25",
+        "budgetExhausted": 0,
+        "meanArrows": 15.68,
+        "meanOccupancy": 0.878,
+        "meanDepth": 4.56
+      }
+    },
+    "large_15x15": {
+      "atlas": {
+        "timeMs": {
+          "n": 20,
+          "mean": 1.196,
+          "p50": 0.971,
+          "p95": 2.47,
+          "p99": 2.47,
+          "max": 3.164
+        },
+        "solvedRate": "20/20",
+        "meanArrows": 30,
+        "meanOccupancy": 0.579,
+        "meanDepth": 7.25,
+        "meanDilworthWidth": 15.15,
+        "uniqueStructuralSigs": 20
+      },
+      "frontierSkeinContractModel": {
+        "timeMs": {
+          "n": 20,
+          "mean": 1.523,
+          "p50": 1.341,
+          "p95": 2.261,
+          "p99": 2.261,
+          "max": 2.645
+        },
+        "solvedRate": "20/20",
+        "budgetExhausted": 0,
+        "meanArrows": 27.55,
+        "meanOccupancy": 0.9,
+        "meanDepth": 7.55
+      },
+      "frontierAtlasContractMatched": {
+        "timeMs": {
+          "n": 20,
+          "mean": 1.836,
+          "p50": 1.721,
+          "p95": 2.585,
+          "p99": 2.585,
+          "max": 2.925
+        },
+        "solvedRate": "20/20",
+        "budgetExhausted": 0,
+        "meanArrows": 26.65,
+        "meanOccupancy": 0.871,
+        "meanDepth": 6.35
+      }
+    },
+    "expert_20x20": {
+      "atlas": {
+        "timeMs": {
+          "n": 12,
+          "mean": 1.707,
+          "p50": 1.029,
+          "p95": 3.642,
+          "p99": 3.642,
+          "max": 4.2
+        },
+        "solvedRate": "12/12",
+        "meanArrows": 55,
+        "meanOccupancy": 0.501,
+        "meanDepth": 8.417,
+        "meanDilworthWidth": 26.833,
+        "uniqueStructuralSigs": 12
+      },
+      "frontierSkeinContractModel": {
+        "timeMs": {
+          "n": 12,
+          "mean": 2.715,
+          "p50": 2.649,
+          "p95": 3.15,
+          "p99": 3.15,
+          "max": 3.947
+        },
+        "solvedRate": "12/12",
+        "budgetExhausted": 0,
+        "meanArrows": 39.083,
+        "meanOccupancy": 0.883,
+        "meanDepth": 9
+      },
+      "frontierAtlasContractMatched": {
+        "timeMs": {
+          "n": 12,
+          "mean": 4.203,
+          "p50": 3.316,
+          "p95": 6.406,
+          "p99": 6.406,
+          "max": 10.413
+        },
+        "solvedRate": "12/12",
+        "budgetExhausted": 0,
+        "meanArrows": 36.833,
+        "meanOccupancy": 0.848,
+        "meanDepth": 8.333
+      }
+    },
+    "silhouette_heart_12": {
+      "atlas": {
+        "timeMs": {
+          "n": 20,
+          "mean": 0.355,
+          "p50": 0.193,
+          "p95": 0.782,
+          "p99": 0.782,
+          "max": 2.518
+        },
+        "solvedRate": "19/20",
+        "meanArrows": 14,
+        "meanOccupancy": 0.684,
+        "meanDepth": 4.684,
+        "meanDilworthWidth": 7.474,
+        "uniqueStructuralSigs": 19
+      },
+      "frontierSkeinContractModel": {
+        "timeMs": {
+          "n": 20,
+          "mean": 1.239,
+          "p50": 1.013,
+          "p95": 2.217,
+          "p99": 2.217,
+          "max": 2.245
+        },
+        "solvedRate": "20/20",
+        "budgetExhausted": 0,
+        "meanArrows": 13.05,
+        "meanOccupancy": 0.918,
+        "meanDepth": 4.35
+      },
+      "frontierAtlasContractMatched": {
+        "timeMs": {
+          "n": 20,
+          "mean": 1.418,
+          "p50": 0.893,
+          "p95": 2.716,
+          "p99": 2.716,
+          "max": 8.194
+        },
+        "solvedRate": "20/20",
+        "budgetExhausted": 0,
+        "meanArrows": 12.2,
+        "meanOccupancy": 0.861,
+        "meanDepth": 3.55
+      }
+    },
+    "silhouette_star_14": {
+      "atlas": {
+        "timeMs": {
+          "n": 20,
+          "mean": 0.471,
+          "p50": 0.302,
+          "p95": 1.052,
+          "p99": 1.052,
+          "max": 1.395
+        },
+        "solvedRate": "15/20",
+        "meanArrows": 18,
+        "meanOccupancy": 0.796,
+        "meanDepth": 4.2,
+        "meanDilworthWidth": 11.067,
+        "uniqueStructuralSigs": 15
+      },
+      "frontierSkeinContractModel": {
+        "timeMs": {
+          "n": 20,
+          "mean": 0.552,
+          "p50": 0.455,
+          "p95": 0.949,
+          "p99": 0.949,
+          "max": 1.317
+        },
+        "solvedRate": "20/20",
+        "budgetExhausted": 0,
+        "meanArrows": 9.9,
+        "meanOccupancy": 0.942,
+        "meanDepth": 2.55
+      },
+      "frontierAtlasContractMatched": {
+        "timeMs": {
+          "n": 20,
+          "mean": 0.484,
+          "p50": 0.396,
+          "p95": 1.25,
+          "p99": 1.25,
+          "max": 1.324
+        },
+        "solvedRate": "20/20",
+        "budgetExhausted": 0,
+        "meanArrows": 6.05,
+        "meanOccupancy": 0.576,
+        "meanDepth": 2
+      }
+    }
+  },
+  "solverBenchmark": {
+    "6x6_8a": {
+      "arrows": 8,
+      "iterOccupancySolveUs": 17.28,
+      "kahnSolveUs": 1.77,
+      "compilePlusKahnUs": 56.95,
+      "incrementalFullPlayUs": 14.19,
+      "lineOfSightBuildAndAllQueriesUs": 6.8,
+      "rowColAllQueriesUs": 4.83,
+      "kahnSpeedupVsIterOcc": 9.75
+    },
+    "12x12_22a": {
+      "arrows": 22,
+      "iterOccupancySolveUs": 22.99,
+      "kahnSolveUs": 4.08,
+      "compilePlusKahnUs": 124.25,
+      "incrementalFullPlayUs": 11.75,
+      "lineOfSightBuildAndAllQueriesUs": 7.28,
+      "rowColAllQueriesUs": 7.45,
+      "kahnSpeedupVsIterOcc": 5.64
+    },
+    "24x24_90a": {
+      "arrows": 90,
+      "iterOccupancySolveUs": 187.38,
+      "kahnSolveUs": 16.45,
+      "compilePlusKahnUs": 434.86,
+      "incrementalFullPlayUs": 23.66,
+      "lineOfSightBuildAndAllQueriesUs": 51.18,
+      "rowColAllQueriesUs": 19.45,
+      "kahnSpeedupVsIterOcc": 11.39
+    },
+    "48x48_300a": {
+      "arrows": 300,
+      "iterOccupancySolveUs": 2270.86,
+      "kahnSolveUs": 66.84,
+      "compilePlusKahnUs": 1182.28,
+      "incrementalFullPlayUs": 104.08,
+      "lineOfSightBuildAndAllQueriesUs": 289.75,
+      "rowColAllQueriesUs": 117.07,
+      "kahnSpeedupVsIterOcc": 33.98
+    }
+  },
+  "progressionComparison": [
+    {
+      "level": 1,
+      "skein": {
+        "level": 1,
+        "w": 5,
+        "h": 5,
+        "cells": 25,
+        "snakeLen": 4,
+        "lives": 5
+      },
+      "atlasV6": {
+        "level": 1,
+        "source": "packaged_1_1000",
+        "lives": 3
+      }
+    },
+    {
+      "level": 10,
+      "skein": {
+        "level": 10,
+        "w": 7,
+        "h": 6,
+        "cells": 42,
+        "snakeLen": 8,
+        "lives": 4
+      },
+      "atlasV6": {
+        "level": 10,
+        "source": "packaged_1_1000",
+        "lives": 3
+      }
+    },
+    {
+      "level": 50,
+      "skein": {
+        "level": 50,
+        "w": 15,
+        "h": 14,
+        "cells": 210,
+        "snakeLen": 28,
+        "lives": 1
+      },
+      "atlasV6": {
+        "level": 50,
+        "source": "packaged_1_1000",
+        "lives": 3
+      }
+    },
+    {
+      "level": 100,
+      "skein": {
+        "level": 100,
+        "w": 25,
+        "h": 24,
+        "cells": 600,
+        "snakeLen": 30,
+        "lives": 1
+      },
+      "atlasV6": {
+        "level": 100,
+        "source": "packaged_1_1000",
+        "lives": 3
+      }
+    },
+    {
+      "level": 500,
+      "skein": {
+        "level": 500,
+        "w": 105,
+        "h": 104,
+        "cells": 10920,
+        "snakeLen": 30,
+        "lives": 1
+      },
+      "atlasV6": {
+        "level": 500,
+        "source": "packaged_1_1000",
+        "lives": 3
+      }
+    },
+    {
+      "level": 1000,
+      "skein": {
+        "level": 1000,
+        "w": 205,
+        "h": 204,
+        "cells": 41820,
+        "snakeLen": 30,
+        "lives": 1
+      },
+      "atlasV6": {
+        "level": 1000,
+        "source": "packaged_1_1000",
+        "lives": 3
+      }
+    },
+    {
+      "level": 1001,
+      "skein": {
+        "level": 1001,
+        "w": 205,
+        "h": 205,
+        "cells": 42025,
+        "snakeLen": 30,
+        "lives": 1
+      },
+      "atlasV6": {
+        "level": 1001,
+        "source": "deterministic_v6",
+        "n": 12,
+        "cells": 144,
+        "targetArrows": 22,
+        "targetMinDepth": 5,
+        "lives": 3,
+        "role": "recovery"
+      }
+    },
+    {
+      "level": 10000,
+      "skein": {
+        "level": 10000,
+        "w": 2005,
+        "h": 2004,
+        "cells": 4018020,
+        "snakeLen": 30,
+        "lives": 1
+      },
+      "atlasV6": {
+        "level": 10000,
+        "source": "deterministic_v6",
+        "n": 16,
+        "cells": 256,
+        "targetArrows": 44,
+        "targetMinDepth": 12,
+        "lives": 3,
+        "role": "milestone"
+      }
+    },
+    {
+      "level": 100000,
+      "skein": {
+        "level": 100000,
+        "w": 20005,
+        "h": 20004,
+        "cells": 400180020,
+        "snakeLen": 30,
+        "lives": 1
+      },
+      "atlasV6": {
+        "level": 100000,
+        "source": "deterministic_v6",
+        "n": 16,
+        "cells": 256,
+        "targetArrows": 44,
+        "targetMinDepth": 12,
+        "lives": 3,
+        "role": "milestone"
+      }
+    },
+    {
+      "level": 1000000,
+      "skein": {
+        "level": 1000000,
+        "w": 200005,
+        "h": 200004,
+        "cells": 40001800020,
+        "snakeLen": 30,
+        "lives": 1
+      },
+      "atlasV6": {
+        "level": 1000000,
+        "source": "deterministic_v6",
+        "n": 16,
+        "cells": 256,
+        "targetArrows": 44,
+        "targetMinDepth": 12,
+        "lives": 3,
+        "role": "milestone"
+      }
+    },
+    {
+      "level": 2147483646,
+      "skein": {
+        "level": 2147483646,
+        "w": 429496736,
+        "h": 429496735,
+        "cells": 184467445805156960,
+        "snakeLen": 30,
+        "lives": 1
+      },
+      "atlasV6": {
+        "level": 2147483646,
+        "source": "deterministic_v6",
+        "n": 16,
+        "cells": 256,
+        "targetArrows": 36,
+        "targetMinDepth": 5,
+        "lives": 3,
+        "role": "recovery"
+      }
+    }
+  ]
+}

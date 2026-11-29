@@ -41,6 +41,7 @@ public final class MainActivity extends Activity {
     private volatile boolean hasAudioFocus;
     private volatile boolean focusLossReported;
     private boolean vibratorSupported;
+    private boolean debugBuild;
     private boolean lastLightBg = true;
     private static final String HOST = "game.arrowatlas.invalid";
     private static final String PREF_NOTIF = "atlas_notif";
@@ -67,8 +68,8 @@ public final class MainActivity extends Activity {
     @Override
     public void onCreate(Bundle state) {
         super.onCreate(state);
-        boolean isDebuggable = (getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0;
-        WebView.setWebContentsDebuggingEnabled(isDebuggable);
+        debugBuild = (getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0;
+        WebView.setWebContentsDebuggingEnabled(debugBuild);
 
         audioManager = (AudioManager) getSystemService(Context.AUDIO_SERVICE);
         vibratorSupported = detectVibrator();
@@ -203,6 +204,11 @@ public final class MainActivity extends Activity {
         @JavascriptInterface
         public boolean hasVibrator() {
             return vibratorSupported;
+        }
+
+        @JavascriptInterface
+        public boolean isDebugBuild() {
+            return debugBuild;
         }
 
         @JavascriptInterface

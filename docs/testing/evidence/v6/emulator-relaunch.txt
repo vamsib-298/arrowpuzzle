@@ -1,0 +1,6 @@
+﻿Starting: Intent { cmp=com.arrowpuzzlee.app/.MainActivity }
+Status: timeout
+LaunchState: UNKNOWN (-1)
+Activity: com.arrowpuzzlee.app/.MainActivity
+WaitTime: 17562
+Complete

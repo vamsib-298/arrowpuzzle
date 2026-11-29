@@ -22,7 +22,63 @@
       {"id":"V5-15","title":"Final release evidence","status":"IN_PROGRESS","dependencies":["V5-02","V5-12","V5-13","V5-14"],"acceptance":"Investigation evidence only. No V5 release sign-off."}
     ]
   },
+  "v6": {
+    "scope": "V6 competitive source-code research (robmat/arrows_game@ab05eb29), clean-room comparative benchmarks, and surgical production fixes. Separate from historical Audit 003 microtasks.",
+    "readiness": "docs/reports/V6_RELEASE_READINESS.md",
+    "tasks": [
+      {"id":"C006-01","title":"Acquire and freeze reference repositories","status":"VERIFIED","dependencies":[],"evidence_refs":["v6_ref_inventory","v6_license"],"acceptance":"robmat/arrows_game@ab05eb29 (GPL-3.0) and release-tools@4e76ea35 cloned in ignored .work/ref; zero GPL code copied."},
+      {"id":"C006-02","title":"Complete repository investigation","status":"VERIFIED","dependencies":["C006-01"],"evidence_refs":["v6_source_audit"],"acceptance":"All 29+ Skein files mapped to Arrow Atlas subsystems with evidence-backed classifications."},
+      {"id":"C006-03","title":"Mathematical generator comparison","status":"VERIFIED","dependencies":["C006-02"],"evidence_refs":["v6_benchmarks"],"acceptance":"Clean-room frontier vs reverse generator benchmarked across 6 geometry categories; Arrow Atlas reverse constructor retained."},
+      {"id":"C006-04","title":"Solver and gameplay correctness","status":"VERIFIED","dependencies":["C006-02"],"evidence_refs":["v6_benchmarks"],"acceptance":"Exact solver equivalence asserted; Kahn 33.98x faster at 48x48; unified own-body contract verified."},
+      {"id":"C006-05","title":"Touch precision and camera research","status":"VERIFIED","dependencies":["C006-02"],"evidence_refs":["v6_benchmarks"],"acceptance":"13,416 taps/viewport verified legality-first hijacks 7.50-8.11% of blocked taps; Arrow Atlas pure-geometry Touch.pickIndexed retained."},
+      {"id":"C006-06","title":"Infinite progression research","status":"VERIFIED","dependencies":["C006-02"],"evidence_refs":["v6_benchmarks"],"acceptance":"Skein linear grid explosion vs Arrow Atlas campaign.js bounded 15x15 verified through 9007199254740994."},
+      {"id":"C006-07","title":"UI/UX competitive audit","status":"VERIFIED","dependencies":["C006-02"],"evidence_refs":["v6_ui_render"],"acceptance":"4 Skein screenshots directly inspected vs Arrow Atlas viewports; V5-07 minimal HUD redesign scoped."},
+      {"id":"C006-08","title":"Rendering architecture experiments","status":"VERIFIED","dependencies":["C006-02"],"evidence_refs":["v6_ui_render"],"acceptance":"Option A SVG vs Option B Canvas 2D benchmarked in headless Edge; Option A SVG retained for campaign sizes."},
+      {"id":"C006-09","title":"Advanced motion and physics research","status":"VERIFIED","dependencies":["C006-02"],"evidence_refs":["v6_benchmarks"],"acceptance":"Analytic quartic vs cubic + delay(16) drift verified; withdrawn 92.4% claim corrected."},
+      {"id":"C006-10","title":"Expressive visual feedback","status":"VERIFIED","dependencies":["C006-09"],"evidence_refs":["v6_benchmarks"],"acceptance":"2.8 KB procedural celebration vs 86.92 MB MP4 videos compared; procedural approach retained."},
+      {"id":"C006-11","title":"Persistence and architecture comparison","status":"VERIFIED","dependencies":["C006-02"],"evidence_refs":["v6_source_audit"],"acceptance":"Room v2 vs dual-slot FNV-1a ProfileJournal + LWW-CRDT compared; ProfileJournal retained."},
+      {"id":"C006-12","title":"Monetization and economy","status":"VERIFIED","dependencies":["C006-02"],"evidence_refs":["v6_fixes"],"acceptance":"Release-build sandbox isolation via DeviceFeedback.isDebugBuild() implemented and verified; live AdMob/Play Billing remains external."},
+      {"id":"C006-13","title":"Additional open-source research","status":"VERIFIED","dependencies":["C006-01"],"evidence_refs":["v6_license"],"acceptance":"All 5 secondary repos audited for license and architecture (HKGoyani 404, JasonDistler MIT, 3 unlicensed)."},
+      {"id":"C006-14","title":"Small-problem engineering investigation","status":"INTEGRATION_VERIFIED","dependencies":["C006-02"],"evidence_refs":["v6_fixes"],"acceptance":"5 confirmed bugs fixed with failing-first regression suite test-v6-fixes.cjs (unsolicited hint highlight, hint double-count, victory Back stranding, long-press haptic toggle, release sandbox hiding)."},
+      {"id":"C006-15","title":"Comparative verification & Android evidence","status":"IN_PROGRESS","dependencies":["C006-03","C006-04","C006-05","C006-06","C006-07","C006-08","C006-14"],"evidence_refs":["v6_android"],"acceptance":"Android API 36 emulator + 24 Node tests + 2 Chromium E2E suites passed; physical handset GPU/battery and consented human playtesting remain external blockers."}
+    ]
+  },
   "evidence_catalog": {
+    "v6_ref_inventory": [
+      "docs/research/REFERENCE_REPOSITORY_INVENTORY.md",
+      "Isolated clone .work/ref/arrows_game@ab05eb29 and release-tools@4e76ea35",
+      "Complete module, dependency, file, asset size, and screenshot inventory."
+    ],
+    "v6_license": [
+      "docs/research/LICENSE_AND_PROVENANCE_REPORT.md",
+      "GitHub REST API & LICENSE SHA-256 verification",
+      "GPL-3.0 boundary for robmat/arrows_game and license audit of 5 secondary repos."
+    ],
+    "v6_source_audit": [
+      "docs/research/COMPETITIVE_SOURCE_AUDIT.md",
+      "File-by-file Kotlin & JS comparison",
+      "29+ Skein files mapped to Arrow Atlas subsystems; historical 06bf8e3f vs main ab05eb29 verified."
+    ],
+    "v6_benchmarks": [
+      "docs/research/GENERATOR_BENCHMARK_REPORT.md",
+      "node research/v6/bench_generator_solver.cjs; node research/v6/bench_touch_motion.cjs",
+      "Contract-matched generator, solver (exact equivalence asserted), touch (13,416 taps/vw), motion, and progression benchmarks."
+    ],
+    "v6_ui_render": [
+      "docs/research/RENDERING_ARCHITECTURE_BENCHMARK.md",
+      "node research/v6/bench_rendering_svg_vs_canvas.cjs; direct screenshot inspection",
+      "SVG vs Canvas 2D Chromium timings + 4 Skein screenshots vs Arrow Atlas viewport captures."
+    ],
+    "v6_fixes": [
+      "tools/test-v6-fixes.cjs",
+      "node --test tools/test-v6-fixes.cjs; node --test tools/test-*.cjs; node tools/browser-test.cjs",
+      "5 surgical production fixes verified failing-first then passing alongside 24/24 core tests and full Chromium E2E."
+    ],
+    "v6_android": [
+      "docs/reports/ACTUAL_ANDROID_EVIDENCE.md",
+      "gradlew :engine:test :app:assembleDebug --offline; adb -s emulator-5554 install/launch/meminfo/screencap",
+      "Fresh debug APK (1,661,910 B) verified on Android 16 API 36 emulator with 0 crashes and 4 byte-exact 1080x2400 screenshots."
+    ],
     "v5_product": [
       "docs/research/PRODUCT_SIMPLIFICATION_REPORT.md",
       "tools/audit-product-surface.js; docs/testing/evidence/v5/product-surface.json",

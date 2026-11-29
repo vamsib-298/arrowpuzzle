@@ -194,7 +194,7 @@ try {
 let board, state, index, sessionKey, mark = -1, selectedMech = -1, hintRay = -1, raf = 0, busy = false, cam, viewMessage = '', tone = null;
 let combo = 0, activeVoices = 0, ambientSrc = null, masterGain = null, duckScale = 1, timerInterval = 0, timeLeft = 90, recoilId = -1, recoilDelta = [0, 0];
 let breakthroughIds = new Set(), clearedRegions = new Set(), boardComps = [], cachedBoardKey = null, staticNodes = [], shapeCache = new Map();
-let terminalSerial = -1;
+let terminalSerial = -1, hintSerial = -1;
 let campaignPrefetch = null, activeCampaignId = null;
 let highestQuarter = 0, pendingFinale = false, clearConfetti = null, stopChime = null;
 function cancelCelebration() {
@@ -443,6 +443,7 @@ function load(override, carry) {
   hintRay = -1;
   recoilId = -1;
   terminalSerial = -1;
+  hintSerial = -1;
   highestQuarter = 0;
   breakthroughIds.clear();
   clearedRegions.clear();
@@ -971,6 +972,7 @@ function act(id, actionType = 'attempt') {
   if (r.event === 'ignored') return;
   selectedMech = (actionType === 'rotate' || actionType === 'reverse') ? id : -1;
   hintRay = -1;
+  hintSerial = -1;
   mark = r.blocker >= 0 ? r.blocker : -1;
   recoilId = -1;
   breakthroughIds.clear();
@@ -989,7 +991,6 @@ function act(id, actionType = 'attempt') {
   } else if (r.event === 'removed') {
     combo++;
     const freed = board.rules === 2 ? [] : board.unlocks[id].filter(u => state.live[u] && board.blockers[u].every(b => !state.live[b]));
-    freed.forEach(u => breakthroughIds.add(u));
     let regBox = null;
     if (state.live.includes(true) && boardComps.length) {
       for (let ci = 0; ci < boardComps.length; ci++) {
@@ -1057,7 +1058,7 @@ function panel(title, description, actions, extra) {
   sheet.showModal();
 }
 
-function undo() { stopMotion(); lastTap = null; command('undo'); mark = -1; hintRay = -1; recoilId = -1; combo = 0; viewMessage = 'Last attempt undone.'; save(); render(); }
+function undo() { stopMotion(); lastTap = null; command('undo'); mark = -1; hintRay = -1; hintSerial = -1; recoilId = -1; breakthroughIds.clear(); combo = 0; viewMessage = 'Last attempt undone.'; save(); render(); }
 function restart() {
   stopMotion();
   lastTap = null;
@@ -1067,13 +1068,15 @@ function restart() {
   boardRetries++;
   highestQuarter = 0;
   clearedRegions.clear();
-  command('restart'); mark = -1; hintRay = -1; recoilId = -1; timeLeft = 90; combo = 0; viewMessage = 'Puzzle restarted.'; save(); render(); startTimer();
+  breakthroughIds.clear();
+  command('restart'); mark = -1; hintRay = -1; hintSerial = -1; recoilId = -1; timeLeft = 90; combo = 0; viewMessage = 'Puzzle restarted.'; save(); render(); startTimer();
 }
 
-function terminal() {
+function terminal(forceShow = false) {
   const st = Engine.status(state);
   if (st === 'won') {
-    if (terminalSerial === state.serial) return;
+    const firstShow = terminalSerial !== state.serial;
+    if (!forceShow && !firstShow) return;
     terminalSerial = state.serial;
     const completedIndex = index, completedKey = sessionKey;
     stopTimer();
@@ -1084,11 +1087,11 @@ function terminal() {
         ...(book.mode !== 'daily' && (campaignMode() || index < limitIndex()) ? [['Next puzzle', () => {
           if (index === completedIndex && sessionKey === completedKey && Engine.status(state) === 'won') load(Campaign.next(index));
         }]] : []),
-        ['Puzzle library', library],
+        ['Puzzle library', () => library()],
         ['Play again', restart]
       ],
       target => {
-        if (pendingFinale && motionAllowed() && !document.hidden) clearConfetti = Celebration.burst(target, 4);
+        if (firstShow && pendingFinale && motionAllowed() && !document.hidden) clearConfetti = Celebration.burst(target, 4);
         pendingFinale = false;
       });
   } else if (st === 'lost') {
@@ -1112,7 +1115,7 @@ function pause() {
   stopMotion();
   command('pause');
   render();
-  if (state.paused) { save(); showPause(); } else terminal();
+  if (state.paused) { save(); showPause(); } else terminal(true);
 }
 function showPause() {
   panel('Paused', 'Your board is saved on this device.', [
@@ -1130,7 +1133,7 @@ function library(error) {
       if (!campaignMode()) book.mode = 'classic';
       load(targetIndex);
     }],
-    ['Back', terminal]
+    ['Back', () => terminal(true)]
   ], target => {
     const l = document.createElement('label'); l.textContent = 'Puzzle number'; l.append(input); target.append(l);
     if (!error) input.value = Campaign.level(index);
@@ -1139,7 +1142,8 @@ function library(error) {
 const input = document.createElement('input'); input.type = 'text'; input.inputMode = 'numeric'; input.pattern = '[0-9]+';
 
 function settings() {
-  panel('Settings & Accessibility', 'Preferences and privacy settings are saved locally on this device.', [['Done', () => { render(); terminal(); }]], target => {
+  const sandboxAllowed = !window.DeviceFeedback || typeof DeviceFeedback.isDebugBuild !== 'function' || DeviceFeedback.isDebugBuild();
+  panel('Settings & Accessibility', 'Preferences and privacy settings are saved locally on this device.', [['Done', () => { render(); terminal(true); }]], target => {
     const row = (text, el) => { const l = document.createElement('label'); l.textContent = text; l.append(el); target.append(l); };
     const select = document.createElement('select');
     for (const [v, name] of Object.entries(themes)) select.add(new Option(name, v));
@@ -1153,15 +1157,17 @@ function settings() {
     fontSel.onchange = () => { book.prefs.fontScale = fontSel.value; persist(); render(); };
     row('Text size', fontSel);
 
-    const consentSel = document.createElement('select');
-    for (const [v, name] of [['unknown', 'Not asked'], ['non_personalized', 'Non-personalized ads'], ['personalized', 'Personalized ads'], ['denied', 'Ads disabled / No consent']]) consentSel.add(new Option(name, v));
-    consentSel.value = book.prefs.adConsent || 'unknown';
-    consentSel.onchange = () => {
-      book.prefs.adConsent = consentSel.value;
-      if (adAdapter) adAdapter.setConsent(consentSel.value);
-      persist();
-    };
-    row('Ad consent (sandbox)', consentSel);
+    if (sandboxAllowed) {
+      const consentSel = document.createElement('select');
+      for (const [v, name] of [['unknown', 'Not asked'], ['non_personalized', 'Non-personalized ads'], ['personalized', 'Personalized ads'], ['denied', 'Ads disabled / No consent']]) consentSel.add(new Option(name, v));
+      consentSel.value = book.prefs.adConsent || 'unknown';
+      consentSel.onchange = () => {
+        book.prefs.adConsent = consentSel.value;
+        if (adAdapter) adAdapter.setConsent(consentSel.value);
+        persist();
+      };
+      row('Ad consent (sandbox)', consentSel);
+    }
 
     for (const [v, name] of [
       ['sound', 'Sound effects'],
@@ -1195,15 +1201,17 @@ function settings() {
     };
     row('Daily reminder (19:00)', remEl);
 
-    const actionRow = document.createElement('div'); actionRow.className = 'choices';
-    const shopBtn = document.createElement('button');
-    shopBtn.textContent = 'Shop & Sandbox Purchases';
-    shopBtn.onclick = shopModal;
-    const syncBtn = document.createElement('button');
-    syncBtn.textContent = 'Cloud & Leaderboard Status';
-    syncBtn.onclick = servicesStatusModal;
-    actionRow.append(shopBtn, syncBtn);
-    target.append(actionRow);
+    if (sandboxAllowed) {
+      const actionRow = document.createElement('div'); actionRow.className = 'choices';
+      const shopBtn = document.createElement('button');
+      shopBtn.textContent = 'Shop & Sandbox Purchases';
+      shopBtn.onclick = shopModal;
+      const syncBtn = document.createElement('button');
+      syncBtn.textContent = 'Cloud & Leaderboard Status';
+      syncBtn.onclick = servicesStatusModal;
+      actionRow.append(shopBtn, syncBtn);
+      target.append(actionRow);
+    }
 
     const resetBtn = document.createElement('button');
     resetBtn.textContent = 'Reset local mastery & analytics';
@@ -1504,7 +1512,7 @@ function tutorialModal(step = 0) {
   const steps = [
     { t: '1 · Clear Exits', d: 'Follow the last segment of an arrow past its tip. If every cell to the board edge is empty, tap it to escape!' },
     { t: '2 · Blocked Paths & Lives', d: 'In Classic mode you have 3 lives. Tapping a blocked arrow highlights its nearest blocker with a dashed accent outline.' },
-    { t: '3 · Zoom, Hints & Undo', d: 'Pinch to zoom, drag to pan, hold an arrow for 550ms to inspect it, tap Hint for an educational suggestion, or Undo anytime.' },
+    { t: '3 · Zoom, Hints & Undo', d: 'Pinch to zoom, drag to pan, hold an arrow to inspect it, tap Hint for an educational suggestion, or Undo anytime.' },
     { t: '4 · Advanced Mechanics', d: 'Adventure chapters introduce Locks (keys), Links (groups), Rotations (↻), Reversals (⇄), Portals (A/B), and Gates.' }
   ];
   const cur = steps[step];
@@ -1539,8 +1547,11 @@ by('hint').onclick = () => {
   const h = queryHint(board, state);
   const id = h.id ?? -1;
   if (id < 0) return;
-  boardHints++;
-  if (book.prefs.analytics) book.mastery.hintsUsed++;
+  if (hintSerial !== state.serial) {
+    hintSerial = state.serial;
+    boardHints++;
+    if (book.prefs.analytics) book.mastery.hintsUsed++;
+  }
   if (board.rules === 2) {
     viewMessage = h.type === 'rotate' ? 'Hint: Select arrow ' + (id + 1) + ' and rotate it ↻.'
       : h.type === 'reverse' ? 'Hint: Select arrow ' + (id + 1) + ' and flip its direction ⇄.'
@@ -1578,7 +1589,7 @@ function back() {
     close();
     if (state.paused) { command('resume'); save(); }
     render();
-    terminal();
+    terminal(true);
     return true;
   }
   pause();
@@ -1661,7 +1672,7 @@ svg.onpointerdown = e => {
           longPressTriggered = true;
           mark = hit.id;
           viewMessage = label(hit.id) + '. Release or tap again to launch.';
-          if (window.DeviceFeedback?.haptic) DeviceFeedback.haptic('light');
+          if (book.prefs.haptic && window.DeviceFeedback?.haptic) DeviceFeedback.haptic('light');
           render();
         }, 380);
       }

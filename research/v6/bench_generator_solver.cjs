@@ -27,7 +27,7 @@ function stats(arr) {
   return { n: arr.length, mean: Number(mean.toFixed(3)), p50: pct(s, 0.5), p95: pct(s, 0.95), p99: pct(s, 0.99), max: pct(s, 1.0) };
 }
 
-function runFrontierGenerator(seed, { n, maxLen, mask = 'rectangle', straightPref = 0.90, maxRecursionNodes = 150000 }) {
+function runFrontierGenerator(seed, { n, maxLen, mask = 'rectangle', straightPref = 0.90, maxRecursionNodes = 150000, enforceAtlasHeadContract = false, maxSnakes = Infinity }) {
   const rnd = Generator.random(seed);
   const allowed = new Uint8Array(n * n);
   const maskCells = Generator.maskCells(n, n, mask);
@@ -70,7 +70,16 @@ function runFrontierGenerator(seed, { n, maxLen, mask = 'rectangle', straightPre
     const inBody = new Uint8Array(n * n);
     inBody[head] = 1;
     const body = [head];
-    let best = [head];
+    if (enforceAtlasHeadContract) {
+      // Force first backward step = head - headDir so tail->head exit direction matches headDir exactly.
+      const bx = (head % n) - DIRS[headDir][0], by = Math.floor(head / n) - DIRS[headDir][1];
+      if (bx < 0 || by < 0 || bx >= n || by >= n) return [head];
+      const bc = by * n + bx;
+      if (!allowed[bc] || occupied[bc] || forbidden[bc]) return [head];
+      if (checkAdj && !nextToExisting(bc, body)) return [head];
+      inBody[bc] = 1; body.push(bc);
+    }
+    let best = body.slice();
     const dfs = (prevDir) => {
       if (body.length >= maxLen) { best = body.slice(); return true; }
       if (--nodeBudgetLeft <= 0) return true;
@@ -104,7 +113,7 @@ function runFrontierGenerator(seed, { n, maxLen, mask = 'rectangle', straightPre
       }
       return false;
     };
-    dfs(-1);
+    dfs(enforceAtlasHeadContract ? (headDir + 2) % 4 : -1);
     return best;
   };
 
@@ -140,7 +149,7 @@ function runFrontierGenerator(seed, { n, maxLen, mask = 'rectangle', straightPre
   const firstBody = buildRecursive(firstHead, firstDir, false);
   if (firstBody.length >= 2) addSnake(firstBody, firstDir);
 
-  while (frontier.size > 0 && nodeBudgetLeft > 0) {
+  while (frontier.size > 0 && nodeBudgetLeft > 0 && paths.length < maxSnakes) {
     const cands = [...frontier.values()];
     for (let i = cands.length - 1; i > 0; i--) {
       const j = rnd(i + 1);
@@ -189,6 +198,14 @@ function runFrontierGenerator(seed, { n, maxLen, mask = 'rectangle', straightPre
   const solved = q.length === paths.length;
   const maxDepth = solved && depth.length ? Math.max(...depth) : 0;
   const usedCells = paths.reduce((s, p) => s + p.body.length, 0);
+  if (enforceAtlasHeadContract && paths.length > 0) {
+    const atlasPaths = paths.map(p => p.body.slice().reverse());
+    const compiled = Engine.compile(n, atlasPaths);
+    const sol = Engine.solve(compiled);
+    if (!sol.solved || !Engine.verifyOrder(compiled, sol.order)) {
+      throw Error('Atlas-contract frontier board failed Engine.compile/verifyOrder');
+    }
+  }
   return {
     n,
     arrows: paths.length,
@@ -252,6 +269,23 @@ for (const cat of categories) {
     }
   }
 
+  const matchedMs = [], matchedOcc = [], matchedDepth = [], matchedArrows = [];
+  let matchedSolved = 0, matchedBudgetHits = 0;
+  for (let i = 0; i < cat.trials; i++) {
+    const seed = 70001 + i * 131;
+    const t0 = performance.now();
+    const res = runFrontierGenerator(seed, { n: cat.n, maxLen: cat.maxLen, mask: cat.mask, maxRecursionNodes: 150000, enforceAtlasHeadContract: true, maxSnakes: cat.atlasCount });
+    const dt = performance.now() - t0;
+    matchedMs.push(dt);
+    if (res) {
+      if (res.solved) matchedSolved++;
+      if (res.budgetExhausted) matchedBudgetHits++;
+      matchedOcc.push(res.occupancy);
+      matchedDepth.push(res.depth);
+      matchedArrows.push(res.arrows);
+    }
+  }
+
   genBench[cat.name] = {
     atlas: {
       timeMs: stats(atlasMs),
@@ -262,13 +296,21 @@ for (const cat of categories) {
       meanDilworthWidth: stats(atlasWidth).mean,
       uniqueStructuralSigs: atlasSigs.size
     },
-    frontierRecursiveModel: {
+    frontierSkeinContractModel: {
       timeMs: stats(frontMs),
       solvedRate: `${frontSolved}/${cat.trials}`,
       budgetExhausted: frontBudgetHits,
       meanArrows: stats(frontArrows).mean,
       meanOccupancy: stats(frontOcc).mean,
       meanDepth: stats(frontDepth).mean
+    },
+    frontierAtlasContractMatched: {
+      timeMs: stats(matchedMs),
+      solvedRate: `${matchedSolved}/${cat.trials}`,
+      budgetExhausted: matchedBudgetHits,
+      meanArrows: stats(matchedArrows).mean,
+      meanOccupancy: stats(matchedOcc).mean,
+      meanDepth: stats(matchedDepth).mean
     }
   };
 }
@@ -357,9 +399,23 @@ for (const cfg of [
   const losAllUs = ((performance.now() - t0) * 1000) / cfg.iters;
 
   const rc = Engine.buildRowColIndex(b.n, b.arrows);
+  // Assert exact equivalence across solvers & blocker engines before timing
+  const refSolved = refIterativeOccupancySolve(b);
+  const kahnSolved = Engine.solve(b).solved;
+  if (refSolved !== kahnSolved) throw Error(`Solver mismatch on ${cfg.name}: ref=${refSolved} kahn=${kahnSolved}`);
+  let losCheck = 0, rcCheck = 0;
+  for (let id = 0; id < b.arrows.length; id++) {
+    const rcB = Engine.queryRowColBlockers(rc, b.n, b.arrows[id], id, live, false);
+    const statB = b.blockers[id].find(x => live[x]) ?? -1;
+    if (rcB !== statB) throw Error(`RowCol mismatch on ${cfg.name} id=${id}: rc=${rcB} static=${statB}`);
+    if (rcB >= 0) rcCheck++;
+  }
+  losCheck = refLineOfSightBuildAndQuery(b, live);
+  if (losCheck !== rcCheck) throw Error(`LineOfSight mismatch on ${cfg.name}: los=${losCheck} rc=${rcCheck}`);
+
   t0 = performance.now();
   for (let i = 0; i < cfg.iters; i++) {
-    for (let id = 0; id < b.arrows.length; id++) rc.nearestBlocker(b.arrows[id], live, id);
+    for (let id = 0; id < b.arrows.length; id++) Engine.queryRowColBlockers(rc, b.n, b.arrows[id], id, live, false);
   }
   const rowColAllUs = ((performance.now() - t0) * 1000) / cfg.iters;
 
@@ -416,7 +472,7 @@ const outPath = path.join(__dirname, 'results_gen_solver_prog.json');
 fs.writeFileSync(outPath, JSON.stringify(out, null, 2) + '\n');
 console.log(JSON.stringify({
   saved: outPath,
-  genSummary: Object.fromEntries(Object.entries(genBench).map(([k, v]) => [k, { atlasP50ms: v.atlas.timeMs.p50, atlasMaxMs: v.atlas.timeMs.max, atlasDepth: v.atlas.meanDepth, atlasOcc: v.atlas.meanOccupancy, frontP50ms: v.frontierRecursiveModel.timeMs.p50, frontMaxMs: v.frontierRecursiveModel.timeMs.max, frontDepth: v.frontierRecursiveModel.meanDepth, frontOcc: v.frontierRecursiveModel.meanOccupancy, frontBudgetHits: v.frontierRecursiveModel.budgetExhausted }])),
+  genSummary: Object.fromEntries(Object.entries(genBench).map(([k, v]) => [k, { atlasP50ms: v.atlas.timeMs.p50, atlasMaxMs: v.atlas.timeMs.max, atlasDepth: v.atlas.meanDepth, atlasOcc: v.atlas.meanOccupancy, matchedP50ms: v.frontierAtlasContractMatched.timeMs.p50, matchedMaxMs: v.frontierAtlasContractMatched.timeMs.max, matchedDepth: v.frontierAtlasContractMatched.meanDepth, matchedOcc: v.frontierAtlasContractMatched.meanOccupancy, skeinModelP50ms: v.frontierSkeinContractModel.timeMs.p50, skeinModelOcc: v.frontierSkeinContractModel.meanOccupancy }])),
   solverSummary: solverBench,
   progressionExtremes: progressionCompare.filter(x => [1, 50, 1000, 1001, 100000, 1000000].includes(x.level))
 }, null, 2));
