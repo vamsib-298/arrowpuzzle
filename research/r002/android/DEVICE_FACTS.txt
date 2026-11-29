@@ -1,0 +1,13 @@
+﻿ro.product.model=SM-A546E
+ro.product.manufacturer=samsung
+ro.build.version.release=17
+ro.build.version.sdk=37
+ro.build.fingerprint=samsung/a54xnsxx/a54x:17/CP2A.260605.016/A546EXXUNGZJ5:user/release-keys
+ro.product.cpu.abi=arm64-v8a
+ro.board.platform=erd8835
+ro.soc.model=s5e8835
+Physical size: 1080x2340
+Physical density: 450
+webview(com.google.android.webview) versionName:     versionName=157.0.8103.52 |     versionName=148.0.7778.215
+arrow pkgs user0: 
+display: 1080x2340 @ 450dpi; supported refresh 120/60/40/30/24/20 Hz; active mode 120 Hz (dumpsys display)

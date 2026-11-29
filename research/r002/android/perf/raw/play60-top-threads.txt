@@ -1,0 +1,65 @@
+Threads: 60 total,   0 running,  60 sleeping,   0 stopped,   0 zombie
+  Mem:  7613964K total,  7131088K used,   482876K free,     3080K buffers
+ Swap:  8388604K total,  2335864K used,  6052740K free,  2641836K cached
+800%cpu   4%user   4%nice  19%sys 767%idle   0%iow   4%irq   4%sirq   0%host
+  TID USER         PR  NI VIRT  RES  SHR S[%CPU] %MEM     TIME+ THREAD          PROCESS
+21714 u0_a427      16  -4  39G 279M 198M S  0.0   3.7   0:00.00 mali-compiler   studio.arrowpuzzle.game
+21530 u0_a427      20   0  39G 279M 198M S  0.0   3.7   0:00.29 binder:21406_4  studio.arrowpuzzle.game
+21502 u0_a427      20   0  39G 279M 198M S  0.0   3.7   0:00.11 binder:21406_3  studio.arrowpuzzle.game
+21500 u0_a427      20   0  39G 279M 198M S  0.0   3.7   0:00.00 ThreadPoolSingl studio.arrowpuzzle.game
+21494 u0_a427      20   0  39G 279M 198M S  0.0   3.7   0:00.00 SurfaceSyncGrou studio.arrowpuzzle.game
+21490 u0_a427      20   0  39G 279M 198M S  0.0   3.7   0:00.00 ThreadPoolSingl studio.arrowpuzzle.game
+21492 u0_a427      20   0  39G 279M 198M S  0.0   3.7   0:00.00 CameraAvailabil studio.arrowpuzzle.game
+21482 u0_a427      18  -2  39G 279M 198M S  0.0   3.7   0:00.00 hwuiTask1       studio.arrowpuzzle.game
+21480 u0_a427      20   0  39G 279M 198M S  0.0   3.7   0:00.00 ProtoLogBackgro studio.arrowpuzzle.game
+21481 u0_a427      18  -2  39G 279M 198M S  0.0   3.7   0:00.00 hwuiTask0       studio.arrowpuzzle.game
+21478 u0_a427      20   0  39G 279M 198M S  0.0   3.7   0:00.00 SAFE_BROWSING_A studio.arrowpuzzle.game
+21479 u0_a427      20   0  39G 279M 198M S  0.0   3.7   0:00.00 AudioPortEventH studio.arrowpuzzle.game
+21475 u0_a427      16  -4  39G 279M 198M S  0.0   3.7   0:03.02 Chrome_InProcGp studio.arrowpuzzle.game
+21476 u0_a427      16  -4  39G 279M 198M S  0.0   3.7   0:00.39 Chrome_ChildIOT studio.arrowpuzzle.game
+21477 u0_a427      20   0  39G 279M 198M S  0.0   3.7   0:00.08 JavaBridge      studio.arrowpuzzle.game
+21472 u0_a427      16  -4  39G 279M 198M S  0.0   3.7   0:01.68 VizWebView      studio.arrowpuzzle.game
+21471 u0_a427      20   0  39G 279M 198M S  0.0   3.7   0:00.08 ThreadPoolSingl studio.arrowpuzzle.game
+21468 u0_a427      20   0  39G 279M 198M S  0.0   3.7   0:00.00 CookieMonsterCl studio.arrowpuzzle.game
+21469 u0_a427      20   0  39G 279M 198M S  0.0   3.7   0:00.00 CookieMonsterBa studio.arrowpuzzle.game
+21467 u0_a427      20   0  39G 279M 198M S  0.0   3.7   0:00.01 NetworkService  studio.arrowpuzzle.game
+21470 u0_a427      29   9  39G 279M 198M S  0.0   3.7   0:00.03 GoogleApiHandle studio.arrowpuzzle.game
+21457 u0_a427      20   0  39G 279M 198M S  0.0   3.7   0:00.01 ThreadPoolForeg studio.arrowpuzzle.game
+21455 u0_a427      20   0  39G 279M 198M S  0.0   3.7   0:00.00 VideoCaptureThr studio.arrowpuzzle.game
+21459 u0_a427      20   0  39G 279M 198M S  0.0   3.7   0:00.00 Chrome_DevTools studio.arrowpuzzle.game
+21456 u0_a427      20   0  39G 279M 198M S  0.0   3.7   0:00.00 ThreadPoolForeg studio.arrowpuzzle.game
+21452 u0_a427      20   0  39G 279M 198M S  0.0   3.7   0:00.00 AudioThread     studio.arrowpuzzle.game
+21453 u0_a427      20   0  39G 279M 198M S  0.0   3.7   0:00.00 ThreadPoolForeg studio.arrowpuzzle.game
+21447 u0_a427      16  -4  39G 279M 198M S  0.0   3.7   0:00.00 ThreadPoolAudio studio.arrowpuzzle.game
+21444 u0_a427      20   0  39G 279M 198M S  0.0   3.7   0:00.00 ThreadPoolServi studio.arrowpuzzle.game
+21448 u0_a427      20   0  39G 279M 198M S  0.0   3.7   0:00.04 ThreadPoolForeg studio.arrowpuzzle.game
+21449 u0_a427      20   0  39G 279M 198M S  0.0   3.7   0:00.01 ThreadPoolForeg studio.arrowpuzzle.game
+21450 u0_a427      16  -4  39G 279M 198M S  0.0   3.7   0:01.76 Chrome_IOThread studio.arrowpuzzle.game
+21445 u0_a427      20   0  39G 279M 198M S  0.0   3.7   0:00.22 ThreadPoolForeg studio.arrowpuzzle.game
+21446 u0_a427      16  -4  39G 279M 198M S  0.0   3.7   0:00.00 ThreadPoolPrese studio.arrowpuzzle.game
+21443 u0_a427      20   0  39G 279M 198M S  0.0   3.7   0:00.00 PerfettoTrace   studio.arrowpuzzle.game
+21451 u0_a427      20   0  39G 279M 198M S  0.0   3.7   0:00.00 MemoryInfra     studio.arrowpuzzle.game
+21441 u0_a427      20   0  39G 279M 198M S  0.0   3.7   0:00.01 Chrome_ProcessL studio.arrowpuzzle.game
+21440 u0_a427      20   0  39G 279M 198M S  0.0   3.7   0:00.00 CleanupReferenc studio.arrowpuzzle.game
+21434 u0_a427      18  -2  39G 279M 198M S  0.0   3.7   0:00.00 queued-work-loo studio.arrowpuzzle.game
+21429 u0_a427       0 -20  39G 279M 198M S  0.0   3.7   0:00.00 mali-utility-wo studio.arrowpuzzle.game
+21431 u0_a427       0 -20  39G 279M 198M S  0.0   3.7   0:02.74 mali-cmar-backe studio.arrowpuzzle.game
+21426 u0_a427       0 -20  39G 279M 198M S  0.0   3.7   0:00.54 mali-mem-purge  studio.arrowpuzzle.game
+21427 u0_a427       0 -20  39G 279M 198M S  0.0   3.7   0:00.00 mali-utility-wo studio.arrowpuzzle.game
+21430 u0_a427       0 -20  39G 279M 198M S  0.0   3.7   0:00.00 mali-utility-wo studio.arrowpuzzle.game
+21428 u0_a427       0 -20  39G 279M 198M S  0.0   3.7   0:00.00 mali-utility-wo studio.arrowpuzzle.game
+21421 u0_a427      16  -4  39G 279M 198M S  0.0   3.7   0:04.43 RenderThread    studio.arrowpuzzle.game
+21422 u0_a427      10 -10  39G 279M 198M S  0.0   3.7   0:00.00 TracingMuxer    studio.arrowpuzzle.game
+21420 u0_a427      29   9  39G 279M 198M S  0.0   3.7   0:00.02 Profile Saver   studio.arrowpuzzle.game
+21418 u0_a427      20   0  39G 279M 198M S  0.0   3.7   0:00.18 binder:21406_3  studio.arrowpuzzle.game
+21417 u0_a427      20   0  39G 279M 198M S  0.0   3.7   0:00.06 binder:21406_2  studio.arrowpuzzle.game
+21412 u0_a427      24   4  39G 279M 198M S  0.0   3.7   0:00.01 HeapTaskDaemon  studio.arrowpuzzle.game
+21414 u0_a427      24   4  39G 279M 198M S  0.0   3.7   0:00.00 FinalizerDaemon studio.arrowpuzzle.game
+21415 u0_a427      24   4  39G 279M 198M S  0.0   3.7   0:00.00 FinalizerWatchd studio.arrowpuzzle.game
+21416 u0_a427      20   0  39G 279M 198M S  0.0   3.7   0:00.32 binder:21406_1  studio.arrowpuzzle.game
+21413 u0_a427      24   4  39G 279M 198M S  0.0   3.7   0:00.00 ReferenceQueueD studio.arrowpuzzle.game
+21409 u0_a427       0 -20  39G 279M 198M S  0.0   3.7   0:00.00 perfetto_hprof_ studio.arrowpuzzle.game
+21408 u0_a427       0 -20  39G 279M 198M S  0.0   3.7   0:00.00 Signal Catcher  studio.arrowpuzzle.game
+21411 u0_a427      29   9  39G 279M 198M S  0.0   3.7   0:01.66 Jit thread pool studio.arrowpuzzle.game
+21410 u0_a427       0 -20  39G 279M 198M S  0.0   3.7   0:00.00 ADB-JDWP Connec studio.arrowpuzzle.game
+21406 u0_a427      10 -10  39G 279M 198M S  0.0   3.7   0:05.31 rrowpuzzle.game studio.arrowpuzzle.game

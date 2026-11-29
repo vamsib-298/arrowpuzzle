@@ -1,0 +1,3904 @@
+{
+ "script": "research/r002/r002_04l_sat.cjs",
+ "agent": "A04L",
+ "quick": false,
+ "node": "v26.13.0",
+ "gcExposed": true,
+ "command": "node .work\\swarm\\slot.cjs cpu --tag A04L --timeout 40 -- node research\\r002\\r002_04l_sat.cjs",
+ "partS_cdclSelfTest": {
+  "instances": 400,
+  "agree": 400,
+  "sat": 308,
+  "unsat": 92,
+  "disagreements": []
+ },
+ "partA_studio": {
+  "levels": 9,
+  "allMatch": true,
+  "rows": [
+   {
+    "name": "Ch 2-1 · Brass Lock",
+    "arrows": 3,
+    "groups": 3,
+    "U": 3,
+    "bfsOptimal": 3,
+    "astarLen": 3,
+    "astarVisited": 4,
+    "satTstar": 3,
+    "oracle": 3,
+    "unsatAtTminus1": true,
+    "replayRef": true,
+    "replayProd": true,
+    "plan": "e2 e1 e0",
+    "satCalls": 2,
+    "satMaxVars": 24,
+    "satMaxClauses": 71,
+    "satMedianMs": 1.0446,
+    "astarMedianMs": 0.1653
+   },
+   {
+    "name": "Ch 2-2 · Double Key",
+    "arrows": 4,
+    "groups": 4,
+    "U": 4,
+    "bfsOptimal": 4,
+    "astarLen": 4,
+    "astarVisited": 6,
+    "satTstar": 4,
+    "oracle": 4,
+    "unsatAtTminus1": true,
+    "replayRef": true,
+    "replayProd": true,
+    "plan": "e1 e3 e2 e0",
+    "satCalls": 2,
+    "satMaxVars": 40,
+    "satMaxClauses": 135,
+    "satMedianMs": 2.1541,
+    "astarMedianMs": 0.1391
+   },
+   {
+    "name": "Ch 3-1 · Twin Escapes",
+    "arrows": 3,
+    "groups": 2,
+    "U": 2,
+    "bfsOptimal": 2,
+    "astarLen": 2,
+    "astarVisited": 3,
+    "satTstar": 2,
+    "oracle": 2,
+    "unsatAtTminus1": true,
+    "replayRef": true,
+    "replayProd": true,
+    "plan": "e1 e0",
+    "satCalls": 2,
+    "satMaxVars": 15,
+    "satMaxClauses": 41,
+    "satMedianMs": 0.3655,
+    "astarMedianMs": 0.0826
+   },
+   {
+    "name": "Ch 3-2 · Synchronized Trio",
+    "arrows": 4,
+    "groups": 3,
+    "U": 3,
+    "bfsOptimal": 3,
+    "astarLen": 3,
+    "astarVisited": 5,
+    "satTstar": 3,
+    "oracle": 3,
+    "unsatAtTminus1": true,
+    "replayRef": true,
+    "replayProd": true,
+    "plan": "e0 e3 e1",
+    "satCalls": 2,
+    "satMaxVars": 28,
+    "satMaxClauses": 85,
+    "satMedianMs": 0.7632,
+    "astarMedianMs": 0.1251
+   },
+   {
+    "name": "Ch 4-1 · Quarter Turn",
+    "arrows": 3,
+    "groups": 3,
+    "U": 6,
+    "bfsOptimal": 4,
+    "astarLen": 4,
+    "astarVisited": 10,
+    "satTstar": 4,
+    "oracle": 4,
+    "unsatAtTminus1": true,
+    "replayRef": true,
+    "replayProd": true,
+    "plan": "e2 r0 e0 e1",
+    "satCalls": 4,
+    "satMaxVars": 65,
+    "satMaxClauses": 247,
+    "satMedianMs": 5.241,
+    "astarMedianMs": 0.2402
+   },
+   {
+    "name": "Ch 4-2 · Two-Way Flip",
+    "arrows": 3,
+    "groups": 3,
+    "U": 4,
+    "bfsOptimal": 4,
+    "astarLen": 4,
+    "astarVisited": 8,
+    "satTstar": 4,
+    "oracle": 4,
+    "unsatAtTminus1": true,
+    "replayRef": true,
+    "replayProd": true,
+    "plan": "e2 f0 e0 e1",
+    "satCalls": 3,
+    "satMaxVars": 40,
+    "satMaxClauses": 134,
+    "satMedianMs": 2.0249,
+    "astarMedianMs": 0.2268
+   },
+   {
+    "name": "Ch 5-1 · Warp Gate",
+    "arrows": 2,
+    "groups": 2,
+    "U": 2,
+    "bfsOptimal": 2,
+    "astarLen": 2,
+    "astarVisited": 3,
+    "satTstar": 2,
+    "oracle": 2,
+    "unsatAtTminus1": true,
+    "replayRef": true,
+    "replayProd": true,
+    "plan": "e1 e0",
+    "satCalls": 2,
+    "satMaxVars": 12,
+    "satMaxClauses": 31,
+    "satMedianMs": 0.2458,
+    "astarMedianMs": 0.0982
+   },
+   {
+    "name": "Ch 5-2 · Shielded Exit",
+    "arrows": 2,
+    "groups": 2,
+    "U": 2,
+    "bfsOptimal": 2,
+    "astarLen": 2,
+    "astarVisited": 3,
+    "satTstar": 2,
+    "oracle": 2,
+    "unsatAtTminus1": true,
+    "replayRef": true,
+    "replayProd": true,
+    "plan": "e1 e0",
+    "satCalls": 2,
+    "satMaxVars": 12,
+    "satMaxClauses": 31,
+    "satMedianMs": 0.3189,
+    "astarMedianMs": 0.1012
+   },
+   {
+    "name": "Ch 6-1 · Clockwork Vault",
+    "arrows": 4,
+    "groups": 4,
+    "U": 8,
+    "bfsOptimal": 5,
+    "astarLen": 5,
+    "astarVisited": 18,
+    "satTstar": 5,
+    "oracle": 5,
+    "unsatAtTminus1": true,
+    "replayRef": true,
+    "replayProd": true,
+    "plan": "e3 r0 e0 e1 e2",
+    "satCalls": 4,
+    "satMaxVars": 119,
+    "satMaxClauses": 514,
+    "satMedianMs": 5.37,
+    "astarMedianMs": 0.3281
+   }
+  ]
+ },
+ "partB_randomSmall": {
+  "generated": 600,
+  "nullSpecs": 0,
+  "compileRejected": 0,
+  "checked": 600,
+  "solvable": 487,
+  "deadlocked": 113,
+  "tstarEqualsBfs": 487,
+  "tstarEqualsAStar": 487,
+  "tstarEqualsOracle": 487,
+  "unsatAtTminus1": 487,
+  "replayRefOk": 487,
+  "replayProdOk": 487,
+  "deadlockAgree": 113,
+  "canonAgree": 600,
+  "canonDisagree": 0,
+  "enhAgree": 600,
+  "enhDisagree": 0,
+  "oracleSkipped": 0,
+  "bfsCapped": 0,
+  "satUnknown": 0,
+  "astarBudget": 0,
+  "withRotOrRev": 415,
+  "withoutRotOrRev": 185,
+  "noRotRevTstarEqualsG": 133,
+  "tstarWithinU": 487,
+  "mismatches": [],
+  "astarMedianMs": 0.2526,
+  "satMedianMs": 2.8165,
+  "satCanonMedianMs": 2.4221,
+  "satEnhMedianMs": 3.9878,
+  "astarTotalMs": 649.3,
+  "satTotalMs": 19840.2
+ },
+ "partC_stress": {
+  "astarLimit": 50000,
+  "summary": {
+   "specs": 20,
+   "tries": 20,
+   "solved": 13,
+   "deadlock": 6,
+   "unknown": 1,
+   "disagreements": 0,
+   "astarBudget": 4,
+   "astarBudgetAt20000": 5,
+   "astarBudgetAt50000": 4,
+   "replayRefFail": 0,
+   "replayProdFail": 0,
+   "unsatAtTminus1Fail": 0,
+   "oracleMismatch": 0,
+   "solvedSatMedianMs": 1830.31,
+   "solvedAstarMedianMs": 189.53,
+   "deadSatMedianMs": 122.92,
+   "deadAstarMedianMs": 10716.95,
+   "solvedSatTotalMs": 187033,
+   "solvedAstarTotalMs": 5313,
+   "deadSatTotalMs": 585.5,
+   "deadAstarTotalMs": 42123.4,
+   "satFasterCount": 5,
+   "canonDisagree": 1,
+   "canonUnknown": 0,
+   "enhDisagreeWithBase": 0,
+   "enhReplayFail": 0,
+   "enhUnknown": 0,
+   "enhUnsatAtTminus1Fail": 0,
+   "enhAgreeAstar": 16,
+   "enhAgreeOracle": 19,
+   "solvedEnhMedianMs": 311.37,
+   "deadEnhMedianMs": 213.55,
+   "solvedEnhTotalMs": 5336.8,
+   "enhFasterThanAstarCount": 9,
+   "solvedEnhFasterThanAstar": 4,
+   "solvedCanonMedianMs": 987.23,
+   "deadCanonMedianMs": 59.33,
+   "solvedCanonTotalMs": 41394.3,
+   "canonFasterThanAstarCount": 6,
+   "oracleMedianMs": 1.26,
+   "oracleMaxMs": 5025.75,
+   "oracleSkipped": 1,
+   "solvedAstarMedianVisited": 652,
+   "deadAstarMedianVisited": 50000,
+   "maxSatVars": 2494,
+   "maxSatClauses": 24031,
+   "medianSatHeapDelta": 12888864,
+   "medianAstarHeapDelta": 10283128,
+   "maxSatHeapDelta": 54769448,
+   "maxAstarHeapDelta": 61951424
+  },
+  "rows": [
+   {
+    "arrows": 12,
+    "n": 7,
+    "groups": 11,
+    "rotating": 5,
+    "reversible": 3,
+    "locks": 1,
+    "links": 1,
+    "portals": 0,
+    "gates": 0,
+    "stateSpaceUpper": 33554432,
+    "satStatus": "deadlock",
+    "satTstar": null,
+    "U": 29,
+    "satMs": 67.86,
+    "satCalls": 1,
+    "satConflicts": 0,
+    "satMaxVars": 1330,
+    "satMaxClauses": 10592,
+    "satMaxDbLits": 26686,
+    "satHeapDelta": 8852248,
+    "unsatAtTminus1": null,
+    "canonStatus": "deadlock",
+    "canonTstar": null,
+    "canonMs": 59.33,
+    "canonConflicts": 0,
+    "canonUnsatAtTminus1": null,
+    "canonReplayOk": null,
+    "enhStatus": "deadlock",
+    "enhTstar": null,
+    "enhMs": 171.47,
+    "enhConflicts": 0,
+    "enhUnsatAtTminus1": null,
+    "enhMaxVars": 3310,
+    "enhMaxClauses": 18693,
+    "enhReplayOk": null,
+    "astarStatus": "budget",
+    "astarLen": null,
+    "astarVisited": 50000,
+    "astarMs": 12492.53,
+    "astarHeapDelta": 61951424,
+    "astarBudgetAt20000": true,
+    "astarBudgetAt50000": true,
+    "oracleMs": 79.24,
+    "oracle": -1,
+    "oracleCombos": 8192,
+    "satCallsDetail": [
+     {
+      "T": 29,
+      "role": "bound",
+      "sat": false,
+      "vars": 1330,
+      "clauses": 10592,
+      "conflicts": 0,
+      "ms": 67.7
+     }
+    ],
+    "agree": null,
+    "spec": {
+     "rules": 2,
+     "n": 7,
+     "paths": [
+      [
+       0,
+       1,
+       8,
+       9
+      ],
+      [
+       42,
+       35
+      ],
+      [
+       40,
+       47,
+       46,
+       39
+      ],
+      [
+       20,
+       13,
+       12
+      ],
+      [
+       16,
+       17
+      ],
+      [
+       21,
+       28,
+       29,
+       36
+      ],
+      [
+       23,
+       24
+      ],
+      [
+       11,
+       4
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       7,
+       14,
+       15,
+       22
+      ],
+      [
+       6,
+       5
+      ],
+      [
+       32,
+       25,
+       18,
+       19
+      ]
+     ],
+     "rotating": [
+      5,
+      6,
+      8,
+      9,
+      10
+     ],
+     "locks": [
+      [
+       4,
+       1
+      ]
+     ],
+     "links": [
+      [
+       2,
+       6
+      ]
+     ],
+     "reversible": [
+      1,
+      4,
+      11
+     ]
+    }
+   },
+   {
+    "arrows": 14,
+    "n": 8,
+    "groups": 13,
+    "rotating": 6,
+    "reversible": 3,
+    "locks": 1,
+    "links": 1,
+    "portals": 1,
+    "gates": 0,
+    "stateSpaceUpper": 536870912,
+    "satStatus": "solved",
+    "satTstar": 14,
+    "U": 34,
+    "satMs": 20703.72,
+    "satCalls": 4,
+    "satConflicts": 24082,
+    "satMaxVars": 1797,
+    "satMaxClauses": 15954,
+    "satMaxDbLits": 556327,
+    "satHeapDelta": 16359768,
+    "unsatAtTminus1": true,
+    "canonStatus": "solved",
+    "canonTstar": 14,
+    "canonMs": 8338.95,
+    "canonConflicts": 13643,
+    "canonUnsatAtTminus1": true,
+    "canonReplayOk": true,
+    "enhStatus": "solved",
+    "enhTstar": 14,
+    "enhMs": 823.58,
+    "enhConflicts": 372,
+    "enhUnsatAtTminus1": true,
+    "enhMaxVars": 4982,
+    "enhMaxClauses": 28940,
+    "enhReplayOk": true,
+    "astarStatus": "solved",
+    "astarLen": 14,
+    "astarVisited": 2037,
+    "astarMs": 449.06,
+    "astarHeapDelta": 11412104,
+    "astarBudgetAt20000": false,
+    "astarBudgetAt50000": false,
+    "replayRef": true,
+    "replayProd": true,
+    "oracleMs": 93.99,
+    "oracle": 14,
+    "oracleCombos": 32768,
+    "satCallsDetail": [
+     {
+      "T": 34,
+      "role": "bound",
+      "sat": true,
+      "vars": 1797,
+      "clauses": 15954,
+      "conflicts": 10,
+      "ms": 114.6
+     },
+     {
+      "T": 12,
+      "role": "search",
+      "sat": false,
+      "vars": 653,
+      "clauses": 5658,
+      "conflicts": 6079,
+      "ms": 3830.3
+     },
+     {
+      "T": 13,
+      "role": "search",
+      "sat": false,
+      "vars": 705,
+      "clauses": 6126,
+      "conflicts": 16866,
+      "ms": 16175.7
+     },
+     {
+      "T": 14,
+      "role": "search",
+      "sat": true,
+      "vars": 757,
+      "clauses": 6594,
+      "conflicts": 1127,
+      "ms": 576.3
+     }
+    ],
+    "agree": true,
+    "spec": {
+     "rules": 2,
+     "n": 8,
+     "paths": [
+      [
+       53,
+       61,
+       62,
+       54
+      ],
+      [
+       44,
+       52,
+       60
+      ],
+      [
+       24,
+       25,
+       33
+      ],
+      [
+       7,
+       6,
+       5
+      ],
+      [
+       14,
+       15,
+       23,
+       31
+      ],
+      [
+       19,
+       20,
+       12
+      ],
+      [
+       47,
+       46,
+       45
+      ],
+      [
+       36,
+       37,
+       38,
+       30
+      ],
+      [
+       10,
+       18
+      ],
+      [
+       13,
+       21,
+       29,
+       28
+      ],
+      [
+       57,
+       56,
+       48
+      ],
+      [
+       2,
+       1,
+       9,
+       8
+      ],
+      [
+       43,
+       42,
+       50,
+       58
+      ],
+      [
+       3,
+       11
+      ]
+     ],
+     "locks": [
+      [
+       2,
+       3
+      ]
+     ],
+     "links": [
+      [
+       12,
+       1
+      ]
+     ],
+     "portals": [
+      [
+       0,
+       17
+      ]
+     ],
+     "rotating": [
+      0,
+      5,
+      6,
+      7,
+      10,
+      13
+     ],
+     "reversible": [
+      4,
+      7,
+      10
+     ]
+    }
+   },
+   {
+    "arrows": 14,
+    "n": 7,
+    "groups": 14,
+    "rotating": 4,
+    "reversible": 4,
+    "locks": 0,
+    "links": 0,
+    "portals": 0,
+    "gates": 0,
+    "stateSpaceUpper": 67108864,
+    "satStatus": "solved",
+    "satTstar": 15,
+    "U": 30,
+    "satMs": 80587.94,
+    "satCalls": 4,
+    "satConflicts": 63829,
+    "satMaxVars": 1496,
+    "satMaxClauses": 12939,
+    "satMaxDbLits": 1143626,
+    "satHeapDelta": 48123080,
+    "unsatAtTminus1": true,
+    "canonStatus": "solved",
+    "canonTstar": 15,
+    "canonMs": 17790.32,
+    "canonConflicts": 27092,
+    "canonUnsatAtTminus1": true,
+    "canonReplayOk": true,
+    "enhStatus": "solved",
+    "enhTstar": 15,
+    "enhMs": 670.23,
+    "enhConflicts": 427,
+    "enhUnsatAtTminus1": true,
+    "enhMaxVars": 4751,
+    "enhMaxClauses": 26141,
+    "enhReplayOk": true,
+    "astarStatus": "solved",
+    "astarLen": 15,
+    "astarVisited": 5281,
+    "astarMs": 248.38,
+    "astarHeapDelta": 27760104,
+    "astarBudgetAt20000": false,
+    "astarBudgetAt50000": false,
+    "replayRef": true,
+    "replayProd": true,
+    "oracleMs": 1.26,
+    "oracle": 15,
+    "oracleCombos": 4096,
+    "satCallsDetail": [
+     {
+      "T": 30,
+      "role": "bound",
+      "sat": true,
+      "vars": 1496,
+      "clauses": 12939,
+      "conflicts": 75,
+      "ms": 282.5
+     },
+     {
+      "T": 13,
+      "role": "search",
+      "sat": false,
+      "vars": 663,
+      "clauses": 5629,
+      "conflicts": 23175,
+      "ms": 20642.1
+     },
+     {
+      "T": 14,
+      "role": "search",
+      "sat": false,
+      "vars": 712,
+      "clauses": 6059,
+      "conflicts": 40123,
+      "ms": 59564.6
+     },
+     {
+      "T": 15,
+      "role": "search",
+      "sat": true,
+      "vars": 761,
+      "clauses": 6489,
+      "conflicts": 456,
+      "ms": 88.5
+     }
+    ],
+    "agree": true,
+    "spec": {
+     "rules": 2,
+     "n": 7,
+     "paths": [
+      [
+       19,
+       12
+      ],
+      [
+       7,
+       14
+      ],
+      [
+       18,
+       17,
+       16,
+       23
+      ],
+      [
+       43,
+       44,
+       45
+      ],
+      [
+       8,
+       1,
+       0
+      ],
+      [
+       39,
+       32,
+       25,
+       26
+      ],
+      [
+       40,
+       33,
+       34
+      ],
+      [
+       9,
+       10,
+       11
+      ],
+      [
+       35,
+       36,
+       29
+      ],
+      [
+       46,
+       47,
+       48,
+       41
+      ],
+      [
+       3,
+       4,
+       5,
+       6
+      ],
+      [
+       37,
+       30,
+       31,
+       24
+      ],
+      [
+       22,
+       15
+      ],
+      [
+       27,
+       20,
+       13
+      ]
+     ],
+     "rotating": [
+      6,
+      7,
+      9,
+      11
+     ],
+     "reversible": [
+      1,
+      2,
+      5,
+      12
+     ]
+    }
+   },
+   {
+    "arrows": 10,
+    "n": 8,
+    "groups": 10,
+    "rotating": 3,
+    "reversible": 1,
+    "locks": 1,
+    "links": 0,
+    "portals": 1,
+    "gates": 1,
+    "stateSpaceUpper": 131072,
+    "satStatus": "solved",
+    "satTstar": 12,
+    "U": 20,
+    "satMs": 1236.75,
+    "satCalls": 5,
+    "satConflicts": 3573,
+    "satMaxVars": 657,
+    "satMaxClauses": 4246,
+    "satMaxDbLits": 39060,
+    "satHeapDelta": 17180544,
+    "unsatAtTminus1": true,
+    "canonStatus": "solved",
+    "canonTstar": 12,
+    "canonMs": 813.73,
+    "canonConflicts": 1819,
+    "canonUnsatAtTminus1": true,
+    "canonReplayOk": true,
+    "enhStatus": "solved",
+    "enhTstar": 12,
+    "enhMs": 311.37,
+    "enhConflicts": 243,
+    "enhUnsatAtTminus1": true,
+    "enhMaxVars": 1812,
+    "enhMaxClauses": 8906,
+    "enhReplayOk": true,
+    "astarStatus": "solved",
+    "astarLen": 12,
+    "astarVisited": 646,
+    "astarMs": 59.08,
+    "astarHeapDelta": 4663880,
+    "astarBudgetAt20000": false,
+    "astarBudgetAt50000": false,
+    "replayRef": true,
+    "replayProd": true,
+    "oracleMs": 0.19,
+    "oracle": 12,
+    "oracleCombos": 128,
+    "satCallsDetail": [
+     {
+      "T": 20,
+      "role": "bound",
+      "sat": true,
+      "vars": 657,
+      "clauses": 4246,
+      "conflicts": 60,
+      "ms": 165.7
+     },
+     {
+      "T": 9,
+      "role": "search",
+      "sat": false,
+      "vars": 305,
+      "clauses": 1925,
+      "conflicts": 243,
+      "ms": 188.4
+     },
+     {
+      "T": 10,
+      "role": "search",
+      "sat": false,
+      "vars": 337,
+      "clauses": 2136,
+      "conflicts": 1012,
+      "ms": 406.9
+     },
+     {
+      "T": 11,
+      "role": "search",
+      "sat": false,
+      "vars": 369,
+      "clauses": 2347,
+      "conflicts": 2237,
+      "ms": 465.8
+     },
+     {
+      "T": 12,
+      "role": "search",
+      "sat": true,
+      "vars": 401,
+      "clauses": 2558,
+      "conflicts": 21,
+      "ms": 7.2
+     }
+    ],
+    "agree": true,
+    "spec": {
+     "rules": 2,
+     "n": 8,
+     "paths": [
+      [
+       46,
+       47
+      ],
+      [
+       54,
+       55,
+       63
+      ],
+      [
+       33,
+       41,
+       49
+      ],
+      [
+       3,
+       4,
+       5,
+       6
+      ],
+      [
+       19,
+       20,
+       12,
+       13
+      ],
+      [
+       62,
+       61
+      ],
+      [
+       0,
+       1,
+       9
+      ],
+      [
+       48,
+       56,
+       57,
+       58
+      ],
+      [
+       28,
+       36,
+       35,
+       27
+      ],
+      [
+       39,
+       31,
+       30
+      ]
+     ],
+     "rotating": [
+      0,
+      6,
+      7
+     ],
+     "reversible": [
+      9
+     ],
+     "locks": [
+      [
+       4,
+       9
+      ]
+     ],
+     "portals": [
+      [
+       38,
+       21
+      ]
+     ],
+     "gates": [
+      [
+       42,
+       4
+      ]
+     ]
+    }
+   },
+   {
+    "arrows": 15,
+    "n": 7,
+    "groups": 14,
+    "rotating": 6,
+    "reversible": 3,
+    "locks": 1,
+    "links": 1,
+    "portals": 1,
+    "gates": 0,
+    "stateSpaceUpper": 1073741824,
+    "satStatus": "deadlock",
+    "satTstar": null,
+    "U": 35,
+    "satMs": 140.87,
+    "satCalls": 1,
+    "satConflicts": 0,
+    "satMaxVars": 1920,
+    "satMaxClauses": 17684,
+    "satMaxDbLits": 45438,
+    "satHeapDelta": 14635568,
+    "unsatAtTminus1": null,
+    "canonStatus": "deadlock",
+    "canonTstar": null,
+    "canonMs": 76.34,
+    "canonConflicts": 0,
+    "canonUnsatAtTminus1": null,
+    "canonReplayOk": null,
+    "enhStatus": "deadlock",
+    "enhTstar": null,
+    "enhMs": 213.55,
+    "enhConflicts": 0,
+    "enhUnsatAtTminus1": null,
+    "enhMaxVars": 5700,
+    "enhMaxClauses": 33056,
+    "enhReplayOk": null,
+    "astarStatus": "budget",
+    "astarLen": null,
+    "astarVisited": 50000,
+    "astarMs": 11532.48,
+    "astarHeapDelta": 35820176,
+    "astarBudgetAt20000": true,
+    "astarBudgetAt50000": true,
+    "oracleMs": 442.19,
+    "oracle": -1,
+    "oracleCombos": 32768,
+    "satCallsDetail": [
+     {
+      "T": 35,
+      "role": "bound",
+      "sat": false,
+      "vars": 1920,
+      "clauses": 17684,
+      "conflicts": 0,
+      "ms": 140.6
+     }
+    ],
+    "agree": null,
+    "spec": {
+     "rules": 2,
+     "n": 7,
+     "paths": [
+      [
+       9,
+       2,
+       1
+      ],
+      [
+       32,
+       25
+      ],
+      [
+       13,
+       6
+      ],
+      [
+       43,
+       42,
+       35
+      ],
+      [
+       14,
+       15
+      ],
+      [
+       33,
+       26
+      ],
+      [
+       27,
+       20,
+       19
+      ],
+      [
+       41,
+       48
+      ],
+      [
+       31,
+       38
+      ],
+      [
+       10,
+       3,
+       4,
+       5
+      ],
+      [
+       7,
+       8
+      ],
+      [
+       17,
+       24,
+       23
+      ],
+      [
+       30,
+       37
+      ],
+      [
+       46,
+       45,
+       44
+      ],
+      [
+       11,
+       18
+      ]
+     ],
+     "rotating": [
+      2,
+      3,
+      8,
+      9,
+      12,
+      13
+     ],
+     "locks": [
+      [
+       14,
+       8
+      ]
+     ],
+     "links": [
+      [
+       10,
+       14
+      ]
+     ],
+     "portals": [
+      [
+       47,
+       0
+      ]
+     ],
+     "reversible": [
+      1,
+      3,
+      13
+     ]
+    }
+   },
+   {
+    "arrows": 10,
+    "n": 8,
+    "groups": 10,
+    "rotating": 1,
+    "reversible": 2,
+    "locks": 0,
+    "links": 0,
+    "portals": 0,
+    "gates": 0,
+    "stateSpaceUpper": 16384,
+    "satStatus": "solved",
+    "satTstar": 10,
+    "U": 15,
+    "satMs": 2041.07,
+    "satCalls": 3,
+    "satConflicts": 4325,
+    "satMaxVars": 434,
+    "satMaxClauses": 2543,
+    "satMaxDbLits": 43746,
+    "satHeapDelta": 13888704,
+    "unsatAtTminus1": true,
+    "canonStatus": "solved",
+    "canonTstar": 10,
+    "canonMs": 3098.2,
+    "canonConflicts": 4124,
+    "canonUnsatAtTminus1": true,
+    "canonReplayOk": true,
+    "enhStatus": "solved",
+    "enhTstar": 10,
+    "enhMs": 200.61,
+    "enhConflicts": 30,
+    "enhUnsatAtTminus1": true,
+    "enhMaxVars": 1314,
+    "enhMaxClauses": 6073,
+    "enhReplayOk": true,
+    "astarStatus": "solved",
+    "astarLen": 10,
+    "astarVisited": 896,
+    "astarMs": 874.48,
+    "astarHeapDelta": 4952248,
+    "astarBudgetAt20000": false,
+    "astarBudgetAt50000": false,
+    "replayRef": true,
+    "replayProd": true,
+    "oracleMs": 0.02,
+    "oracle": 10,
+    "oracleCombos": 16,
+    "satCallsDetail": [
+     {
+      "T": 15,
+      "role": "bound",
+      "sat": true,
+      "vars": 434,
+      "clauses": 2543,
+      "conflicts": 0,
+      "ms": 6.6
+     },
+     {
+      "T": 9,
+      "role": "search",
+      "sat": false,
+      "vars": 266,
+      "clauses": 1535,
+      "conflicts": 4325,
+      "ms": 2030.2
+     },
+     {
+      "T": 10,
+      "role": "search",
+      "sat": true,
+      "vars": 294,
+      "clauses": 1703,
+      "conflicts": 0,
+      "ms": 3.1
+     }
+    ],
+    "agree": true,
+    "spec": {
+     "rules": 2,
+     "n": 8,
+     "paths": [
+      [
+       53,
+       54,
+       46
+      ],
+      [
+       8,
+       0
+      ],
+      [
+       61,
+       60,
+       52
+      ],
+      [
+       15,
+       7
+      ],
+      [
+       57,
+       58,
+       50
+      ],
+      [
+       32,
+       33
+      ],
+      [
+       25,
+       26,
+       27
+      ],
+      [
+       44,
+       43,
+       51,
+       59
+      ],
+      [
+       36,
+       37
+      ],
+      [
+       17,
+       16
+      ]
+     ],
+     "rotating": [
+      6
+     ],
+     "reversible": [
+      4,
+      6
+     ]
+    }
+   },
+   {
+    "arrows": 13,
+    "n": 8,
+    "groups": 12,
+    "rotating": 5,
+    "reversible": 5,
+    "locks": 0,
+    "links": 1,
+    "portals": 0,
+    "gates": 0,
+    "stateSpaceUpper": 268435456,
+    "satStatus": "solved",
+    "satTstar": 12,
+    "U": 32,
+    "satMs": 3172.83,
+    "satCalls": 3,
+    "satConflicts": 6367,
+    "satMaxVars": 1660,
+    "satMaxClauses": 14600,
+    "satMaxDbLits": 67644,
+    "satHeapDelta": 964808,
+    "unsatAtTminus1": true,
+    "canonStatus": "solved",
+    "canonTstar": 12,
+    "canonMs": 1496.5,
+    "canonConflicts": 1351,
+    "canonUnsatAtTminus1": true,
+    "canonReplayOk": true,
+    "enhStatus": "solved",
+    "enhTstar": 12,
+    "enhMs": 856.3,
+    "enhConflicts": 95,
+    "enhUnsatAtTminus1": true,
+    "enhMaxVars": 4234,
+    "enhMaxClauses": 25160,
+    "enhReplayOk": true,
+    "astarStatus": "solved",
+    "astarLen": 12,
+    "astarVisited": 386,
+    "astarMs": 74.28,
+    "astarHeapDelta": 1585456,
+    "astarBudgetAt20000": false,
+    "astarBudgetAt50000": false,
+    "replayRef": true,
+    "replayProd": true,
+    "oracleMs": 12.19,
+    "oracle": 12,
+    "oracleCombos": 32768,
+    "satCallsDetail": [
+     {
+      "T": 32,
+      "role": "bound",
+      "sat": true,
+      "vars": 1660,
+      "clauses": 14600,
+      "conflicts": 10,
+      "ms": 390.8
+     },
+     {
+      "T": 11,
+      "role": "search",
+      "sat": false,
+      "vars": 589,
+      "clauses": 5045,
+      "conflicts": 3377,
+      "ms": 1901.4
+     },
+     {
+      "T": 12,
+      "role": "search",
+      "sat": true,
+      "vars": 640,
+      "clauses": 5500,
+      "conflicts": 2980,
+      "ms": 484
+     }
+    ],
+    "agree": true,
+    "spec": {
+     "rules": 2,
+     "n": 8,
+     "paths": [
+      [
+       23,
+       15,
+       7,
+       6
+      ],
+      [
+       59,
+       58,
+       57,
+       49
+      ],
+      [
+       18,
+       19
+      ],
+      [
+       14,
+       13,
+       21
+      ],
+      [
+       34,
+       35
+      ],
+      [
+       30,
+       31,
+       39
+      ],
+      [
+       36,
+       28,
+       29,
+       37
+      ],
+      [
+       48,
+       56
+      ],
+      [
+       45,
+       46,
+       47
+      ],
+      [
+       53,
+       54,
+       62,
+       61
+      ],
+      [
+       2,
+       1,
+       0,
+       8
+      ],
+      [
+       52,
+       60
+      ],
+      [
+       55,
+       63
+      ]
+     ],
+     "links": [
+      [
+       12,
+       5
+      ]
+     ],
+     "rotating": [
+      0,
+      2,
+      4,
+      6,
+      7
+     ],
+     "reversible": [
+      1,
+      4,
+      6,
+      7,
+      11
+     ]
+    }
+   },
+   {
+    "arrows": 12,
+    "n": 7,
+    "groups": 11,
+    "rotating": 1,
+    "reversible": 3,
+    "locks": 0,
+    "links": 1,
+    "portals": 1,
+    "gates": 0,
+    "stateSpaceUpper": 131072,
+    "satStatus": "deadlock",
+    "satTstar": null,
+    "U": 17,
+    "satMs": 6.84,
+    "satCalls": 1,
+    "satConflicts": 0,
+    "satMaxVars": 578,
+    "satMaxClauses": 3802,
+    "satMaxDbLits": 8901,
+    "satHeapDelta": 3167792,
+    "unsatAtTminus1": null,
+    "canonStatus": "deadlock",
+    "canonTstar": null,
+    "canonMs": 6.77,
+    "canonConflicts": 0,
+    "canonUnsatAtTminus1": null,
+    "canonReplayOk": null,
+    "enhStatus": "deadlock",
+    "enhTstar": null,
+    "enhMs": 201.58,
+    "enhConflicts": 0,
+    "enhUnsatAtTminus1": null,
+    "enhMaxVars": 1766,
+    "enhMaxClauses": 8583,
+    "enhReplayOk": null,
+    "astarStatus": "deadlock",
+    "astarLen": null,
+    "astarVisited": 630,
+    "astarMs": 343.73,
+    "astarHeapDelta": 10283128,
+    "astarBudgetAt20000": false,
+    "astarBudgetAt50000": false,
+    "oracleMs": 0.3,
+    "oracle": -1,
+    "oracleCombos": 32,
+    "satCallsDetail": [
+     {
+      "T": 17,
+      "role": "bound",
+      "sat": false,
+      "vars": 578,
+      "clauses": 3802,
+      "conflicts": 0,
+      "ms": 6.7
+     }
+    ],
+    "agree": true,
+    "spec": {
+     "rules": 2,
+     "n": 7,
+     "paths": [
+      [
+       32,
+       31
+      ],
+      [
+       2,
+       3,
+       4
+      ],
+      [
+       23,
+       16
+      ],
+      [
+       13,
+       12,
+       19
+      ],
+      [
+       8,
+       15,
+       22,
+       29
+      ],
+      [
+       41,
+       48,
+       47,
+       46
+      ],
+      [
+       44,
+       37,
+       30
+      ],
+      [
+       17,
+       18
+      ],
+      [
+       39,
+       40,
+       33
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       35,
+       28,
+       21
+      ],
+      [
+       43,
+       36
+      ]
+     ],
+     "rotating": [
+      8
+     ],
+     "reversible": [
+      3,
+      6,
+      10
+     ],
+     "links": [
+      [
+       2,
+       7
+      ]
+     ],
+     "portals": [
+      [
+       11,
+       24
+      ]
+     ]
+    }
+   },
+   {
+    "arrows": 9,
+    "n": 8,
+    "groups": 9,
+    "rotating": 3,
+    "reversible": 3,
+    "locks": 0,
+    "links": 0,
+    "portals": 0,
+    "gates": 0,
+    "stateSpaceUpper": 262144,
+    "satStatus": "solved",
+    "satTstar": 10,
+    "U": 21,
+    "satMs": 704.94,
+    "satCalls": 4,
+    "satConflicts": 1132,
+    "satMaxVars": 732,
+    "satMaxClauses": 5066,
+    "satMaxDbLits": 13526,
+    "satHeapDelta": 11716984,
+    "unsatAtTminus1": true,
+    "canonStatus": "solved",
+    "canonTstar": 10,
+    "canonMs": 71.29,
+    "canonConflicts": 638,
+    "canonUnsatAtTminus1": true,
+    "canonReplayOk": true,
+    "enhStatus": "solved",
+    "enhTstar": 10,
+    "enhMs": 226.24,
+    "enhConflicts": 144,
+    "enhUnsatAtTminus1": true,
+    "enhMaxVars": 1722,
+    "enhMaxClauses": 9113,
+    "enhReplayOk": true,
+    "astarStatus": "solved",
+    "astarLen": 10,
+    "astarVisited": 380,
+    "astarMs": 7.51,
+    "astarHeapDelta": 1556384,
+    "astarBudgetAt20000": false,
+    "astarBudgetAt50000": false,
+    "replayRef": true,
+    "replayProd": true,
+    "oracleMs": 0.11,
+    "oracle": 10,
+    "oracleCombos": 512,
+    "satCallsDetail": [
+     {
+      "T": 21,
+      "role": "bound",
+      "sat": true,
+      "vars": 732,
+      "clauses": 5066,
+      "conflicts": 16,
+      "ms": 90.7
+     },
+     {
+      "T": 8,
+      "role": "search",
+      "sat": false,
+      "vars": 290,
+      "clauses": 1946,
+      "conflicts": 288,
+      "ms": 346.3
+     },
+     {
+      "T": 9,
+      "role": "search",
+      "sat": false,
+      "vars": 324,
+      "clauses": 2186,
+      "conflicts": 682,
+      "ms": 254.2
+     },
+     {
+      "T": 10,
+      "role": "search",
+      "sat": true,
+      "vars": 358,
+      "clauses": 2426,
+      "conflicts": 146,
+      "ms": 9.6
+     }
+    ],
+    "agree": true,
+    "spec": {
+     "rules": 2,
+     "n": 8,
+     "paths": [
+      [
+       19,
+       27
+      ],
+      [
+       9,
+       17,
+       18
+      ],
+      [
+       54,
+       62,
+       63
+      ],
+      [
+       31,
+       23,
+       15
+      ],
+      [
+       7,
+       6
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       45,
+       37,
+       36
+      ],
+      [
+       39,
+       38,
+       30
+      ],
+      [
+       21,
+       22,
+       14
+      ]
+     ],
+     "rotating": [
+      5,
+      7,
+      8
+     ],
+     "reversible": [
+      3,
+      5,
+      8
+     ]
+    }
+   },
+   {
+    "arrows": 11,
+    "n": 8,
+    "groups": 10,
+    "rotating": 6,
+    "reversible": 2,
+    "locks": 1,
+    "links": 1,
+    "portals": 0,
+    "gates": 0,
+    "stateSpaceUpper": 33554432,
+    "satStatus": "solved",
+    "satTstar": 12,
+    "U": 30,
+    "satMs": 1362.87,
+    "satCalls": 5,
+    "satConflicts": 4875,
+    "satMaxVars": 1345,
+    "satMaxClauses": 10385,
+    "satMaxDbLits": 64364,
+    "satHeapDelta": 29029536,
+    "unsatAtTminus1": true,
+    "canonStatus": "solved",
+    "canonTstar": 12,
+    "canonMs": 494.54,
+    "canonConflicts": 1875,
+    "canonUnsatAtTminus1": true,
+    "canonReplayOk": true,
+    "enhStatus": "solved",
+    "enhTstar": 12,
+    "enhMs": 453.05,
+    "enhConflicts": 800,
+    "enhUnsatAtTminus1": true,
+    "enhMaxVars": 3050,
+    "enhMaxClauses": 17395,
+    "enhReplayOk": true,
+    "astarStatus": "solved",
+    "astarLen": 12,
+    "astarVisited": 1446,
+    "astarMs": 189.53,
+    "astarHeapDelta": 9631688,
+    "astarBudgetAt20000": false,
+    "astarBudgetAt50000": false,
+    "replayRef": true,
+    "replayProd": true,
+    "oracleMs": 6.63,
+    "oracle": 12,
+    "oracleCombos": 16384,
+    "satCallsDetail": [
+     {
+      "T": 30,
+      "role": "bound",
+      "sat": true,
+      "vars": 1345,
+      "clauses": 10385,
+      "conflicts": 58,
+      "ms": 215.8
+     },
+     {
+      "T": 9,
+      "role": "search",
+      "sat": false,
+      "vars": 421,
+      "clauses": 3140,
+      "conflicts": 580,
+      "ms": 260.6
+     },
+     {
+      "T": 10,
+      "role": "search",
+      "sat": false,
+      "vars": 465,
+      "clauses": 3485,
+      "conflicts": 945,
+      "ms": 490.3
+     },
+     {
+      "T": 11,
+      "role": "search",
+      "sat": false,
+      "vars": 509,
+      "clauses": 3830,
+      "conflicts": 2629,
+      "ms": 330.9
+     },
+     {
+      "T": 12,
+      "role": "search",
+      "sat": true,
+      "vars": 553,
+      "clauses": 4175,
+      "conflicts": 663,
+      "ms": 62.2
+     }
+    ],
+    "agree": true,
+    "spec": {
+     "rules": 2,
+     "n": 8,
+     "paths": [
+      [
+       23,
+       31,
+       39
+      ],
+      [
+       38,
+       37
+      ],
+      [
+       16,
+       17
+      ],
+      [
+       53,
+       45,
+       44,
+       43
+      ],
+      [
+       61,
+       62,
+       54,
+       55
+      ],
+      [
+       40,
+       41
+      ],
+      [
+       19,
+       20
+      ],
+      [
+       50,
+       42,
+       34,
+       35
+      ],
+      [
+       6,
+       7
+      ],
+      [
+       52,
+       60,
+       59,
+       58
+      ],
+      [
+       21,
+       22
+      ]
+     ],
+     "rotating": [
+      1,
+      3,
+      5,
+      7,
+      8,
+      10
+     ],
+     "locks": [
+      [
+       9,
+       4
+      ]
+     ],
+     "links": [
+      [
+       8,
+       5
+      ]
+     ],
+     "reversible": [
+      0,
+      6
+     ]
+    }
+   },
+   {
+    "arrows": 9,
+    "n": 7,
+    "groups": 9,
+    "rotating": 4,
+    "reversible": 2,
+    "locks": 0,
+    "links": 0,
+    "portals": 0,
+    "gates": 0,
+    "stateSpaceUpper": 524288,
+    "satStatus": "solved",
+    "satTstar": 9,
+    "U": 23,
+    "satMs": 902.13,
+    "satCalls": 3,
+    "satConflicts": 1723,
+    "satMaxVars": 824,
+    "satMaxClauses": 5616,
+    "satMaxDbLits": 20050,
+    "satHeapDelta": 11550944,
+    "unsatAtTminus1": true,
+    "canonStatus": "solved",
+    "canonTstar": 9,
+    "canonMs": 91.04,
+    "canonConflicts": 1328,
+    "canonUnsatAtTminus1": true,
+    "canonReplayOk": true,
+    "enhStatus": "solved",
+    "enhTstar": 9,
+    "enhMs": 97.64,
+    "enhConflicts": 35,
+    "enhUnsatAtTminus1": true,
+    "enhMaxVars": 1904,
+    "enhMaxClauses": 10033,
+    "enhReplayOk": true,
+    "astarStatus": "solved",
+    "astarLen": 9,
+    "astarVisited": 652,
+    "astarMs": 74.92,
+    "astarHeapDelta": 2213608,
+    "astarBudgetAt20000": false,
+    "astarBudgetAt50000": false,
+    "replayRef": true,
+    "replayProd": true,
+    "oracleMs": 0.19,
+    "oracle": 9,
+    "oracleCombos": 1024,
+    "satCallsDetail": [
+     {
+      "T": 23,
+      "role": "bound",
+      "sat": true,
+      "vars": 824,
+      "clauses": 5616,
+      "conflicts": 3,
+      "ms": 143.2
+     },
+     {
+      "T": 8,
+      "role": "search",
+      "sat": false,
+      "vars": 299,
+      "clauses": 1971,
+      "conflicts": 1720,
+      "ms": 752.7
+     },
+     {
+      "T": 9,
+      "role": "search",
+      "sat": true,
+      "vars": 334,
+      "clauses": 2214,
+      "conflicts": 0,
+      "ms": 3.7
+     }
+    ],
+    "agree": true,
+    "spec": {
+     "rules": 2,
+     "n": 7,
+     "paths": [
+      [
+       15,
+       14,
+       21
+      ],
+      [
+       11,
+       4,
+       5
+      ],
+      [
+       10,
+       9,
+       8,
+       1
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       29,
+       36,
+       35
+      ],
+      [
+       18,
+       25,
+       32
+      ],
+      [
+       46,
+       39,
+       40,
+       33
+      ],
+      [
+       17,
+       16,
+       23
+      ],
+      [
+       27,
+       34
+      ]
+     ],
+     "rotating": [
+      1,
+      5,
+      6,
+      7
+     ],
+     "reversible": [
+      0,
+      6
+     ]
+    }
+   },
+   {
+    "arrows": 9,
+    "n": 8,
+    "groups": 9,
+    "rotating": 4,
+    "reversible": 4,
+    "locks": 0,
+    "links": 0,
+    "portals": 1,
+    "gates": 0,
+    "stateSpaceUpper": 2097152,
+    "satStatus": "solved",
+    "satTstar": 9,
+    "U": 25,
+    "satMs": 607.17,
+    "satCalls": 3,
+    "satConflicts": 1228,
+    "satMaxVars": 996,
+    "satMaxClauses": 7354,
+    "satMaxDbLits": 19053,
+    "satHeapDelta": 12888864,
+    "unsatAtTminus1": true,
+    "canonStatus": "solved",
+    "canonTstar": 9,
+    "canonMs": 530,
+    "canonConflicts": 1127,
+    "canonUnsatAtTminus1": true,
+    "canonReplayOk": true,
+    "enhStatus": "solved",
+    "enhTstar": 9,
+    "enhMs": 207.47,
+    "enhConflicts": 71,
+    "enhUnsatAtTminus1": true,
+    "enhMaxVars": 2166,
+    "enhMaxClauses": 12191,
+    "enhReplayOk": true,
+    "astarStatus": "solved",
+    "astarLen": 9,
+    "astarVisited": 331,
+    "astarMs": 65.02,
+    "astarHeapDelta": 1028672,
+    "astarBudgetAt20000": false,
+    "astarBudgetAt50000": false,
+    "replayRef": true,
+    "replayProd": true,
+    "oracleMs": 0.75,
+    "oracle": 9,
+    "oracleCombos": 4096,
+    "satCallsDetail": [
+     {
+      "T": 25,
+      "role": "bound",
+      "sat": true,
+      "vars": 996,
+      "clauses": 7354,
+      "conflicts": 5,
+      "ms": 55.3
+     },
+     {
+      "T": 8,
+      "role": "search",
+      "sat": false,
+      "vars": 333,
+      "clauses": 2373,
+      "conflicts": 1214,
+      "ms": 503.4
+     },
+     {
+      "T": 9,
+      "role": "search",
+      "sat": true,
+      "vars": 372,
+      "clauses": 2666,
+      "conflicts": 9,
+      "ms": 46.2
+     }
+    ],
+    "agree": true,
+    "spec": {
+     "rules": 2,
+     "n": 8,
+     "paths": [
+      [
+       31,
+       39
+      ],
+      [
+       4,
+       12,
+       13
+      ],
+      [
+       25,
+       17
+      ],
+      [
+       29,
+       21,
+       22
+      ],
+      [
+       46,
+       54,
+       55
+      ],
+      [
+       30,
+       38
+      ],
+      [
+       8,
+       9,
+       10
+      ],
+      [
+       51,
+       59,
+       60,
+       61
+      ],
+      [
+       33,
+       32,
+       24
+      ]
+     ],
+     "rotating": [
+      2,
+      3,
+      4,
+      6
+     ],
+     "reversible": [
+      2,
+      5,
+      6,
+      7
+     ],
+     "portals": [
+      [
+       15,
+       18
+      ]
+     ]
+    }
+   },
+   {
+    "arrows": 14,
+    "n": 7,
+    "groups": 13,
+    "rotating": 8,
+    "reversible": 4,
+    "locks": 0,
+    "links": 1,
+    "portals": 0,
+    "gates": 1,
+    "stateSpaceUpper": 17179869184,
+    "satStatus": "deadlock",
+    "satTstar": null,
+    "U": 41,
+    "satMs": 179.6,
+    "satCalls": 1,
+    "satConflicts": 0,
+    "satMaxVars": 2494,
+    "satMaxClauses": 23458,
+    "satMaxDbLits": 60070,
+    "satHeapDelta": 19167216,
+    "unsatAtTminus1": null,
+    "canonStatus": "deadlock",
+    "canonTstar": null,
+    "canonMs": 159.98,
+    "canonConflicts": 0,
+    "canonUnsatAtTminus1": null,
+    "canonReplayOk": null,
+    "enhStatus": "deadlock",
+    "enhTstar": null,
+    "enhMs": 503.24,
+    "enhConflicts": 0,
+    "enhUnsatAtTminus1": null,
+    "enhMaxVars": 6316,
+    "enhMaxClauses": 39171,
+    "enhReplayOk": null,
+    "astarStatus": "budget",
+    "astarLen": null,
+    "astarVisited": 50000,
+    "astarMs": 7031.62,
+    "astarHeapDelta": 52900168,
+    "astarBudgetAt20000": true,
+    "astarBudgetAt50000": true,
+    "oracleMs": 5025.75,
+    "oracle": -1,
+    "oracleCombos": 1048576,
+    "satCallsDetail": [
+     {
+      "T": 41,
+      "role": "bound",
+      "sat": false,
+      "vars": 2494,
+      "clauses": 23458,
+      "conflicts": 0,
+      "ms": 179.4
+     }
+    ],
+    "agree": null,
+    "spec": {
+     "rules": 2,
+     "n": 7,
+     "paths": [
+      [
+       34,
+       41
+      ],
+      [
+       23,
+       24,
+       17,
+       10
+      ],
+      [
+       28,
+       35
+      ],
+      [
+       3,
+       2,
+       9
+      ],
+      [
+       15,
+       14,
+       7
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       21,
+       22,
+       29
+      ],
+      [
+       38,
+       45
+      ],
+      [
+       39,
+       40,
+       47
+      ],
+      [
+       43,
+       36,
+       37,
+       30
+      ],
+      [
+       20,
+       19,
+       26,
+       27
+      ],
+      [
+       11,
+       12,
+       13,
+       6
+      ],
+      [
+       5,
+       4
+      ],
+      [
+       18,
+       25,
+       32
+      ]
+     ],
+     "links": [
+      [
+       2,
+       1
+      ]
+     ],
+     "gates": [
+      [
+       44,
+       1
+      ]
+     ],
+     "rotating": [
+      0,
+      1,
+      4,
+      6,
+      7,
+      10,
+      12,
+      13
+     ],
+     "reversible": [
+      1,
+      2,
+      8,
+      12
+     ]
+    }
+   },
+   {
+    "arrows": 10,
+    "n": 8,
+    "groups": 10,
+    "rotating": 2,
+    "reversible": 2,
+    "locks": 0,
+    "links": 0,
+    "portals": 0,
+    "gates": 1,
+    "stateSpaceUpper": 65536,
+    "satStatus": "solved",
+    "satTstar": 11,
+    "U": 18,
+    "satMs": 1830.31,
+    "satCalls": 4,
+    "satConflicts": 2589,
+    "satMaxVars": 574,
+    "satMaxClauses": 3679,
+    "satMaxDbLits": 26915,
+    "satHeapDelta": 12105960,
+    "unsatAtTminus1": true,
+    "canonStatus": "solved",
+    "canonTstar": 11,
+    "canonMs": 987.23,
+    "canonConflicts": 2126,
+    "canonUnsatAtTminus1": true,
+    "canonReplayOk": true,
+    "enhStatus": "solved",
+    "enhTstar": 11,
+    "enhMs": 189.09,
+    "enhConflicts": 48,
+    "enhUnsatAtTminus1": true,
+    "enhMaxVars": 1619,
+    "enhMaxClauses": 7893,
+    "enhReplayOk": true,
+    "astarStatus": "solved",
+    "astarLen": 11,
+    "astarVisited": 504,
+    "astarMs": 191.84,
+    "astarHeapDelta": 2914384,
+    "astarBudgetAt20000": false,
+    "astarBudgetAt50000": false,
+    "replayRef": true,
+    "replayProd": true,
+    "oracleMs": 0.14,
+    "oracle": 11,
+    "oracleCombos": 64,
+    "satCallsDetail": [
+     {
+      "T": 18,
+      "role": "bound",
+      "sat": true,
+      "vars": 574,
+      "clauses": 3679,
+      "conflicts": 7,
+      "ms": 19.7
+     },
+     {
+      "T": 9,
+      "role": "search",
+      "sat": false,
+      "vars": 295,
+      "clauses": 1852,
+      "conflicts": 582,
+      "ms": 498.9
+     },
+     {
+      "T": 10,
+      "role": "search",
+      "sat": false,
+      "vars": 326,
+      "clauses": 2055,
+      "conflicts": 1998,
+      "ms": 1305.8
+     },
+     {
+      "T": 11,
+      "role": "search",
+      "sat": true,
+      "vars": 357,
+      "clauses": 2258,
+      "conflicts": 2,
+      "ms": 3.3
+     }
+    ],
+    "agree": true,
+    "spec": {
+     "rules": 2,
+     "n": 8,
+     "paths": [
+      [
+       30,
+       22,
+       21
+      ],
+      [
+       54,
+       53,
+       61
+      ],
+      [
+       34,
+       42
+      ],
+      [
+       51,
+       52,
+       44
+      ],
+      [
+       8,
+       9
+      ],
+      [
+       45,
+       37,
+       36,
+       28
+      ],
+      [
+       12,
+       20
+      ],
+      [
+       27,
+       19,
+       11
+      ],
+      [
+       16,
+       17,
+       25
+      ],
+      [
+       35,
+       43
+      ]
+     ],
+     "gates": [
+      [
+       5,
+       7
+      ]
+     ],
+     "rotating": [
+      4,
+      8
+     ],
+     "reversible": [
+      5,
+      6
+     ]
+    }
+   },
+   {
+    "arrows": 11,
+    "n": 8,
+    "groups": 10,
+    "rotating": 0,
+    "reversible": 2,
+    "locks": 0,
+    "links": 1,
+    "portals": 0,
+    "gates": 1,
+    "stateSpaceUpper": 8192,
+    "satStatus": "deadlock",
+    "satTstar": null,
+    "U": 12,
+    "satMs": 67.39,
+    "satCalls": 1,
+    "satConflicts": 0,
+    "satMaxVars": 325,
+    "satMaxClauses": 1895,
+    "satMaxDbLits": 4246,
+    "satHeapDelta": 1555096,
+    "unsatAtTminus1": null,
+    "canonStatus": "deadlock",
+    "canonTstar": null,
+    "canonMs": 5.28,
+    "canonConflicts": 0,
+    "canonUnsatAtTminus1": null,
+    "canonReplayOk": null,
+    "enhStatus": "deadlock",
+    "enhTstar": null,
+    "enhMs": 73.35,
+    "enhConflicts": 0,
+    "enhUnsatAtTminus1": null,
+    "enhMaxVars": 1040,
+    "enhMaxClauses": 4747,
+    "enhReplayOk": null,
+    "astarStatus": "deadlock",
+    "astarLen": null,
+    "astarVisited": 64,
+    "astarMs": 6.06,
+    "astarHeapDelta": 796728,
+    "astarBudgetAt20000": false,
+    "astarBudgetAt50000": false,
+    "oracleMs": 0.11,
+    "oracle": -1,
+    "oracleCombos": 4,
+    "satCallsDetail": [
+     {
+      "T": 12,
+      "role": "bound",
+      "sat": false,
+      "vars": 325,
+      "clauses": 1895,
+      "conflicts": 0,
+      "ms": 67.3
+     }
+    ],
+    "agree": true,
+    "spec": {
+     "rules": 2,
+     "n": 8,
+     "paths": [
+      [
+       56,
+       57
+      ],
+      [
+       54,
+       55,
+       47
+      ],
+      [
+       60,
+       61,
+       53,
+       52
+      ],
+      [
+       37,
+       45
+      ],
+      [
+       58,
+       50
+      ],
+      [
+       3,
+       4,
+       12
+      ],
+      [
+       42,
+       34,
+       33
+      ],
+      [
+       9,
+       1
+      ],
+      [
+       51,
+       59
+      ],
+      [
+       63,
+       62
+      ],
+      [
+       35,
+       43,
+       44
+      ]
+     ],
+     "links": [
+      [
+       1,
+       0
+      ]
+     ],
+     "gates": [
+      [
+       29,
+       0
+      ]
+     ],
+     "reversible": [
+      1,
+      10
+     ]
+    }
+   },
+   {
+    "arrows": 11,
+    "n": 8,
+    "groups": 10,
+    "rotating": 6,
+    "reversible": 3,
+    "locks": 0,
+    "links": 1,
+    "portals": 1,
+    "gates": 1,
+    "stateSpaceUpper": 67108864,
+    "satStatus": "solved",
+    "satTstar": 13,
+    "U": 31,
+    "satMs": 12832.06,
+    "satCalls": 6,
+    "satConflicts": 27737,
+    "satMaxVars": 1452,
+    "satMaxClauses": 11816,
+    "satMaxDbLits": 442299,
+    "satHeapDelta": 11097768,
+    "unsatAtTminus1": true,
+    "canonStatus": "solved",
+    "canonTstar": 13,
+    "canonMs": 1886.68,
+    "canonConflicts": 4264,
+    "canonUnsatAtTminus1": true,
+    "canonReplayOk": true,
+    "enhStatus": "solved",
+    "enhTstar": 13,
+    "enhMs": 456.56,
+    "enhConflicts": 750,
+    "enhUnsatAtTminus1": true,
+    "enhMaxVars": 3212,
+    "enhMaxClauses": 19084,
+    "enhReplayOk": true,
+    "astarStatus": "solved",
+    "astarLen": 13,
+    "astarVisited": 9651,
+    "astarMs": 1532.84,
+    "astarHeapDelta": 30129208,
+    "astarBudgetAt20000": false,
+    "astarBudgetAt50000": false,
+    "replayRef": true,
+    "replayProd": true,
+    "oracleMs": 118.8,
+    "oracle": 13,
+    "oracleCombos": 32768,
+    "satCallsDetail": [
+     {
+      "T": 31,
+      "role": "bound",
+      "sat": true,
+      "vars": 1452,
+      "clauses": 11816,
+      "conflicts": 46,
+      "ms": 106.2
+     },
+     {
+      "T": 9,
+      "role": "search",
+      "sat": false,
+      "vars": 440,
+      "clauses": 3456,
+      "conflicts": 859,
+      "ms": 92
+     },
+     {
+      "T": 10,
+      "role": "search",
+      "sat": false,
+      "vars": 486,
+      "clauses": 3836,
+      "conflicts": 3285,
+      "ms": 542.5
+     },
+     {
+      "T": 11,
+      "role": "search",
+      "sat": false,
+      "vars": 532,
+      "clauses": 4216,
+      "conflicts": 7795,
+      "ms": 3111.7
+     },
+     {
+      "T": 12,
+      "role": "search",
+      "sat": false,
+      "vars": 578,
+      "clauses": 4596,
+      "conflicts": 15359,
+      "ms": 8746.2
+     },
+     {
+      "T": 13,
+      "role": "search",
+      "sat": true,
+      "vars": 624,
+      "clauses": 4976,
+      "conflicts": 393,
+      "ms": 229.8
+     }
+    ],
+    "agree": true,
+    "spec": {
+     "rules": 2,
+     "n": 8,
+     "paths": [
+      [
+       56,
+       48
+      ],
+      [
+       36,
+       35,
+       34,
+       26
+      ],
+      [
+       42,
+       41
+      ],
+      [
+       20,
+       28,
+       27,
+       19
+      ],
+      [
+       33,
+       32
+      ],
+      [
+       10,
+       2
+      ],
+      [
+       47,
+       46,
+       54
+      ],
+      [
+       4,
+       3,
+       11,
+       12
+      ],
+      [
+       30,
+       22,
+       23,
+       31
+      ],
+      [
+       9,
+       8,
+       16,
+       24
+      ],
+      [
+       59,
+       58,
+       57,
+       49
+      ]
+     ],
+     "rotating": [
+      0,
+      2,
+      3,
+      7,
+      8,
+      10
+     ],
+     "links": [
+      [
+       9,
+       1
+      ]
+     ],
+     "portals": [
+      [
+       0,
+       62
+      ]
+     ],
+     "gates": [
+      [
+       53,
+       8
+      ]
+     ],
+     "reversible": [
+      5,
+      6,
+      8
+     ]
+    }
+   },
+   {
+    "arrows": 14,
+    "n": 7,
+    "groups": 14,
+    "rotating": 5,
+    "reversible": 3,
+    "locks": 0,
+    "links": 0,
+    "portals": 1,
+    "gates": 0,
+    "stateSpaceUpper": 134217728,
+    "satStatus": "deadlock",
+    "satTstar": null,
+    "U": 32,
+    "satMs": 122.92,
+    "satCalls": 1,
+    "satConflicts": 0,
+    "satMaxVars": 1627,
+    "satMaxClauses": 14376,
+    "satMaxDbLits": 36199,
+    "satHeapDelta": 11705432,
+    "unsatAtTminus1": null,
+    "canonStatus": "deadlock",
+    "canonTstar": null,
+    "canonMs": 33.28,
+    "canonConflicts": 0,
+    "canonUnsatAtTminus1": null,
+    "canonReplayOk": null,
+    "enhStatus": "deadlock",
+    "enhTstar": null,
+    "enhMs": 563.28,
+    "enhConflicts": 0,
+    "enhUnsatAtTminus1": null,
+    "enhMaxVars": 5092,
+    "enhMaxClauses": 28432,
+    "enhReplayOk": null,
+    "astarStatus": "budget",
+    "astarLen": null,
+    "astarVisited": 50000,
+    "astarMs": 10716.95,
+    "astarHeapDelta": 48095560,
+    "astarBudgetAt20000": true,
+    "astarBudgetAt50000": true,
+    "oracleMs": 116.14,
+    "oracle": -1,
+    "oracleCombos": 8192,
+    "satCallsDetail": [
+     {
+      "T": 32,
+      "role": "bound",
+      "sat": false,
+      "vars": 1627,
+      "clauses": 14376,
+      "conflicts": 0,
+      "ms": 122.7
+     }
+    ],
+    "agree": null,
+    "spec": {
+     "rules": 2,
+     "n": 7,
+     "paths": [
+      [
+       3,
+       4,
+       11
+      ],
+      [
+       27,
+       26
+      ],
+      [
+       23,
+       24,
+       31,
+       32
+      ],
+      [
+       6,
+       13,
+       20
+      ],
+      [
+       44,
+       37,
+       30
+      ],
+      [
+       12,
+       19,
+       18,
+       17
+      ],
+      [
+       16,
+       15
+      ],
+      [
+       33,
+       40,
+       47
+      ],
+      [
+       43,
+       36,
+       35
+      ],
+      [
+       45,
+       38,
+       39
+      ],
+      [
+       10,
+       9,
+       8,
+       1
+      ],
+      [
+       34,
+       41,
+       48
+      ],
+      [
+       7,
+       14
+      ],
+      [
+       29,
+       28
+      ]
+     ],
+     "rotating": [
+      9,
+      10,
+      11,
+      12,
+      13
+     ],
+     "portals": [
+      [
+       25,
+       5
+      ]
+     ],
+     "reversible": [
+      7,
+      11,
+      13
+     ]
+    }
+   },
+   {
+    "arrows": 13,
+    "n": 7,
+    "groups": 13,
+    "rotating": 5,
+    "reversible": 2,
+    "locks": 1,
+    "links": 0,
+    "portals": 1,
+    "gates": 0,
+    "stateSpaceUpper": 33554432,
+    "satStatus": "solved",
+    "satTstar": 17,
+    "U": 30,
+    "satMs": 60648.06,
+    "satCalls": 7,
+    "satConflicts": 75984,
+    "satMaxVars": 1405,
+    "satMaxClauses": 11647,
+    "satMaxDbLits": 677573,
+    "satHeapDelta": 54769448,
+    "unsatAtTminus1": true,
+    "canonStatus": "solved",
+    "canonTstar": 17,
+    "canonMs": 5706.18,
+    "canonConflicts": 14781,
+    "canonUnsatAtTminus1": true,
+    "canonReplayOk": true,
+    "enhStatus": "solved",
+    "enhTstar": 17,
+    "enhMs": 818.36,
+    "enhConflicts": 1494,
+    "enhUnsatAtTminus1": true,
+    "enhMaxVars": 4226,
+    "enhMaxClauses": 23085,
+    "enhReplayOk": true,
+    "astarStatus": "solved",
+    "astarLen": 17,
+    "astarVisited": 13205,
+    "astarMs": 1534.94,
+    "astarHeapDelta": 29052040,
+    "astarBudgetAt20000": false,
+    "astarBudgetAt50000": false,
+    "replayRef": true,
+    "replayProd": true,
+    "oracleMs": 4.58,
+    "oracle": 17,
+    "oracleCombos": 4096,
+    "satCallsDetail": [
+     {
+      "T": 30,
+      "role": "bound",
+      "sat": true,
+      "vars": 1405,
+      "clauses": 11647,
+      "conflicts": 52,
+      "ms": 228
+     },
+     {
+      "T": 12,
+      "role": "search",
+      "sat": false,
+      "vars": 577,
+      "clauses": 4681,
+      "conflicts": 3811,
+      "ms": 1178.8
+     },
+     {
+      "T": 13,
+      "role": "search",
+      "sat": false,
+      "vars": 623,
+      "clauses": 5068,
+      "conflicts": 9121,
+      "ms": 2915.4
+     },
+     {
+      "T": 14,
+      "role": "search",
+      "sat": false,
+      "vars": 669,
+      "clauses": 5455,
+      "conflicts": 11103,
+      "ms": 5846.4
+     },
+     {
+      "T": 15,
+      "role": "search",
+      "sat": false,
+      "vars": 715,
+      "clauses": 5842,
+      "conflicts": 21527,
+      "ms": 15405.8
+     },
+     {
+      "T": 16,
+      "role": "search",
+      "sat": false,
+      "vars": 761,
+      "clauses": 6229,
+      "conflicts": 30086,
+      "ms": 35028.4
+     },
+     {
+      "T": 17,
+      "role": "search",
+      "sat": true,
+      "vars": 807,
+      "clauses": 6616,
+      "conflicts": 284,
+      "ms": 42.2
+     }
+    ],
+    "agree": true,
+    "spec": {
+     "rules": 2,
+     "n": 7,
+     "paths": [
+      [
+       33,
+       34
+      ],
+      [
+       28,
+       21,
+       22,
+       15
+      ],
+      [
+       4,
+       3
+      ],
+      [
+       24,
+       23
+      ],
+      [
+       32,
+       39
+      ],
+      [
+       43,
+       44,
+       45
+      ],
+      [
+       12,
+       19,
+       18,
+       25
+      ],
+      [
+       36,
+       29,
+       30
+      ],
+      [
+       31,
+       38,
+       37
+      ],
+      [
+       13,
+       6,
+       5
+      ],
+      [
+       46,
+       47,
+       40,
+       41
+      ],
+      [
+       9,
+       10,
+       17,
+       16
+      ],
+      [
+       20,
+       27,
+       26
+      ]
+     ],
+     "rotating": [
+      1,
+      2,
+      3,
+      8,
+      10
+     ],
+     "locks": [
+      [
+       3,
+       12
+      ]
+     ],
+     "portals": [
+      [
+       42,
+       35
+      ]
+     ],
+     "reversible": [
+      10,
+      12
+     ]
+    }
+   },
+   {
+    "arrows": 13,
+    "n": 7,
+    "groups": 12,
+    "rotating": 8,
+    "reversible": 5,
+    "locks": 0,
+    "links": 1,
+    "portals": 1,
+    "gates": 0,
+    "stateSpaceUpper": 17179869184,
+    "satStatus": "unknown",
+    "satTstar": null,
+    "U": 41,
+    "satMs": 148529.23,
+    "satCalls": 5,
+    "satConflicts": 99333,
+    "satMaxVars": 2494,
+    "satMaxClauses": 24031,
+    "satMaxDbLits": 1894699,
+    "satHeapDelta": 49894824,
+    "unsatAtTminus1": null,
+    "canonStatus": "solved",
+    "canonTstar": 16,
+    "canonMs": 40037.85,
+    "canonConflicts": 48006,
+    "canonUnsatAtTminus1": true,
+    "canonReplayOk": true,
+    "enhStatus": "solved",
+    "enhTstar": 16,
+    "enhMs": 3695.29,
+    "enhConflicts": 5059,
+    "enhUnsatAtTminus1": true,
+    "enhMaxVars": 5770,
+    "enhMaxClauses": 37603,
+    "enhReplayOk": true,
+    "astarStatus": "solved",
+    "astarLen": 16,
+    "astarVisited": 36850,
+    "astarMs": 2206.96,
+    "astarHeapDelta": 23760696,
+    "astarBudgetAt20000": true,
+    "astarBudgetAt50000": false,
+    "oracleMs": 0.24,
+    "oracle": null,
+    "oracleCombos": 2097152,
+    "satCallsDetail": [
+     {
+      "T": 41,
+      "role": "bound",
+      "sat": true,
+      "vars": 2494,
+      "clauses": 24031,
+      "conflicts": 7,
+      "ms": 127.6
+     },
+     {
+      "T": 11,
+      "role": "search",
+      "sat": false,
+      "vars": 694,
+      "clauses": 6481,
+      "conflicts": 4135,
+      "ms": 1766.6
+     },
+     {
+      "T": 12,
+      "role": "search",
+      "sat": false,
+      "vars": 754,
+      "clauses": 7066,
+      "conflicts": 13062,
+      "ms": 8282.8
+     },
+     {
+      "T": 13,
+      "role": "search",
+      "sat": false,
+      "vars": 814,
+      "clauses": 7651,
+      "conflicts": 32129,
+      "ms": 69986.5
+     },
+     {
+      "T": 14,
+      "role": "search",
+      "sat": null,
+      "vars": 874,
+      "clauses": 8236,
+      "conflicts": 50000,
+      "ms": 68361
+     }
+    ],
+    "agree": null,
+    "spec": {
+     "rules": 2,
+     "n": 7,
+     "paths": [
+      [
+       17,
+       16,
+       15
+      ],
+      [
+       40,
+       39,
+       38,
+       31
+      ],
+      [
+       23,
+       30
+      ],
+      [
+       43,
+       36,
+       29
+      ],
+      [
+       45,
+       46,
+       47
+      ],
+      [
+       27,
+       34
+      ],
+      [
+       20,
+       19
+      ],
+      [
+       44,
+       37
+      ],
+      [
+       13,
+       6,
+       5
+      ],
+      [
+       48,
+       41
+      ],
+      [
+       26,
+       33,
+       32
+      ],
+      [
+       8,
+       7,
+       0,
+       1
+      ],
+      [
+       3,
+       10,
+       11,
+       18
+      ]
+     ],
+     "rotating": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ],
+     "links": [
+      [
+       1,
+       5
+      ]
+     ],
+     "portals": [
+      [
+       35,
+       14
+      ]
+     ],
+     "reversible": [
+      0,
+      2,
+      5,
+      9,
+      12
+     ]
+    }
+   },
+   {
+    "arrows": 9,
+    "n": 8,
+    "groups": 9,
+    "rotating": 2,
+    "reversible": 2,
+    "locks": 0,
+    "links": 0,
+    "portals": 0,
+    "gates": 0,
+    "stateSpaceUpper": 32768,
+    "satStatus": "solved",
+    "satTstar": 9,
+    "U": 17,
+    "satMs": 403.14,
+    "satCalls": 3,
+    "satConflicts": 1576,
+    "satMaxVars": 508,
+    "satMaxClauses": 3066,
+    "satMaxDbLits": 20181,
+    "satHeapDelta": 7954512,
+    "unsatAtTminus1": true,
+    "canonStatus": "solved",
+    "canonTstar": 9,
+    "canonMs": 89.64,
+    "canonConflicts": 1271,
+    "canonUnsatAtTminus1": true,
+    "canonReplayOk": true,
+    "enhStatus": "solved",
+    "enhTstar": 9,
+    "enhMs": 26.3,
+    "enhConflicts": 21,
+    "enhUnsatAtTminus1": true,
+    "enhMaxVars": 1318,
+    "enhMaxClauses": 6339,
+    "enhReplayOk": true,
+    "astarStatus": "solved",
+    "astarLen": 9,
+    "astarVisited": 480,
+    "astarMs": 11.12,
+    "astarHeapDelta": 1662576,
+    "astarBudgetAt20000": false,
+    "astarBudgetAt50000": false,
+    "replayRef": true,
+    "replayProd": true,
+    "oracleMs": 0.17,
+    "oracle": 9,
+    "oracleCombos": 64,
+    "satCallsDetail": [
+     {
+      "T": 17,
+      "role": "bound",
+      "sat": true,
+      "vars": 508,
+      "clauses": 3066,
+      "conflicts": 10,
+      "ms": 112.1
+     },
+     {
+      "T": 8,
+      "role": "search",
+      "sat": false,
+      "vars": 247,
+      "clauses": 1455,
+      "conflicts": 1565,
+      "ms": 286.4
+     },
+     {
+      "T": 9,
+      "role": "search",
+      "sat": true,
+      "vars": 276,
+      "clauses": 1634,
+      "conflicts": 1,
+      "ms": 3.2
+     }
+    ],
+    "agree": true,
+    "spec": {
+     "rules": 2,
+     "n": 8,
+     "paths": [
+      [
+       8,
+       16,
+       24,
+       32
+      ],
+      [
+       28,
+       29
+      ],
+      [
+       55,
+       54,
+       53,
+       61
+      ],
+      [
+       13,
+       14
+      ],
+      [
+       46,
+       47,
+       39
+      ],
+      [
+       59,
+       60,
+       52,
+       44
+      ],
+      [
+       50,
+       58,
+       57,
+       56
+      ],
+      [
+       49,
+       41,
+       33,
+       25
+      ],
+      [
+       20,
+       12,
+       11
+      ]
+     ],
+     "reversible": [
+      2,
+      4
+     ],
+     "rotating": [
+      1,
+      5
+     ]
+    }
+   }
+  ]
+ },
+ "partD_growth": {
+  "spec": {
+   "arrows": 14,
+   "groups": 13,
+   "rotating": 6,
+   "reversible": 3,
+   "Tstar": 14,
+   "U": 34
+  },
+  "stateVarsPerStep": 29,
+  "actionVarsPerStep": 23,
+  "varsPerStep": 52,
+  "clausesPerStep": 468,
+  "exactlyLinearInT": true,
+  "rows": [
+   {
+    "T": 1,
+    "vars": 81,
+    "clauses": 510,
+    "lits": 1255,
+    "enhVars": 263,
+    "enhClauses": 1220,
+    "enhLits": 3279
+   },
+   {
+    "T": 2,
+    "vars": 133,
+    "clauses": 978,
+    "lits": 2469,
+    "enhVars": 406,
+    "enhClauses": 2060,
+    "enhLits": 5641
+   },
+   {
+    "T": 3,
+    "vars": 185,
+    "clauses": 1446,
+    "lits": 3683,
+    "enhVars": 549,
+    "enhClauses": 2900,
+    "enhLits": 8003
+   },
+   {
+    "T": 4,
+    "vars": 237,
+    "clauses": 1914,
+    "lits": 4897,
+    "enhVars": 692,
+    "enhClauses": 3740,
+    "enhLits": 10365
+   },
+   {
+    "T": 5,
+    "vars": 289,
+    "clauses": 2382,
+    "lits": 6111,
+    "enhVars": 835,
+    "enhClauses": 4580,
+    "enhLits": 12727
+   },
+   {
+    "T": 6,
+    "vars": 341,
+    "clauses": 2850,
+    "lits": 7325,
+    "enhVars": 978,
+    "enhClauses": 5420,
+    "enhLits": 15089
+   },
+   {
+    "T": 7,
+    "vars": 393,
+    "clauses": 3318,
+    "lits": 8539,
+    "enhVars": 1121,
+    "enhClauses": 6260,
+    "enhLits": 17451
+   },
+   {
+    "T": 8,
+    "vars": 445,
+    "clauses": 3786,
+    "lits": 9753,
+    "enhVars": 1264,
+    "enhClauses": 7100,
+    "enhLits": 19813
+   },
+   {
+    "T": 9,
+    "vars": 497,
+    "clauses": 4254,
+    "lits": 10967,
+    "enhVars": 1407,
+    "enhClauses": 7940,
+    "enhLits": 22175
+   },
+   {
+    "T": 10,
+    "vars": 549,
+    "clauses": 4722,
+    "lits": 12181,
+    "enhVars": 1550,
+    "enhClauses": 8780,
+    "enhLits": 24537
+   },
+   {
+    "T": 11,
+    "vars": 601,
+    "clauses": 5190,
+    "lits": 13395,
+    "enhVars": 1693,
+    "enhClauses": 9620,
+    "enhLits": 26899
+   },
+   {
+    "T": 12,
+    "vars": 653,
+    "clauses": 5658,
+    "lits": 14609,
+    "enhVars": 1836,
+    "enhClauses": 10460,
+    "enhLits": 29261
+   },
+   {
+    "T": 13,
+    "vars": 705,
+    "clauses": 6126,
+    "lits": 15823,
+    "enhVars": 1979,
+    "enhClauses": 11300,
+    "enhLits": 31623
+   },
+   {
+    "T": 14,
+    "vars": 757,
+    "clauses": 6594,
+    "lits": 17037,
+    "enhVars": 2122,
+    "enhClauses": 12140,
+    "enhLits": 33985
+   },
+   {
+    "T": 15,
+    "vars": 809,
+    "clauses": 7062,
+    "lits": 18251,
+    "enhVars": 2265,
+    "enhClauses": 12980,
+    "enhLits": 36347
+   },
+   {
+    "T": 16,
+    "vars": 861,
+    "clauses": 7530,
+    "lits": 19465,
+    "enhVars": 2408,
+    "enhClauses": 13820,
+    "enhLits": 38709
+   },
+   {
+    "T": 17,
+    "vars": 913,
+    "clauses": 7998,
+    "lits": 20679,
+    "enhVars": 2551,
+    "enhClauses": 14660,
+    "enhLits": 41071
+   },
+   {
+    "T": 18,
+    "vars": 965,
+    "clauses": 8466,
+    "lits": 21893,
+    "enhVars": 2694,
+    "enhClauses": 15500,
+    "enhLits": 43433
+   },
+   {
+    "T": 19,
+    "vars": 1017,
+    "clauses": 8934,
+    "lits": 23107,
+    "enhVars": 2837,
+    "enhClauses": 16340,
+    "enhLits": 45795
+   },
+   {
+    "T": 20,
+    "vars": 1069,
+    "clauses": 9402,
+    "lits": 24321,
+    "enhVars": 2980,
+    "enhClauses": 17180,
+    "enhLits": 48157
+   },
+   {
+    "T": 21,
+    "vars": 1121,
+    "clauses": 9870,
+    "lits": 25535,
+    "enhVars": 3123,
+    "enhClauses": 18020,
+    "enhLits": 50519
+   },
+   {
+    "T": 22,
+    "vars": 1173,
+    "clauses": 10338,
+    "lits": 26749,
+    "enhVars": 3266,
+    "enhClauses": 18860,
+    "enhLits": 52881
+   },
+   {
+    "T": 23,
+    "vars": 1225,
+    "clauses": 10806,
+    "lits": 27963,
+    "enhVars": 3409,
+    "enhClauses": 19700,
+    "enhLits": 55243
+   },
+   {
+    "T": 24,
+    "vars": 1277,
+    "clauses": 11274,
+    "lits": 29177,
+    "enhVars": 3552,
+    "enhClauses": 20540,
+    "enhLits": 57605
+   },
+   {
+    "T": 25,
+    "vars": 1329,
+    "clauses": 11742,
+    "lits": 30391,
+    "enhVars": 3695,
+    "enhClauses": 21380,
+    "enhLits": 59967
+   },
+   {
+    "T": 26,
+    "vars": 1381,
+    "clauses": 12210,
+    "lits": 31605,
+    "enhVars": 3838,
+    "enhClauses": 22220,
+    "enhLits": 62329
+   },
+   {
+    "T": 27,
+    "vars": 1433,
+    "clauses": 12678,
+    "lits": 32819,
+    "enhVars": 3981,
+    "enhClauses": 23060,
+    "enhLits": 64691
+   },
+   {
+    "T": 28,
+    "vars": 1485,
+    "clauses": 13146,
+    "lits": 34033,
+    "enhVars": 4124,
+    "enhClauses": 23900,
+    "enhLits": 67053
+   },
+   {
+    "T": 29,
+    "vars": 1537,
+    "clauses": 13614,
+    "lits": 35247,
+    "enhVars": 4267,
+    "enhClauses": 24740,
+    "enhLits": 69415
+   },
+   {
+    "T": 30,
+    "vars": 1589,
+    "clauses": 14082,
+    "lits": 36461,
+    "enhVars": 4410,
+    "enhClauses": 25580,
+    "enhLits": 71777
+   },
+   {
+    "T": 31,
+    "vars": 1641,
+    "clauses": 14550,
+    "lits": 37675,
+    "enhVars": 4553,
+    "enhClauses": 26420,
+    "enhLits": 74139
+   },
+   {
+    "T": 32,
+    "vars": 1693,
+    "clauses": 15018,
+    "lits": 38889,
+    "enhVars": 4696,
+    "enhClauses": 27260,
+    "enhLits": 76501
+   },
+   {
+    "T": 33,
+    "vars": 1745,
+    "clauses": 15486,
+    "lits": 40103,
+    "enhVars": 4839,
+    "enhClauses": 28100,
+    "enhLits": 78863
+   },
+   {
+    "T": 34,
+    "vars": 1797,
+    "clauses": 15954,
+    "lits": 41317,
+    "enhVars": 4982,
+    "enhClauses": 28940,
+    "enhLits": 81225
+   }
+  ]
+ },
+ "partE_rules1": {
+  "levels": 1000,
+  "rules1": 1000,
+  "solvedByKahn": 1000,
+  "uniqueOrder": 0,
+  "forcedMovesTotal": 750,
+  "arrowsTotal": 16930,
+  "levelsWithAnyForced": 443,
+  "initiallyFreeMedian": 6,
+  "forcedFractionMedian": 0,
+  "maxForced": 8,
+  "ms": 705.4,
+  "initiallyFreeMin": 1
+ },
+ "totalMs": 612520
+}

@@ -1,0 +1,18 @@
+2026-11-28T13:17:07.720Z device SM-A546E sdk 37
+2026-11-28T13:17:16.367Z cold 0 total=665 wait=671 state=COLD
+2026-11-28T13:17:24.155Z cold 1 total=619 wait=622 state=COLD
+2026-11-28T13:17:31.171Z cold 2 total=668 wait=671 state=COLD
+2026-11-28T13:17:39.004Z cold 3 total=616 wait=619 state=COLD
+2026-11-28T13:17:46.390Z cold 4 total=619 wait=626 state=COLD
+2026-11-28T13:18:11.839Z pid 21406
+2026-11-28T13:18:18.373Z arrows visible at start: 2
+2026-11-28T13:19:27.521Z play done taps=33 dumps=9 frames=831 cleared=1
+2026-11-28T13:20:28.243Z minute 1 taps=38 cpu={"utime":2868,"stime":1346,"threads":60,"rssPages":73297}
+2026-11-28T13:21:31.181Z minute 2 taps=31 cpu={"utime":3745,"stime":1770,"threads":61,"rssPages":64989}
+2026-11-28T13:22:35.669Z minute 3 taps=23 cpu={"utime":4405,"stime":2116,"threads":61,"rssPages":64957}
+2026-11-28T13:23:37.486Z minute 4 taps=23 cpu={"utime":5261,"stime":2532,"threads":61,"rssPages":65132}
+2026-11-28T13:24:36.022Z minute 5 taps=32 cpu={"utime":6295,"stime":3058,"threads":61,"rssPages":70335}
+2026-11-28T13:25:36.202Z minute 6 taps=36 cpu={"utime":7394,"stime":3594,"threads":61,"rssPages":67044}
+2026-11-28T13:26:34.434Z minute 7 taps=25 cpu={"utime":7799,"stime":3783,"threads":61,"rssPages":66847}
+2026-11-28T13:27:35.351Z minute 8 taps=26 cpu={"utime":8236,"stime":4006,"threads":61,"rssPages":66759}
+2026-11-28T13:28:35.495Z minute 9 taps=26 cpu={"utime":8647,"stime":4225,"threads":61,"rssPages":67021}

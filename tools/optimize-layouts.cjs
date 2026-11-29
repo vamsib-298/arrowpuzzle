@@ -6,7 +6,7 @@ const crypto = require('node:crypto');
 const E = require('../app/src/main/assets/engine.js');
 const D = require('../app/src/main/assets/dna.js');
 const W = require('../app/src/main/assets/workshop.js');
-const { generateBoard } = require('../app/src/main/assets/generator.js');
+const { generateBoard, version: generatorVersion } = require('../app/src/main/assets/generator.js');
 const { canonical, boardHash } = require('./content.cjs');
 
 const levelsPath = path.resolve(__dirname, '../app/src/main/assets/levels.js');
@@ -37,7 +37,7 @@ function buildRecord(id, b, seed, tier, role, fallbackName, prevHash, revision =
     contentRevision: revision,
     previousHashes: prevHash && prevHash !== bHash ? [prevHash] : undefined,
     boardHash: bHash,
-    generatorVersion: 3,
+    generatorVersion,
     rules: 1,
     seed,
     n: b.n,

@@ -2,9 +2,11 @@
 
 An original offline-first Android arrow puzzle (`v0.1.0`, `versionCode=1`). Built with Gradle 8.14.8, AGP 8.11.1, Kotlin 2.2.20, JDK 21, and Android SDK 36. Android gameplay executes the pure Kotlin `:engine` module (`Board.kt`, `Session.kt`, `Mechanics.kt`, `SpatialOccupancyIndex`, `IncrementalGraph`) bridged via `MainActivity` / `PuzzleBridge` to an isolated local WebView renderer (`https://game.arrowatlas.invalid/`).
 
-Modes: **Classic (3 lives, 1,000 certified boards)**, **Zen**, **Daily (UTC)**, **Adaptive Endless**, **Flow**, **Expert (up to 24×24 with interactive minimap)**, **Silhouettes (9 shapes)**, **Adventure (`rules=2`: locks, links, rotations, reversals, portals, gates)**, **Time Attack**, **Mastermind**, **Custom Text Glyph Puzzles**, **Puzzle Studio & Editor** (including **First-Divergence Replay Debugger** & **Gen Lab**), **Achievements**, and **Local Sandbox Shop / Online Compliance Views**.
+Modes: **Classic (3 lives, 1,000 packaged boards, then [offline generated puzzles](docs/research/INFINITE_PROGRESSION_ARCHITECTURE.md))**, **Zen**, **Daily (UTC)**, **Adaptive Endless**, **Flow**, **Expert (up to 24×24 with interactive minimap)**, **Silhouettes (9 shapes)**, **Adventure (`rules=2`: locks, links, rotations, reversals, portals, gates)**, **Time Attack**, **Mastermind**, **Custom Text Glyph Puzzles**, **Puzzle Studio & Editor** (including **First-Divergence Replay Debugger** & **Gen Lab**), **Achievements**, and **Local Sandbox Shop / Online Compliance Views**.
 
 [Independent Audit 002](docs/reports/INDEPENDENT_AUDIT_002.md) · [Final Audit Packet](docs/reports/FINAL_AUDIT_PACKET.md) · [Remaining Work](docs/reports/REMAINING_WORK.md) · [Artifacts](docs/release/ARTIFACTS.md) · [Architecture](docs/architecture/KOTLIN-SLICE.md) · [Play Policy Checklist](docs/release/PLAY_POLICY_CHECKLIST.md)
+
+**V5 investigation:** [Product inventory and measured baseline](docs/research/PRODUCT_SIMPLIFICATION_REPORT.md) · [Competitor evidence](docs/research/COMPETITOR_BLACKBOX_RESEARCH.md) · [Release gates, screenshots and artifact hashes](docs/reports/V5_RELEASE_READINESS.md). These are investigation results, not a V5 release.
 
 | Verification / Benchmark Suite | Command from project root |
 |---|---|

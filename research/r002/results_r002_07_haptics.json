@@ -1,0 +1,943 @@
+{
+  "generatedAt": "2026-11-28T13:10:18.148Z",
+  "label": "after-fix",
+  "command": "node research\\r002\\r002_07_haptics.cjs --out research\\r002\\results_r002_07_haptics.json --label after-fix",
+  "scope": "Static source checks of game.js / celebration.js / MainActivity.java, an audio-focus protocol model that executes the real window.atlasAudioFocus handler, WAV onset measurement of bundled samples, and flight onset over all shipped LEVELS. No device run.",
+  "summary": {
+    "checks": 9,
+    "passed": 8,
+    "failed": [
+      "H5 (game.js owner)"
+    ]
+  },
+  "checks": [
+    {
+      "id": "H1",
+      "title": "Collision event 'blocked' reaches the error branch (REJECT on API>=30, LONG_PRESS below) instead of the success tap constant",
+      "pass": true,
+      "owner": "G07-HAPTIC",
+      "evidence": {
+        "blocked": {
+          "26": "LONG_PRESS",
+          "27": "LONG_PRESS",
+          "28": "LONG_PRESS",
+          "29": "LONG_PRESS",
+          "30": "REJECT",
+          "31": "REJECT",
+          "32": "REJECT",
+          "33": "REJECT",
+          "34": "REJECT",
+          "35": "REJECT",
+          "36": "REJECT"
+        },
+        "removed": {
+          "26": "VIRTUAL_KEY",
+          "27": "VIRTUAL_KEY",
+          "28": "VIRTUAL_KEY",
+          "29": "VIRTUAL_KEY",
+          "30": "VIRTUAL_KEY",
+          "31": "VIRTUAL_KEY",
+          "32": "VIRTUAL_KEY",
+          "33": "VIRTUAL_KEY",
+          "34": "VIRTUAL_KEY",
+          "35": "VIRTUAL_KEY",
+          "36": "VIRTUAL_KEY"
+        },
+        "branches": [
+          {
+            "cond": "(\"error\".equals(kind) || \"blocked\".equals(kind)) && Build.VERSION.SDK_INT >= 30",
+            "constant": "REJECT"
+          },
+          {
+            "cond": "\"error\".equals(kind) || \"blocked\".equals(kind)",
+            "constant": "LONG_PRESS"
+          },
+          {
+            "cond": "(\"won\".equals(kind) || \"breakthrough\".equals(kind)) && Build.VERSION.SDK_INT >= 30",
+            "constant": "CONFIRM"
+          },
+          {
+            "cond": "\"won\".equals(kind) || \"breakthrough\".equals(kind)",
+            "constant": "CONTEXT_CLICK"
+          },
+          {
+            "cond": "else",
+            "constant": "VIRTUAL_KEY"
+          }
+        ]
+      }
+    },
+    {
+      "id": "H2",
+      "title": "No API-30 constant (CONFIRM/REJECT) is ever sent on API 26-29",
+      "pass": true,
+      "owner": "G07-HAPTIC",
+      "evidence": {
+        "blocked": {
+          "26": "LONG_PRESS",
+          "29": "LONG_PRESS",
+          "30": "REJECT"
+        },
+        "breakthrough": {
+          "26": "CONTEXT_CLICK",
+          "29": "CONTEXT_CLICK",
+          "30": "CONFIRM"
+        },
+        "hint": {
+          "26": "VIRTUAL_KEY",
+          "29": "VIRTUAL_KEY",
+          "30": "VIRTUAL_KEY"
+        },
+        "light": {
+          "26": "VIRTUAL_KEY",
+          "29": "VIRTUAL_KEY",
+          "30": "VIRTUAL_KEY"
+        },
+        "removed": {
+          "26": "VIRTUAL_KEY",
+          "29": "VIRTUAL_KEY",
+          "30": "VIRTUAL_KEY"
+        },
+        "tap": {
+          "26": "VIRTUAL_KEY",
+          "29": "VIRTUAL_KEY",
+          "30": "VIRTUAL_KEY"
+        },
+        "won": {
+          "26": "CONTEXT_CLICK",
+          "29": "CONTEXT_CLICK",
+          "30": "CONFIRM"
+        }
+      }
+    },
+    {
+      "id": "H3",
+      "title": "performHapticFeedback is called without flags (honours the system touch-feedback setting and the view setting)",
+      "pass": true,
+      "owner": "G07-HAPTIC",
+      "evidence": {
+        "line": 333,
+        "code": "web.performHapticFeedback(code)"
+      }
+    },
+    {
+      "id": "H4",
+      "title": "Bridge haptic call (JavaBridge background thread) is posted to the UI thread before touching the View",
+      "pass": true,
+      "owner": "G07-HAPTIC",
+      "evidence": {
+        "hapticLine": 317,
+        "runOnUiThreadLine": 329
+      }
+    },
+    {
+      "id": "H5",
+      "title": "Every JS haptic call site is gated by the in-app Haptics setting (book.prefs.haptic)",
+      "pass": false,
+      "owner": "game.js owner",
+      "evidence": {
+        "sites": [
+          {
+            "line": 213,
+            "code": "if (book.prefs.haptic && window.DeviceFeedback?.haptic) DeviceFeedback.haptic(step === 4 ? 'won' : 'breakthrough');",
+            "prefsGuarded": true,
+            "literalKinds": [
+              "won",
+              "breakthrough"
+            ],
+            "forwardsSoundKind": false
+          },
+          {
+            "line": 822,
+            "code": "if (typeof DeviceFeedback.haptic === 'function') DeviceFeedback.haptic(kind);",
+            "prefsGuarded": true,
+            "literalKinds": [],
+            "forwardsSoundKind": true
+          },
+          {
+            "line": 823,
+            "code": "else DeviceFeedback.tap();",
+            "prefsGuarded": true,
+            "literalKinds": [],
+            "forwardsSoundKind": false
+          },
+          {
+            "line": 1617,
+            "code": "if (window.DeviceFeedback?.haptic) DeviceFeedback.haptic('light');",
+            "prefsGuarded": false,
+            "literalKinds": [
+              "light"
+            ],
+            "forwardsSoundKind": false
+          }
+        ],
+        "ungated": [
+          "game.js:1617"
+        ]
+      }
+    },
+    {
+      "id": "S1",
+      "title": "Haptics default is off ('haptic: false'), the settings row writes book.prefs.haptic and persists it, and migrateBook keeps a boolean value",
+      "pass": true,
+      "owner": "G07-HAPTIC",
+      "evidence": {
+        "defaultOff": true,
+        "defaultLine": 42,
+        "toggleRow": true,
+        "toggleWrites": true,
+        "migrateCopies": true
+      }
+    },
+    {
+      "id": "A1",
+      "title": "Audio-focus listener forgets the request after a permanent AUDIOFOCUS_LOSS so the next requestAudioFocus() asks the system again",
+      "pass": true,
+      "owner": "G07-HAPTIC",
+      "evidence": {
+        "listenerLine": 48,
+        "features": {
+          "clearsHeldOnPermanentLoss": true,
+          "listenerRecordsLoss": true,
+          "notifiesPageAfterRegrant": true,
+          "earlyReturnWhenHeld": true,
+          "focusFlagVolatile": true
+        }
+      }
+    },
+    {
+      "id": "A2",
+      "title": "After a loss, a later granted request restores the page gain (no GAIN callback follows a fresh grant)",
+      "pass": true,
+      "owner": "G07-HAPTIC",
+      "evidence": {
+        "handlerFound": true,
+        "scenarios": {
+          "A: permanent loss while playing (music app starts), then user taps an arrow": {
+            "pass": true,
+            "finalGain": 1,
+            "systemRequests": 2
+          },
+          "B: transient loss (incoming call), app paused by call screen, resumed, user taps": {
+            "pass": true,
+            "finalGain": 1,
+            "systemRequests": 2
+          },
+          "C: permanent loss, leave app and return, user taps": {
+            "pass": true,
+            "finalGain": 1,
+            "systemRequests": 2
+          },
+          "D (control): transient loss then AUDIOFOCUS_GAIN while in foreground": {
+            "pass": true,
+            "finalGain": 1,
+            "systemRequests": 1
+          },
+          "E (control): duck then gain": {
+            "pass": true,
+            "finalGain": 1,
+            "systemRequests": 1
+          },
+          "F (control): pause and resume without any loss": {
+            "pass": true,
+            "finalGain": 1,
+            "systemRequests": 2
+          }
+        }
+      }
+    },
+    {
+      "id": "O1",
+      "title": "sound(kind) dispatches the haptic before the quiet/voice-cap return and before any audio start (haptic is never dropped by the 4-voice cap)",
+      "pass": true,
+      "owner": "G07-HAPTIC",
+      "evidence": {
+        "sound_hapticLine": 822,
+        "sound_quietOrVoiceCapReturn": 826,
+        "sound_requestAudioFocus": 827,
+        "sound_wavStart": 842,
+        "sound_oscStart": 856,
+        "celebrate_confettiBurst": 212,
+        "celebrate_haptic": 213,
+        "celebrate_chime": 219,
+        "hint_render": 1509,
+        "hint_sound": 1510,
+        "longPress_haptic": 1617,
+        "longPress_render": 1618,
+        "longPressDelayMs": 380
+      }
+    }
+  ],
+  "haptics": {
+    "hapticFeedbackConstants": {
+      "LONG_PRESS": {
+        "value": 0,
+        "addedApi": 3
+      },
+      "VIRTUAL_KEY": {
+        "value": 1,
+        "addedApi": 5
+      },
+      "CONTEXT_CLICK": {
+        "value": 6,
+        "addedApi": 23
+      },
+      "CONFIRM": {
+        "value": 16,
+        "addedApi": 30
+      },
+      "REJECT": {
+        "value": 17,
+        "addedApi": 30
+      }
+    },
+    "jsSites": [
+      {
+        "line": 213,
+        "code": "if (book.prefs.haptic && window.DeviceFeedback?.haptic) DeviceFeedback.haptic(step === 4 ? 'won' : 'breakthrough');",
+        "prefsGuarded": true,
+        "literalKinds": [
+          "won",
+          "breakthrough"
+        ],
+        "forwardsSoundKind": false
+      },
+      {
+        "line": 822,
+        "code": "if (typeof DeviceFeedback.haptic === 'function') DeviceFeedback.haptic(kind);",
+        "prefsGuarded": true,
+        "literalKinds": [],
+        "forwardsSoundKind": true
+      },
+      {
+        "line": 823,
+        "code": "else DeviceFeedback.tap();",
+        "prefsGuarded": true,
+        "literalKinds": [],
+        "forwardsSoundKind": false
+      },
+      {
+        "line": 1617,
+        "code": "if (window.DeviceFeedback?.haptic) DeviceFeedback.haptic('light');",
+        "prefsGuarded": false,
+        "literalKinds": [
+          "light"
+        ],
+        "forwardsSoundKind": false
+      }
+    ],
+    "soundCalls": [
+      {
+        "line": 927,
+        "args": "'tap'",
+        "kinds": [
+          "tap"
+        ]
+      },
+      {
+        "line": 980,
+        "args": "(freed.length >= 2 || regBox) ? 'breakthrough' : 'removed'",
+        "kinds": [
+          "breakthrough",
+          "removed"
+        ]
+      },
+      {
+        "line": 986,
+        "args": "'tap'",
+        "kinds": [
+          "tap"
+        ]
+      },
+      {
+        "line": 991,
+        "args": "'blocked'",
+        "kinds": [
+          "blocked"
+        ]
+      },
+      {
+        "line": 1510,
+        "args": "'hint'",
+        "kinds": [
+          "hint"
+        ]
+      }
+    ],
+    "sentKinds": [
+      "blocked",
+      "breakthrough",
+      "hint",
+      "light",
+      "removed",
+      "tap",
+      "won"
+    ],
+    "javaMapping": {
+      "blocked": {
+        "26": "LONG_PRESS",
+        "27": "LONG_PRESS",
+        "28": "LONG_PRESS",
+        "29": "LONG_PRESS",
+        "30": "REJECT",
+        "31": "REJECT",
+        "32": "REJECT",
+        "33": "REJECT",
+        "34": "REJECT",
+        "35": "REJECT",
+        "36": "REJECT"
+      },
+      "breakthrough": {
+        "26": "CONTEXT_CLICK",
+        "27": "CONTEXT_CLICK",
+        "28": "CONTEXT_CLICK",
+        "29": "CONTEXT_CLICK",
+        "30": "CONFIRM",
+        "31": "CONFIRM",
+        "32": "CONFIRM",
+        "33": "CONFIRM",
+        "34": "CONFIRM",
+        "35": "CONFIRM",
+        "36": "CONFIRM"
+      },
+      "hint": {
+        "26": "VIRTUAL_KEY",
+        "27": "VIRTUAL_KEY",
+        "28": "VIRTUAL_KEY",
+        "29": "VIRTUAL_KEY",
+        "30": "VIRTUAL_KEY",
+        "31": "VIRTUAL_KEY",
+        "32": "VIRTUAL_KEY",
+        "33": "VIRTUAL_KEY",
+        "34": "VIRTUAL_KEY",
+        "35": "VIRTUAL_KEY",
+        "36": "VIRTUAL_KEY"
+      },
+      "light": {
+        "26": "VIRTUAL_KEY",
+        "27": "VIRTUAL_KEY",
+        "28": "VIRTUAL_KEY",
+        "29": "VIRTUAL_KEY",
+        "30": "VIRTUAL_KEY",
+        "31": "VIRTUAL_KEY",
+        "32": "VIRTUAL_KEY",
+        "33": "VIRTUAL_KEY",
+        "34": "VIRTUAL_KEY",
+        "35": "VIRTUAL_KEY",
+        "36": "VIRTUAL_KEY"
+      },
+      "removed": {
+        "26": "VIRTUAL_KEY",
+        "27": "VIRTUAL_KEY",
+        "28": "VIRTUAL_KEY",
+        "29": "VIRTUAL_KEY",
+        "30": "VIRTUAL_KEY",
+        "31": "VIRTUAL_KEY",
+        "32": "VIRTUAL_KEY",
+        "33": "VIRTUAL_KEY",
+        "34": "VIRTUAL_KEY",
+        "35": "VIRTUAL_KEY",
+        "36": "VIRTUAL_KEY"
+      },
+      "tap": {
+        "26": "VIRTUAL_KEY",
+        "27": "VIRTUAL_KEY",
+        "28": "VIRTUAL_KEY",
+        "29": "VIRTUAL_KEY",
+        "30": "VIRTUAL_KEY",
+        "31": "VIRTUAL_KEY",
+        "32": "VIRTUAL_KEY",
+        "33": "VIRTUAL_KEY",
+        "34": "VIRTUAL_KEY",
+        "35": "VIRTUAL_KEY",
+        "36": "VIRTUAL_KEY"
+      },
+      "won": {
+        "26": "CONTEXT_CLICK",
+        "27": "CONTEXT_CLICK",
+        "28": "CONTEXT_CLICK",
+        "29": "CONTEXT_CLICK",
+        "30": "CONFIRM",
+        "31": "CONFIRM",
+        "32": "CONFIRM",
+        "33": "CONFIRM",
+        "34": "CONFIRM",
+        "35": "CONFIRM",
+        "36": "CONFIRM"
+      }
+    },
+    "aospEffectByKind": {
+      "oreo-release (API 26) PhoneWindowManager.getVibrationEffect L7711-7737": {
+        "blocked": {
+          "constant": "LONG_PRESS",
+          "effect": "config mLongPressVibePattern"
+        },
+        "breakthrough": {
+          "constant": "CONTEXT_CLICK",
+          "effect": "config mContextClickVibePattern"
+        },
+        "hint": {
+          "constant": "VIRTUAL_KEY",
+          "effect": "EFFECT_CLICK"
+        },
+        "light": {
+          "constant": "VIRTUAL_KEY",
+          "effect": "EFFECT_CLICK"
+        },
+        "removed": {
+          "constant": "VIRTUAL_KEY",
+          "effect": "EFFECT_CLICK"
+        },
+        "tap": {
+          "constant": "VIRTUAL_KEY",
+          "effect": "EFFECT_CLICK"
+        },
+        "won": {
+          "constant": "CONTEXT_CLICK",
+          "effect": "config mContextClickVibePattern"
+        }
+      },
+      "android10-release (API 29) PhoneWindowManager.getVibrationEffect L5307-5345": {
+        "blocked": {
+          "constant": "LONG_PRESS",
+          "effect": "EFFECT_HEAVY_CLICK"
+        },
+        "breakthrough": {
+          "constant": "CONTEXT_CLICK",
+          "effect": "EFFECT_TICK"
+        },
+        "hint": {
+          "constant": "VIRTUAL_KEY",
+          "effect": "EFFECT_CLICK"
+        },
+        "light": {
+          "constant": "VIRTUAL_KEY",
+          "effect": "EFFECT_CLICK"
+        },
+        "removed": {
+          "constant": "VIRTUAL_KEY",
+          "effect": "EFFECT_CLICK"
+        },
+        "tap": {
+          "constant": "VIRTUAL_KEY",
+          "effect": "EFFECT_CLICK"
+        },
+        "won": {
+          "constant": "CONTEXT_CLICK",
+          "effect": "EFFECT_TICK"
+        }
+      },
+      "android11-release (API 30) PhoneWindowManager.getVibrationEffect L5244-5272": {
+        "blocked": {
+          "constant": "REJECT",
+          "effect": "EFFECT_DOUBLE_CLICK"
+        },
+        "breakthrough": {
+          "constant": "CONFIRM",
+          "effect": "EFFECT_CLICK"
+        },
+        "hint": {
+          "constant": "VIRTUAL_KEY",
+          "effect": "EFFECT_CLICK"
+        },
+        "light": {
+          "constant": "VIRTUAL_KEY",
+          "effect": "EFFECT_CLICK"
+        },
+        "removed": {
+          "constant": "VIRTUAL_KEY",
+          "effect": "EFFECT_CLICK"
+        },
+        "tap": {
+          "constant": "VIRTUAL_KEY",
+          "effect": "EFFECT_CLICK"
+        },
+        "won": {
+          "constant": "CONFIRM",
+          "effect": "EFFECT_CLICK"
+        }
+      },
+      "android14-qpr3-release (API 34) HapticFeedbackVibrationProvider L101-146": {
+        "blocked": {
+          "constant": "REJECT",
+          "effect": "EFFECT_DOUBLE_CLICK"
+        },
+        "breakthrough": {
+          "constant": "CONFIRM",
+          "effect": "EFFECT_CLICK"
+        },
+        "hint": {
+          "constant": "VIRTUAL_KEY",
+          "effect": "EFFECT_CLICK"
+        },
+        "light": {
+          "constant": "VIRTUAL_KEY",
+          "effect": "EFFECT_CLICK"
+        },
+        "removed": {
+          "constant": "VIRTUAL_KEY",
+          "effect": "EFFECT_CLICK"
+        },
+        "tap": {
+          "constant": "VIRTUAL_KEY",
+          "effect": "EFFECT_CLICK"
+        },
+        "won": {
+          "constant": "CONFIRM",
+          "effect": "EFFECT_CLICK"
+        }
+      }
+    },
+    "distinctEffectsPerRelease": {
+      "oreo-release (API 26) PhoneWindowManager.getVibrationEffect L7711-7737": [
+        "config mLongPressVibePattern",
+        "config mContextClickVibePattern",
+        "EFFECT_CLICK"
+      ],
+      "android10-release (API 29) PhoneWindowManager.getVibrationEffect L5307-5345": [
+        "EFFECT_HEAVY_CLICK",
+        "EFFECT_TICK",
+        "EFFECT_CLICK"
+      ],
+      "android11-release (API 30) PhoneWindowManager.getVibrationEffect L5244-5272": [
+        "EFFECT_DOUBLE_CLICK",
+        "EFFECT_CLICK"
+      ],
+      "android14-qpr3-release (API 34) HapticFeedbackVibrationProvider L101-146": [
+        "EFFECT_DOUBLE_CLICK",
+        "EFFECT_CLICK"
+      ]
+    }
+  },
+  "audioFocus": {
+    "features": {
+      "clearsHeldOnPermanentLoss": true,
+      "listenerRecordsLoss": true,
+      "notifiesPageAfterRegrant": true,
+      "earlyReturnWhenHeld": true,
+      "focusFlagVolatile": true
+    },
+    "scenarios": {
+      "A: permanent loss while playing (music app starts), then user taps an arrow": {
+        "finalGain": 1,
+        "duckScale": 1,
+        "systemRequests": 2,
+        "trace": [
+          "request -> duckScale=1 gain=1 javaHeld=true",
+          "focus-1 -> duckScale=0 gain=0 javaHeld=false",
+          "request -> duckScale=1 gain=1 javaHeld=true"
+        ],
+        "expectGain": 1,
+        "pass": true
+      },
+      "B: transient loss (incoming call), app paused by call screen, resumed, user taps": {
+        "finalGain": 1,
+        "duckScale": 1,
+        "systemRequests": 2,
+        "trace": [
+          "request -> duckScale=1 gain=1 javaHeld=true",
+          "focus-2 -> duckScale=0 gain=0 javaHeld=true",
+          "pause -> duckScale=0 gain=0 javaHeld=false",
+          "request -> duckScale=1 gain=1 javaHeld=true"
+        ],
+        "expectGain": 1,
+        "pass": true
+      },
+      "C: permanent loss, leave app and return, user taps": {
+        "finalGain": 1,
+        "duckScale": 1,
+        "systemRequests": 2,
+        "trace": [
+          "request -> duckScale=1 gain=1 javaHeld=true",
+          "focus-1 -> duckScale=0 gain=0 javaHeld=false",
+          "pause -> duckScale=0 gain=0 javaHeld=false",
+          "request -> duckScale=1 gain=1 javaHeld=true"
+        ],
+        "expectGain": 1,
+        "pass": true
+      },
+      "D (control): transient loss then AUDIOFOCUS_GAIN while in foreground": {
+        "finalGain": 1,
+        "duckScale": 1,
+        "systemRequests": 1,
+        "trace": [
+          "request -> duckScale=1 gain=1 javaHeld=true",
+          "focus-2 -> duckScale=0 gain=0 javaHeld=true",
+          "focus1 -> duckScale=1 gain=1 javaHeld=true"
+        ],
+        "expectGain": 1,
+        "pass": true
+      },
+      "E (control): duck then gain": {
+        "finalGain": 1,
+        "duckScale": 1,
+        "systemRequests": 1,
+        "trace": [
+          "request -> duckScale=1 gain=1 javaHeld=true",
+          "focus-3 -> duckScale=0.25 gain=0.25 javaHeld=true",
+          "focus1 -> duckScale=1 gain=1 javaHeld=true"
+        ],
+        "expectGain": 1,
+        "pass": true
+      },
+      "F (control): pause and resume without any loss": {
+        "finalGain": 1,
+        "duckScale": 1,
+        "systemRequests": 2,
+        "trace": [
+          "request -> duckScale=1 gain=1 javaHeld=true",
+          "pause -> duckScale=1 gain=1 javaHeld=false",
+          "request -> duckScale=1 gain=1 javaHeld=true"
+        ],
+        "expectGain": 1,
+        "pass": true
+      }
+    }
+  },
+  "ordering": {
+    "act": {
+      "mechSelectSoundTap": 927,
+      "commandDispatch": 931,
+      "celebrateQuarter": 979,
+      "soundRemovedOrBreakthrough": 980,
+      "soundTapRotatedReversed": 986,
+      "save": 989,
+      "render": 990,
+      "soundBlocked": 991,
+      "startFlight": 994,
+      "terminalImmediate": 996
+    },
+    "other": {
+      "sound_hapticLine": 822,
+      "sound_quietOrVoiceCapReturn": 826,
+      "sound_requestAudioFocus": 827,
+      "sound_wavStart": 842,
+      "sound_oscStart": 856,
+      "celebrate_confettiBurst": 212,
+      "celebrate_haptic": 213,
+      "celebrate_chime": 219,
+      "hint_render": 1509,
+      "hint_sound": 1510,
+      "longPress_haptic": 1617,
+      "longPress_render": 1618,
+      "longPressDelayMs": 380
+    },
+    "flightMs": 360,
+    "chimeScheduleOffsetMs": 8,
+    "chimeTo10pctOfPeakAfterScheduleMs": 14.04,
+    "oscillatorTo10pctOfPeakMs": {
+      "0.02": 0.79,
+      "0.03": 1.03,
+      "0.035": 1.1,
+      "0.04": 1.15
+    }
+  },
+  "wav": {
+    "map": {
+      "tap": "sfx_tap.wav",
+      "removed": "sfx_escape.wav",
+      "blocked": "sfx_blocked.wav",
+      "breakthrough": "sfx_breakthrough.wav",
+      "won": "sfx_won.wav",
+      "ambient": "ambient_calm.wav"
+    },
+    "samples": {
+      "tap": {
+        "file": "sfx_tap.wav",
+        "rate": 22050,
+        "channels": 1,
+        "durationMs": 44.99,
+        "peakDbfs": -7.3,
+        "onsetMinus40dBFSMs": 0.05,
+        "onset10pctPeakMs": 0.05,
+        "onset50pctPeakMs": 0.23,
+        "peakAtMs": 0.59
+      },
+      "removed": {
+        "file": "sfx_escape.wav",
+        "rate": 22050,
+        "channels": 1,
+        "durationMs": 140,
+        "peakDbfs": -9.6,
+        "onsetMinus40dBFSMs": 0.36,
+        "onset10pctPeakMs": 1.41,
+        "onset50pctPeakMs": 4.9,
+        "peakAtMs": 10.34
+      },
+      "blocked": {
+        "file": "sfx_blocked.wav",
+        "rate": 22050,
+        "channels": 1,
+        "durationMs": 129.98,
+        "peakDbfs": -4.6,
+        "onsetMinus40dBFSMs": 0.05,
+        "onset10pctPeakMs": 0.14,
+        "onset50pctPeakMs": 0.54,
+        "peakAtMs": 1.59
+      },
+      "breakthrough": {
+        "file": "sfx_breakthrough.wav",
+        "rate": 22050,
+        "channels": 1,
+        "durationMs": 220,
+        "peakDbfs": -5.7,
+        "onsetMinus40dBFSMs": 0.05,
+        "onset10pctPeakMs": 0.05,
+        "onset50pctPeakMs": 0.27,
+        "peakAtMs": 50.29
+      },
+      "won": {
+        "file": "sfx_won.wav",
+        "rate": 22050,
+        "channels": 1,
+        "durationMs": 360,
+        "peakDbfs": -8,
+        "onsetMinus40dBFSMs": 0.05,
+        "onset10pctPeakMs": 0.05,
+        "onset50pctPeakMs": 0.27,
+        "peakAtMs": 90.34
+      },
+      "ambient": {
+        "file": "ambient_calm.wav",
+        "rate": 22050,
+        "channels": 1,
+        "durationMs": 2000,
+        "peakDbfs": -16.9,
+        "onsetMinus40dBFSMs": 100,
+        "onset10pctPeakMs": 100,
+        "onset50pctPeakMs": 100,
+        "peakAtMs": 113.88
+      }
+    },
+    "kindsPlayedViaSound": [
+      "blocked",
+      "breakthrough",
+      "hint",
+      "removed",
+      "tap"
+    ],
+    "wavNeverPlayedViaSound": [
+      "won"
+    ]
+  },
+  "flightOnset": {
+    "model": "s(t) = D*u^3*(2-u), u=t/360ms, D = 2*((n-1)*28+30) + 28*cells (SVG user units)",
+    "arrowsEnumerated": 16930,
+    "levels": 1000,
+    "msToMove1SvgUnit": {
+      "n": 16930,
+      "min": 28.59,
+      "p50": 31.4,
+      "p95": 35.17,
+      "max": 41.76
+    },
+    "msToMoveQuarterCell": {
+      "n": 16930,
+      "min": 55.41,
+      "p50": 60.95,
+      "p95": 68.39,
+      "max": 81.51
+    }
+  },
+  "beforeFix": {
+    "generatedAt": "2026-11-28T12:58:59.172Z",
+    "label": "baseline",
+    "command": "node research\\r002\\r002_07_haptics.cjs --out research\\r002\\results_r002_07_haptics.json --label baseline",
+    "summary": {
+      "checks": 9,
+      "passed": 5,
+      "failed": [
+        "H1 (G07-HAPTIC)",
+        "H5 (game.js owner)",
+        "A1 (G07-HAPTIC)",
+        "A2 (G07-HAPTIC)"
+      ]
+    },
+    "checks": [
+      {
+        "id": "H1",
+        "pass": false,
+        "owner": "G07-HAPTIC"
+      },
+      {
+        "id": "H2",
+        "pass": true,
+        "owner": "G07-HAPTIC"
+      },
+      {
+        "id": "H3",
+        "pass": true,
+        "owner": "G07-HAPTIC"
+      },
+      {
+        "id": "H4",
+        "pass": true,
+        "owner": "G07-HAPTIC"
+      },
+      {
+        "id": "H5",
+        "pass": false,
+        "owner": "game.js owner"
+      },
+      {
+        "id": "S1",
+        "pass": true,
+        "owner": "G07-HAPTIC"
+      },
+      {
+        "id": "A1",
+        "pass": false,
+        "owner": "G07-HAPTIC"
+      },
+      {
+        "id": "A2",
+        "pass": false,
+        "owner": "G07-HAPTIC"
+      },
+      {
+        "id": "O1",
+        "pass": true,
+        "owner": "G07-HAPTIC"
+      }
+    ],
+    "blockedMapping": {
+      "26": "VIRTUAL_KEY",
+      "27": "VIRTUAL_KEY",
+      "28": "VIRTUAL_KEY",
+      "29": "VIRTUAL_KEY",
+      "30": "VIRTUAL_KEY",
+      "31": "VIRTUAL_KEY",
+      "32": "VIRTUAL_KEY",
+      "33": "VIRTUAL_KEY",
+      "34": "VIRTUAL_KEY",
+      "35": "VIRTUAL_KEY",
+      "36": "VIRTUAL_KEY"
+    },
+    "audioFocusScenarios": {
+      "A: permanent loss while playing (music app starts), then user taps an arrow": {
+        "pass": false,
+        "finalGain": 0
+      },
+      "B: transient loss (incoming call), app paused by call screen, resumed, user taps": {
+        "pass": false,
+        "finalGain": 0
+      },
+      "C: permanent loss, leave app and return, user taps": {
+        "pass": false,
+        "finalGain": 0
+      },
+      "D (control): transient loss then AUDIOFOCUS_GAIN while in foreground": {
+        "pass": true,
+        "finalGain": 1
+      },
+      "E (control): duck then gain": {
+        "pass": true,
+        "finalGain": 1
+      },
+      "F (control): pause and resume without any loss": {
+        "pass": true,
+        "finalGain": 1
+      }
+    }
+  }
+}

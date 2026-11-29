@@ -1,0 +1,27 @@
+INSTRUMENTATION_STATUS: class=studio.arrowpuzzle.game.CampaignProgressionTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+studio.arrowpuzzle.game.CampaignProgressionTest:
+INSTRUMENTATION_STATUS: test=classicCrossesCatalogAndRestoresExactDecimalBoard
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: stream=
+V5-03 1000 native removals=26; 1001 arrows=22, loss/retry and recreation sha256=f597a59b56fd3fb9af02dbed6c31214af9988fac2098b95e348ff3a5a0c2e9cf, partialSvgSha256=1e4bcaede2b4b22c1ae21fd088342e4fd727b6a7c9371b87d35ec5e13f6d6e7e; 9007199254740993 library/recreation sha256=e28e9bd3b65a4a8e0d3fcce598f4359ec2804616e4f1bcb6ef95bc6b43bcd12d
+
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=studio.arrowpuzzle.game.CampaignProgressionTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=classicCrossesCatalogAndRestoresExactDecimalBoard
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 11.062
+
+OK (1 test)
+
+
+INSTRUMENTATION_CODE: -1

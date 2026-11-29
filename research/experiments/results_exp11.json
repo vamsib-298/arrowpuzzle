@@ -1,0 +1,165 @@
+{
+  "exp11a_crdt_value_comparison": {
+    "current_mergeEntitlements": {
+      "trials": 1000,
+      "commValFail": 574,
+      "assocValFail": 0,
+      "idemValFail": 0,
+      "staleOverwriteCount": 352,
+      "example": {
+        "a": {
+          "remove_ads": {
+            "sku": "remove_ads",
+            "txnId": "t0",
+            "state": "refunded",
+            "updatedAt": 1034
+          },
+          "theme_bundle": {
+            "sku": "theme_bundle",
+            "txnId": "t8",
+            "state": "revoked",
+            "updatedAt": 1048
+          }
+        },
+        "b": {
+          "remove_ads": {
+            "sku": "remove_ads",
+            "txnId": "t14",
+            "state": "refunded",
+            "updatedAt": 1024
+          },
+          "theme_bundle": {
+            "sku": "theme_bundle",
+            "txnId": "t13",
+            "state": "refunded",
+            "updatedAt": 1039
+          },
+          "founder_pass": {
+            "sku": "founder_pass",
+            "txnId": "t7",
+            "state": "owned",
+            "updatedAt": 1003
+          }
+        },
+        "ab": {
+          "founder_pass": {
+            "sku": "founder_pass",
+            "state": "owned",
+            "txnId": "t7",
+            "updatedAt": 1003
+          },
+          "remove_ads": {
+            "sku": "remove_ads",
+            "state": "refunded",
+            "txnId": "t14",
+            "updatedAt": 1024
+          },
+          "theme_bundle": {
+            "sku": "theme_bundle",
+            "state": "refunded",
+            "txnId": "t13",
+            "updatedAt": 1039
+          }
+        },
+        "ba": {
+          "founder_pass": {
+            "sku": "founder_pass",
+            "state": "owned",
+            "txnId": "t7",
+            "updatedAt": 1003
+          },
+          "remove_ads": {
+            "sku": "remove_ads",
+            "state": "refunded",
+            "txnId": "t0",
+            "updatedAt": 1034
+          },
+          "theme_bundle": {
+            "sku": "theme_bundle",
+            "state": "revoked",
+            "txnId": "t8",
+            "updatedAt": 1048
+          }
+        }
+      }
+    },
+    "fixed_lww_crdt": {
+      "trials": 1000,
+      "commValFail": 0,
+      "assocValFail": 0,
+      "idemValFail": 0,
+      "staleOverwriteCount": 0,
+      "example": null
+    }
+  },
+  "exp11b_cvd_palette_check": {
+    "wcagFailures": 0,
+    "cvdBelow15": 3,
+    "themes": {
+      "light": {
+        "wcagMinText": 4.75,
+        "wcagOkOnCard": 6.02,
+        "wcagAccentOnTint": 4.48,
+        "minCvdOkVsWarn_dE00": 38.8,
+        "minCvdInkVsAccent_dE00": 20.33
+      },
+      "night": {
+        "wcagMinText": 5.29,
+        "wcagOkOnCard": 7.31,
+        "wcagAccentOnTint": 5.18,
+        "minCvdOkVsWarn_dE00": 36.82,
+        "minCvdInkVsAccent_dE00": 14.4
+      },
+      "contrast": {
+        "wcagMinText": 9.35,
+        "wcagOkOnCard": 8.41,
+        "wcagAccentOnTint": 7.84,
+        "minCvdOkVsWarn_dE00": 43.84,
+        "minCvdInkVsAccent_dE00": 23.69
+      },
+      "neon": {
+        "wcagMinText": 7.45,
+        "wcagOkOnCard": 11.23,
+        "wcagAccentOnTint": 6.87,
+        "minCvdOkVsWarn_dE00": 16.03,
+        "minCvdInkVsAccent_dE00": 16.85
+      },
+      "pastel": {
+        "wcagMinText": 5.82,
+        "wcagOkOnCard": 6.28,
+        "wcagAccentOnTint": 5.33,
+        "minCvdOkVsWarn_dE00": 9.88,
+        "minCvdInkVsAccent_dE00": 11.16
+      },
+      "nature": {
+        "wcagMinText": 5.53,
+        "wcagOkOnCard": 6.23,
+        "wcagAccentOnTint": 4.74,
+        "minCvdOkVsWarn_dE00": 35.17,
+        "minCvdInkVsAccent_dE00": 13.52
+      }
+    }
+  },
+  "exp11c_bayesian_pareto_390w": {
+    "linear": {
+      "intended": 0.9738,
+      "wrong": 0.0067,
+      "amb": 0.0115
+    },
+    "p60": {
+      "intended": 0.9773,
+      "wrong": 0.0081,
+      "amb": 0.0066
+    },
+    "p65": {
+      "intended": 0.9761,
+      "wrong": 0.0071,
+      "amb": 0.0087
+    },
+    "p70": {
+      "intended": 0.9742,
+      "wrong": 0.0062,
+      "amb": 0.0116
+    }
+  }
+}

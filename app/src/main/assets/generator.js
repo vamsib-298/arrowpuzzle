@@ -108,9 +108,10 @@ const Generator = (() => {
 
   function cacheKey(seed, config) {
     const w = config.width ?? config.n ?? 10, h = config.height ?? config.n ?? w;
-    const c = config.count ?? 10, minL = config.minLength ?? 2, maxL = config.maxLength ?? 6;
-    const m = Array.isArray(config.mask) ? 'arr:' + config.mask.length : (config.mask ?? 'rectangle');
-    return `${VERSION}|r${config.rules || 1}|s${seed >>> 0}|${w}x${h}|c${c}|l${minL}-${maxL}|m=${m}|t=${config.template ?? 'auto'}|b=${config.bendBias ?? 'balanced'}`;
+    return JSON.stringify([config.version ?? VERSION, config.rules ?? 1, seed >>> 0, w, h,
+      config.count ?? null, config.minLength ?? 2, config.maxLength ?? 6, config.mask ?? 'rectangle',
+      config.template ?? 'auto', config.bendBias ?? 'balanced', config.budget ?? null,
+      config.allowDenseFallback !== false, Boolean(config._denseRetry)]);
   }
   function clearCandidateCache() { candidateCache.clear(); cacheCellsTotal = 0; }
   function getCacheStats() {
@@ -137,6 +138,11 @@ const Generator = (() => {
    * structural templates, bounded LRU caching, and zero-Set stamp arrays.
    */
   function generateBoard(seed, config = {}, trace = null) {
+    const requestedVersion = config.version ?? VERSION;
+    if (!Number.isInteger(requestedVersion) || requestedVersion !== VERSION) {
+      throw RangeError('Unsupported generator version: ' + requestedVersion);
+    }
+    if ((config.rules ?? 1) !== 1) throw RangeError('Unsupported generator rules');
     const width = config.width ?? config.n ?? 10;
     const height = config.height ?? config.n ?? width;
     if (!Number.isInteger(width) || !Number.isInteger(height) || width < 2 || height < 2 || width > 48 || height > 48) {
@@ -513,6 +519,6 @@ const Generator = (() => {
     return { valid: false, reason: 'Could not pack solvable arrows in glyph mask', text: m.text, n: m.n, mask: m.cells };
   }
 
-  return { random, generate, generateBoard, maskCells, SILHOUETTES, clearCandidateCache, getCacheStats, compareStrategies, textToMask, generateTextPuzzle, FONT_5X7 };
+  return { version: VERSION, random, generate, generateBoard, cacheKey, maskCells, SILHOUETTES, clearCandidateCache, getCacheStats, compareStrategies, textToMask, generateTextPuzzle, FONT_5X7 };
 })();
 if (typeof module !== 'undefined') module.exports = Generator;

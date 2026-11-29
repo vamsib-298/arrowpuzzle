@@ -1,0 +1,2240 @@
+{
+  "generatedAt": "2026-11-28T13:25:12.202Z",
+  "node": "v26.13.0",
+  "headCommit": "c7cf9c8e739b774da5fc6bd8522dff5015f93fa4",
+  "command": "node research/r002/r002_04a_dominance.cjs --set1 3000 --set2 3000 --set3 2000 --set4 1500 --bench 150 --mutant 1000 --probe 200000",
+  "seeds": {
+    "set1": "0xA04A0001",
+    "set2": "0xA04A0002",
+    "set3": "0xA04A0003",
+    "set4": "0xA04A0004",
+    "bench": "0xA04A00B0",
+    "subsets": "0xA04A005B"
+  },
+  "sets": {
+    "studio_rules2": {
+      "description": "Studio ADVENTURE_CHAPTERS levels with rules 2",
+      "names": [
+        "Ch 2-1 · Brass Lock",
+        "Ch 2-2 · Double Key",
+        "Ch 3-1 · Twin Escapes",
+        "Ch 3-2 · Synchronized Trio",
+        "Ch 4-1 · Quarter Turn",
+        "Ch 4-2 · Two-Way Flip",
+        "Ch 5-1 · Warp Gate",
+        "Ch 5-2 · Shielded Exit",
+        "Ch 6-1 · Clockwork Vault"
+      ],
+      "counters": {
+        "specs": 9,
+        "nullSpecs": 0,
+        "refAnalyzed": 9,
+        "prodCompiled": 9,
+        "prodRejected": 0,
+        "prodRejectReasons": {},
+        "withMechanic": {
+          "rotating": 2,
+          "reversible": 2,
+          "locks": 6,
+          "links": 2,
+          "portals": 1,
+          "gates": 2
+        },
+        "ref": {
+          "states": 80,
+          "rawEdges": 150,
+          "maxStates": 36,
+          "solvableRoots": 9,
+          "unsolvableRoots": 0,
+          "solvableStates": 80,
+          "statesWithEscape": 64,
+          "escapePairs": 87,
+          "escapePairsFromSolvable": 87,
+          "T1_solvabilityViolations": 0,
+          "T2_distanceViolations": 0,
+          "L1_monotoneSubsetChecks": 239,
+          "L1_monotoneSubsetViolations": 0,
+          "L2_diamondChecks": 25,
+          "L2_diamondViolations": 0,
+          "L3_orientationCommuteChecks": 48,
+          "L3_orientationCommuteViolations": 0,
+          "C1_rotRevOfEscapableGroupChecks": 29,
+          "C1_rotRevOfEscapableGroupOptimal": 0,
+          "C2_rotRevChecks": 60,
+          "C2_rotRevChangesSolvability": 0,
+          "C3_deadEndsInSolvableRoots": 0,
+          "X_exchangeReplays": 87,
+          "X_exchangeReplayFailures": 0,
+          "X_optimalPlanTouchesGroupBeforeEscape": 0,
+          "P_prunedFirstMismatch": 0,
+          "P_prunedLastMismatch": 0,
+          "P_fullReachableFromRoot": 80,
+          "P_prunedReachableFromRoot": 42,
+          "escapePairsEnablingNewEscape": 30,
+          "escapePairsRemovingLockKey": 21,
+          "escapePairsOpeningGate": 7,
+          "escapePairsInPortalSpecs": 2
+        },
+        "prod": {
+          "states": 80,
+          "edges": 150,
+          "statesWithEscape": 64,
+          "escapePairs": 87,
+          "escapePairsFromSolvable": 87,
+          "T1_solvabilityViolations": 0,
+          "T2_distanceViolations": 0,
+          "C1_rotRevOfEscapableGroupChecks": 29,
+          "C1_rotRevOfEscapableGroupOptimal": 0,
+          "C2_rotRevChecks": 60,
+          "C2_rotRevChangesSolvability": 0,
+          "L1_monotoneSubsetChecks": 239,
+          "L1_monotoneSubsetViolations": 0,
+          "X_exchangeReplays": 87,
+          "X_exchangeReplayFailures": 0,
+          "crossModelStateCountMismatch": 0,
+          "crossModelHstarMismatch": 0,
+          "rayPortalCycleBlocks": 0,
+          "raySelfBlocks": 8,
+          "prunedAStarRuns": 9,
+          "prunedAStarStatusMismatch": 0,
+          "prunedAStarLengthMismatch": 0,
+          "aStarVisited": 60,
+          "prunedAStarVisited": 40
+        },
+        "falseClaims": {
+          "F1_everyEnabledRotRevIsOptimal": {
+            "statesTested": 44,
+            "statesRefuting": 34,
+            "movesTested": 60,
+            "movesNotOptimal": 42
+          },
+          "F2_noEscapeThenEveryRotRevIsOptimal": {
+            "statesTested": 7,
+            "statesRefuting": 2,
+            "movesTested": 9,
+            "movesNotOptimal": 2
+          },
+          "F3_everyEnabledMoveIsOptimal": {
+            "statesTested": 71,
+            "statesRefuting": 34,
+            "movesTested": 150,
+            "movesNotOptimal": 42
+          },
+          "F4_rotRevThatEnablesOwnEscapeIsOptimal": {
+            "statesTested": 7,
+            "statesRefuting": 2,
+            "movesTested": 9,
+            "movesNotOptimal": 2
+          },
+          "F5_escapeEnabledImpliesHstarEqualsLiveGroups": {
+            "statesTested": 64,
+            "statesRefuting": 11
+          }
+        },
+        "examples": {
+          "F5": {
+            "spec": {
+              "rules": 2,
+              "n": 5,
+              "paths": [
+                [
+                  10,
+                  11
+                ],
+                [
+                  12,
+                  7
+                ],
+                [
+                  23,
+                  24
+                ]
+              ],
+              "locks": [
+                [
+                  1,
+                  0
+                ]
+              ],
+              "rotating": [
+                0
+              ]
+            },
+            "state": "0:0f,1:0f,2:0f",
+            "h": 4,
+            "liveGroups": 3
+          },
+          "F1": {
+            "spec": {
+              "rules": 2,
+              "n": 5,
+              "paths": [
+                [
+                  10,
+                  11
+                ],
+                [
+                  12,
+                  7
+                ],
+                [
+                  23,
+                  24
+                ]
+              ],
+              "locks": [
+                [
+                  1,
+                  0
+                ]
+              ],
+              "rotating": [
+                0
+              ]
+            },
+            "state": "0:1f,1:0f,2:0f",
+            "h": 3,
+            "moves": [
+              {
+                "type": "rotate",
+                "id": 0,
+                "k": "0:2f,1:0f,2:0f",
+                "h": 4
+              }
+            ]
+          },
+          "F3": {
+            "spec": {
+              "rules": 2,
+              "n": 5,
+              "paths": [
+                [
+                  10,
+                  11
+                ],
+                [
+                  12,
+                  7
+                ],
+                [
+                  23,
+                  24
+                ]
+              ],
+              "locks": [
+                [
+                  1,
+                  0
+                ]
+              ],
+              "rotating": [
+                0
+              ]
+            },
+            "state": "0:1f,1:0f,2:0f",
+            "h": 3,
+            "moves": [
+              {
+                "type": "rotate",
+                "id": 0,
+                "k": "0:2f,1:0f,2:0f",
+                "h": 4
+              },
+              {
+                "type": "escape",
+                "id": 0,
+                "k": "-,1:0f,2:0f",
+                "h": 2
+              },
+              {
+                "type": "escape",
+                "id": 2,
+                "k": "0:1f,1:0f,-",
+                "h": 2
+              }
+            ]
+          },
+          "F2": {
+            "spec": {
+              "rules": 2,
+              "n": 6,
+              "paths": [
+                [
+                  6,
+                  7
+                ],
+                [
+                  14,
+                  8
+                ],
+                [
+                  26,
+                  27
+                ],
+                [
+                  30,
+                  31
+                ]
+              ],
+              "locks": [
+                [
+                  1,
+                  0
+                ]
+              ],
+              "rotating": [
+                0
+              ],
+              "reversible": [
+                2
+              ],
+              "gates": [
+                [
+                  28,
+                  1
+                ]
+              ]
+            },
+            "state": "0:0f,1:0f,2:0f,-",
+            "h": 4,
+            "moves": [
+              {
+                "type": "rotate",
+                "id": 0,
+                "k": "0:1f,1:0f,2:0f,-",
+                "h": 3
+              },
+              {
+                "type": "reverse",
+                "id": 2,
+                "k": "0:0f,1:0f,2:0r,-",
+                "h": 4
+              }
+            ]
+          },
+          "F4": {
+            "spec": {
+              "rules": 2,
+              "n": 6,
+              "paths": [
+                [
+                  6,
+                  7
+                ],
+                [
+                  14,
+                  8
+                ],
+                [
+                  26,
+                  27
+                ],
+                [
+                  30,
+                  31
+                ]
+              ],
+              "locks": [
+                [
+                  1,
+                  0
+                ]
+              ],
+              "rotating": [
+                0
+              ],
+              "reversible": [
+                2
+              ],
+              "gates": [
+                [
+                  28,
+                  1
+                ]
+              ]
+            },
+            "state": "0:0f,1:0f,2:0f,-",
+            "h": 4,
+            "moves": [
+              {
+                "type": "rotate",
+                "id": 0,
+                "k": "0:1f,1:0f,2:0f,-",
+                "h": 3
+              },
+              {
+                "type": "reverse",
+                "id": 2,
+                "k": "0:0f,1:0f,2:0r,-",
+                "h": 4
+              }
+            ],
+            "all": [
+              {
+                "type": "rotate",
+                "id": 0,
+                "k": "0:1f,1:0f,2:0f,-",
+                "h": 3
+              },
+              {
+                "type": "reverse",
+                "id": 2,
+                "k": "0:0f,1:0f,2:0r,-",
+                "h": 4
+              }
+            ]
+          }
+        },
+        "ms": 42.2
+      }
+    },
+    "set1": {
+      "description": "randomSpec(rnd, 2, 6, [4, 5]) x 3000",
+      "counters": {
+        "specs": 3000,
+        "nullSpecs": 0,
+        "refAnalyzed": 3000,
+        "prodCompiled": 3000,
+        "prodRejected": 0,
+        "prodRejectReasons": {},
+        "withMechanic": {
+          "rotating": 1429,
+          "reversible": 1202,
+          "locks": 901,
+          "links": 779,
+          "portals": 925,
+          "gates": 977
+        },
+        "ref": {
+          "states": 110077,
+          "rawEdges": 381990,
+          "maxStates": 1704,
+          "solvableRoots": 2350,
+          "unsolvableRoots": 650,
+          "solvableStates": 101315,
+          "statesWithEscape": 98110,
+          "escapePairs": 182688,
+          "escapePairsFromSolvable": 173738,
+          "T1_solvabilityViolations": 0,
+          "T2_distanceViolations": 0,
+          "L1_monotoneSubsetChecks": 1642713,
+          "L1_monotoneSubsetViolations": 0,
+          "L2_diamondChecks": 115718,
+          "L2_diamondViolations": 0,
+          "L3_orientationCommuteChecks": 245462,
+          "L3_orientationCommuteViolations": 0,
+          "C1_rotRevOfEscapableGroupChecks": 85361,
+          "C1_rotRevOfEscapableGroupOptimal": 0,
+          "C2_rotRevChecks": 193618,
+          "C2_rotRevChangesSolvability": 0,
+          "C3_deadEndsInSolvableRoots": 0,
+          "X_exchangeReplays": 173738,
+          "X_exchangeReplayFailures": 0,
+          "X_optimalPlanTouchesGroupBeforeEscape": 0,
+          "P_prunedFirstMismatch": 0,
+          "P_prunedLastMismatch": 0,
+          "P_fullReachableFromRoot": 110077,
+          "P_prunedReachableFromRoot": 16726,
+          "escapePairsEnablingNewEscape": 47288,
+          "escapePairsRemovingLockKey": 8505,
+          "escapePairsOpeningGate": 11459,
+          "escapePairsInPortalSpecs": 52913
+        },
+        "prod": {
+          "states": 110077,
+          "edges": 381990,
+          "statesWithEscape": 98110,
+          "escapePairs": 182688,
+          "escapePairsFromSolvable": 173738,
+          "T1_solvabilityViolations": 0,
+          "T2_distanceViolations": 0,
+          "C1_rotRevOfEscapableGroupChecks": 85361,
+          "C1_rotRevOfEscapableGroupOptimal": 0,
+          "C2_rotRevChecks": 193618,
+          "C2_rotRevChangesSolvability": 0,
+          "L1_monotoneSubsetChecks": 1642713,
+          "L1_monotoneSubsetViolations": 0,
+          "X_exchangeReplays": 173738,
+          "X_exchangeReplayFailures": 0,
+          "crossModelStateCountMismatch": 0,
+          "crossModelHstarMismatch": 0,
+          "rayPortalCycleBlocks": 0,
+          "raySelfBlocks": 32926,
+          "prunedAStarRuns": 3000,
+          "prunedAStarStatusMismatch": 0,
+          "prunedAStarLengthMismatch": 0,
+          "aStarVisited": 53323,
+          "prunedAStarVisited": 15534
+        },
+        "falseClaims": {
+          "F1_everyEnabledRotRevIsOptimal": {
+            "statesTested": 85636,
+            "statesRefuting": 75676,
+            "movesTested": 179180,
+            "movesNotOptimal": 134968
+          },
+          "F2_noEscapeThenEveryRotRevIsOptimal": {
+            "statesTested": 6944,
+            "statesRefuting": 3750,
+            "movesTested": 15186,
+            "movesNotOptimal": 5172
+          },
+          "F3_everyEnabledMoveIsOptimal": {
+            "statesTested": 98965,
+            "statesRefuting": 75676,
+            "movesTested": 358462,
+            "movesNotOptimal": 134968
+          },
+          "F4_rotRevThatEnablesOwnEscapeIsOptimal": {
+            "statesTested": 5622,
+            "statesRefuting": 1004,
+            "movesTested": 7585,
+            "movesNotOptimal": 1185
+          },
+          "F5_escapeEnabledImpliesHstarEqualsLiveGroups": {
+            "statesTested": 92021,
+            "statesRefuting": 28398
+          }
+        },
+        "examples": {
+          "F1": {
+            "spec": {
+              "rules": 2,
+              "n": 4,
+              "paths": [
+                [
+                  1,
+                  0,
+                  4
+                ],
+                [
+                  8,
+                  9
+                ]
+              ],
+              "reversible": [
+                0
+              ]
+            },
+            "state": "0:0f,1:0f",
+            "h": 2,
+            "moves": [
+              {
+                "type": "reverse",
+                "id": 0,
+                "k": "0:0r,1:0f",
+                "h": 2
+              }
+            ]
+          },
+          "F3": {
+            "spec": {
+              "rules": 2,
+              "n": 4,
+              "paths": [
+                [
+                  1,
+                  0,
+                  4
+                ],
+                [
+                  8,
+                  9
+                ]
+              ],
+              "reversible": [
+                0
+              ]
+            },
+            "state": "0:0f,1:0f",
+            "h": 2,
+            "moves": [
+              {
+                "type": "reverse",
+                "id": 0,
+                "k": "0:0r,1:0f",
+                "h": 2
+              },
+              {
+                "type": "escape",
+                "id": 1,
+                "k": "0:0f,-",
+                "h": 1
+              }
+            ]
+          },
+          "F5": {
+            "spec": {
+              "rules": 2,
+              "n": 5,
+              "paths": [
+                [
+                  0,
+                  1,
+                  6
+                ],
+                [
+                  22,
+                  23
+                ]
+              ],
+              "rotating": [
+                0,
+                1
+              ]
+            },
+            "state": "0:2f,1:0f",
+            "h": 3,
+            "liveGroups": 2
+          },
+          "F2": {
+            "spec": {
+              "rules": 2,
+              "n": 5,
+              "paths": [
+                [
+                  21,
+                  20
+                ],
+                [
+                  8,
+                  7,
+                  2
+                ],
+                [
+                  22,
+                  17
+                ]
+              ],
+              "reversible": [
+                2,
+                1
+              ],
+              "locks": [
+                [
+                  1,
+                  2
+                ]
+              ],
+              "portals": [
+                [
+                  5,
+                  1
+                ]
+              ]
+            },
+            "state": "-,1:0f,2:0f",
+            "h": 3,
+            "moves": [
+              {
+                "type": "reverse",
+                "id": 1,
+                "k": "-,1:0r,2:0f",
+                "h": 3
+              },
+              {
+                "type": "reverse",
+                "id": 2,
+                "k": "-,1:0f,2:0r",
+                "h": 2
+              }
+            ]
+          },
+          "F4": {
+            "spec": {
+              "rules": 2,
+              "n": 5,
+              "paths": [
+                [
+                  12,
+                  11
+                ],
+                [
+                  18,
+                  19,
+                  24,
+                  23
+                ],
+                [
+                  6,
+                  5,
+                  10,
+                  15
+                ]
+              ],
+              "rotating": [
+                2,
+                1
+              ],
+              "reversible": [
+                0,
+                2
+              ],
+              "links": [
+                [
+                  2,
+                  0
+                ]
+              ],
+              "gates": [
+                [
+                  9,
+                  2
+                ]
+              ]
+            },
+            "state": "0:0f,1:1f,2:3f",
+            "h": 4,
+            "moves": [
+              {
+                "type": "rotate",
+                "id": 2,
+                "k": "0:0f,1:1f,2:0f",
+                "h": 4
+              },
+              {
+                "type": "reverse",
+                "id": 2,
+                "k": "0:0f,1:1f,2:3r",
+                "h": 4
+              }
+            ],
+            "all": [
+              {
+                "type": "reverse",
+                "id": 0,
+                "k": "0:0r,1:1f,2:3f",
+                "h": 4
+              },
+              {
+                "type": "rotate",
+                "id": 1,
+                "k": "0:0f,1:2f,2:3f",
+                "h": 3
+              },
+              {
+                "type": "rotate",
+                "id": 2,
+                "k": "0:0f,1:1f,2:0f",
+                "h": 4
+              },
+              {
+                "type": "reverse",
+                "id": 2,
+                "k": "0:0f,1:1f,2:3r",
+                "h": 4
+              }
+            ]
+          }
+        },
+        "ms": 38727
+      }
+    },
+    "set2": {
+      "description": "randomSpec(rnd, 3, 7, [5, 6]) x 3000",
+      "counters": {
+        "specs": 3000,
+        "nullSpecs": 0,
+        "refAnalyzed": 3000,
+        "prodCompiled": 3000,
+        "prodRejected": 0,
+        "prodRejectReasons": {},
+        "withMechanic": {
+          "rotating": 1454,
+          "reversible": 1165,
+          "locks": 969,
+          "links": 969,
+          "portals": 993,
+          "gates": 1029
+        },
+        "ref": {
+          "states": 222139,
+          "rawEdges": 878010,
+          "maxStates": 3764,
+          "solvableRoots": 2037,
+          "unsolvableRoots": 963,
+          "solvableStates": 194786,
+          "statesWithEscape": 208790,
+          "escapePairs": 469710,
+          "escapePairsFromSolvable": 428218,
+          "T1_solvabilityViolations": 0,
+          "T2_distanceViolations": 0,
+          "L1_monotoneSubsetChecks": 7702702,
+          "L1_monotoneSubsetViolations": 0,
+          "L2_diamondChecks": 402364,
+          "L2_diamondViolations": 0,
+          "L3_orientationCommuteChecks": 695148,
+          "L3_orientationCommuteViolations": 0,
+          "C1_rotRevOfEscapableGroupChecks": 161946,
+          "C1_rotRevOfEscapableGroupOptimal": 0,
+          "C2_rotRevChecks": 396528,
+          "C2_rotRevChangesSolvability": 0,
+          "C3_deadEndsInSolvableRoots": 0,
+          "X_exchangeReplays": 428218,
+          "X_exchangeReplayFailures": 0,
+          "X_optimalPlanTouchesGroupBeforeEscape": 0,
+          "P_prunedFirstMismatch": 0,
+          "P_prunedLastMismatch": 0,
+          "P_fullReachableFromRoot": 222139,
+          "P_prunedReachableFromRoot": 20516,
+          "escapePairsEnablingNewEscape": 129027,
+          "escapePairsRemovingLockKey": 14708,
+          "escapePairsOpeningGate": 21984,
+          "escapePairsInPortalSpecs": 160429
+        },
+        "prod": {
+          "states": 222139,
+          "edges": 878010,
+          "statesWithEscape": 208790,
+          "escapePairs": 469710,
+          "escapePairsFromSolvable": 428218,
+          "T1_solvabilityViolations": 0,
+          "T2_distanceViolations": 0,
+          "C1_rotRevOfEscapableGroupChecks": 161946,
+          "C1_rotRevOfEscapableGroupOptimal": 0,
+          "C2_rotRevChecks": 396528,
+          "C2_rotRevChangesSolvability": 0,
+          "L1_monotoneSubsetChecks": 7702702,
+          "L1_monotoneSubsetViolations": 0,
+          "X_exchangeReplays": 428218,
+          "X_exchangeReplayFailures": 0,
+          "crossModelStateCountMismatch": 0,
+          "crossModelHstarMismatch": 0,
+          "rayPortalCycleBlocks": 0,
+          "raySelfBlocks": 68408,
+          "prunedAStarRuns": 3000,
+          "prunedAStarStatusMismatch": 0,
+          "prunedAStarLengthMismatch": 0,
+          "aStarVisited": 110538,
+          "prunedAStarVisited": 19091
+        },
+        "falseClaims": {
+          "F1_everyEnabledRotRevIsOptimal": {
+            "statesTested": 165914,
+            "statesRefuting": 144661,
+            "movesTested": 350818,
+            "movesNotOptimal": 260153
+          },
+          "F2_noEscapeThenEveryRotRevIsOptimal": {
+            "statesTested": 6911,
+            "statesRefuting": 3611,
+            "movesTested": 15217,
+            "movesNotOptimal": 5068
+          },
+          "F3_everyEnabledMoveIsOptimal": {
+            "statesTested": 192749,
+            "statesRefuting": 144661,
+            "movesTested": 790001,
+            "movesNotOptimal": 260153
+          },
+          "F4_rotRevThatEnablesOwnEscapeIsOptimal": {
+            "statesTested": 5483,
+            "statesRefuting": 994,
+            "movesTested": 7421,
+            "movesNotOptimal": 1117
+          },
+          "F5_escapeEnabledImpliesHstarEqualsLiveGroups": {
+            "statesTested": 185838,
+            "statesRefuting": 65713
+          }
+        },
+        "examples": {
+          "F1": {
+            "spec": {
+              "rules": 2,
+              "n": 5,
+              "paths": [
+                [
+                  16,
+                  17,
+                  22,
+                  21
+                ],
+                [
+                  5,
+                  6,
+                  11
+                ],
+                [
+                  23,
+                  24,
+                  19
+                ],
+                [
+                  4,
+                  3,
+                  2
+                ],
+                [
+                  12,
+                  7,
+                  8
+                ]
+              ],
+              "rotating": [
+                2
+              ]
+            },
+            "state": "0:0f,1:0f,2:0f,3:0f,4:0f",
+            "h": 5,
+            "moves": [
+              {
+                "type": "rotate",
+                "id": 2,
+                "k": "0:0f,1:0f,2:1f,3:0f,4:0f",
+                "h": 5
+              }
+            ]
+          },
+          "F3": {
+            "spec": {
+              "rules": 2,
+              "n": 5,
+              "paths": [
+                [
+                  16,
+                  17,
+                  22,
+                  21
+                ],
+                [
+                  5,
+                  6,
+                  11
+                ],
+                [
+                  23,
+                  24,
+                  19
+                ],
+                [
+                  4,
+                  3,
+                  2
+                ],
+                [
+                  12,
+                  7,
+                  8
+                ]
+              ],
+              "rotating": [
+                2
+              ]
+            },
+            "state": "0:0f,1:0f,2:0f,3:0f,4:0f",
+            "h": 5,
+            "moves": [
+              {
+                "type": "escape",
+                "id": 0,
+                "k": "-,1:0f,2:0f,3:0f,4:0f",
+                "h": 4
+              },
+              {
+                "type": "rotate",
+                "id": 2,
+                "k": "0:0f,1:0f,2:1f,3:0f,4:0f",
+                "h": 5
+              },
+              {
+                "type": "escape",
+                "id": 3,
+                "k": "0:0f,1:0f,2:0f,-,4:0f",
+                "h": 4
+              },
+              {
+                "type": "escape",
+                "id": 4,
+                "k": "0:0f,1:0f,2:0f,3:0f,-",
+                "h": 4
+              }
+            ]
+          },
+          "F5": {
+            "spec": {
+              "rules": 2,
+              "n": 5,
+              "paths": [
+                [
+                  16,
+                  17,
+                  22,
+                  21
+                ],
+                [
+                  5,
+                  6,
+                  11
+                ],
+                [
+                  23,
+                  24,
+                  19
+                ],
+                [
+                  4,
+                  3,
+                  2
+                ],
+                [
+                  12,
+                  7,
+                  8
+                ]
+              ],
+              "rotating": [
+                2
+              ]
+            },
+            "state": "0:0f,1:0f,2:2f,3:0f,4:0f",
+            "h": 6,
+            "liveGroups": 5
+          },
+          "F2": {
+            "spec": {
+              "rules": 2,
+              "n": 6,
+              "paths": [
+                [
+                  31,
+                  32
+                ],
+                [
+                  26,
+                  20,
+                  21
+                ],
+                [
+                  28,
+                  27
+                ],
+                [
+                  0,
+                  1,
+                  7
+                ],
+                [
+                  35,
+                  29,
+                  23,
+                  17
+                ],
+                [
+                  9,
+                  10
+                ],
+                [
+                  8,
+                  14
+                ],
+                [
+                  2,
+                  3,
+                  4
+                ],
+                [
+                  24,
+                  30
+                ]
+              ],
+              "rotating": [
+                4,
+                0
+              ],
+              "links": [
+                [
+                  0,
+                  1
+                ]
+              ],
+              "portals": [
+                [
+                  25,
+                  18
+                ]
+              ]
+            },
+            "state": "0:0f,1:0f,2:0f,-,4:2f,-,6:0f,-,-",
+            "h": 6,
+            "moves": [
+              {
+                "type": "rotate",
+                "id": 0,
+                "k": "0:1f,1:0f,2:0f,-,4:2f,-,6:0f,-,-",
+                "h": 6
+              },
+              {
+                "type": "rotate",
+                "id": 4,
+                "k": "0:0f,1:0f,2:0f,-,4:3f,-,6:0f,-,-",
+                "h": 5
+              }
+            ]
+          },
+          "F4": {
+            "spec": {
+              "rules": 2,
+              "n": 6,
+              "paths": [
+                [
+                  14,
+                  20
+                ],
+                [
+                  15,
+                  9
+                ],
+                [
+                  35,
+                  34,
+                  33
+                ],
+                [
+                  24,
+                  30,
+                  31
+                ],
+                [
+                  22,
+                  21
+                ],
+                [
+                  32,
+                  26,
+                  25
+                ],
+                [
+                  10,
+                  4
+                ]
+              ],
+              "reversible": [
+                3,
+                0
+              ]
+            },
+            "state": "0:0f,-,2:0f,3:0f,4:0f,5:0f,-",
+            "h": 6,
+            "moves": [
+              {
+                "type": "reverse",
+                "id": 0,
+                "k": "0:0r,-,2:0f,3:0f,4:0f,5:0f,-",
+                "h": 6
+              },
+              {
+                "type": "reverse",
+                "id": 3,
+                "k": "0:0f,-,2:0f,3:0r,4:0f,5:0f,-",
+                "h": 5
+              }
+            ],
+            "all": [
+              {
+                "type": "reverse",
+                "id": 0,
+                "k": "0:0r,-,2:0f,3:0f,4:0f,5:0f,-",
+                "h": 6
+              },
+              {
+                "type": "reverse",
+                "id": 3,
+                "k": "0:0f,-,2:0f,3:0r,4:0f,5:0f,-",
+                "h": 5
+              }
+            ]
+          }
+        },
+        "ms": 187695.6
+      }
+    },
+    "set3": {
+      "description": "adversarialSpec(rnd) x 2000 (dense locks/links/portals/gates, keys inside own group, self-locks)",
+      "counters": {
+        "specs": 2000,
+        "nullSpecs": 0,
+        "refAnalyzed": 2000,
+        "prodCompiled": 2000,
+        "prodRejected": 0,
+        "prodRejectReasons": {},
+        "withMechanic": {
+          "rotating": 1561,
+          "reversible": 1483,
+          "locks": 1474,
+          "links": 934,
+          "portals": 1231,
+          "gates": 1253
+        },
+        "ref": {
+          "states": 169795,
+          "rawEdges": 789325,
+          "maxStates": 2310,
+          "solvableRoots": 754,
+          "unsolvableRoots": 1246,
+          "solvableStates": 92911,
+          "statesWithEscape": 114630,
+          "escapePairs": 179970,
+          "escapePairsFromSolvable": 125631,
+          "T1_solvabilityViolations": 0,
+          "T2_distanceViolations": 0,
+          "L1_monotoneSubsetChecks": 2072206,
+          "L1_monotoneSubsetViolations": 0,
+          "L2_diamondChecks": 82435,
+          "L2_diamondViolations": 0,
+          "L3_orientationCommuteChecks": 483060,
+          "L3_orientationCommuteViolations": 0,
+          "C1_rotRevOfEscapableGroupChecks": 147682,
+          "C1_rotRevOfEscapableGroupOptimal": 0,
+          "C2_rotRevChecks": 597644,
+          "C2_rotRevChangesSolvability": 0,
+          "C3_deadEndsInSolvableRoots": 0,
+          "X_exchangeReplays": 125631,
+          "X_exchangeReplayFailures": 0,
+          "X_optimalPlanTouchesGroupBeforeEscape": 0,
+          "P_prunedFirstMismatch": 0,
+          "P_prunedLastMismatch": 0,
+          "P_fullReachableFromRoot": 169795,
+          "P_prunedReachableFromRoot": 40933,
+          "escapePairsEnablingNewEscape": 42784,
+          "escapePairsRemovingLockKey": 24422,
+          "escapePairsOpeningGate": 28350,
+          "escapePairsInPortalSpecs": 110813
+        },
+        "prod": {
+          "states": 169795,
+          "edges": 789325,
+          "statesWithEscape": 114630,
+          "escapePairs": 179970,
+          "escapePairsFromSolvable": 125631,
+          "T1_solvabilityViolations": 0,
+          "T2_distanceViolations": 0,
+          "C1_rotRevOfEscapableGroupChecks": 147682,
+          "C1_rotRevOfEscapableGroupOptimal": 0,
+          "C2_rotRevChecks": 597644,
+          "C2_rotRevChangesSolvability": 0,
+          "L1_monotoneSubsetChecks": 2072206,
+          "L1_monotoneSubsetViolations": 0,
+          "X_exchangeReplays": 125631,
+          "X_exchangeReplayFailures": 0,
+          "crossModelStateCountMismatch": 0,
+          "crossModelHstarMismatch": 0,
+          "rayPortalCycleBlocks": 0,
+          "raySelfBlocks": 135693,
+          "prunedAStarRuns": 2000,
+          "prunedAStarStatusMismatch": 0,
+          "prunedAStarLengthMismatch": 0,
+          "aStarVisited": 94388,
+          "prunedAStarVisited": 34206
+        },
+        "falseClaims": {
+          "F1_everyEnabledRotRevIsOptimal": {
+            "statesTested": 90958,
+            "statesRefuting": 86851,
+            "movesTested": 316078,
+            "movesNotOptimal": 223742
+          },
+          "F2_noEscapeThenEveryRotRevIsOptimal": {
+            "statesTested": 17773,
+            "statesRefuting": 15476,
+            "movesTested": 66168,
+            "movesNotOptimal": 32541
+          },
+          "F3_everyEnabledMoveIsOptimal": {
+            "statesTested": 92157,
+            "statesRefuting": 86851,
+            "movesTested": 451412,
+            "movesNotOptimal": 223742
+          },
+          "F4_rotRevThatEnablesOwnEscapeIsOptimal": {
+            "statesTested": 12291,
+            "statesRefuting": 2768,
+            "movesTested": 17600,
+            "movesNotOptimal": 3314
+          },
+          "F5_escapeEnabledImpliesHstarEqualsLiveGroups": {
+            "statesTested": 74384,
+            "statesRefuting": 40208
+          }
+        },
+        "examples": {
+          "F1": {
+            "spec": {
+              "rules": 2,
+              "n": 5,
+              "paths": [
+                [
+                  0,
+                  5,
+                  6
+                ],
+                [
+                  4,
+                  3
+                ],
+                [
+                  17,
+                  12,
+                  13,
+                  14
+                ]
+              ],
+              "rotating": [
+                1
+              ],
+              "locks": [
+                [
+                  2,
+                  0
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  0
+                ]
+              ],
+              "portals": [
+                [
+                  10,
+                  15
+                ]
+              ]
+            },
+            "state": "0:0f,1:0f,2:0f",
+            "h": 3,
+            "moves": [
+              {
+                "type": "rotate",
+                "id": 1,
+                "k": "0:0f,1:1f,2:0f",
+                "h": 3
+              }
+            ]
+          },
+          "F3": {
+            "spec": {
+              "rules": 2,
+              "n": 5,
+              "paths": [
+                [
+                  0,
+                  5,
+                  6
+                ],
+                [
+                  4,
+                  3
+                ],
+                [
+                  17,
+                  12,
+                  13,
+                  14
+                ]
+              ],
+              "rotating": [
+                1
+              ],
+              "locks": [
+                [
+                  2,
+                  0
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  0
+                ]
+              ],
+              "portals": [
+                [
+                  10,
+                  15
+                ]
+              ]
+            },
+            "state": "0:0f,1:0f,2:0f",
+            "h": 3,
+            "moves": [
+              {
+                "type": "escape",
+                "id": 0,
+                "k": "-,1:0f,2:0f",
+                "h": 2
+              },
+              {
+                "type": "rotate",
+                "id": 1,
+                "k": "0:0f,1:1f,2:0f",
+                "h": 3
+              }
+            ]
+          },
+          "F5": {
+            "spec": {
+              "rules": 2,
+              "n": 5,
+              "paths": [
+                [
+                  0,
+                  5,
+                  6
+                ],
+                [
+                  4,
+                  3
+                ],
+                [
+                  17,
+                  12,
+                  13,
+                  14
+                ]
+              ],
+              "rotating": [
+                1
+              ],
+              "locks": [
+                [
+                  2,
+                  0
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  0
+                ]
+              ],
+              "portals": [
+                [
+                  10,
+                  15
+                ]
+              ]
+            },
+            "state": "0:0f,1:2f,2:0f",
+            "h": 4,
+            "liveGroups": 3
+          },
+          "F2": {
+            "spec": {
+              "rules": 2,
+              "n": 4,
+              "paths": [
+                [
+                  1,
+                  5,
+                  6
+                ],
+                [
+                  11,
+                  15,
+                  14,
+                  10
+                ],
+                [
+                  7,
+                  3,
+                  2
+                ]
+              ],
+              "rotating": [
+                0
+              ],
+              "reversible": [
+                0,
+                1
+              ],
+              "locks": [
+                [
+                  1,
+                  0
+                ]
+              ],
+              "portals": [
+                [
+                  0,
+                  12
+                ]
+              ]
+            },
+            "state": "0:0f,1:0f,2:0f",
+            "h": 4,
+            "moves": [
+              {
+                "type": "rotate",
+                "id": 0,
+                "k": "0:1f,1:0f,2:0f",
+                "h": 6
+              },
+              {
+                "type": "reverse",
+                "id": 0,
+                "k": "0:0r,1:0f,2:0f",
+                "h": 3
+              },
+              {
+                "type": "reverse",
+                "id": 1,
+                "k": "0:0f,1:0r,2:0f",
+                "h": 4
+              }
+            ]
+          },
+          "F4": {
+            "spec": {
+              "rules": 2,
+              "n": 4,
+              "paths": [
+                [
+                  9,
+                  13,
+                  14
+                ],
+                [
+                  12,
+                  8,
+                  4,
+                  5
+                ]
+              ],
+              "rotating": [
+                0,
+                1
+              ],
+              "reversible": [
+                1
+              ],
+              "portals": [
+                [
+                  0,
+                  1
+                ]
+              ],
+              "gates": [
+                [
+                  11,
+                  1
+                ],
+                [
+                  7,
+                  0
+                ]
+              ]
+            },
+            "state": "0:2f,1:0f",
+            "h": 3,
+            "moves": [
+              {
+                "type": "rotate",
+                "id": 0,
+                "k": "0:3f,1:0f",
+                "h": 2
+              },
+              {
+                "type": "reverse",
+                "id": 1,
+                "k": "0:2f,1:0r",
+                "h": 3
+              }
+            ],
+            "all": [
+              {
+                "type": "rotate",
+                "id": 0,
+                "k": "0:3f,1:0f",
+                "h": 2
+              },
+              {
+                "type": "rotate",
+                "id": 1,
+                "k": "0:2f,1:1f",
+                "h": 3
+              },
+              {
+                "type": "reverse",
+                "id": 1,
+                "k": "0:2f,1:0r",
+                "h": 3
+              }
+            ]
+          }
+        },
+        "ms": 70143
+      }
+    },
+    "set4": {
+      "description": "adversarialSpec(rnd, 2, 4) x 1500 (2-4 portal pairs: exercises portal loops)",
+      "counters": {
+        "specs": 1500,
+        "nullSpecs": 0,
+        "refAnalyzed": 1500,
+        "prodCompiled": 1500,
+        "prodRejected": 0,
+        "prodRejectReasons": {},
+        "withMechanic": {
+          "rotating": 1176,
+          "reversible": 1084,
+          "locks": 1109,
+          "links": 733,
+          "portals": 1363,
+          "gates": 791
+        },
+        "ref": {
+          "states": 116859,
+          "rawEdges": 526053,
+          "maxStates": 1242,
+          "solvableRoots": 586,
+          "unsolvableRoots": 914,
+          "solvableStates": 65628,
+          "statesWithEscape": 73267,
+          "escapePairs": 106630,
+          "escapePairsFromSolvable": 78412,
+          "T1_solvabilityViolations": 0,
+          "T2_distanceViolations": 0,
+          "L1_monotoneSubsetChecks": 1183071,
+          "L1_monotoneSubsetViolations": 0,
+          "L2_diamondChecks": 40421,
+          "L2_diamondViolations": 0,
+          "L3_orientationCommuteChecks": 271518,
+          "L3_orientationCommuteViolations": 0,
+          "C1_rotRevOfEscapableGroupChecks": 90030,
+          "C1_rotRevOfEscapableGroupOptimal": 0,
+          "C2_rotRevChecks": 410394,
+          "C2_rotRevChangesSolvability": 0,
+          "C3_deadEndsInSolvableRoots": 0,
+          "X_exchangeReplays": 78412,
+          "X_exchangeReplayFailures": 0,
+          "X_optimalPlanTouchesGroupBeforeEscape": 0,
+          "P_prunedFirstMismatch": 0,
+          "P_prunedLastMismatch": 0,
+          "P_fullReachableFromRoot": 116859,
+          "P_prunedReachableFromRoot": 32790,
+          "escapePairsEnablingNewEscape": 27235,
+          "escapePairsRemovingLockKey": 17752,
+          "escapePairsOpeningGate": 11196,
+          "escapePairsInPortalSpecs": 86596
+        },
+        "prod": {
+          "states": 116859,
+          "edges": 526053,
+          "statesWithEscape": 73267,
+          "escapePairs": 106630,
+          "escapePairsFromSolvable": 78412,
+          "T1_solvabilityViolations": 0,
+          "T2_distanceViolations": 0,
+          "C1_rotRevOfEscapableGroupChecks": 90030,
+          "C1_rotRevOfEscapableGroupOptimal": 0,
+          "C2_rotRevChecks": 410394,
+          "C2_rotRevChangesSolvability": 0,
+          "L1_monotoneSubsetChecks": 1183071,
+          "L1_monotoneSubsetViolations": 0,
+          "X_exchangeReplays": 78412,
+          "X_exchangeReplayFailures": 0,
+          "crossModelStateCountMismatch": 0,
+          "crossModelHstarMismatch": 0,
+          "rayPortalCycleBlocks": 0,
+          "raySelfBlocks": 92982,
+          "prunedAStarRuns": 1500,
+          "prunedAStarStatusMismatch": 0,
+          "prunedAStarLengthMismatch": 0,
+          "aStarVisited": 64591,
+          "prunedAStarVisited": 27695
+        },
+        "falseClaims": {
+          "F1_everyEnabledRotRevIsOptimal": {
+            "statesTested": 64048,
+            "statesRefuting": 60856,
+            "movesTested": 221120,
+            "movesNotOptimal": 153209
+          },
+          "F2_noEscapeThenEveryRotRevIsOptimal": {
+            "statesTested": 14513,
+            "statesRefuting": 12749,
+            "movesTested": 54369,
+            "movesNotOptimal": 27238
+          },
+          "F3_everyEnabledMoveIsOptimal": {
+            "statesTested": 65042,
+            "statesRefuting": 60856,
+            "movesTested": 306853,
+            "movesNotOptimal": 153209
+          },
+          "F4_rotRevThatEnablesOwnEscapeIsOptimal": {
+            "statesTested": 9687,
+            "statesRefuting": 2034,
+            "movesTested": 13288,
+            "movesNotOptimal": 2359
+          },
+          "F5_escapeEnabledImpliesHstarEqualsLiveGroups": {
+            "statesTested": 50529,
+            "statesRefuting": 28006
+          }
+        },
+        "examples": {
+          "F1": {
+            "spec": {
+              "rules": 2,
+              "n": 4,
+              "paths": [
+                [
+                  11,
+                  7,
+                  3,
+                  2
+                ],
+                [
+                  6,
+                  5
+                ]
+              ],
+              "rotating": [
+                0
+              ],
+              "portals": [
+                [
+                  1,
+                  12
+                ],
+                [
+                  10,
+                  0
+                ],
+                [
+                  4,
+                  14
+                ],
+                [
+                  9,
+                  15
+                ]
+              ],
+              "gates": [
+                [
+                  8,
+                  1
+                ]
+              ]
+            },
+            "state": "0:0f,1:0f",
+            "h": 2,
+            "moves": [
+              {
+                "type": "rotate",
+                "id": 0,
+                "k": "0:1f,1:0f",
+                "h": 2
+              }
+            ]
+          },
+          "F3": {
+            "spec": {
+              "rules": 2,
+              "n": 4,
+              "paths": [
+                [
+                  11,
+                  7,
+                  3,
+                  2
+                ],
+                [
+                  6,
+                  5
+                ]
+              ],
+              "rotating": [
+                0
+              ],
+              "portals": [
+                [
+                  1,
+                  12
+                ],
+                [
+                  10,
+                  0
+                ],
+                [
+                  4,
+                  14
+                ],
+                [
+                  9,
+                  15
+                ]
+              ],
+              "gates": [
+                [
+                  8,
+                  1
+                ]
+              ]
+            },
+            "state": "0:0f,1:0f",
+            "h": 2,
+            "moves": [
+              {
+                "type": "rotate",
+                "id": 0,
+                "k": "0:1f,1:0f",
+                "h": 2
+              },
+              {
+                "type": "escape",
+                "id": 0,
+                "k": "-,1:0f",
+                "h": 1
+              },
+              {
+                "type": "escape",
+                "id": 1,
+                "k": "0:0f,-",
+                "h": 1
+              }
+            ]
+          },
+          "F5": {
+            "spec": {
+              "rules": 2,
+              "n": 4,
+              "paths": [
+                [
+                  11,
+                  7,
+                  3,
+                  2
+                ],
+                [
+                  6,
+                  5
+                ]
+              ],
+              "rotating": [
+                0
+              ],
+              "portals": [
+                [
+                  1,
+                  12
+                ],
+                [
+                  10,
+                  0
+                ],
+                [
+                  4,
+                  14
+                ],
+                [
+                  9,
+                  15
+                ]
+              ],
+              "gates": [
+                [
+                  8,
+                  1
+                ]
+              ]
+            },
+            "state": "0:2f,1:0f",
+            "h": 3,
+            "liveGroups": 2
+          },
+          "F2": {
+            "spec": {
+              "rules": 2,
+              "n": 4,
+              "paths": [
+                [
+                  14,
+                  10,
+                  6,
+                  2
+                ],
+                [
+                  7,
+                  3
+                ]
+              ],
+              "rotating": [
+                0
+              ],
+              "reversible": [
+                0,
+                1
+              ],
+              "locks": [
+                [
+                  1,
+                  0
+                ]
+              ],
+              "portals": [
+                [
+                  4,
+                  12
+                ],
+                [
+                  8,
+                  1
+                ]
+              ],
+              "gates": [
+                [
+                  0,
+                  1
+                ]
+              ]
+            },
+            "state": "0:1f,1:0f",
+            "h": 3,
+            "moves": [
+              {
+                "type": "rotate",
+                "id": 0,
+                "k": "0:2f,1:0f",
+                "h": 3
+              },
+              {
+                "type": "reverse",
+                "id": 0,
+                "k": "0:1r,1:0f",
+                "h": 2
+              },
+              {
+                "type": "reverse",
+                "id": 1,
+                "k": "0:1f,1:0r",
+                "h": 3
+              }
+            ]
+          },
+          "F4": {
+            "spec": {
+              "rules": 2,
+              "n": 5,
+              "paths": [
+                [
+                  9,
+                  14,
+                  19
+                ],
+                [
+                  7,
+                  6,
+                  1,
+                  2
+                ],
+                [
+                  18,
+                  17
+                ],
+                [
+                  8,
+                  3,
+                  4
+                ],
+                [
+                  22,
+                  21
+                ]
+              ],
+              "rotating": [
+                1,
+                2,
+                3
+              ],
+              "reversible": [
+                0,
+                4
+              ],
+              "locks": [
+                [
+                  0,
+                  4
+                ],
+                [
+                  0,
+                  1
+                ]
+              ],
+              "portals": [
+                [
+                  5,
+                  24
+                ],
+                [
+                  13,
+                  23
+                ]
+              ],
+              "gates": [
+                [
+                  20,
+                  1
+                ],
+                [
+                  10,
+                  3
+                ]
+              ]
+            },
+            "state": "0:0f,1:0f,2:3f,3:1f,4:0f",
+            "h": 7,
+            "moves": [
+              {
+                "type": "rotate",
+                "id": 2,
+                "k": "0:0f,1:0f,2:0f,3:1f,4:0f",
+                "h": 7
+              }
+            ],
+            "all": [
+              {
+                "type": "reverse",
+                "id": 0,
+                "k": "0:0r,1:0f,2:3f,3:1f,4:0f",
+                "h": 7
+              },
+              {
+                "type": "rotate",
+                "id": 1,
+                "k": "0:0f,1:1f,2:3f,3:1f,4:0f",
+                "h": 9
+              },
+              {
+                "type": "rotate",
+                "id": 2,
+                "k": "0:0f,1:0f,2:0f,3:1f,4:0f",
+                "h": 7
+              },
+              {
+                "type": "rotate",
+                "id": 3,
+                "k": "0:0f,1:0f,2:3f,3:2f,4:0f",
+                "h": 6
+              },
+              {
+                "type": "reverse",
+                "id": 4,
+                "k": "0:0f,1:0f,2:3f,3:1f,4:0r",
+                "h": 8
+              }
+            ]
+          }
+        },
+        "ms": 40139.3
+      }
+    }
+  },
+  "bench_prunedAStar_medium": {
+    "trials": 150,
+    "compiled": 150,
+    "bothSolved": 57,
+    "bothDeadlock": 93,
+    "budgetSkipped": 0,
+    "statusMismatch": 0,
+    "lengthMismatch": 0,
+    "aStarVisited": 24585,
+    "prunedVisited": 1451,
+    "aStarMs": 2470.4,
+    "prunedMs": 123.9,
+    "maxArrows": 14,
+    "examples": {},
+    "visitedRatio": 0.059
+  },
+  "mutation_closingGate": {
+    "description": "closingGateModel (gate blocks once its key has left) on the gated specs among the first 1000 set3 specs; expected to violate the lemmas",
+    "specs": 618,
+    "states": 59232,
+    "escapePairs": 74249,
+    "T1_solvabilityViolations": 2476,
+    "T2_distanceViolations": 3546,
+    "L1_monotoneSubsetChecks": 861663,
+    "L1_monotoneSubsetViolations": 54989,
+    "L2_diamondViolations": 2474,
+    "P_prunedFirstMismatch": 2745,
+    "example": {
+      "spec": {
+        "rules": 2,
+        "n": 4,
+        "paths": [
+          [
+            9,
+            13,
+            14
+          ],
+          [
+            12,
+            8,
+            4,
+            5
+          ]
+        ],
+        "rotating": [
+          0,
+          1
+        ],
+        "reversible": [
+          1
+        ],
+        "portals": [
+          [
+            0,
+            1
+          ]
+        ],
+        "gates": [
+          [
+            11,
+            1
+          ],
+          [
+            7,
+            0
+          ]
+        ]
+      },
+      "state": "0:0f,1:0f",
+      "escape": {
+        "type": "escape",
+        "id": 0,
+        "k": "-,1:0f"
+      },
+      "h": 2,
+      "he": 2
+    },
+    "ms": 16534.8
+  },
+  "portalLoopProbe": {
+    "exhaustiveN4Configs": 148512,
+    "exhaustiveN4Rays": 594048,
+    "randomN5Configs": 200000,
+    "randomN5Rays": 800000,
+    "cycleReturns": 0,
+    "selfBlocks": 385405,
+    "exits": 1008643,
+    "example": null,
+    "ms": 21615.6
+  },
+  "totals": {
+    "ref.states": 618950,
+    "ref.rawEdges": 2575528,
+    "ref.maxStates": 3764,
+    "ref.solvableRoots": 5736,
+    "ref.unsolvableRoots": 3773,
+    "ref.solvableStates": 454720,
+    "ref.statesWithEscape": 494861,
+    "ref.escapePairs": 939085,
+    "ref.escapePairsFromSolvable": 806086,
+    "ref.T1_solvabilityViolations": 0,
+    "ref.T2_distanceViolations": 0,
+    "ref.L1_monotoneSubsetChecks": 12600931,
+    "ref.L1_monotoneSubsetViolations": 0,
+    "ref.L2_diamondChecks": 640963,
+    "ref.L2_diamondViolations": 0,
+    "ref.L3_orientationCommuteChecks": 1695236,
+    "ref.L3_orientationCommuteViolations": 0,
+    "ref.C1_rotRevOfEscapableGroupChecks": 485048,
+    "ref.C1_rotRevOfEscapableGroupOptimal": 0,
+    "ref.C2_rotRevChecks": 1598244,
+    "ref.C2_rotRevChangesSolvability": 0,
+    "ref.C3_deadEndsInSolvableRoots": 0,
+    "ref.X_exchangeReplays": 806086,
+    "ref.X_exchangeReplayFailures": 0,
+    "ref.X_optimalPlanTouchesGroupBeforeEscape": 0,
+    "ref.P_prunedFirstMismatch": 0,
+    "ref.P_prunedLastMismatch": 0,
+    "ref.P_fullReachableFromRoot": 618950,
+    "ref.P_prunedReachableFromRoot": 111007,
+    "ref.escapePairsEnablingNewEscape": 246364,
+    "ref.escapePairsRemovingLockKey": 65408,
+    "ref.escapePairsOpeningGate": 72996,
+    "ref.escapePairsInPortalSpecs": 410753,
+    "prod.states": 618950,
+    "prod.edges": 2575528,
+    "prod.statesWithEscape": 494861,
+    "prod.escapePairs": 939085,
+    "prod.escapePairsFromSolvable": 806086,
+    "prod.T1_solvabilityViolations": 0,
+    "prod.T2_distanceViolations": 0,
+    "prod.C1_rotRevOfEscapableGroupChecks": 485048,
+    "prod.C1_rotRevOfEscapableGroupOptimal": 0,
+    "prod.C2_rotRevChecks": 1598244,
+    "prod.C2_rotRevChangesSolvability": 0,
+    "prod.L1_monotoneSubsetChecks": 12600931,
+    "prod.L1_monotoneSubsetViolations": 0,
+    "prod.X_exchangeReplays": 806086,
+    "prod.X_exchangeReplayFailures": 0,
+    "prod.crossModelStateCountMismatch": 0,
+    "prod.crossModelHstarMismatch": 0,
+    "prod.rayPortalCycleBlocks": 0,
+    "prod.raySelfBlocks": 330017,
+    "prod.prunedAStarRuns": 9509,
+    "prod.prunedAStarStatusMismatch": 0,
+    "prod.prunedAStarLengthMismatch": 0,
+    "prod.aStarVisited": 322900,
+    "prod.prunedAStarVisited": 96566,
+    "specs": 9509,
+    "nullSpecs": 0,
+    "refAnalyzed": 9509,
+    "prodCompiled": 9509,
+    "prodRejected": 0,
+    "F1_everyEnabledRotRevIsOptimal.statesTested": 406600,
+    "F1_everyEnabledRotRevIsOptimal.statesRefuting": 368078,
+    "F1_everyEnabledRotRevIsOptimal.movesTested": 1067256,
+    "F1_everyEnabledRotRevIsOptimal.movesNotOptimal": 772114,
+    "F2_noEscapeThenEveryRotRevIsOptimal.statesTested": 46148,
+    "F2_noEscapeThenEveryRotRevIsOptimal.statesRefuting": 35588,
+    "F2_noEscapeThenEveryRotRevIsOptimal.movesTested": 150949,
+    "F2_noEscapeThenEveryRotRevIsOptimal.movesNotOptimal": 70021,
+    "F3_everyEnabledMoveIsOptimal.statesTested": 448984,
+    "F3_everyEnabledMoveIsOptimal.statesRefuting": 368078,
+    "F3_everyEnabledMoveIsOptimal.movesTested": 1906878,
+    "F3_everyEnabledMoveIsOptimal.movesNotOptimal": 772114,
+    "F4_rotRevThatEnablesOwnEscapeIsOptimal.statesTested": 33090,
+    "F4_rotRevThatEnablesOwnEscapeIsOptimal.statesRefuting": 6802,
+    "F4_rotRevThatEnablesOwnEscapeIsOptimal.movesTested": 45903,
+    "F4_rotRevThatEnablesOwnEscapeIsOptimal.movesNotOptimal": 7977,
+    "F5_escapeEnabledImpliesHstarEqualsLiveGroups.statesTested": 402836,
+    "F5_escapeEnabledImpliesHstarEqualsLiveGroups.statesRefuting": 162336
+  },
+  "trueClaimViolations": {
+    "ref.T1_solvabilityViolations": 0,
+    "ref.T2_distanceViolations": 0,
+    "ref.L1_monotoneSubsetViolations": 0,
+    "ref.L2_diamondViolations": 0,
+    "ref.L3_orientationCommuteViolations": 0,
+    "ref.C1_rotRevOfEscapableGroupOptimal": 0,
+    "ref.C2_rotRevChangesSolvability": 0,
+    "ref.C3_deadEndsInSolvableRoots": 0,
+    "ref.X_exchangeReplayFailures": 0,
+    "ref.X_optimalPlanTouchesGroupBeforeEscape": 0,
+    "ref.P_prunedFirstMismatch": 0,
+    "ref.P_prunedLastMismatch": 0,
+    "prod.T1_solvabilityViolations": 0,
+    "prod.T2_distanceViolations": 0,
+    "prod.C1_rotRevOfEscapableGroupOptimal": 0,
+    "prod.C2_rotRevChangesSolvability": 0,
+    "prod.L1_monotoneSubsetViolations": 0,
+    "prod.X_exchangeReplayFailures": 0,
+    "prod.crossModelStateCountMismatch": 0,
+    "prod.crossModelHstarMismatch": 0,
+    "prod.prunedAStarStatusMismatch": 0,
+    "prod.prunedAStarLengthMismatch": 0,
+    "portalLoopProbe.cycleReturns": 0
+  },
+  "verdict": "NO COUNTEREXAMPLE: theorem, lemmas and pruned search agree with exact h* on every enumerated state",
+  "totalMs": 382631.1
+}

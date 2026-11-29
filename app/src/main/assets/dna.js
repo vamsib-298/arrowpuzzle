@@ -116,6 +116,79 @@ const PuzzleDNA = (() => {
     const degreeProfile = board.arrows.map((_, id) => board.blockers[id].length + ':' + board.unlocks[id].length).sort().join(',');
     const structuralSignature = `${count}|d${graph.depth}|c${comps.length}|${degreeProfile}`;
 
+    // Exact Poset Analytics (Dilworth width via Hopcroft-Karp, Hasse cover edges, CPM slack)
+    let poset = null;
+    if (graph.solved && count <= 128) {
+      const reach = new Array(count).fill(0n);
+      for (let i = count - 1; i >= 0; i--) {
+        const u = graph.order[i];
+        let m = 0n;
+        for (const v of board.unlocks[u]) m |= (1n << BigInt(v)) | reach[v];
+        reach[u] = m;
+      }
+      let hasseCoverEdges = 0;
+      const adj = Array.from({ length: count }, () => []);
+      for (let u = 0; u < count; u++) {
+        let indirect = 0n;
+        for (const w of board.unlocks[u]) indirect |= reach[w];
+        for (const v of board.unlocks[u]) if (!((indirect >> BigInt(v)) & 1n)) hasseCoverEdges++;
+        for (let v = 0; v < count; v++) if ((reach[u] >> BigInt(v)) & 1n) adj[u].push(v);
+      }
+      const pairU = new Int32Array(count).fill(-1), pairV = new Int32Array(count).fill(-1);
+      const dist = new Int32Array(count), q = new Int32Array(count);
+      const hkBfs = () => {
+        let hd = 0, tl = 0, found = false;
+        for (let u = 0; u < count; u++) {
+          if (pairU[u] === -1) { dist[u] = 0; q[tl++] = u; } else dist[u] = -1;
+        }
+        while (hd < tl) {
+          const u = q[hd++];
+          for (const v of adj[u]) {
+            const pu = pairV[v];
+            if (pu === -1) found = true;
+            else if (dist[pu] === -1) { dist[pu] = dist[u] + 1; q[tl++] = pu; }
+          }
+        }
+        return found;
+      };
+      const hkDfs = u => {
+        for (const v of adj[u]) {
+          const pu = pairV[v];
+          if (pu === -1 || (dist[pu] === dist[u] + 1 && hkDfs(pu))) {
+            pairU[u] = v; pairV[v] = u; return true;
+          }
+        }
+        dist[u] = -1;
+        return false;
+      };
+      let matching = 0;
+      while (hkBfs()) for (let u = 0; u < count; u++) if (pairU[u] === -1 && hkDfs(u)) matching++;
+      const es = new Int32Array(count);
+      for (const u of graph.order) for (const v of board.unlocks[u]) if (es[u] + 1 > es[v]) es[v] = es[u] + 1;
+      let maxL = 0;
+      for (let i = 0; i < count; i++) if (es[i] > maxL) maxL = es[i];
+      const ls = new Int32Array(count).fill(maxL);
+      for (let i = count - 1; i >= 0; i--) {
+        const u = graph.order[i];
+        for (const v of board.unlocks[u]) if (ls[v] - 1 < ls[u]) ls[u] = ls[v] - 1;
+      }
+      let criticalNodes = 0, slackSum = 0;
+      for (let i = 0; i < count; i++) {
+        const sl = ls[i] - es[i];
+        slackSum += sl;
+        if (sl === 0) criticalNodes++;
+      }
+      poset = {
+        width: count - matching,
+        height: maxL + 1,
+        hasseCoverEdges,
+        redundantEdges: edges - hasseCoverEdges,
+        criticalNodes,
+        criticalFraction: Number((criticalNodes / count).toFixed(4)),
+        meanSlack: Number((slackSum / count).toFixed(4))
+      };
+    }
+
     return {
       arrows: count,
       n,
@@ -128,6 +201,7 @@ const PuzzleDNA = (() => {
       solved: graph.solved,
       initialLegalRatio,
       unlocking: { maxUnlock, meanUnlock: edges / count, breakthroughs, edges, edgeDensity: edges / Math.max(1, count * (count - 1)) },
+      poset,
       visualSearchComplexity,
       structuralSignature,
       touchAccessibility,

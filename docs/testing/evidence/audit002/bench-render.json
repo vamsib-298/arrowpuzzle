@@ -7,8 +7,8 @@
       "culledNodes": 0,
       "drawBoardMs": {
         "samples": 20,
-        "p50": 0.1,
-        "p95": 0.4,
+        "p50": 0.2,
+        "p95": 0.3,
         "p99": 0.4,
         "max": 0.4
       },
@@ -23,61 +23,61 @@
     "medium_10": {
       "n": 10,
       "arrows": 22,
-      "drawnNodes": 22,
+      "drawnNodes": 6,
       "culledNodes": 0,
       "drawBoardMs": {
         "samples": 20,
-        "p50": 0.3,
-        "p95": 0.5,
-        "p99": 0.6,
-        "max": 0.6
-      },
-      "rafFrameMs": {
-        "samples": 25,
-        "p50": 16.7,
-        "p95": 16.7,
-        "p99": 16.7,
-        "max": 16.7
-      }
-    },
-    "large_24": {
-      "n": 24,
-      "arrows": 140,
-      "drawnNodes": 45,
-      "culledNodes": 95,
-      "drawBoardMs": {
-        "samples": 20,
-        "p50": 0.9,
-        "p95": 1.4,
-        "p99": 1.5,
-        "max": 1.5
-      },
-      "rafFrameMs": {
-        "samples": 25,
-        "p50": 16.7,
-        "p95": 16.7,
-        "p99": 16.7,
-        "max": 16.7
-      }
-    },
-    "extreme_48": {
-      "n": 48,
-      "arrows": 1152,
-      "drawnNodes": 364,
-      "culledNodes": 788,
-      "drawBoardMs": {
-        "samples": 20,
-        "p50": 5.5,
-        "p95": 8.8,
-        "p99": 10.6,
-        "max": 10.6
+        "p50": 0.1,
+        "p95": 0.3,
+        "p99": 0.3,
+        "max": 0.3
       },
       "rafFrameMs": {
         "samples": 25,
         "p50": 16.7,
         "p95": 16.8,
-        "p99": 133.3,
-        "max": 133.3
+        "p99": 16.8,
+        "max": 16.8
+      }
+    },
+    "large_24": {
+      "n": 24,
+      "arrows": 140,
+      "drawnNodes": 6,
+      "culledNodes": 0,
+      "drawBoardMs": {
+        "samples": 20,
+        "p50": 0.2,
+        "p95": 1,
+        "p99": 1.2,
+        "max": 1.2
+      },
+      "rafFrameMs": {
+        "samples": 25,
+        "p50": 16.6,
+        "p95": 16.8,
+        "p99": 16.8,
+        "max": 16.8
+      }
+    },
+    "extreme_48": {
+      "n": 48,
+      "arrows": 1152,
+      "drawnNodes": 6,
+      "culledNodes": 0,
+      "drawBoardMs": {
+        "samples": 20,
+        "p50": 0.2,
+        "p95": 0.5,
+        "p99": 1.6,
+        "max": 1.6
+      },
+      "rafFrameMs": {
+        "samples": 25,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "max": 16.8
       }
     }
   },

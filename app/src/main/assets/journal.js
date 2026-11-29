@@ -50,6 +50,12 @@ const ProfileJournal = (() => {
   function signature(board) {
     return board.rules === 2 ? 'r2s:' + JSON.stringify(board.spec) : 'r1:' + board.n + ':' + JSON.stringify(board.arrows);
   }
+  function restoreStatic(sig, compile) {
+    if (typeof sig !== 'string' || sig.length > 262144) throw Error('Invalid saved content');
+    const match = /^r1:(\d{1,2}):(.+)$/.exec(sig);
+    if (!match) throw Error('Unknown content revision');
+    return compile(Number(match[1]), JSON.parse(match[2]));
+  }
   function resolveBoard(saved, candidate, compile, wrapAdvanced) {
     if (!saved?.boardSig) return candidate;
     const sig = saved.boardSig;
@@ -57,10 +63,8 @@ const ProfileJournal = (() => {
     if (candidate.rules === 2 && sig === 'r2:' + JSON.stringify(candidate.arrows)) return candidate;
     if (typeof sig !== 'string' || sig.length > 262144) throw Error('Invalid saved content');
     if (sig.startsWith('r2s:')) return wrapAdvanced(JSON.parse(sig.slice(4)));
-    const match = /^r1:(\d{1,2}):(.+)$/.exec(sig);
-    if (!match) throw Error('Unknown content revision');
-    return compile(Number(match[1]),JSON.parse(match[2]));
+    return restoreStatic(sig, compile);
   }
-  return {checksum, recover, commit, signature, resolveBoard};
+  return {checksum, recover, commit, signature, restoreStatic, resolveBoard};
 })();
 if(typeof module !== 'undefined') module.exports=ProfileJournal;

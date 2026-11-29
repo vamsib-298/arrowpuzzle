@@ -1,0 +1,43 @@
+INSTRUMENTATION_STATUS: class=studio.arrowpuzzle.game.SliceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: stream=
+studio.arrowpuzzle.game.SliceTest:
+INSTRUMENTATION_STATUS: test=packagedAppUsesKotlinAndRecoversFromRecreation
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: stream=
+Playback {"board":481,"over20ms":4,"pointerUpToNextRafMs":{"max":18,"p50":11.5,"p95":18,"p99":18,"samples":17},"rafIntervalMs":{"max":66.80000000000018,"p50":8.300000000000182,"p95":8.5,"p99":16.699999999999818,"samples":744}} appPssKiB=204749
+
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=studio.arrowpuzzle.game.SliceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=packagedAppUsesKotlinAndRecoversFromRecreation
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=studio.arrowpuzzle.game.SliceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=interruptsSaveCleanlyDuringPlayAndRewards
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=studio.arrowpuzzle.game.SliceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=interruptsSaveCleanlyDuringPlayAndRewards
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 15.404
+
+OK (2 tests)
+
+
+INSTRUMENTATION_CODE: -1
+
+[slot] exit=0 seconds=18.6

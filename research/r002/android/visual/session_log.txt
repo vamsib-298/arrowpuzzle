@@ -1,0 +1,108 @@
+2026-11-28T13:29:04.496Z device {"model":"SM-A546E","sdk":"37","hapticSetting":"0","soundEffects":"0","ringer":"2","power":"mWakefulness=Awake\r\n  mHoldingDisplaySuspendBlocker=true\r\nmWakefulness=1","uid":"package:studio.arrowpuzzle.game.test uid:10428\r\npackage:studio.arrowpuzzle.game uid:10427","devTime0":"2026-11-28 18:58:58","pid":"21406"} devtools sockets: 0000000000000000: 00000002 00000000 00010000 0001 01 27525840 @webview_devtools_remote_21406
+2026-11-28T13:29:05.394Z devtools page https://game.arrowatlas.invalid/index.html Arrow Atlas
+2026-11-28T13:29:07.254Z prefs before {"theme":"pastel","thick":false,"assist":false,"quiet":true,"ambient":false,"haptic":false,"reduced":false,"fontScale":"large","personalize":false,"analytics":false,"adConsent":"unknown"}
+2026-11-28T13:29:10.207Z viewport {"w":384,"h":750,"dpr":2.8125,"off":{"x":0,"y":95},"webviewBounds":[0,95,1080,2205]}
+2026-11-28T13:29:10.264Z level {"index":6,"arrows":7,"n":8}
+2026-11-28T13:29:11.604Z settings open: Settings & Accessibility
+2026-11-28T13:29:12.696Z shot settings-sheet-before 226783
+2026-11-28T13:29:14.731Z setting Sound effects tap [925,1088] checked false -> true (real tap)
+2026-11-28T13:29:16.099Z setting Haptics tap [925,1150] checked false -> true (real tap)
+2026-11-28T13:29:17.095Z shot settings-sheet-after 222730
+2026-11-28T13:29:18.120Z feedback prefs {"quiet":false,"haptic":true,"reduced":false,"vib":true,"caps":"{\"sdk\":37,\"vibrator\":true,\"audioFocusSupported\":true,\"hasAudioFocus\":false}"}
+2026-11-28T13:29:20.282Z shot light-1-board 117868
+2026-11-28T13:29:23.529Z shot light-2-selected 141587
+2026-11-28T13:29:24.855Z tap blocked arrow 0 dev [972,861] serial 0 -> 1 msg Blocked by arrow 2. Its dashed outline marks the blocker.
+2026-11-28T13:29:26.125Z shot light-3-blocked 150852
+2026-11-28T13:29:28.088Z tap solve arrow 2 dev [948,1627] serial 1 -> 2 msg Arrow 3 escaped.
+2026-11-28T13:29:29.594Z tap solve arrow 1 dev [972,1355] serial 2 -> 3 msg 25% cleared. Arrow 2 escaped.
+2026-11-28T13:29:31.272Z tap solve arrow 0 dev [972,861] serial 3 -> 4 msg Region complete! Keep chaining remaining clusters.
+2026-11-28T13:29:32.982Z tap solve arrow 5 dev [108,787] serial 4 -> 5 msg 50% cleared. Arrow 6 escaped.
+2026-11-28T13:29:34.894Z tap solve arrow 6 dev [132,1009] serial 5 -> 6 msg Arrow 7 escaped.
+2026-11-28T13:29:37.111Z tap solve arrow 4 dev [108,1528] serial 6 -> 7 msg 75% cleared. Arrow 5 escaped.
+2026-11-28T13:29:39.510Z tap solve arrow 3 dev [231,1478] serial 7 -> 8 msg 100% cleared. Arrow 4 escaped.
+2026-11-28T13:29:43.146Z shot light-4-win 162356
+2026-11-28T13:29:43.195Z theme done light {"serial":8,"lives":2,"status":"won","live":0,"msg":"100% cleared. Arrow 4 escaped.","sheet":true,"theme":"light","mark":-1,"recoilId":-1,"flights":0,"busy":false} Board cleared
+2026-11-28T13:29:46.693Z shot night-1-board 121209
+2026-11-28T13:29:49.625Z shot night-2-selected 143708
+2026-11-28T13:29:50.445Z tap blocked arrow 0 dev [972,861] serial 0 -> 1 msg Blocked by arrow 2. Its dashed outline marks the blocker.
+2026-11-28T13:29:51.151Z shot night-3-blocked 152392
+2026-11-28T13:29:52.247Z tap solve arrow 2 dev [948,1627] serial 1 -> 2 msg Arrow 3 escaped.
+2026-11-28T13:29:53.179Z tap solve arrow 1 dev [972,1355] serial 2 -> 3 msg 25% cleared. Arrow 2 escaped.
+2026-11-28T13:29:54.150Z tap solve arrow 0 dev [972,861] serial 3 -> 4 msg Region complete! Keep chaining remaining clusters.
+2026-11-28T13:29:55.077Z tap solve arrow 5 dev [108,787] serial 4 -> 5 msg 50% cleared. Arrow 6 escaped.
+2026-11-28T13:29:56.029Z tap solve arrow 6 dev [132,1009] serial 5 -> 6 msg Arrow 7 escaped.
+2026-11-28T13:29:57.030Z tap solve arrow 4 dev [108,1528] serial 6 -> 7 msg 75% cleared. Arrow 5 escaped.
+2026-11-28T13:29:59.370Z tap solve arrow 3 dev [231,1478] serial 7 -> 8 msg 100% cleared. Arrow 4 escaped.
+2026-11-28T13:30:01.855Z shot night-4-win 164465
+2026-11-28T13:30:01.898Z theme done night {"serial":8,"lives":2,"status":"won","live":0,"msg":"100% cleared. Arrow 4 escaped.","sheet":true,"theme":"night","mark":-1,"recoilId":-1,"flights":0,"busy":false} Board cleared
+2026-11-28T13:30:03.773Z shot contrast-1-board 114435
+2026-11-28T13:30:05.976Z shot contrast-2-selected 132015
+2026-11-28T13:30:06.678Z tap blocked arrow 0 dev [972,861] serial 0 -> 1 msg Blocked by arrow 2. Its dashed outline marks the blocker.
+2026-11-28T13:30:07.382Z shot contrast-3-blocked 140008
+2026-11-28T13:30:08.486Z tap solve arrow 2 dev [948,1627] serial 1 -> 2 msg Arrow 3 escaped.
+2026-11-28T13:30:09.419Z tap solve arrow 1 dev [972,1355] serial 2 -> 3 msg 25% cleared. Arrow 2 escaped.
+2026-11-28T13:30:10.247Z tap solve arrow 0 dev [972,861] serial 3 -> 4 msg Region complete! Keep chaining remaining clusters.
+2026-11-28T13:30:11.267Z tap solve arrow 5 dev [108,787] serial 4 -> 5 msg 50% cleared. Arrow 6 escaped.
+2026-11-28T13:30:12.151Z tap solve arrow 6 dev [132,1009] serial 5 -> 6 msg Arrow 7 escaped.
+2026-11-28T13:30:13.098Z tap solve arrow 4 dev [108,1528] serial 6 -> 7 msg 75% cleared. Arrow 5 escaped.
+2026-11-28T13:30:14.052Z tap solve arrow 3 dev [231,1478] serial 7 -> 8 msg 100% cleared. Arrow 4 escaped.
+2026-11-28T13:30:16.556Z shot contrast-4-win 161228
+2026-11-28T13:30:16.699Z theme done contrast {"serial":8,"lives":2,"status":"won","live":0,"msg":"100% cleared. Arrow 4 escaped.","sheet":true,"theme":"contrast","mark":-1,"recoilId":-1,"flights":0,"busy":false} Board cleared
+2026-11-28T13:30:19.102Z shot neon-1-board 120486
+2026-11-28T13:30:23.800Z shot neon-2-selected 142855
+2026-11-28T13:30:25.758Z tap blocked arrow 0 dev [972,861] serial 0 -> 1 msg Blocked by arrow 2. Its dashed outline marks the blocker.
+2026-11-28T13:30:27.584Z shot neon-3-blocked 151300
+2026-11-28T13:30:29.472Z tap solve arrow 2 dev [948,1627] serial 1 -> 2 msg Arrow 3 escaped.
+2026-11-28T13:30:31.611Z tap solve arrow 1 dev [972,1355] serial 2 -> 3 msg 25% cleared. Arrow 2 escaped.
+2026-11-28T13:30:33.750Z tap solve arrow 0 dev [972,861] serial 3 -> 4 msg Region complete! Keep chaining remaining clusters.
+2026-11-28T13:30:36.286Z tap solve arrow 5 dev [108,787] serial 4 -> 5 msg 50% cleared. Arrow 6 escaped.
+2026-11-28T13:30:38.721Z tap solve arrow 6 dev [132,1009] serial 5 -> 6 msg Arrow 7 escaped.
+2026-11-28T13:30:40.746Z tap solve arrow 4 dev [108,1528] serial 6 -> 7 msg 75% cleared. Arrow 5 escaped.
+2026-11-28T13:30:43.535Z tap solve arrow 3 dev [231,1478] serial 7 -> 8 msg 100% cleared. Arrow 4 escaped.
+2026-11-28T13:30:46.865Z shot neon-4-win 165220
+2026-11-28T13:30:46.918Z theme done neon {"serial":8,"lives":2,"status":"won","live":0,"msg":"100% cleared. Arrow 4 escaped.","sheet":true,"theme":"neon","mark":-1,"recoilId":-1,"flights":0,"busy":false} Board cleared
+2026-11-28T13:30:50.803Z shot pastel-1-board 117521
+2026-11-28T13:30:56.941Z shot pastel-2-selected 141173
+2026-11-28T13:30:59.729Z tap blocked arrow 0 dev [972,861] serial 0 -> 1 msg Blocked by arrow 2. Its dashed outline marks the blocker.
+2026-11-28T13:31:02.278Z shot pastel-3-blocked 149618
+2026-11-28T13:31:05.496Z tap solve arrow 2 dev [948,1627] serial 1 -> 2 msg Arrow 3 escaped.
+2026-11-28T13:31:08.117Z tap solve arrow 1 dev [972,1355] serial 2 -> 3 msg 25% cleared. Arrow 2 escaped.
+2026-11-28T13:31:10.940Z tap solve arrow 0 dev [972,861] serial 3 -> 4 msg Region complete! Keep chaining remaining clusters.
+2026-11-28T13:31:13.196Z tap solve arrow 5 dev [108,787] serial 4 -> 5 msg 50% cleared. Arrow 6 escaped.
+2026-11-28T13:31:15.431Z tap solve arrow 6 dev [132,1009] serial 5 -> 6 msg Arrow 7 escaped.
+2026-11-28T13:31:18.285Z tap solve arrow 4 dev [108,1528] serial 6 -> 7 msg 75% cleared. Arrow 5 escaped.
+2026-11-28T13:31:20.476Z tap solve arrow 3 dev [231,1478] serial 7 -> 8 msg 100% cleared. Arrow 4 escaped.
+2026-11-28T13:31:24.746Z shot pastel-4-win 161279
+2026-11-28T13:31:24.765Z theme done pastel {"serial":8,"lives":2,"status":"won","live":0,"msg":"100% cleared. Arrow 4 escaped.","sheet":true,"theme":"pastel","mark":-1,"recoilId":-1,"flights":0,"busy":false} Board cleared
+2026-11-28T13:31:28.057Z shot nature-1-board 117441
+2026-11-28T13:31:32.372Z shot nature-2-selected 141756
+2026-11-28T13:31:33.879Z tap blocked arrow 0 dev [972,861] serial 0 -> 1 msg Blocked by arrow 2. Its dashed outline marks the blocker.
+2026-11-28T13:31:35.194Z shot nature-3-blocked 151018
+2026-11-28T13:31:37.227Z tap solve arrow 2 dev [948,1627] serial 1 -> 2 msg Arrow 3 escaped.
+2026-11-28T13:31:39.638Z tap solve arrow 1 dev [972,1355] serial 2 -> 3 msg 25% cleared. Arrow 2 escaped.
+2026-11-28T13:31:42.065Z tap solve arrow 0 dev [972,861] serial 3 -> 4 msg Region complete! Keep chaining remaining clusters.
+2026-11-28T13:31:45.873Z tap solve arrow 5 dev [108,787] serial 4 -> 5 msg 50% cleared. Arrow 6 escaped.
+2026-11-28T13:31:49.630Z tap solve arrow 6 dev [132,1009] serial 5 -> 6 msg Arrow 7 escaped.
+2026-11-28T13:31:52.868Z tap solve arrow 4 dev [108,1528] serial 6 -> 7 msg 75% cleared. Arrow 5 escaped.
+2026-11-28T13:32:00.909Z tap solve arrow 3 dev [231,1478] serial 7 -> 8 msg 100% cleared. Arrow 4 escaped.
+2026-11-28T13:32:04.519Z shot nature-4-win 163348
+2026-11-28T13:32:04.553Z theme done nature {"serial":8,"lives":2,"status":"won","live":0,"msg":"100% cleared. Arrow 4 escaped.","sheet":true,"theme":"nature","mark":-1,"recoilId":-1,"flights":0,"busy":false} Board cleared
+2026-11-28T13:32:17.762Z tap escape-normal arrow 2 dev [948,1627] serial 0 -> 1 msg Arrow 3 escaped.
+2026-11-28T13:32:18.730Z sample {"label":"escape motion ON","wallMs":1795872734294,"frames":296,"flightFrames":39,"flightSpanMs":367,"recoilAnimFrames":0,"recoilMovedFrames":0,"recoilTransforms":[],"action":{"id":2,"ok":true,"msg":"Arrow 3 escaped."}}
+2026-11-28T13:32:21.896Z tap recoil-normal arrow 0 dev [972,861] serial 1 -> 2 msg Blocked by arrow 2. Its dashed outline marks the blocker.
+2026-11-28T13:32:22.576Z sample {"label":"recoil motion ON","wallMs":1795872739410,"frames":223,"flightFrames":0,"flightSpanMs":0,"recoilAnimFrames":21,"recoilMovedFrames":21,"recoilTransforms":["matrix(1, 0, 0, 1, 0, 5.64205)","matrix(1, 0, 0, 1, 0, 4.9125)","matrix(1, 0, 0, 1, 0, 4.2825)","matrix(1, 0, 0, 1, 0, 3.66)","matrix(1, 0, 0, 1, 0, 2.39864)","matrix(1, 0, 0, 1, 0, 1.74182)"],"action":{"id":0,"ok":true,"msg":"Blocked by arrow 2. Its dashed outline marks the blocker."}}
+2026-11-28T13:32:26.798Z settings open: Settings & Accessibility
+2026-11-28T13:32:31.016Z setting Reduce motion tap [925,1150] checked false -> true (real tap)
+2026-11-28T13:32:36.126Z tap escape-reduced arrow 1 dev [972,1355] serial 2 -> 4 msg Region complete! Keep chaining remaining clusters.
+2026-11-28T13:32:37.054Z sample {"label":"escape in-app REDUCED","wallMs":1795872754661,"frames":219,"flightFrames":0,"flightSpanMs":0,"recoilAnimFrames":0,"recoilMovedFrames":0,"recoilTransforms":[],"action":{"id":1,"ok":true,"msg":"Region complete! Keep chaining remaining clusters."}}
+2026-11-28T13:32:39.263Z tap recoil-reduced arrow 3 dev [231,1478] serial 5 -> 8 msg 75% cleared. Arrow 5 escaped.
+2026-11-28T13:32:39.982Z sample {"label":"recoil in-app REDUCED","wallMs":1795872758303,"frames":186,"flightFrames":0,"flightSpanMs":0,"recoilAnimFrames":0,"recoilMovedFrames":0,"recoilTransforms":[],"action":{"id":3,"ok":true,"msg":"75% cleared. Arrow 5 escaped."}}
+2026-11-28T13:32:42.891Z motion events (ms since screenrecord spawn) [["escape-normal",1581],["recoil-normal",6673],["open-settings",10673],["escape-reduced",21945],["recoil-reduced",25592]]
+2026-11-28T13:32:54.727Z tap escape-sys0 arrow 2 dev [948,1627] serial 0 -> 1 msg Arrow 3 escaped.
+2026-11-28T13:32:55.736Z sample {"label":"escape system scale 0","wallMs":1795872772499,"frames":456,"flightFrames":92,"flightSpanMs":374,"recoilAnimFrames":0,"recoilMovedFrames":0,"recoilTransforms":[],"action":{"id":2,"ok":true,"msg":"Arrow 3 escaped."}}
+2026-11-28T13:32:58.552Z tap recoil-sys0 arrow 0 dev [972,861] serial 1 -> 2 msg Blocked by arrow 2. Its dashed outline marks the blocker.
+2026-11-28T13:32:59.239Z sample {"label":"recoil system scale 0","wallMs":1795872776684,"frames":356,"flightFrames":0,"flightSpanMs":0,"recoilAnimFrames":34,"recoilMovedFrames":34,"recoilTransforms":["matrix(1, 0, 0, 1, 0, 5.65909)","matrix(1, 0, 0, 1, 0, 3.63)","matrix(1, 0, 0, 1, 0, 3)","matrix(1, 0, 0, 1, 0, 1.085)","matrix(1, 0, 0, 1, 0, -0.213182)","matrix(1, 0, 0, 1, 0, -0.447273)"],"action":{"id":0,"ok":true,"msg":"Blocked by arrow 2. Its dashed outline marks the blocker."}}
+2026-11-28T13:33:00.078Z shot sysmotion-0-blocked 153265
+2026-11-28T13:33:02.919Z anim restored {"animator":"1.0","transition":"1.0","window":"1.0"}
+2026-11-28T13:33:06.960Z restore prefs {"theme":"light","thick":false,"assist":false,"quiet":false,"ambient":false,"haptic":true,"reduced":false,"fontScale":"large","personalize":false,"analytics":false,"adConsent":"unknown"} storageEqualAfterReload true
+2026-11-28T13:33:07.936Z done exit 0 errors []

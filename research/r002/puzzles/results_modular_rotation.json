@@ -1,0 +1,3597 @@
+{
+ "script": "research/r002/puzzles/modular_rotation.cjs",
+ "command": "node research\\r002\\puzzles\\modular_rotation.cjs --maxCells 9 --lit",
+ "node": "v26.13.0",
+ "maxCells": 9,
+ "mechanicsProbe": {
+  "checks": 64,
+  "failures": 0,
+  "cycleFailures": 0,
+  "fail": [],
+  "centre": 12
+ },
+ "exhaustive": {
+  "bound": "all 1x1, 1x2, 1x3, 1x4, 1x5, 1x6, 1x7, 1x8, 1x9, 2x2, 2x3, 2x4, 3x3 grids, every non-empty arrow-cell subset, every target b in Z_m^K",
+  "shapes": [
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    1,
+    4
+   ],
+   [
+    1,
+    5
+   ],
+   [
+    1,
+    6
+   ],
+   [
+    1,
+    7
+   ],
+   [
+    1,
+    8
+   ],
+   [
+    1,
+    9
+   ],
+   [
+    2,
+    2
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    3,
+    3
+   ]
+  ],
+  "summary": {
+   "plus/Z2": {
+    "rule": "plus",
+    "m": 2,
+    "layouts": 1857,
+    "targetsChecked": 56564,
+    "reachableTargets": 40342,
+    "maxArrows": 9,
+    "invertibleLayouts": 965,
+    "kernelSizeHistogram": {
+     "1": 965,
+     "2": 743,
+     "4": 144,
+     "8": 5
+    },
+    "layoutsWithInvariantFactor2": 0,
+    "maxMinPresses": 9,
+    "mismatches": {
+     "reachableCount": 0,
+     "bfsVsBrute": 0,
+     "bruteCountVsKernel": 0,
+     "localSolvable": 0,
+     "localMinPress": 0,
+     "localWitness": 0,
+     "integerSolvable": 0,
+     "integerWitness": 0,
+     "invariantFactorsLocalVsInteger": 0,
+     "invariantPredicate": 0
+    },
+    "examples": [
+     {
+      "rows": 1,
+      "cols": 4,
+      "cells": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        3
+       ]
+      ],
+      "kernelSize": 2,
+      "invariantFactorsModM": [
+       1,
+       1,
+       2
+      ],
+      "integerSNFdiag": [
+       "1",
+       "1",
+       "0"
+      ]
+     },
+     {
+      "rows": 1,
+      "cols": 4,
+      "cells": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        3
+       ]
+      ],
+      "kernelSize": 2,
+      "invariantFactorsModM": [
+       1,
+       1,
+       2
+      ],
+      "integerSNFdiag": [
+       "1",
+       "1",
+       "0"
+      ]
+     },
+     {
+      "rows": 1,
+      "cols": 5,
+      "cells": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        3
+       ]
+      ],
+      "kernelSize": 2,
+      "invariantFactorsModM": [
+       1,
+       1,
+       2
+      ],
+      "integerSNFdiag": [
+       "1",
+       "1",
+       "0"
+      ]
+     }
+    ]
+   },
+   "plus/Z3": {
+    "rule": "plus",
+    "m": 3,
+    "layouts": 1857,
+    "targetsChecked": 681543,
+    "reachableTargets": 479025,
+    "maxArrows": 9,
+    "invertibleLayouts": 1025,
+    "kernelSizeHistogram": {
+     "1": 1025,
+     "3": 698,
+     "9": 129,
+     "27": 5
+    },
+    "layoutsWithInvariantFactor2": 0,
+    "maxMinPresses": 18,
+    "mismatches": {
+     "reachableCount": 0,
+     "bfsVsBrute": 0,
+     "bruteCountVsKernel": 0,
+     "localSolvable": 0,
+     "localMinPress": 0,
+     "localWitness": 0,
+     "integerSolvable": 0,
+     "integerWitness": 0,
+     "invariantFactorsLocalVsInteger": 0,
+     "invariantPredicate": 0
+    },
+    "examples": [
+     {
+      "rows": 1,
+      "cols": 4,
+      "cells": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        3
+       ]
+      ],
+      "kernelSize": 3,
+      "invariantFactorsModM": [
+       1,
+       1,
+       3
+      ],
+      "integerSNFdiag": [
+       "1",
+       "1",
+       "0"
+      ]
+     },
+     {
+      "rows": 1,
+      "cols": 4,
+      "cells": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        3
+       ]
+      ],
+      "kernelSize": 3,
+      "invariantFactorsModM": [
+       1,
+       1,
+       3
+      ],
+      "integerSNFdiag": [
+       "1",
+       "1",
+       "0"
+      ]
+     },
+     {
+      "rows": 1,
+      "cols": 5,
+      "cells": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        3
+       ]
+      ],
+      "kernelSize": 3,
+      "invariantFactorsModM": [
+       1,
+       1,
+       3
+      ],
+      "integerSNFdiag": [
+       "1",
+       "1",
+       "0"
+      ]
+     }
+    ]
+   },
+   "plus/Z4": {
+    "rule": "plus",
+    "m": 4,
+    "layouts": 1857,
+    "targetsChecked": 4801392,
+    "reachableTargets": 3192004,
+    "maxArrows": 9,
+    "invertibleLayouts": 965,
+    "kernelSizeHistogram": {
+     "1": 965,
+     "2": 86,
+     "4": 657,
+     "8": 17,
+     "16": 127,
+     "64": 5
+    },
+    "layoutsWithInvariantFactor2": 103,
+    "maxMinPresses": 27,
+    "mismatches": {
+     "reachableCount": 0,
+     "bfsVsBrute": 0,
+     "bruteCountVsKernel": 0,
+     "localSolvable": 0,
+     "localMinPress": 0,
+     "localWitness": 0,
+     "integerSolvable": 0,
+     "integerWitness": 0,
+     "invariantFactorsLocalVsInteger": 0,
+     "invariantPredicate": 0
+    },
+    "naiveMod2": {
+     "falsePositives": 383172,
+     "falseNegatives": 0,
+     "layoutsAffected": 806
+    },
+    "exitGoal": {
+     "layoutsWithEmptyExitSet": 16,
+     "layoutsChecked": 1841,
+     "feasibleFromZero": 1841,
+     "mismatches": 0,
+     "maxLinearSubproblems": 1152
+    },
+    "examples": [
+     {
+      "rows": 1,
+      "cols": 4,
+      "cells": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        3
+       ]
+      ],
+      "kernelSize": 4,
+      "invariantFactorsModM": [
+       1,
+       1,
+       4
+      ],
+      "integerSNFdiag": [
+       "1",
+       "1",
+       "0"
+      ]
+     },
+     {
+      "rows": 1,
+      "cols": 4,
+      "cells": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        3
+       ]
+      ],
+      "kernelSize": 4,
+      "invariantFactorsModM": [
+       1,
+       1,
+       4
+      ],
+      "integerSNFdiag": [
+       "1",
+       "1",
+       "0"
+      ]
+     },
+     {
+      "rows": 1,
+      "cols": 5,
+      "cells": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        3
+       ]
+      ],
+      "kernelSize": 4,
+      "invariantFactorsModM": [
+       1,
+       1,
+       4
+      ],
+      "integerSNFdiag": [
+       "1",
+       "1",
+       "0"
+      ]
+     }
+    ]
+   },
+   "segment/Z2": {
+    "rule": "segment",
+    "m": 2,
+    "layouts": 1857,
+    "targetsChecked": 56564,
+    "reachableTargets": 22238,
+    "maxArrows": 9,
+    "invertibleLayouts": 607,
+    "kernelSizeHistogram": {
+     "1": 607,
+     "2": 607,
+     "4": 344,
+     "8": 165,
+     "16": 83,
+     "32": 34,
+     "64": 13,
+     "128": 3,
+     "256": 1
+    },
+    "layoutsWithInvariantFactor2": 0,
+    "maxMinPresses": 8,
+    "mismatches": {
+     "reachableCount": 0,
+     "bfsVsBrute": 0,
+     "bruteCountVsKernel": 0,
+     "localSolvable": 0,
+     "localMinPress": 0,
+     "localWitness": 0,
+     "integerSolvable": 0,
+     "integerWitness": 0,
+     "invariantFactorsLocalVsInteger": 0,
+     "invariantPredicate": 0
+    },
+    "examples": [
+     {
+      "rows": 1,
+      "cols": 3,
+      "cells": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        2
+       ]
+      ],
+      "kernelSize": 4,
+      "invariantFactorsModM": [
+       1,
+       2,
+       2
+      ],
+      "integerSNFdiag": [
+       "1",
+       "0",
+       "0"
+      ]
+     },
+     {
+      "rows": 1,
+      "cols": 4,
+      "cells": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        2
+       ]
+      ],
+      "kernelSize": 4,
+      "invariantFactorsModM": [
+       1,
+       2,
+       2
+      ],
+      "integerSNFdiag": [
+       "1",
+       "0",
+       "0"
+      ]
+     },
+     {
+      "rows": 1,
+      "cols": 4,
+      "cells": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        3
+       ]
+      ],
+      "kernelSize": 2,
+      "invariantFactorsModM": [
+       1,
+       1,
+       2
+      ],
+      "integerSNFdiag": [
+       "1",
+       "1",
+       "0"
+      ]
+     }
+    ]
+   },
+   "segment/Z3": {
+    "rule": "segment",
+    "m": 3,
+    "layouts": 1857,
+    "targetsChecked": 681543,
+    "reachableTargets": 243465,
+    "maxArrows": 9,
+    "invertibleLayouts": 624,
+    "kernelSizeHistogram": {
+     "1": 624,
+     "3": 607,
+     "9": 332,
+     "27": 161,
+     "81": 82,
+     "243": 34,
+     "729": 13,
+     "2187": 3,
+     "6561": 1
+    },
+    "layoutsWithInvariantFactor2": 0,
+    "maxMinPresses": 18,
+    "mismatches": {
+     "reachableCount": 0,
+     "bfsVsBrute": 0,
+     "bruteCountVsKernel": 0,
+     "localSolvable": 0,
+     "localMinPress": 0,
+     "localWitness": 0,
+     "integerSolvable": 0,
+     "integerWitness": 0,
+     "invariantFactorsLocalVsInteger": 0,
+     "invariantPredicate": 0
+    },
+    "examples": [
+     {
+      "rows": 1,
+      "cols": 3,
+      "cells": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        2
+       ]
+      ],
+      "kernelSize": 9,
+      "invariantFactorsModM": [
+       1,
+       3,
+       3
+      ],
+      "integerSNFdiag": [
+       "1",
+       "0",
+       "0"
+      ]
+     },
+     {
+      "rows": 1,
+      "cols": 4,
+      "cells": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        2
+       ]
+      ],
+      "kernelSize": 9,
+      "invariantFactorsModM": [
+       1,
+       3,
+       3
+      ],
+      "integerSNFdiag": [
+       "1",
+       "0",
+       "0"
+      ]
+     },
+     {
+      "rows": 1,
+      "cols": 4,
+      "cells": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        3
+       ]
+      ],
+      "kernelSize": 3,
+      "invariantFactorsModM": [
+       1,
+       1,
+       3
+      ],
+      "integerSNFdiag": [
+       "1",
+       "1",
+       "0"
+      ]
+     }
+    ]
+   },
+   "segment/Z4": {
+    "rule": "segment",
+    "m": 4,
+    "layouts": 1857,
+    "targetsChecked": 4801392,
+    "reachableTargets": 1010524,
+    "maxArrows": 9,
+    "invertibleLayouts": 607,
+    "kernelSizeHistogram": {
+     "1": 607,
+     "2": 4,
+     "4": 615,
+     "16": 337,
+     "64": 161,
+     "256": 82,
+     "1024": 34,
+     "4096": 13,
+     "16384": 3,
+     "65536": 1
+    },
+    "layoutsWithInvariantFactor2": 21,
+    "maxMinPresses": 24,
+    "mismatches": {
+     "reachableCount": 0,
+     "bfsVsBrute": 0,
+     "bruteCountVsKernel": 0,
+     "localSolvable": 0,
+     "localMinPress": 0,
+     "localWitness": 0,
+     "integerSolvable": 0,
+     "integerWitness": 0,
+     "invariantFactorsLocalVsInteger": 0,
+     "invariantPredicate": 0
+    },
+    "naiveMod2": {
+     "falsePositives": 362188,
+     "falseNegatives": 0,
+     "layoutsAffected": 1233
+    },
+    "exitGoal": {
+     "layoutsWithEmptyExitSet": 16,
+     "layoutsChecked": 1841,
+     "feasibleFromZero": 1841,
+     "mismatches": 0,
+     "maxLinearSubproblems": 1152
+    },
+    "examples": [
+     {
+      "rows": 1,
+      "cols": 3,
+      "cells": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        2
+       ]
+      ],
+      "kernelSize": 16,
+      "invariantFactorsModM": [
+       1,
+       4,
+       4
+      ],
+      "integerSNFdiag": [
+       "1",
+       "0",
+       "0"
+      ]
+     },
+     {
+      "rows": 1,
+      "cols": 4,
+      "cells": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        2
+       ]
+      ],
+      "kernelSize": 16,
+      "invariantFactorsModM": [
+       1,
+       4,
+       4
+      ],
+      "integerSNFdiag": [
+       "1",
+       "0",
+       "0"
+      ]
+     },
+     {
+      "rows": 1,
+      "cols": 4,
+      "cells": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        3
+       ]
+      ],
+      "kernelSize": 4,
+      "invariantFactorsModM": [
+       1,
+       1,
+       4
+      ],
+      "integerSNFdiag": [
+       "1",
+       "1",
+       "0"
+      ]
+     }
+    ]
+   },
+   "cross/Z2": {
+    "rule": "cross",
+    "m": 2,
+    "layouts": 1857,
+    "targetsChecked": 56564,
+    "reachableTargets": 17142,
+    "maxArrows": 9,
+    "invertibleLayouts": 445,
+    "kernelSizeHistogram": {
+     "1": 445,
+     "2": 454,
+     "4": 308,
+     "8": 263,
+     "16": 211,
+     "32": 120,
+     "64": 45,
+     "128": 10,
+     "256": 1
+    },
+    "layoutsWithInvariantFactor2": 0,
+    "maxMinPresses": 8,
+    "mismatches": {
+     "reachableCount": 0,
+     "bfsVsBrute": 0,
+     "bruteCountVsKernel": 0,
+     "localSolvable": 0,
+     "localMinPress": 0,
+     "localWitness": 0,
+     "integerSolvable": 0,
+     "integerWitness": 0,
+     "invariantFactorsLocalVsInteger": 0,
+     "invariantPredicate": 0
+    },
+    "examples": [
+     {
+      "rows": 1,
+      "cols": 3,
+      "cells": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        2
+       ]
+      ],
+      "kernelSize": 4,
+      "invariantFactorsModM": [
+       1,
+       2,
+       2
+      ],
+      "integerSNFdiag": [
+       "1",
+       "0",
+       "0"
+      ]
+     },
+     {
+      "rows": 1,
+      "cols": 4,
+      "cells": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        2
+       ]
+      ],
+      "kernelSize": 4,
+      "invariantFactorsModM": [
+       1,
+       2,
+       2
+      ],
+      "integerSNFdiag": [
+       "1",
+       "0",
+       "0"
+      ]
+     },
+     {
+      "rows": 1,
+      "cols": 4,
+      "cells": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        3
+       ]
+      ],
+      "kernelSize": 4,
+      "invariantFactorsModM": [
+       1,
+       2,
+       2
+      ],
+      "integerSNFdiag": [
+       "1",
+       "0",
+       "0"
+      ]
+     }
+    ]
+   },
+   "cross/Z3": {
+    "rule": "cross",
+    "m": 3,
+    "layouts": 1857,
+    "targetsChecked": 681543,
+    "reachableTargets": 254127,
+    "maxArrows": 9,
+    "invertibleLayouts": 491,
+    "kernelSizeHistogram": {
+     "1": 491,
+     "3": 454,
+     "9": 272,
+     "27": 254,
+     "81": 210,
+     "243": 120,
+     "729": 45,
+     "2187": 10,
+     "6561": 1
+    },
+    "layoutsWithInvariantFactor2": 0,
+    "maxMinPresses": 18,
+    "mismatches": {
+     "reachableCount": 0,
+     "bfsVsBrute": 0,
+     "bruteCountVsKernel": 0,
+     "localSolvable": 0,
+     "localMinPress": 0,
+     "localWitness": 0,
+     "integerSolvable": 0,
+     "integerWitness": 0,
+     "invariantFactorsLocalVsInteger": 0,
+     "invariantPredicate": 0
+    },
+    "examples": [
+     {
+      "rows": 1,
+      "cols": 3,
+      "cells": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        2
+       ]
+      ],
+      "kernelSize": 9,
+      "invariantFactorsModM": [
+       1,
+       3,
+       3
+      ],
+      "integerSNFdiag": [
+       "1",
+       "0",
+       "0"
+      ]
+     },
+     {
+      "rows": 1,
+      "cols": 4,
+      "cells": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        2
+       ]
+      ],
+      "kernelSize": 9,
+      "invariantFactorsModM": [
+       1,
+       3,
+       3
+      ],
+      "integerSNFdiag": [
+       "1",
+       "0",
+       "0"
+      ]
+     },
+     {
+      "rows": 1,
+      "cols": 4,
+      "cells": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        3
+       ]
+      ],
+      "kernelSize": 9,
+      "invariantFactorsModM": [
+       1,
+       3,
+       3
+      ],
+      "integerSNFdiag": [
+       "1",
+       "0",
+       "0"
+      ]
+     }
+    ]
+   },
+   "cross/Z4": {
+    "rule": "cross",
+    "m": 4,
+    "layouts": 1857,
+    "targetsChecked": 4801392,
+    "reachableTargets": 666996,
+    "maxArrows": 9,
+    "invertibleLayouts": 445,
+    "kernelSizeHistogram": {
+     "1": 445,
+     "4": 472,
+     "16": 300,
+     "64": 254,
+     "256": 210,
+     "1024": 120,
+     "4096": 45,
+     "16384": 10,
+     "65536": 1
+    },
+    "layoutsWithInvariantFactor2": 28,
+    "maxMinPresses": 24,
+    "mismatches": {
+     "reachableCount": 0,
+     "bfsVsBrute": 0,
+     "bruteCountVsKernel": 0,
+     "localSolvable": 0,
+     "localMinPress": 0,
+     "localWitness": 0,
+     "integerSolvable": 0,
+     "integerWitness": 0,
+     "invariantFactorsLocalVsInteger": 0,
+     "invariantPredicate": 0
+    },
+    "naiveMod2": {
+     "falsePositives": 274468,
+     "falseNegatives": 0,
+     "layoutsAffected": 1393
+    },
+    "exitGoal": {
+     "layoutsWithEmptyExitSet": 16,
+     "layoutsChecked": 1841,
+     "feasibleFromZero": 1839,
+     "mismatches": 0,
+     "maxLinearSubproblems": 1152
+    },
+    "examples": [
+     {
+      "rows": 1,
+      "cols": 3,
+      "cells": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        2
+       ]
+      ],
+      "kernelSize": 16,
+      "invariantFactorsModM": [
+       1,
+       4,
+       4
+      ],
+      "integerSNFdiag": [
+       "1",
+       "0",
+       "0"
+      ]
+     },
+     {
+      "rows": 1,
+      "cols": 4,
+      "cells": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        2
+       ]
+      ],
+      "kernelSize": 16,
+      "invariantFactorsModM": [
+       1,
+       4,
+       4
+      ],
+      "integerSNFdiag": [
+       "1",
+       "0",
+       "0"
+      ]
+     },
+     {
+      "rows": 1,
+      "cols": 4,
+      "cells": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        3
+       ]
+      ],
+      "kernelSize": 16,
+      "invariantFactorsModM": [
+       1,
+       4,
+       4
+      ],
+      "integerSNFdiag": [
+       "1",
+       "0",
+       "0"
+      ]
+     }
+    ]
+   }
+  },
+  "z4InvertibleIffZ2Invertible": {
+   "plus": {
+    "layouts": 1857,
+    "disagreements": 0
+   },
+   "segment": {
+    "layouts": 1857,
+    "disagreements": 0
+   },
+   "cross": {
+    "layouts": 1857,
+    "disagreements": 0
+   }
+  },
+  "ms": 339556
+ },
+ "fullBoards": [
+  {
+   "rule": "plus",
+   "n": 1,
+   "arrows": 1,
+   "kernelZ2": 1,
+   "invFactorsZ2": [],
+   "kernelZ3": 1,
+   "invFactorsZ3": [],
+   "kernelZ4": 1,
+   "invFactorsZ4": []
+  },
+  {
+   "rule": "plus",
+   "n": 2,
+   "arrows": 4,
+   "kernelZ2": 1,
+   "invFactorsZ2": [],
+   "kernelZ3": 3,
+   "invFactorsZ3": [
+    3
+   ],
+   "kernelZ4": 1,
+   "invFactorsZ4": []
+  },
+  {
+   "rule": "plus",
+   "n": 3,
+   "arrows": 9,
+   "kernelZ2": 1,
+   "invFactorsZ2": [],
+   "kernelZ3": 1,
+   "invFactorsZ3": [],
+   "kernelZ4": 1,
+   "invFactorsZ4": []
+  },
+  {
+   "rule": "plus",
+   "n": 4,
+   "arrows": 16,
+   "kernelZ2": 16,
+   "invFactorsZ2": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "kernelZ3": 9,
+   "invFactorsZ3": [
+    3,
+    3
+   ],
+   "kernelZ4": 64,
+   "invFactorsZ4": [
+    2,
+    2,
+    4,
+    4
+   ]
+  },
+  {
+   "rule": "plus",
+   "n": 5,
+   "arrows": 25,
+   "kernelZ2": 4,
+   "invFactorsZ2": [
+    2,
+    2
+   ],
+   "kernelZ3": 27,
+   "invFactorsZ3": [
+    3,
+    3,
+    3
+   ],
+   "kernelZ4": 16,
+   "invFactorsZ4": [
+    4,
+    4
+   ]
+  },
+  {
+   "rule": "plus",
+   "n": 6,
+   "arrows": 36,
+   "kernelZ2": 1,
+   "invFactorsZ2": [],
+   "kernelZ3": 1,
+   "invFactorsZ3": [],
+   "kernelZ4": 1,
+   "invFactorsZ4": []
+  },
+  {
+   "rule": "plus",
+   "n": 7,
+   "arrows": 49,
+   "kernelZ2": 1,
+   "invFactorsZ2": [],
+   "kernelZ3": 1,
+   "invFactorsZ3": [],
+   "kernelZ4": 1,
+   "invFactorsZ4": []
+  },
+  {
+   "rule": "plus",
+   "n": 8,
+   "arrows": 64,
+   "kernelZ2": 1,
+   "invFactorsZ2": [],
+   "kernelZ3": 81,
+   "invFactorsZ3": [
+    3,
+    3,
+    3,
+    3
+   ],
+   "kernelZ4": 1,
+   "invFactorsZ4": []
+  },
+  {
+   "rule": "plus",
+   "n": 9,
+   "arrows": 81,
+   "kernelZ2": 256,
+   "invFactorsZ2": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "kernelZ3": 9,
+   "invFactorsZ3": [
+    3,
+    3
+   ],
+   "kernelZ4": 4096,
+   "invFactorsZ4": [
+    2,
+    2,
+    2,
+    2,
+    4,
+    4,
+    4,
+    4
+   ]
+  },
+  {
+   "rule": "plus",
+   "n": 10,
+   "arrows": 100,
+   "kernelZ2": 1,
+   "invFactorsZ2": [],
+   "kernelZ3": 1,
+   "invFactorsZ3": [],
+   "kernelZ4": 1,
+   "invFactorsZ4": []
+  },
+  {
+   "rule": "segment",
+   "n": 1,
+   "arrows": 1,
+   "kernelZ2": 1,
+   "invFactorsZ2": [],
+   "kernelZ3": 1,
+   "invFactorsZ3": [],
+   "kernelZ4": 1,
+   "invFactorsZ4": []
+  },
+  {
+   "rule": "segment",
+   "n": 2,
+   "arrows": 4,
+   "kernelZ2": 1,
+   "invFactorsZ2": [],
+   "kernelZ3": 3,
+   "invFactorsZ3": [
+    3
+   ],
+   "kernelZ4": 1,
+   "invFactorsZ4": []
+  },
+  {
+   "rule": "segment",
+   "n": 3,
+   "arrows": 9,
+   "kernelZ2": 16,
+   "invFactorsZ2": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "kernelZ3": 1,
+   "invFactorsZ3": [],
+   "kernelZ4": 16,
+   "invFactorsZ4": [
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "rule": "segment",
+   "n": 4,
+   "arrows": 16,
+   "kernelZ2": 1,
+   "invFactorsZ2": [],
+   "kernelZ3": 729,
+   "invFactorsZ3": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "kernelZ4": 1,
+   "invFactorsZ4": []
+  },
+  {
+   "rule": "segment",
+   "n": 5,
+   "arrows": 25,
+   "kernelZ2": 256,
+   "invFactorsZ2": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "kernelZ3": 3,
+   "invFactorsZ3": [
+    3
+   ],
+   "kernelZ4": 65536,
+   "invFactorsZ4": [
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+   ]
+  },
+  {
+   "rule": "segment",
+   "n": 6,
+   "arrows": 36,
+   "kernelZ2": 1,
+   "invFactorsZ2": [],
+   "kernelZ3": 1,
+   "invFactorsZ3": [],
+   "kernelZ4": 1,
+   "invFactorsZ4": []
+  },
+  {
+   "rule": "segment",
+   "n": 7,
+   "arrows": 49,
+   "kernelZ2": 4096,
+   "invFactorsZ2": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "kernelZ3": 531441,
+   "invFactorsZ3": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "kernelZ4": 4096,
+   "invFactorsZ4": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "rule": "segment",
+   "n": 8,
+   "arrows": 64,
+   "kernelZ2": 1,
+   "invFactorsZ2": [],
+   "kernelZ3": 3,
+   "invFactorsZ3": [
+    3
+   ],
+   "kernelZ4": 1,
+   "invFactorsZ4": []
+  },
+  {
+   "rule": "segment",
+   "n": 9,
+   "arrows": 81,
+   "kernelZ2": 65536,
+   "invFactorsZ2": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "kernelZ3": 1,
+   "invFactorsZ3": [],
+   "kernelZ4": 4294967296,
+   "invFactorsZ4": [
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+   ]
+  },
+  {
+   "rule": "segment",
+   "n": 10,
+   "arrows": 100,
+   "kernelZ2": 1,
+   "invFactorsZ2": [],
+   "kernelZ3": 387420489,
+   "invFactorsZ3": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "kernelZ4": 1,
+   "invFactorsZ4": []
+  }
+ ],
+ "generator": [
+  {
+   "config": {
+    "id": "G1",
+    "rows": 5,
+    "cols": 5,
+    "m": 4,
+    "rule": "plus",
+    "density": 0.6,
+    "minArrows": 10,
+    "maxArrows": 20,
+    "support": [
+     3,
+     6
+    ]
+   },
+   "levels": 100,
+   "deterministicReplayOfFirst5": true,
+   "levelsSha256": "509e862991943bd03e0871f1132b049b8b23e2c7258f472fb2ed61f11d6b359d",
+   "solvableByConstruction": 100,
+   "parExact": 100,
+   "arrows": {
+    "min": 11,
+    "median": 17,
+    "max": 20
+   },
+   "par": {
+    "min": 4,
+    "median": 9,
+    "p90": 13,
+    "max": 16,
+    "mean": 9.4
+   },
+   "parBelowWitness": 1,
+   "leePar": {
+    "mean": 6.3
+   },
+   "solutionCountHistogram": {
+    "1": 43,
+    "2": 25,
+    "4": 21,
+    "8": 8,
+    "16": 2,
+    "32": 1
+   },
+   "needsTriplePress": 80,
+   "greedySolved": 0,
+   "meanParGreedySolved": null,
+   "meanParGreedyFailed": 9.4,
+   "sample": [
+    {
+     "seed": 1592590385,
+     "attempt": 0,
+     "rows": 5,
+     "cols": 5,
+     "m": 4,
+     "rule": "plus",
+     "arrows": 17,
+     "cells": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       0
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       4,
+       2
+      ]
+     ],
+     "start": [
+      2,
+      1,
+      3,
+      3,
+      0,
+      3,
+      0,
+      2,
+      1,
+      2,
+      1,
+      1,
+      3,
+      2,
+      2,
+      2,
+      2
+     ],
+     "target": [
+      2,
+      3,
+      3,
+      3,
+      2,
+      3,
+      0,
+      2,
+      0,
+      2,
+      0,
+      2,
+      3,
+      1,
+      1,
+      2,
+      1
+     ],
+     "witness": [
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      3,
+      0,
+      3
+     ],
+     "par": 9,
+     "leePar": 5,
+     "minSolution": [
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      3,
+      0,
+      3
+     ],
+     "solutionCount": 1,
+     "witnessPresses": 9,
+     "proxies": {
+      "support": 4,
+      "maxPressesOnOneArrow": 3,
+      "meanNeighbourhood": 3.35,
+      "initiallyCorrect": 9,
+      "greedySolved": false,
+      "greedySteps": 0
+     }
+    },
+    {
+     "seed": 1592598304,
+     "attempt": 8,
+     "rows": 5,
+     "cols": 5,
+     "m": 4,
+     "rule": "plus",
+     "arrows": 19,
+     "cells": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       0
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       4,
+       2
+      ],
+      [
+       4,
+       3
+      ],
+      [
+       4,
+       4
+      ]
+     ],
+     "start": [
+      0,
+      0,
+      3,
+      3,
+      0,
+      2,
+      0,
+      1,
+      0,
+      2,
+      1,
+      2,
+      2,
+      2,
+      1,
+      0,
+      0,
+      0,
+      2
+     ],
+     "target": [
+      3,
+      3,
+      3,
+      3,
+      0,
+      2,
+      0,
+      2,
+      0,
+      0,
+      2,
+      3,
+      3,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "witness": [
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      2,
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "par": 7,
+     "leePar": 5,
+     "minSolution": [
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      2,
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "solutionCount": 1,
+     "witnessPresses": 7,
+     "proxies": {
+      "support": 4,
+      "maxPressesOnOneArrow": 3,
+      "meanNeighbourhood": 3.21,
+      "initiallyCorrect": 7,
+      "greedySolved": false,
+      "greedySteps": 2
+     }
+    }
+   ],
+   "ms": 1399
+  },
+  {
+   "config": {
+    "id": "G2",
+    "rows": 5,
+    "cols": 5,
+    "m": 4,
+    "rule": "segment",
+    "density": 0.6,
+    "minArrows": 10,
+    "maxArrows": 20,
+    "support": [
+     3,
+     6
+    ]
+   },
+   "levels": 100,
+   "deterministicReplayOfFirst5": true,
+   "levelsSha256": "3cd6620d68b6c77275e436c1596426431ce024ddb8da0d1f9f8b5b6c56e783a1",
+   "solvableByConstruction": 100,
+   "parExact": 100,
+   "arrows": {
+    "min": 12,
+    "median": 17,
+    "max": 20
+   },
+   "par": {
+    "min": 3,
+    "median": 8,
+    "p90": 12,
+    "max": 15,
+    "mean": 8.36
+   },
+   "parBelowWitness": 10,
+   "leePar": {
+    "mean": 5.84
+   },
+   "solutionCountHistogram": {
+    "1": 9,
+    "2": 5,
+    "4": 25,
+    "8": 4,
+    "16": 19,
+    "32": 3,
+    "64": 19,
+    "128": 1,
+    "256": 9,
+    "1024": 5,
+    "2048": 1
+   },
+   "needsTriplePress": 73,
+   "greedySolved": 1,
+   "meanParGreedySolved": 3,
+   "meanParGreedyFailed": 8.41,
+   "sample": [
+    {
+     "seed": 1592590386,
+     "attempt": 4,
+     "rows": 5,
+     "cols": 5,
+     "m": 4,
+     "rule": "segment",
+     "arrows": 17,
+     "cells": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       0
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       4,
+       2
+      ],
+      [
+       4,
+       3
+      ]
+     ],
+     "start": [
+      0,
+      1,
+      0,
+      3,
+      2,
+      2,
+      3,
+      3,
+      0,
+      2,
+      2,
+      1,
+      2,
+      0,
+      2,
+      3,
+      2
+     ],
+     "target": [
+      3,
+      3,
+      0,
+      2,
+      3,
+      3,
+      0,
+      2,
+      0,
+      2,
+      1,
+      1,
+      0,
+      0,
+      2,
+      1,
+      0
+     ],
+     "witness": [
+      3,
+      0,
+      2,
+      1,
+      0,
+      0,
+      0,
+      3,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2
+     ],
+     "par": 9,
+     "leePar": 9,
+     "minSolution": [
+      2,
+      0,
+      0,
+      1,
+      2,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2
+     ],
+     "solutionCount": 32,
+     "witnessPresses": 13,
+     "proxies": {
+      "support": 5,
+      "maxPressesOnOneArrow": 2,
+      "meanNeighbourhood": 5,
+      "initiallyCorrect": 6,
+      "greedySolved": false,
+      "greedySteps": 1
+     }
+    },
+    {
+     "seed": 1592598305,
+     "attempt": 5,
+     "rows": 5,
+     "cols": 5,
+     "m": 4,
+     "rule": "segment",
+     "arrows": 19,
+     "cells": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       0
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       4,
+       4
+      ]
+     ],
+     "start": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      3,
+      1,
+      2,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      3,
+      1,
+      2,
+      0,
+      3
+     ],
+     "target": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      2,
+      3,
+      2,
+      1,
+      0,
+      2,
+      1,
+      0,
+      1,
+      2,
+      1,
+      0,
+      2,
+      1
+     ],
+     "witness": [
+      3,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      2
+     ],
+     "par": 8,
+     "leePar": 6,
+     "minSolution": [
+      3,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      2
+     ],
+     "solutionCount": 64,
+     "witnessPresses": 8,
+     "proxies": {
+      "support": 4,
+      "maxPressesOnOneArrow": 3,
+      "meanNeighbourhood": 5.95,
+      "initiallyCorrect": 6,
+      "greedySolved": false,
+      "greedySteps": 2
+     }
+    }
+   ],
+   "ms": 773
+  },
+  {
+   "config": {
+    "id": "G3",
+    "rows": 6,
+    "cols": 6,
+    "m": 4,
+    "rule": "cross",
+    "density": 0.5,
+    "minArrows": 12,
+    "maxArrows": 24,
+    "support": [
+     4,
+     8
+    ]
+   },
+   "levels": 100,
+   "deterministicReplayOfFirst5": true,
+   "levelsSha256": "ac0d3f827fac7b4249070e6679da9db83dde2447e8fe7bc2ce1c4724be93b352",
+   "solvableByConstruction": 100,
+   "parExact": 100,
+   "arrows": {
+    "min": 12,
+    "median": 18,
+    "max": 24
+   },
+   "par": {
+    "min": 4,
+    "median": 13,
+    "p90": 16,
+    "max": 19,
+    "mean": 12.41
+   },
+   "parBelowWitness": 3,
+   "leePar": {
+    "mean": 8.25
+   },
+   "solutionCountHistogram": {
+    "1": 38,
+    "2": 8,
+    "4": 41,
+    "8": 4,
+    "16": 9
+   },
+   "needsTriplePress": 89,
+   "greedySolved": 0,
+   "meanParGreedySolved": null,
+   "meanParGreedyFailed": 12.41,
+   "sample": [
+    {
+     "seed": 1592590387,
+     "attempt": 0,
+     "rows": 6,
+     "cols": 6,
+     "m": 4,
+     "rule": "cross",
+     "arrows": 22,
+     "cells": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       4,
+       2
+      ],
+      [
+       4,
+       3
+      ],
+      [
+       5,
+       0
+      ],
+      [
+       5,
+       1
+      ],
+      [
+       5,
+       2
+      ],
+      [
+       5,
+       3
+      ],
+      [
+       5,
+       4
+      ],
+      [
+       5,
+       5
+      ]
+     ],
+     "start": [
+      3,
+      3,
+      1,
+      0,
+      1,
+      1,
+      0,
+      1,
+      3,
+      3,
+      2,
+      1,
+      1,
+      3,
+      0,
+      2,
+      2,
+      0,
+      3,
+      0,
+      2,
+      1
+     ],
+     "target": [
+      2,
+      3,
+      3,
+      0,
+      2,
+      0,
+      2,
+      0,
+      2,
+      1,
+      3,
+      3,
+      0,
+      2,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "witness": [
+      3,
+      0,
+      3,
+      0,
+      1,
+      1,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      3,
+      0
+     ],
+     "par": 15,
+     "leePar": 9,
+     "minSolution": [
+      3,
+      0,
+      3,
+      0,
+      1,
+      1,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      3,
+      0
+     ],
+     "solutionCount": 16,
+     "witnessPresses": 15,
+     "proxies": {
+      "support": 8,
+      "maxPressesOnOneArrow": 3,
+      "meanNeighbourhood": 7.45,
+      "initiallyCorrect": 4,
+      "greedySolved": false,
+      "greedySteps": 1
+     }
+    },
+    {
+     "seed": 1592598306,
+     "attempt": 0,
+     "rows": 6,
+     "cols": 6,
+     "m": 4,
+     "rule": "cross",
+     "arrows": 18,
+     "cells": [
+      [
+       0,
+       3
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       0
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       3,
+       0
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       4,
+       3
+      ],
+      [
+       4,
+       4
+      ],
+      [
+       4,
+       5
+      ],
+      [
+       5,
+       1
+      ],
+      [
+       5,
+       2
+      ],
+      [
+       5,
+       4
+      ]
+     ],
+     "start": [
+      0,
+      3,
+      3,
+      3,
+      2,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      2,
+      1,
+      3,
+      0,
+      0,
+      3
+     ],
+     "target": [
+      2,
+      3,
+      0,
+      3,
+      3,
+      0,
+      2,
+      2,
+      0,
+      2,
+      0,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0
+     ],
+     "witness": [
+      0,
+      0,
+      0,
+      2,
+      0,
+      2,
+      0,
+      3,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0
+     ],
+     "par": 10,
+     "leePar": 8,
+     "minSolution": [
+      0,
+      0,
+      0,
+      2,
+      0,
+      2,
+      0,
+      3,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0
+     ],
+     "solutionCount": 4,
+     "witnessPresses": 10,
+     "proxies": {
+      "support": 6,
+      "maxPressesOnOneArrow": 3,
+      "meanNeighbourhood": 5.44,
+      "initiallyCorrect": 6,
+      "greedySolved": false,
+      "greedySteps": 2
+     }
+    }
+   ],
+   "ms": 428
+  },
+  {
+   "config": {
+    "id": "G4",
+    "rows": 5,
+    "cols": 5,
+    "m": 3,
+    "rule": "plus",
+    "density": 0.6,
+    "minArrows": 10,
+    "maxArrows": 20,
+    "support": [
+     3,
+     6
+    ],
+    "targetMode": "notch"
+   },
+   "levels": 100,
+   "deterministicReplayOfFirst5": true,
+   "levelsSha256": "a92ae7c44e1960238b8503294a1f552690cba00cb8026546d41ece144041fd52",
+   "solvableByConstruction": 100,
+   "parExact": 100,
+   "arrows": {
+    "min": 12,
+    "median": 17,
+    "max": 20
+   },
+   "par": {
+    "min": 3,
+    "median": 7,
+    "p90": 10,
+    "max": 11,
+    "mean": 6.77
+   },
+   "parBelowWitness": 0,
+   "leePar": {
+    "mean": 4.61
+   },
+   "solutionCountHistogram": {
+    "1": 73,
+    "3": 27
+   },
+   "needsTriplePress": 92,
+   "greedySolved": 2,
+   "meanParGreedySolved": 3.5,
+   "meanParGreedyFailed": 6.84,
+   "sample": [
+    {
+     "seed": 1592590388,
+     "attempt": 7,
+     "rows": 5,
+     "cols": 5,
+     "m": 3,
+     "rule": "plus",
+     "arrows": 17,
+     "cells": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       0
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       4,
+       2
+      ]
+     ],
+     "start": [
+      2,
+      2,
+      1,
+      2,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      2
+     ],
+     "target": [
+      0,
+      2,
+      2,
+      0,
+      1,
+      1,
+      2,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      2,
+      0,
+      2
+     ],
+     "witness": [
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      2,
+      1
+     ],
+     "par": 7,
+     "leePar": 5,
+     "minSolution": [
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      2,
+      1
+     ],
+     "solutionCount": 3,
+     "witnessPresses": 7,
+     "proxies": {
+      "support": 5,
+      "maxPressesOnOneArrow": 2,
+      "meanNeighbourhood": 3.35,
+      "initiallyCorrect": 6,
+      "greedySolved": false,
+      "greedySteps": 4
+     }
+    },
+    {
+     "seed": 1592598307,
+     "attempt": 11,
+     "rows": 5,
+     "cols": 5,
+     "m": 3,
+     "rule": "plus",
+     "arrows": 17,
+     "cells": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       0
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       0
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       4,
+       3
+      ],
+      [
+       4,
+       4
+      ]
+     ],
+     "start": [
+      1,
+      2,
+      2,
+      0,
+      2,
+      0,
+      2,
+      0,
+      2,
+      0,
+      1,
+      1,
+      2,
+      2,
+      1,
+      0,
+      0
+     ],
+     "target": [
+      0,
+      0,
+      0,
+      2,
+      1,
+      2,
+      1,
+      0,
+      0,
+      2,
+      1,
+      1,
+      2,
+      2,
+      1,
+      0,
+      1
+     ],
+     "witness": [
+      0,
+      2,
+      2,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      0,
+      0,
+      1
+     ],
+     "par": 10,
+     "leePar": 6,
+     "minSolution": [
+      0,
+      2,
+      2,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      0,
+      0,
+      1
+     ],
+     "solutionCount": 1,
+     "witnessPresses": 10,
+     "proxies": {
+      "support": 6,
+      "maxPressesOnOneArrow": 2,
+      "meanNeighbourhood": 3.35,
+      "initiallyCorrect": 7,
+      "greedySolved": false,
+      "greedySteps": 1
+     }
+    }
+   ],
+   "ms": 455
+  },
+  {
+   "config": {
+    "id": "GS",
+    "rows": 3,
+    "cols": 4,
+    "m": 4,
+    "rule": "segment",
+    "density": 0.6,
+    "minArrows": 5,
+    "maxArrows": 8,
+    "support": [
+     2,
+     5
+    ],
+    "bfsVerify": true
+   },
+   "levels": 100,
+   "deterministicReplayOfFirst5": true,
+   "levelsSha256": "1375aaf34aa13b4fccf4c7127ae202112561c406ad640ad67a083a287f7101ef",
+   "solvableByConstruction": 100,
+   "parExact": 100,
+   "arrows": {
+    "min": 5,
+    "median": 7,
+    "max": 8
+   },
+   "par": {
+    "min": 2,
+    "median": 6,
+    "p90": 10,
+    "max": 13,
+    "mean": 6.25
+   },
+   "parBelowWitness": 20,
+   "leePar": {
+    "mean": 4.27
+   },
+   "solutionCountHistogram": {
+    "1": 28,
+    "2": 3,
+    "4": 45,
+    "8": 2,
+    "16": 12,
+    "32": 1,
+    "64": 9
+   },
+   "needsTriplePress": 64,
+   "greedySolved": 1,
+   "meanParGreedySolved": 2,
+   "meanParGreedyFailed": 6.29,
+   "bfsVerify": {
+    "checked": 100,
+    "parMismatch": 0,
+    "leeParMismatch": 0
+   },
+   "sample": [
+    {
+     "seed": 1592590419,
+     "attempt": 1,
+     "rows": 3,
+     "cols": 4,
+     "m": 4,
+     "rule": "segment",
+     "arrows": 7,
+     "cells": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       0
+      ],
+      [
+       2,
+       1
+      ]
+     ],
+     "start": [
+      1,
+      0,
+      2,
+      2,
+      3,
+      1,
+      0
+     ],
+     "target": [
+      2,
+      1,
+      3,
+      2,
+      1,
+      1,
+      0
+     ],
+     "witness": [
+      0,
+      3,
+      2,
+      0,
+      0,
+      0,
+      0
+     ],
+     "par": 5,
+     "leePar": 3,
+     "minSolution": [
+      0,
+      3,
+      2,
+      0,
+      0,
+      0,
+      0
+     ],
+     "solutionCount": 1,
+     "witnessPresses": 5,
+     "proxies": {
+      "support": 2,
+      "maxPressesOnOneArrow": 3,
+      "meanNeighbourhood": 3.29,
+      "initiallyCorrect": 3,
+      "greedySolved": false,
+      "greedySteps": 1
+     }
+    },
+    {
+     "seed": 1592598338,
+     "attempt": 1,
+     "rows": 3,
+     "cols": 4,
+     "m": 4,
+     "rule": "segment",
+     "arrows": 8,
+     "cells": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       0
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       2,
+       3
+      ]
+     ],
+     "start": [
+      1,
+      0,
+      0,
+      0,
+      2,
+      1,
+      2,
+      3
+     ],
+     "target": [
+      3,
+      0,
+      2,
+      0,
+      2,
+      1,
+      1,
+      3
+     ],
+     "witness": [
+      0,
+      1,
+      0,
+      2,
+      2,
+      0,
+      1,
+      1
+     ],
+     "par": 7,
+     "leePar": 5,
+     "minSolution": [
+      0,
+      3,
+      0,
+      0,
+      2,
+      1,
+      1,
+      0
+     ],
+     "solutionCount": 64,
+     "witnessPresses": 7,
+     "proxies": {
+      "support": 4,
+      "maxPressesOnOneArrow": 3,
+      "meanNeighbourhood": 4,
+      "initiallyCorrect": 5,
+      "greedySolved": false,
+      "greedySteps": 0
+     }
+    }
+   ],
+   "ms": 1955
+  }
+ ],
+ "literature": [
+  {
+   "doi": "10.1098/rstl.1861.0016",
+   "use": "Smith normal form (original)",
+   "status": "bibliographic only",
+   "http": 200,
+   "title": "XV. On systems of linear indeterminate equations and congruences",
+   "authors": [
+    "Henry John Stephen Smith"
+   ],
+   "year": 1861,
+   "container": "Philosophical Transactions of the Royal Society of London",
+   "page": "293-326"
+  },
+  {
+   "doi": "10.1137/0208040",
+   "use": "polynomial-time Smith/Hermite normal form over Z",
+   "status": "bibliographic only",
+   "http": 200,
+   "title": "Polynomial Algorithms for Computing the Smith and Hermite Normal Forms of an Integer Matrix",
+   "authors": [
+    "Ravindran Kannan",
+    "Achim Bachem"
+   ],
+   "year": 1979,
+   "container": "SIAM Journal on Computing",
+   "volume": "8",
+   "page": "499-507"
+  },
+  {
+   "doi": "10.1080/03081088608817705",
+   "use": "Howell form: spans/echelon forms over Z_m (zero divisors)",
+   "status": "bibliographic only",
+   "http": 200,
+   "title": "Spans in the module (<i>Z<sub>m</sub></i>)<sup><i>s</i></sup>",
+   "authors": [
+    "John A. Howell"
+   ],
+   "year": 1986,
+   "container": "Linear and Multilinear Algebra",
+   "volume": "19",
+   "page": "67-77"
+  },
+  {
+   "doi": "10.13001/ela.2021.5601",
+   "use": "Lights Out over Z_k (generalisation from Z_2)",
+   "status": "abstract read via Crossref",
+   "http": 200,
+   "title": "LIGHTS OUT! on graph products over the ring of integers modulo k",
+   "authors": [
+    "Ryan Munter",
+    "Travis Peters"
+   ],
+   "year": 2021,
+   "container": "The Electronic Journal of Linear Algebra",
+   "volume": "37",
+   "page": "416-424"
+  },
+  {
+   "doi": "10.1080/0025570x.1998.11996658",
+   "use": "Lights Out as linear algebra over Z_2",
+   "status": "bibliographic only",
+   "http": 200,
+   "title": "Turning Lights Out with Linear Algebra",
+   "authors": [
+    "Marlow Anderson",
+    "Todd Feil"
+   ],
+   "year": 1998,
+   "container": "Mathematics Magazine",
+   "volume": "71",
+   "page": "300-303"
+  },
+  {
+   "doi": "10.1080/00029890.1990.11995540",
+   "use": "sigma/sigma+ game (neighbourhood toggling) and cellular automata",
+   "status": "bibliographic only",
+   "http": 200,
+   "title": "The σ-Game and Cellular Automata",
+   "authors": [
+    "Klaus Sutner"
+   ],
+   "year": 1990,
+   "container": "The American Mathematical Monthly",
+   "volume": "97",
+   "page": "24-34"
+  },
+  {
+   "doi": "10.1109/tit.1978.1055873",
+   "use": "NP-hardness of minimum-weight / coset problems for linear codes (analogy for min presses)",
+   "status": "bibliographic only",
+   "http": 200,
+   "title": "On the inherent intractability of certain coding problems (Corresp.)",
+   "authors": [
+    "E. Berlekamp",
+    "R. McEliece",
+    "H. van Tilborg"
+   ],
+   "year": 1978,
+   "container": "IEEE Transactions on Information Theory",
+   "volume": "24",
+   "page": "384-386"
+  }
+ ],
+ "totalMs": 351007
+}

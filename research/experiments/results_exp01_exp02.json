@@ -1,0 +1,119 @@
+{
+  "exp01_poset_corpus_1000": {
+    "levels": 1000,
+    "computeMs": 120,
+    "totalEdges": 22020,
+    "hasseCoverEdges": 16484,
+    "redundantTransitiveEdges": 5536,
+    "redundantEdgeSharePct": 25.14,
+    "meanDilworthWidth": 6.915,
+    "meanPosetHeight": 7.327,
+    "meanCriticalFraction": 0.519,
+    "meanSlack": 1.422,
+    "exactLinearExtSampled": 150,
+    "exactLinearExtLog10Range": [
+      0.3,
+      5.85
+    ],
+    "byTier": {
+      "tier_0": {
+        "count": 28,
+        "meanWidth": 3.5,
+        "meanHeight": 4.036,
+        "meanRedundantEdgePct": 10.6
+      },
+      "tier_1": {
+        "count": 18,
+        "meanWidth": 3.611,
+        "meanHeight": 3.944,
+        "meanRedundantEdgePct": 7.1
+      },
+      "tier_2": {
+        "count": 154,
+        "meanWidth": 4.461,
+        "meanHeight": 5.981,
+        "meanRedundantEdgePct": 18
+      },
+      "tier_3": {
+        "count": 220,
+        "meanWidth": 6.377,
+        "meanHeight": 6.65,
+        "meanRedundantEdgePct": 19.6
+      },
+      "tier_4": {
+        "count": 580,
+        "meanWidth": 8.038,
+        "meanHeight": 8.205,
+        "meanRedundantEdgePct": 25.6
+      }
+    }
+  },
+  "exp01_hasse_runtime_tradeoff": [
+    {
+      "label": "small_6x6_9",
+      "n": 6,
+      "arrows": 9,
+      "totalEdges": 4,
+      "coverEdges": 4,
+      "redundantPct": 0,
+      "reduceCostMs": 0.0153,
+      "rawFullPlayMs": 0.00401,
+      "reducedFullPlayMs": 0.00255,
+      "breakEvenPlays": 11
+    },
+    {
+      "label": "large_20x20_90",
+      "n": 20,
+      "arrows": 90,
+      "totalEdges": 120,
+      "coverEdges": 78,
+      "redundantPct": 35,
+      "reduceCostMs": 0.1092,
+      "rawFullPlayMs": 0.01224,
+      "reducedFullPlayMs": 0.02116,
+      "breakEvenPlays": null
+    }
+  ],
+  "exp02_hint_policies_1000": [
+    {
+      "policy": "baseline_immediate_unlocks",
+      "boards": 1000,
+      "totalCalls": 16930,
+      "usPerCall": 4.45,
+      "breakthroughs": 703,
+      "wastedLeafHintsBeforeUnlocks": 789,
+      "meanMidgameRemainingDepth": 4.86,
+      "meanCleanupTailLength": 1.554
+    },
+    {
+      "policy": "critical_path_tiebreak",
+      "boards": 1000,
+      "totalCalls": 16930,
+      "usPerCall": 8.79,
+      "breakthroughs": 629,
+      "wastedLeafHintsBeforeUnlocks": 0,
+      "meanMidgameRemainingDepth": 3.844,
+      "meanCleanupTailLength": 2.343
+    },
+    {
+      "policy": "pure_critical_path",
+      "boards": 1000,
+      "totalCalls": 16930,
+      "usPerCall": 7.4,
+      "breakthroughs": 630,
+      "wastedLeafHintsBeforeUnlocks": 0,
+      "meanMidgameRemainingDepth": 3.592,
+      "meanCleanupTailLength": 2.343
+    },
+    {
+      "policy": "two_step_unlock",
+      "boards": 1000,
+      "totalCalls": 16930,
+      "usPerCall": 2.79,
+      "breakthroughs": 704,
+      "wastedLeafHintsBeforeUnlocks": 789,
+      "meanMidgameRemainingDepth": 4.848,
+      "meanCleanupTailLength": 1.554
+    }
+  ]
+}

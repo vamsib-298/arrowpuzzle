@@ -10,7 +10,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const E = require('../app/src/main/assets/engine.js');
 const D = require('../app/src/main/assets/dna.js');
-const { generateBoard } = require('../app/src/main/assets/generator.js');
+const { generateBoard, version: generatorVersion } = require('../app/src/main/assets/generator.js');
 const { canonical, boardHash } = require('./content.cjs');
 
 const levelsPath = path.resolve(__dirname, '../app/src/main/assets/levels.js');
@@ -109,7 +109,7 @@ for (let i = 1; i < LEVELS.length; i++) {
       contentRevision: 3,
       previousHashes: prevList.length ? prevList : undefined,
       boardHash: nh,
-      generatorVersion: 3,
+      generatorVersion,
       seed: bestSeed,
       n: best.n,
       paths: best.arrows.map(a => a.slice()),

@@ -1,0 +1,129 @@
+TAP version 13
+# Subtest: preserves the 1,000 catalog records except their corrected generator label
+ok 1 - preserves the 1,000 catalog records except their corrected generator label
+  ---
+  duration_ms: 38.8078
+  type: 'test'
+  ...
+# Subtest: Next and JSON saves stay exact across numeric boundaries, including seed collisions
+ok 2 - Next and JSON saves stay exact across numeric boundaries, including seed collisions
+  ---
+  duration_ms: 7.6546
+  type: 'test'
+  ...
+# Subtest: puzzle 1001 pins its revision; exhaustion uses only the designated checked witness
+ok 3 - puzzle 1001 pins its revision; exhaustion uses only the designated checked witness
+  ---
+  duration_ms: 59.5139
+  type: 'test'
+  ...
+# Subtest: generator and background caches do not alias masks, budgets or unsupported revisions
+ok 4 - generator and background caches do not alias masks, budgets or unsupported revisions
+  ---
+  duration_ms: 64.7172
+  type: 'test'
+  ...
+# Subtest: a late worker cannot publish after abort or timeout; a bad witness cannot enter the cache
+ok 5 - a late worker cannot publish after abort or timeout; a bad witness cannot enter the cache
+  ---
+  duration_ms: 5.9841
+  type: 'test'
+  ...
+# PASS geometry, cycle, independent replay, life budget, undo, restart, pause, victory, duplicate delivery, invariants, SCC, RowCol, IncrementalDAG and Zen
+# Subtest: tools\\test-engine.cjs
+ok 2 - tools\\test-engine.cjs
+  ---
+  duration_ms: 960.7543
+  type: 'test'
+  ...
+# Subtest: Generator identity and saved-board compatibility
+    # Subtest: keeps every shipped level tagged with the runtime generator version
+    ok 1 - keeps every shipped level tagged with the runtime generator version
+      ---
+      duration_ms: 3.3854
+      type: 'test'
+      ...
+    # Subtest: rejects unsupported generator versions instead of returning a mislabeled board
+    ok 2 - rejects unsupported generator versions instead of returning a mislabeled board
+      ---
+      duration_ms: 55.5223
+      type: 'test'
+      ...
+    # Subtest: restores the saved active board when the current generated candidate changes
+    ok 3 - restores the saved active board when the current generated candidate changes
+      ---
+      duration_ms: 3.9035
+      type: 'test'
+      ...
+    1..3
+ok 7 - Generator identity and saved-board compatibility
+  ---
+  duration_ms: 66.5801
+  type: 'suite'
+  ...
+# {"smallSolvable":811,"smallUnsolvable":189,"strongComponent":true,"simulationReplay":true}
+# Subtest: tools\\test-lab.cjs
+ok 4 - tools\\test-lab.cjs
+  ---
+  duration_ms: 2436.6315
+  type: 'test'
+  ...
+# Subtest: Research Adoptions Verification (CRDT, Admissible A*, Critical-Path Hint, Poset DNA, CVD Palettes)
+    # Subtest: enforces CRDT commutativity, associativity, idempotency, and per-transaction refund semantics in AtlasServices.mergeEntitlements
+    ok 1 - enforces CRDT commutativity, associativity, idempotency, and per-transaction refund semantics in AtlasServices.mergeEntitlements
+      ---
+      duration_ms: 404.7292
+      type: 'test'
+      ...
+    # Subtest: merges synced profiles deterministically and keeps mastery on first sync
+    ok 2 - merges synced profiles deterministically and keeps mastery on first sync
+      ---
+      duration_ms: 2.1757
+      type: 'test'
+      ...
+    # Subtest: keeps rules=2 A* admissible and optimal on linked-group + rotating puzzles with binary min-heap
+    ok 3 - keeps rules=2 A* admissible and optimal on linked-group + rotating puzzles with binary min-heap
+      ---
+      duration_ms: 43.3915
+      type: 'test'
+      ...
+    # Subtest: prefers critical-path blocker over isolated singleton in Engine.explainHint when immediate unlocks tie
+    ok 4 - prefers critical-path blocker over isolated singleton in Engine.explainHint when immediate unlocks tie
+      ---
+      duration_ms: 2.3418
+      type: 'test'
+      ...
+    # Subtest: computes exact Dilworth poset width, Hasse cover edges, and CPM slack in PuzzleDNA.extract
+    ok 5 - computes exact Dilworth poset width, Hasse cover edges, and CPM slack in PuzzleDNA.extract
+      ---
+      duration_ms: 6.1348
+      type: 'test'
+      ...
+    # Subtest: verifies all 6 CSS themes meet WCAG 2.1 AA contrast and CVD discriminability >= 15 dE00
+    ok 6 - verifies all 6 CSS themes meet WCAG 2.1 AA contrast and CVD discriminability >= 15 dE00
+      ---
+      duration_ms: 45.7195
+      type: 'test'
+      ...
+    1..6
+ok 9 - Research Adoptions Verification (CRDT, Admissible A*, Critical-Path Hint, Poset DNA, CVD Palettes)
+  ---
+  duration_ms: 509.2392
+  type: 'suite'
+  ...
+# PASS Stage 02: RowCol occupancy, IncrementalDAG, Generator LRU cache, and BackgroundGen worker contracts
+# Subtest: tools\\test-stage02.cjs
+ok 6 - tools\\test-stage02.cjs
+  ---
+  duration_ms: 1153.3106
+  type: 'test'
+  ...
+1..10
+# tests 17
+# suites 2
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2781.8042

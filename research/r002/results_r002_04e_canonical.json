@@ -1,0 +1,1020 @@
+{
+  "agent": "A04E",
+  "generatedAt": "2026-11-28T12:55:45.391Z",
+  "node": "v26.13.0",
+  "quick": false,
+  "part1": {
+    "levels": 1000,
+    "d4GroupChecks_n2to16": {
+      "allDistinct": true,
+      "allClosed": true,
+      "allBijective": true
+    },
+    "blockerRelationInvariance": {
+      "d4Compiles": 8000,
+      "failures": 0,
+      "translationCompiles": 1000,
+      "translationFailures": 0
+    },
+    "distinct": {
+      "orderedPaths": 1000,
+      "pathSets": 1000,
+      "d4Canonical": 1000,
+      "d4PlusTranslationCanonical": 1000,
+      "boardHash": 1000
+    },
+    "exactDuplicateGroupsOrdered": [],
+    "exactDuplicateGroupsPathSet": [],
+    "d4DuplicateGroups": [],
+    "d4SymmetricOnlyPairs": 0,
+    "d4PlusTranslationDuplicateGroups": [],
+    "stabiliserSizeHistogram": {
+      "1": 1000
+    },
+    "selfSymmetricLevels": [],
+    "canonicalExamples": [
+      {
+        "index": 0,
+        "id": "atlas-0001",
+        "canonical": "5:0000.0001|0012.0007|0014.0013|0018.0023.0022"
+      },
+      {
+        "index": 999,
+        "id": "atlas-1000",
+        "canonical": "15:0000.0001.0016.0015.0030.0045|0005.0004.0003.0002|0008.0007|0009.0010.0011|0018.0019.0020.0021.0022.0023.0024|0026.0027.0028|0060.0061.0062.0063.0064.0065|0066.0081.0096|0072.0071.0070.0055.0040.0025|0073.0074.0059.0058.0057.0056.0041|0075.0090|0105.0106|0110.0109.0094.0079.0078.0077.0092|0115.0116.0131|0120.0135.0150.0165.0180.0195|0126.0141.0156|0148.0149|0164.0179.0194.0209.0224|0186.0201|0202.0217|0206.0191.0190.0189.0174.0159|0208.0223|0210.0211|0212.0197.0198.0199.0214.0215|0219.0220|0221.0222"
+      }
+    ],
+    "ms": 10104.3
+  },
+  "part2": {
+    "levels": 1000,
+    "relation": "edge b -> i iff b in engine.compile(...).blockers[i] (every arrow on i's exit ray, not only the first)",
+    "blockerDag": {
+      "isoClasses": 999,
+      "wlBuckets": 999,
+      "wlBucketsWithSeveralIsoClasses": 0,
+      "isoChecks": 1,
+      "isoPositive": 1,
+      "isoBudgetExceeded": 0,
+      "isoVerifyFail": 0,
+      "maxBacktrackSteps": 5,
+      "wlMaxRounds": 5,
+      "wlDiscretePartitionLevels": 372,
+      "levelsInNonSingletonClasses": 2,
+      "nonSingletonClasses": [
+        [
+          {
+            "index": 2,
+            "id": "atlas-0003",
+            "arrows": 5
+          },
+          {
+            "index": 3,
+            "id": "atlas-0004",
+            "arrows": 5
+          }
+        ]
+      ]
+    },
+    "hasseDiagram": {
+      "levelsAcyclic": 1000,
+      "isoClasses": 992,
+      "wlBucketsWithSeveralIsoClasses": 0,
+      "isoBudgetExceeded": 0,
+      "isoVerifyFail": 0,
+      "nonSingletonClasses": [
+        [
+          {
+            "index": 2,
+            "id": "atlas-0003"
+          },
+          {
+            "index": 3,
+            "id": "atlas-0004"
+          }
+        ],
+        [
+          {
+            "index": 12,
+            "id": "atlas-0013"
+          },
+          {
+            "index": 34,
+            "id": "atlas-0035"
+          }
+        ],
+        [
+          {
+            "index": 20,
+            "id": "atlas-0021"
+          },
+          {
+            "index": 33,
+            "id": "atlas-0034"
+          }
+        ],
+        [
+          {
+            "index": 23,
+            "id": "atlas-0024"
+          },
+          {
+            "index": 28,
+            "id": "atlas-0029"
+          }
+        ],
+        [
+          {
+            "index": 40,
+            "id": "atlas-0041"
+          },
+          {
+            "index": 65,
+            "id": "atlas-0066"
+          }
+        ],
+        [
+          {
+            "index": 51,
+            "id": "atlas-0052"
+          },
+          {
+            "index": 90,
+            "id": "atlas-0091"
+          }
+        ],
+        [
+          {
+            "index": 62,
+            "id": "atlas-0063"
+          },
+          {
+            "index": 66,
+            "id": "atlas-0067"
+          }
+        ],
+        [
+          {
+            "index": 75,
+            "id": "atlas-0076"
+          },
+          {
+            "index": 96,
+            "id": "atlas-0097"
+          }
+        ]
+      ],
+      "redundantBlockerEdgesTotal": 5536,
+      "blockerEdgesTotal": 22020
+    },
+    "signatureVsIso": {
+      "distinctSignatures": 999,
+      "signatureGroupsWithRepeats": 1,
+      "sameSignaturePairs": 1,
+      "falseCollisionPairs": 0,
+      "signaturesWithFalseCollisions": 0,
+      "falseExamples": []
+    },
+    "isoWithDifferentSignature": {
+      "classesWithSeveralSigs": 0,
+      "pairsDiffSig": 0,
+      "examples": []
+    },
+    "invarianceSelfTests": {
+      "relabelChecks": 1000,
+      "relabelWlDiff": 0,
+      "relabelSigDiff": 0,
+      "relabelIsoFail": 0,
+      "d4SigChecks": 2000,
+      "d4SigDiff": 0
+    },
+    "ms": 21350.4,
+    "studioLab": {
+      "indicesSimulated": 1000,
+      "seeds": [
+        500,
+        1504
+      ],
+      "boardsGenerated": 1004,
+      "generatorNull": 1,
+      "fidelityChecks": [
+        {
+          "index": 0,
+          "same": true,
+          "realUnique": 6,
+          "simUnique": 6
+        },
+        {
+          "index": 1,
+          "same": true,
+          "realUnique": 6,
+          "simUnique": 6
+        },
+        {
+          "index": 37,
+          "same": true,
+          "realUnique": 6,
+          "simUnique": 6
+        },
+        {
+          "index": 250,
+          "same": true,
+          "realUnique": 6,
+          "simUnique": 6
+        },
+        {
+          "index": 500,
+          "same": true,
+          "realUnique": 6,
+          "simUnique": 6
+        },
+        {
+          "index": 998,
+          "same": true,
+          "realUnique": 6,
+          "simUnique": 6
+        },
+        {
+          "index": 999,
+          "same": true,
+          "realUnique": 6,
+          "simUnique": 6
+        }
+      ],
+      "fidelityMismatch": 0,
+      "sameWindowSigPairs": [
+        {
+          "seeds": [
+            515,
+            516
+          ],
+          "dagIsomorphic": true
+        }
+      ],
+      "isoClasses": 991,
+      "wlBuckets": 991,
+      "wlBucketsWithSeveralIsoClasses": 0,
+      "isoChecks": 13,
+      "isoBudgetExceeded": 0,
+      "isoVerifyFail": 0,
+      "signatureVsIso": {
+        "distinctSignatures": 958,
+        "signatureGroupsWithRepeats": 38,
+        "sameSignaturePairs": 56,
+        "falseCollisionPairs": 42,
+        "signaturesWithFalseCollisions": 30,
+        "falseExamples": [
+          {
+            "signature": "13|d6|c2|0:0,0:1,0:1,0:1,0:1,0:2,1:0,1:1,1:1,2:1,2:1,2:1,3:1",
+            "members": [
+              {
+                "seed": 520
+              },
+              {
+                "seed": 541
+              }
+            ],
+            "isoClassesInGroup": 2
+          },
+          {
+            "signature": "13|d5|c3|0:0,0:1,0:1,0:1,0:1,0:1,0:2,1:0,1:1,1:1,2:1,3:0,3:1",
+            "members": [
+              {
+                "seed": 528
+              },
+              {
+                "seed": 631
+              }
+            ],
+            "isoClassesInGroup": 2
+          },
+          {
+            "signature": "13|d4|c5|0:0,0:0,0:1,0:1,0:1,0:1,0:1,1:0,1:0,1:1,1:1,2:0,2:1",
+            "members": [
+              {
+                "seed": 539
+              },
+              {
+                "seed": 593
+              },
+              {
+                "seed": 691
+              },
+              {
+                "seed": 923
+              }
+            ],
+            "isoClassesInGroup": 3
+          },
+          {
+            "signature": "13|d4|c6|0:0,0:0,0:1,0:1,0:1,0:1,0:2,1:0,1:0,1:0,1:1,2:0,2:1",
+            "members": [
+              {
+                "seed": 556
+              },
+              {
+                "seed": 1271
+              }
+            ],
+            "isoClassesInGroup": 2
+          },
+          {
+            "signature": "13|d4|c5|0:0,0:0,0:0,0:1,0:1,0:1,0:1,0:1,1:0,1:1,1:1,2:0,3:1",
+            "members": [
+              {
+                "seed": 576
+              },
+              {
+                "seed": 971
+              }
+            ],
+            "isoClassesInGroup": 2
+          },
+          {
+            "signature": "13|d5|c4|0:0,0:0,0:1,0:1,0:1,0:1,1:0,1:1,1:1,1:1,1:2,2:0,3:1",
+            "members": [
+              {
+                "seed": 592
+              },
+              {
+                "seed": 1464
+              }
+            ],
+            "isoClassesInGroup": 2
+          },
+          {
+            "signature": "13|d5|c4|0:0,0:1,0:1,0:1,0:1,1:0,1:0,1:1,1:1,1:1,1:2,2:0,2:1",
+            "members": [
+              {
+                "seed": 616
+              },
+              {
+                "seed": 948
+              },
+              {
+                "seed": 1061
+              }
+            ],
+            "isoClassesInGroup": 3
+          },
+          {
+            "signature": "13|d3|c5|0:0,0:1,0:1,0:1,0:1,0:2,1:0,1:0,1:1,1:1,1:1,2:0,2:0",
+            "members": [
+              {
+                "seed": 637
+              },
+              {
+                "seed": 1062
+              }
+            ],
+            "isoClassesInGroup": 2
+          },
+          {
+            "signature": "13|d5|c4|0:1,0:1,0:1,0:1,0:2,1:0,1:0,1:0,1:1,1:1,1:1,2:0,2:1",
+            "members": [
+              {
+                "seed": 665
+              },
+              {
+                "seed": 708
+              }
+            ],
+            "isoClassesInGroup": 2
+          },
+          {
+            "signature": "13|d3|c6|0:0,0:0,0:1,0:1,0:1,0:1,0:1,0:1,1:0,1:0,1:0,2:0,2:1",
+            "members": [
+              {
+                "seed": 686
+              },
+              {
+                "seed": 859
+              }
+            ],
+            "isoClassesInGroup": 2
+          },
+          {
+            "signature": "13|d6|c3|0:1,0:1,0:2,0:2,1:0,1:0,1:1,1:1,1:1,2:0,2:1,2:1,2:2",
+            "members": [
+              {
+                "seed": 738
+              },
+              {
+                "seed": 1083
+              }
+            ],
+            "isoClassesInGroup": 2
+          },
+          {
+            "signature": "13|d4|c3|0:1,0:1,0:1,0:1,0:1,0:2,1:0,1:1,1:1,1:1,2:0,2:1,3:0",
+            "members": [
+              {
+                "seed": 765
+              },
+              {
+                "seed": 906
+              },
+              {
+                "seed": 1103
+              }
+            ],
+            "isoClassesInGroup": 3
+          }
+        ]
+      },
+      "isoWithDifferentSignature": {
+        "classesWithSeveralSigs": 0,
+        "pairsDiffSig": 0,
+        "examples": []
+      },
+      "windows": {
+        "withSignatureRepeat": 5,
+        "withIsoRepeat": 5,
+        "uniqueStructuresDiffers": 0,
+        "top4SeedOrderDiffers": 0,
+        "top4DisplayedTextDiffers": 0
+      },
+      "examples": [],
+      "genMs": 10900.6,
+      "ms": 11520.3
+    }
+  },
+  "part3": {
+    "studioRules2Levels": 9,
+    "studio": [
+      {
+        "arrows": 3,
+        "n": 5,
+        "geomGroup": [
+          "id"
+        ],
+        "moveGroup": [
+          "id"
+        ],
+        "prodAStar": {
+          "status": "solved",
+          "len": 3,
+          "visited": 4
+        },
+        "states": 4,
+        "truncated": false,
+        "solvable": true,
+        "orbits": 4,
+        "autViolationsProd": {
+          "id": 0
+        },
+        "autViolationsRef": {
+          "id": 0
+        },
+        "symAStar": {
+          "status": "solved",
+          "len": 3,
+          "visited": 4,
+          "replayOk": true
+        },
+        "copyAStar": {
+          "status": "solved",
+          "len": 3,
+          "visited": 4
+        },
+        "name": "Ch 2-1 · Brass Lock",
+        "maxSaving": 0,
+        "exhaustiveSaving": 0
+      },
+      {
+        "arrows": 4,
+        "n": 6,
+        "geomGroup": [
+          "id"
+        ],
+        "moveGroup": [
+          "id"
+        ],
+        "prodAStar": {
+          "status": "solved",
+          "len": 4,
+          "visited": 6
+        },
+        "states": 6,
+        "truncated": false,
+        "solvable": true,
+        "orbits": 6,
+        "autViolationsProd": {
+          "id": 0
+        },
+        "autViolationsRef": {
+          "id": 0
+        },
+        "symAStar": {
+          "status": "solved",
+          "len": 4,
+          "visited": 6,
+          "replayOk": true
+        },
+        "copyAStar": {
+          "status": "solved",
+          "len": 4,
+          "visited": 6
+        },
+        "name": "Ch 2-2 · Double Key",
+        "maxSaving": 0,
+        "exhaustiveSaving": 0
+      },
+      {
+        "arrows": 3,
+        "n": 5,
+        "geomGroup": [
+          "id"
+        ],
+        "moveGroup": [
+          "id"
+        ],
+        "prodAStar": {
+          "status": "solved",
+          "len": 2,
+          "visited": 3
+        },
+        "states": 3,
+        "truncated": false,
+        "solvable": true,
+        "orbits": 3,
+        "autViolationsProd": {
+          "id": 0
+        },
+        "autViolationsRef": {
+          "id": 0
+        },
+        "symAStar": {
+          "status": "solved",
+          "len": 2,
+          "visited": 3,
+          "replayOk": true
+        },
+        "copyAStar": {
+          "status": "solved",
+          "len": 2,
+          "visited": 3
+        },
+        "name": "Ch 3-1 · Twin Escapes",
+        "maxSaving": 0,
+        "exhaustiveSaving": 0
+      },
+      {
+        "arrows": 4,
+        "n": 6,
+        "geomGroup": [
+          "id"
+        ],
+        "moveGroup": [
+          "id"
+        ],
+        "prodAStar": {
+          "status": "solved",
+          "len": 3,
+          "visited": 5
+        },
+        "states": 5,
+        "truncated": false,
+        "solvable": true,
+        "orbits": 5,
+        "autViolationsProd": {
+          "id": 0
+        },
+        "autViolationsRef": {
+          "id": 0
+        },
+        "symAStar": {
+          "status": "solved",
+          "len": 3,
+          "visited": 5,
+          "replayOk": true
+        },
+        "copyAStar": {
+          "status": "solved",
+          "len": 3,
+          "visited": 5
+        },
+        "name": "Ch 3-2 · Synchronized Trio",
+        "maxSaving": 0,
+        "exhaustiveSaving": 0
+      },
+      {
+        "arrows": 3,
+        "n": 5,
+        "geomGroup": [
+          "id"
+        ],
+        "moveGroup": [
+          "id"
+        ],
+        "prodAStar": {
+          "status": "solved",
+          "len": 4,
+          "visited": 10
+        },
+        "states": 12,
+        "truncated": false,
+        "solvable": true,
+        "orbits": 12,
+        "autViolationsProd": {
+          "id": 0
+        },
+        "autViolationsRef": {
+          "id": 0
+        },
+        "symAStar": {
+          "status": "solved",
+          "len": 4,
+          "visited": 10,
+          "replayOk": true
+        },
+        "copyAStar": {
+          "status": "solved",
+          "len": 4,
+          "visited": 10
+        },
+        "name": "Ch 4-1 · Quarter Turn",
+        "maxSaving": 0,
+        "exhaustiveSaving": 0
+      },
+      {
+        "arrows": 3,
+        "n": 5,
+        "geomGroup": [
+          "id"
+        ],
+        "moveGroup": [
+          "id"
+        ],
+        "prodAStar": {
+          "status": "solved",
+          "len": 4,
+          "visited": 8
+        },
+        "states": 8,
+        "truncated": false,
+        "solvable": true,
+        "orbits": 8,
+        "autViolationsProd": {
+          "id": 0
+        },
+        "autViolationsRef": {
+          "id": 0
+        },
+        "symAStar": {
+          "status": "solved",
+          "len": 4,
+          "visited": 8,
+          "replayOk": true
+        },
+        "copyAStar": {
+          "status": "solved",
+          "len": 4,
+          "visited": 8
+        },
+        "name": "Ch 4-2 · Two-Way Flip",
+        "maxSaving": 0,
+        "exhaustiveSaving": 0
+      },
+      {
+        "arrows": 2,
+        "n": 5,
+        "geomGroup": [
+          "id"
+        ],
+        "moveGroup": [
+          "id"
+        ],
+        "prodAStar": {
+          "status": "solved",
+          "len": 2,
+          "visited": 3
+        },
+        "states": 3,
+        "truncated": false,
+        "solvable": true,
+        "orbits": 3,
+        "autViolationsProd": {
+          "id": 0
+        },
+        "autViolationsRef": {
+          "id": 0
+        },
+        "symAStar": {
+          "status": "solved",
+          "len": 2,
+          "visited": 3,
+          "replayOk": true
+        },
+        "copyAStar": {
+          "status": "solved",
+          "len": 2,
+          "visited": 3
+        },
+        "name": "Ch 5-1 · Warp Gate",
+        "maxSaving": 0,
+        "exhaustiveSaving": 0
+      },
+      {
+        "arrows": 2,
+        "n": 5,
+        "geomGroup": [
+          "id"
+        ],
+        "moveGroup": [
+          "id"
+        ],
+        "prodAStar": {
+          "status": "solved",
+          "len": 2,
+          "visited": 3
+        },
+        "states": 3,
+        "truncated": false,
+        "solvable": true,
+        "orbits": 3,
+        "autViolationsProd": {
+          "id": 0
+        },
+        "autViolationsRef": {
+          "id": 0
+        },
+        "symAStar": {
+          "status": "solved",
+          "len": 2,
+          "visited": 3,
+          "replayOk": true
+        },
+        "copyAStar": {
+          "status": "solved",
+          "len": 2,
+          "visited": 3
+        },
+        "name": "Ch 5-2 · Shielded Exit",
+        "maxSaving": 0,
+        "exhaustiveSaving": 0
+      },
+      {
+        "arrows": 4,
+        "n": 6,
+        "geomGroup": [
+          "id"
+        ],
+        "moveGroup": [
+          "id"
+        ],
+        "prodAStar": {
+          "status": "solved",
+          "len": 5,
+          "visited": 18
+        },
+        "states": 36,
+        "truncated": false,
+        "solvable": true,
+        "orbits": 36,
+        "autViolationsProd": {
+          "id": 0
+        },
+        "autViolationsRef": {
+          "id": 0
+        },
+        "symAStar": {
+          "status": "solved",
+          "len": 5,
+          "visited": 18,
+          "replayOk": true
+        },
+        "copyAStar": {
+          "status": "solved",
+          "len": 5,
+          "visited": 18
+        },
+        "name": "Ch 6-1 · Clockwork Vault",
+        "maxSaving": 0,
+        "exhaustiveSaving": 0
+      }
+    ],
+    "randomSmall": {
+      "generator": "randomSpec(rnd, 2, 6, [4, 5]) seed 0xA04E01",
+      "specs": 4000,
+      "compiled": 4000,
+      "compileErrors": 0,
+      "moveGroupSizeHistogram": {
+        "1": 3999,
+        "2": 1
+      },
+      "nontrivialMoveGroup": 1,
+      "nontrivialFraction": 0.00025,
+      "reflectionsDroppedForRotatingArrows": 0,
+      "exhaustive": {
+        "specsEnumerated": 4000,
+        "truncated": 0,
+        "states": 153135,
+        "orbits": 153135,
+        "saving": 0
+      },
+      "aStar": {
+        "prodVisitedAll": 72767,
+        "prodVisitedNontrivial": 1,
+        "symVisitedNontrivial": 1,
+        "savedVisited": 0,
+        "savingOverAll": 0,
+        "savingOnNontrivial": 0,
+        "prodMsNontrivial": 0,
+        "symMsNontrivial": 0.2,
+        "prodMsAll": 4924.2,
+        "copyIdentityMsNontrivial": 0,
+        "copyIdentityVisitedMismatch": 0,
+        "lenMismatch": 0,
+        "statusMismatch": 0,
+        "replayFail": 0
+      },
+      "autViolations": {
+        "prodMoveSafe": 0,
+        "refMoveSafe": 0
+      }
+    },
+    "randomMedium": {
+      "generator": "randomSpec(rnd, 8, 7, [6, 7]) seed 0xA04E02",
+      "specs": 300,
+      "compiled": 300,
+      "compileErrors": 0,
+      "moveGroupSizeHistogram": {
+        "1": 300
+      },
+      "nontrivialMoveGroup": 0,
+      "nontrivialFraction": 0,
+      "reflectionsDroppedForRotatingArrows": 0,
+      "exhaustive": {
+        "specsEnumerated": 300,
+        "truncated": 0,
+        "states": 75908,
+        "orbits": 75908,
+        "saving": 0
+      },
+      "aStar": {
+        "prodVisitedAll": 46702,
+        "prodVisitedNontrivial": 0,
+        "symVisitedNontrivial": 0,
+        "savedVisited": 0,
+        "savingOverAll": 0,
+        "savingOnNontrivial": 0,
+        "prodMsNontrivial": 0,
+        "symMsNontrivial": 0,
+        "prodMsAll": 5732.8,
+        "copyIdentityMsNontrivial": 0,
+        "copyIdentityVisitedMismatch": 0,
+        "lenMismatch": 0,
+        "statusMismatch": 0,
+        "replayFail": 0
+      },
+      "autViolations": {
+        "prodMoveSafe": 0,
+        "refMoveSafe": 0
+      }
+    },
+    "nontrivialExamples": [
+      {
+        "trial": 930,
+        "arrows": 2,
+        "n": 4,
+        "moveGroup": [
+          "id",
+          "mirrorX"
+        ],
+        "states": 1,
+        "orbits": 1,
+        "prodVisited": 1,
+        "symVisited": 1
+      }
+    ],
+    "controls": {
+      "rot180": {
+        "specs": 300,
+        "compiled": 300,
+        "compileErrors": 0,
+        "moveGroupSizeHistogram": {
+          "2": 299,
+          "4": 1
+        },
+        "nontrivialMoveGroup": 300,
+        "nontrivialFraction": 1,
+        "reflectionsDroppedForRotatingArrows": 0,
+        "exhaustive": {
+          "specsEnumerated": 300,
+          "truncated": 0,
+          "states": 57998,
+          "orbits": 30192,
+          "saving": 0.47943
+        },
+        "aStar": {
+          "prodVisitedAll": 10848,
+          "prodVisitedNontrivial": 10848,
+          "symVisitedNontrivial": 6011,
+          "savedVisited": 4837,
+          "savingOverAll": 0.44589,
+          "savingOnNontrivial": 0.44589,
+          "prodMsNontrivial": 571.8,
+          "symMsNontrivial": 717.4,
+          "prodMsAll": 571.8,
+          "copyIdentityMsNontrivial": 584.7,
+          "copyIdentityVisitedMismatch": 0,
+          "lenMismatch": 0,
+          "statusMismatch": 0,
+          "replayFail": 0
+        },
+        "autViolations": {
+          "prodMoveSafe": 0,
+          "refMoveSafe": 0
+        },
+        "controlMissingG": 0
+      },
+      "mirrorX": {
+        "specs": 288,
+        "compiled": 288,
+        "compileErrors": 0,
+        "moveGroupSizeHistogram": {
+          "2": 285,
+          "4": 3
+        },
+        "nontrivialMoveGroup": 288,
+        "nontrivialFraction": 1,
+        "reflectionsDroppedForRotatingArrows": 0,
+        "exhaustive": {
+          "specsEnumerated": 288,
+          "truncated": 0,
+          "states": 4003,
+          "orbits": 2437,
+          "saving": 0.39121
+        },
+        "aStar": {
+          "prodVisitedAll": 3527,
+          "prodVisitedNontrivial": 3527,
+          "symVisitedNontrivial": 2149,
+          "savedVisited": 1378,
+          "savingOverAll": 0.3907,
+          "savingOnNontrivial": 0.3907,
+          "prodMsNontrivial": 115.8,
+          "symMsNontrivial": 135.6,
+          "prodMsAll": 115.8,
+          "copyIdentityMsNontrivial": 197.8,
+          "copyIdentityVisitedMismatch": 0,
+          "lenMismatch": 0,
+          "statusMismatch": 0,
+          "replayFail": 0
+        },
+        "autViolations": {
+          "prodMoveSafe": 0,
+          "refMoveSafe": 0
+        },
+        "controlMissingG": 0
+      }
+    },
+    "chiralNegativeControl": {
+      "spec": {
+        "rules": 2,
+        "n": 5,
+        "paths": [
+          [
+            5,
+            6
+          ],
+          [
+            9,
+            8
+          ],
+          [
+            20,
+            21
+          ],
+          [
+            24,
+            23
+          ]
+        ],
+        "rotating": [
+          0,
+          1
+        ]
+      },
+      "geomGroup": [
+        "id",
+        "mirrorX"
+      ],
+      "moveGroup": [
+        "id"
+      ],
+      "mirrorXPermutation": [
+        1,
+        0,
+        3,
+        2
+      ],
+      "states": 25,
+      "mirrorXViolationsProd": 24,
+      "mirrorXViolationsRef": 24
+    },
+    "ms": 105479.2
+  },
+  "totalMs": 148483.1
+}

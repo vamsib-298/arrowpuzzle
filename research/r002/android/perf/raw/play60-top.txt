@@ -1,0 +1,24 @@
+Tasks: 1 total,   0 running,   1 sleeping,   0 stopped,   0 zombie
+  Mem:  7613964K total,  7134836K used,   479128K free,     3080K buffers
+ Swap:  8388604K total,  2334072K used,  6054532K free,  2645780K cached
+800%cpu  21%user   4%nice  21%sys 746%idle   0%iow   4%irq   4%sirq   0%host
+  PID USER         PR  NI VIRT  RES  SHR S[%CPU] %MEM     TIME+ ARGS
+21406 u0_a427      10 -10  39G 276M 197M S  0.0   3.7   0:23.39 studio.arrowpuzzle.game
+
+
+
+Tasks: 1 total,   0 running,   1 sleeping,   0 stopped,   0 zombie
+  Mem:  7613964K total,  7135076K used,   478888K free,     3080K buffers
+ Swap:  8388604K total,  2334072K used,  6054532K free,  2645780K cached
+800%cpu   5%user   0%nice  14%sys 777%idle   0%iow   4%irq   1%sirq   0%host
+  PID USER         PR  NI VIRT  RES  SHR S[%CPU] %MEM     TIME+ ARGS
+21406 u0_a427      10 -10  39G 276M 197M S  1.5   3.7   0:23.39 studio.arrowpuzzle.game
+
+
+
+Tasks: 1 total,   0 running,   1 sleeping,   0 stopped,   0 zombie
+  Mem:  7613964K total,  7135076K used,   478888K free,     3080K buffers
+ Swap:  8388604K total,  2334072K used,  6054532K free,  2645780K cached
+800%cpu   8%user   0%nice  14%sys 774%idle   0%iow   4%irq   1%sirq   0%host
+  PID USER         PR  NI VIRT  RES  SHR S[%CPU] %MEM     TIME+ ARGS
+21406 u0_a427      10 -10  39G 270M 191M S  1.0   3.6   0:23.42 studio.arrowpuzzle.game

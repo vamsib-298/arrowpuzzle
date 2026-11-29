@@ -6,8 +6,9 @@
 
 - Date: 2026-11-28.
 - Git parent: `c7cf9c8e739b774da5fc6bd8522dff5015f93fa4`.
-- Branch: `main`.
+- Source branch at capture: `main`.
 - Working tree was already dirty before V6 work began: 97 paths appeared in `git status --short`, including V5 production changes, research documents, and earlier test/evidence outputs. Do not treat that set as changes from this V6 investigation.
+- The baseline report and benchmark were published in commit `16bf3f2360e02b5aa55cd813ae27b936178f25bc` on `v6-arrow-atlas-baseline`. That commit contains those two files only; it does **not** contain the complete dirty V5 source snapshot described below. The hashes identify the measured local bytes but a checkout of the published commit alone cannot reproduce those source bytes. No other local changes were committed or pushed.
 - Runtime used for Node measurements: Node `v26.13.0`, Windows x64.
 - Android toolchain identified in `README.md`: Gradle 8.14.8, AGP 8.11.1, Kotlin 2.2.20, JDK 21, Android SDK 36. No fresh APK was built for this baseline.
 
@@ -90,10 +91,12 @@ The existing V5 campaign harnesses are part of the current-tree baseline, not a 
 
 ## V6 comparison status
 
-No Arrow Atlas production source has been edited for V6. The primary reference is GPL-3.0; analysis will remain isolated from production code. The exact upstream commit, complete module/file/dependency/test inventory, historical-to-current source differences, and evidence-backed comparisons are pending the isolated clone/source audit.
+No Arrow Atlas production source has been edited for V6. The target is [robmat/arrows_game](https://github.com/robmat/arrows_game), inspected at historical commit `06bf8e3fe2faf9567131e72fde7966fb8eb0e630` and current commit `ab05eb29fbbf996d442d30626c92e47a8d24a829`; the current source declares GPL-3.0. The source-only findings are recorded in the [reference repository inventory](./REFERENCE_REPOSITORY_INVENTORY.md). A line-by-line source diff of `GameGenerator`, `SnakeBuilder`, and `GenerationUtils` found relocation into `:domain` and formatting changes, but no generation-rule change. This does not prove runtime equivalence. The supplied V6 harnesses contain independent models and do not execute Skein; see the [preliminary evidence audit](./V6_PRELIMINARY_EVIDENCE_AUDIT.md).
+
+Skein tests have not executed. `.\gradlew.bat -p .\.work\reference-skein test --no-daemon` exited `1` before project configuration: the Gradle 9.9.3 wrapper download timed out after 10 seconds. The configured `../release-tools` included build is absent locally; Android SDK availability was not verified. The exact output and evidence limits are recorded in the [reference inventory](./REFERENCE_REPOSITORY_INVENTORY.md).
 
 The following comparisons remain **INSUFFICIENT_EVIDENCE** until both implementations have comparable evidence: generation p50/p95/p99 and failure rates, solver correctness and timing, touch errors, camera responsiveness, render/input latency, lifecycle and storage failure behavior, ad callback/consent behavior, device memory/CPU/thermal behavior, human challenge/comfort, and comparative player preference.
 
 ## Reproduction
 
-Run the three commands above from the repository root in PowerShell. Capture a new source hash manifest before any later V6 production change; do not overwrite prior audit evidence files to rerun an experiment.
+Run each command shown in the corresponding verification subsection from the repository root in PowerShell. `measure-campaign.cjs --check` is read-only; `test-campaign-browser.cjs --write-evidence` overwrites its output and should only be used when intentionally refreshing evidence. The benchmark script [bench-v6-arrow-atlas.cjs](../../tools/bench-v6-arrow-atlas.cjs) provides a deterministic seed/config set but wall-clock measurements remain machine- and runtime-dependent. Capture a new source hash manifest before any later V6 production change; do not overwrite prior audit evidence files to rerun an experiment.

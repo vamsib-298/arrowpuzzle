@@ -1,0 +1,135 @@
+{
+  "timestamp": "2026-11-28T15:48:27.929Z",
+  "touchComparison": {
+    "320w": {
+      "totalTaps": 13416,
+      "intendedBlockedTaps": 8136,
+      "skeinLegalityFirst": {
+        "correctPct": 67.06,
+        "wrongPct": 13.33,
+        "missedPct": 19.61,
+        "hijackedBlockedToLegalCount": 610,
+        "hijackedBlockedPct": 7.5
+      },
+      "headCenterGeometryOnly": {
+        "correctPct": 69.4,
+        "wrongPct": 10.99,
+        "missedPct": 19.61
+      },
+      "atlasIndexed": {
+        "correctPct": 96.85,
+        "wrongPct": 0.87,
+        "wrongLifeCostPct": 0.56,
+        "ambiguousSafePct": 1.44,
+        "missedPct": 0.83
+      }
+    },
+    "390w": {
+      "totalTaps": 13416,
+      "intendedBlockedTaps": 8136,
+      "skeinLegalityFirst": {
+        "correctPct": 67.06,
+        "wrongPct": 13.69,
+        "missedPct": 19.25,
+        "hijackedBlockedToLegalCount": 624,
+        "hijackedBlockedPct": 7.67
+      },
+      "headCenterGeometryOnly": {
+        "correctPct": 69.56,
+        "wrongPct": 11.2,
+        "missedPct": 19.25
+      },
+      "atlasIndexed": {
+        "correctPct": 98.98,
+        "wrongPct": 0.16,
+        "wrongLifeCostPct": 0.1,
+        "ambiguousSafePct": 0.69,
+        "missedPct": 0.18
+      }
+    },
+    "800w": {
+      "totalTaps": 13416,
+      "intendedBlockedTaps": 8136,
+      "skeinLegalityFirst": {
+        "correctPct": 67,
+        "wrongPct": 13.97,
+        "missedPct": 19.03,
+        "hijackedBlockedToLegalCount": 660,
+        "hijackedBlockedPct": 8.11
+      },
+      "headCenterGeometryOnly": {
+        "correctPct": 69.75,
+        "wrongPct": 11.22,
+        "missedPct": 19.03
+      },
+      "atlasIndexed": {
+        "correctPct": 99.84,
+        "wrongPct": 0.01,
+        "wrongLifeCostPct": 0.01,
+        "ambiguousSafePct": 0.01,
+        "missedPct": 0.14
+      }
+    }
+  },
+  "motionComparison": {
+    "curves": [
+      {
+        "name": "Skein cubic u^3",
+        "v0": 0,
+        "a0": 0.012,
+        "vEnd": 2.994,
+        "aEnd": 5.988,
+        "maxAccel": 5.988,
+        "l2JerkEnergy": 35.82
+      },
+      {
+        "name": "Arrow Atlas quartic 2u^3 - u^4",
+        "v0": 0,
+        "a0": 0.0239,
+        "vEnd": 2,
+        "aEnd": 0.0239,
+        "maxAccel": 3,
+        "l2JerkEnergy": 47.28
+      },
+      {
+        "name": "Quadratic u^2 (baseline)",
+        "v0": 0.002,
+        "a0": 2,
+        "vEnd": 1.998,
+        "aEnd": 2,
+        "maxAccel": 2,
+        "l2JerkEnergy": 0
+      }
+    ],
+    "frameDrift": [
+      {
+        "targetMs": 360,
+        "actualFrameMs": 8.33,
+        "skeinRealDurationMs": 368,
+        "skeinStretchPct": 2.2,
+        "atlasRealDurationMs": 366.52
+      },
+      {
+        "targetMs": 360,
+        "actualFrameMs": 16.67,
+        "skeinRealDurationMs": 383.41,
+        "skeinStretchPct": 6.5,
+        "atlasRealDurationMs": 366.74
+      },
+      {
+        "targetMs": 360,
+        "actualFrameMs": 33.33,
+        "skeinRealDurationMs": 766.5899999999999,
+        "skeinStretchPct": 112.9,
+        "atlasRealDurationMs": 366.63
+      },
+      {
+        "targetMs": 360,
+        "actualFrameMs": 50,
+        "skeinRealDurationMs": 1150,
+        "skeinStretchPct": 219.4,
+        "atlasRealDurationMs": 400
+      }
+    ]
+  }
+}

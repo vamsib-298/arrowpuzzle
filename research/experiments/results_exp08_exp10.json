@@ -1,0 +1,324 @@
+{
+  "exp08_touch_bayesian_vs_linear": [
+    {
+      "viewportW": 320,
+      "linear_current": {
+        "total": 13416,
+        "intendedRate": 0.942,
+        "wrongArrowRate": 0.0162,
+        "ambiguousRate": 0.0218,
+        "missRate": 0.02
+      },
+      "bayesian_p78": {
+        "total": 13416,
+        "intendedRate": 0.9273,
+        "wrongArrowRate": 0.0117,
+        "ambiguousRate": 0.0411,
+        "missRate": 0.02
+      },
+      "bayesian_p85": {
+        "total": 13416,
+        "intendedRate": 0.92,
+        "wrongArrowRate": 0.0112,
+        "ambiguousRate": 0.0488,
+        "missRate": 0.02
+      }
+    },
+    {
+      "viewportW": 360,
+      "linear_current": {
+        "total": 13416,
+        "intendedRate": 0.9649,
+        "wrongArrowRate": 0.0098,
+        "ambiguousRate": 0.0141,
+        "missRate": 0.0113
+      },
+      "bayesian_p78": {
+        "total": 13416,
+        "intendedRate": 0.9571,
+        "wrongArrowRate": 0.0074,
+        "ambiguousRate": 0.0243,
+        "missRate": 0.0113
+      },
+      "bayesian_p85": {
+        "total": 13416,
+        "intendedRate": 0.9498,
+        "wrongArrowRate": 0.0065,
+        "ambiguousRate": 0.0325,
+        "missRate": 0.0113
+      }
+    },
+    {
+      "viewportW": 390,
+      "linear_current": {
+        "total": 13416,
+        "intendedRate": 0.9738,
+        "wrongArrowRate": 0.0067,
+        "ambiguousRate": 0.0115,
+        "missRate": 0.0081
+      },
+      "bayesian_p78": {
+        "total": 13416,
+        "intendedRate": 0.9692,
+        "wrongArrowRate": 0.0045,
+        "ambiguousRate": 0.0183,
+        "missRate": 0.0081
+      },
+      "bayesian_p85": {
+        "total": 13416,
+        "intendedRate": 0.9629,
+        "wrongArrowRate": 0.004,
+        "ambiguousRate": 0.0251,
+        "missRate": 0.0081
+      }
+    }
+  ],
+  "exp09_adaptive_controllers": {
+    "beginner": [
+      {
+        "controller": "current_ema",
+        "meanTier": 0,
+        "finalTier": 0,
+        "oscillations": 0
+      },
+      {
+        "controller": "kalman_nis",
+        "meanTier": 0,
+        "finalTier": 0,
+        "oscillations": 0
+      },
+      {
+        "controller": "glicko2",
+        "meanTier": 0,
+        "finalTier": 0,
+        "oscillations": 0
+      },
+      {
+        "controller": "pid_antiwindup",
+        "meanTier": 0,
+        "finalTier": 0,
+        "oscillations": 0
+      }
+    ],
+    "expert": [
+      {
+        "controller": "current_ema",
+        "meanTier": 3.8,
+        "finalTier": 4,
+        "oscillations": 0
+      },
+      {
+        "controller": "kalman_nis",
+        "meanTier": 3.9,
+        "finalTier": 4,
+        "oscillations": 0
+      },
+      {
+        "controller": "glicko2",
+        "meanTier": 3.8,
+        "finalTier": 4,
+        "oscillations": 0
+      },
+      {
+        "controller": "pid_antiwindup",
+        "meanTier": 3.7,
+        "finalTier": 4,
+        "oscillations": 0
+      }
+    ],
+    "inconsistent": [
+      {
+        "controller": "current_ema",
+        "meanTier": 2.03,
+        "finalTier": 3,
+        "oscillations": 14
+      },
+      {
+        "controller": "kalman_nis",
+        "meanTier": 2.03,
+        "finalTier": 3,
+        "oscillations": 14
+      },
+      {
+        "controller": "glicko2",
+        "meanTier": 1.2,
+        "finalTier": 2,
+        "oscillations": 14
+      },
+      {
+        "controller": "pid_antiwindup",
+        "meanTier": 0.2,
+        "finalTier": 0,
+        "oscillations": 3
+      }
+    ],
+    "improving": [
+      {
+        "controller": "current_ema",
+        "meanTier": 1.77,
+        "finalTier": 4,
+        "oscillations": 1
+      },
+      {
+        "controller": "kalman_nis",
+        "meanTier": 1.8,
+        "finalTier": 4,
+        "oscillations": 1
+      },
+      {
+        "controller": "glicko2",
+        "meanTier": 0.53,
+        "finalTier": 2,
+        "oscillations": 1
+      },
+      {
+        "controller": "pid_antiwindup",
+        "meanTier": 1.33,
+        "finalTier": 4,
+        "oscillations": 1
+      }
+    ],
+    "playstyle_shift": [
+      {
+        "controller": "current_ema",
+        "meanTier": 3.07,
+        "finalTier": 2,
+        "oscillations": 1
+      },
+      {
+        "controller": "kalman_nis",
+        "meanTier": 2.93,
+        "finalTier": 2,
+        "oscillations": 1
+      },
+      {
+        "controller": "glicko2",
+        "meanTier": 3.8,
+        "finalTier": 4,
+        "oscillations": 0
+      },
+      {
+        "controller": "pid_antiwindup",
+        "meanTier": 3.2,
+        "finalTier": 1,
+        "oscillations": 1
+      }
+    ]
+  },
+  "exp10_crdt_verification": {
+    "trials": 200,
+    "commutativityFailures": 154,
+    "associativityFailures": 0,
+    "idempotencyFailures": 0,
+    "counterexample": {
+      "a": {
+        "founder_pass": {
+          "sku": "founder_pass",
+          "txnId": "t24",
+          "state": "owned",
+          "updatedAt": 1000
+        }
+      },
+      "b": {
+        "remove_ads": {
+          "sku": "remove_ads",
+          "txnId": "t4",
+          "state": "refunded",
+          "updatedAt": 1484
+        },
+        "theme_bundle": {
+          "sku": "theme_bundle",
+          "txnId": "t21",
+          "state": "refunded",
+          "updatedAt": 1109
+        }
+      },
+      "mergeAB": {
+        "founder_pass": {
+          "sku": "founder_pass",
+          "txnId": "t24",
+          "state": "owned",
+          "updatedAt": 1000
+        },
+        "remove_ads": {
+          "sku": "remove_ads",
+          "txnId": "t4",
+          "state": "refunded",
+          "updatedAt": 1484
+        },
+        "theme_bundle": {
+          "sku": "theme_bundle",
+          "txnId": "t21",
+          "state": "refunded",
+          "updatedAt": 1109
+        }
+      },
+      "mergeBA": {
+        "remove_ads": {
+          "sku": "remove_ads",
+          "txnId": "t4",
+          "state": "refunded",
+          "updatedAt": 1484
+        },
+        "theme_bundle": {
+          "sku": "theme_bundle",
+          "txnId": "t21",
+          "state": "refunded",
+          "updatedAt": 1109
+        },
+        "founder_pass": {
+          "sku": "founder_pass",
+          "txnId": "t24",
+          "state": "owned",
+          "updatedAt": 1000
+        }
+      }
+    }
+  },
+  "exp10_economy_365d": [
+    {
+      "archetype": "free_no_ads_casual",
+      "days": 365,
+      "totalWins": 627,
+      "finalXp": 17765,
+      "xpInflationUnbounded": true,
+      "interstitialsShown": 0,
+      "interstitialsPerActiveSession": 0,
+      "nonCoercivePlayPreserved": true,
+      "adFreeEnforcedPostPurchase": null
+    },
+    {
+      "archetype": "free_ad_supported_regular",
+      "days": 365,
+      "totalWins": 1565,
+      "finalXp": 35995,
+      "xpInflationUnbounded": true,
+      "interstitialsShown": 939,
+      "interstitialsPerActiveSession": 3,
+      "nonCoercivePlayPreserved": true,
+      "adFreeEnforcedPostPurchase": null
+    },
+    {
+      "archetype": "converted_adfree_day14",
+      "days": 365,
+      "totalWins": 1878,
+      "finalXp": 40690,
+      "xpInflationUnbounded": true,
+      "interstitialsShown": 33,
+      "interstitialsPerActiveSession": 0.11,
+      "nonCoercivePlayPreserved": true,
+      "adFreeEnforcedPostPurchase": true
+    },
+    {
+      "archetype": "hardcore_daily_free",
+      "days": 365,
+      "totalWins": 3650,
+      "finalXp": 69350,
+      "xpInflationUnbounded": true,
+      "interstitialsShown": 0,
+      "interstitialsPerActiveSession": 0,
+      "nonCoercivePlayPreserved": true,
+      "adFreeEnforcedPostPurchase": null
+    }
+  ]
+}

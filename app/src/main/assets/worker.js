@@ -4,30 +4,20 @@ if (typeof importScripts === 'function') {
   importScripts('engine.js', 'generator.js', 'dna.js', 'workshop.js');
 }
 
-const cancelledIds = new Set();
-
 function handleWorkerMessage(msg) {
   if (!msg || typeof msg !== 'object') return;
-  if (msg.type === 'cancel') {
-    if (msg.requestId !== undefined) cancelledIds.add(msg.requestId);
-    return;
-  }
   if (msg.type === 'generate') {
     const id = msg.requestId;
-    if (cancelledIds.has(id)) {
-      cancelledIds.delete(id);
-      if (typeof postMessage === 'function') postMessage({ requestId: id, status: 'cancelled' });
-      return;
-    }
     const t0 = performance.now();
     const timeoutMs = Number.isFinite(msg.timeoutMs) ? msg.timeoutMs : 2500;
     try {
-      const cfg = { ...(msg.config || {}), rules: msg.rules || 1, version: msg.version || 2 };
+      const cfg = { ...msg.config, rules: msg.rules ?? msg.config?.rules ?? 1, version: msg.version ?? msg.config?.version ?? Generator.version };
+      if (msg.config?.version !== undefined && msg.config.version !== cfg.version) throw Error('Conflicting generator versions');
+      if (cfg.rules !== 1 || (msg.config?.rules !== undefined && msg.config.rules !== cfg.rules)) throw Error('Unsupported generator rules');
       const b = Generator.generateBoard(msg.seed, cfg);
       const elapsed = performance.now() - t0;
-      if (cancelledIds.has(id) || elapsed > timeoutMs) {
-        cancelledIds.delete(id);
-        if (typeof postMessage === 'function') postMessage({ requestId: id, status: elapsed > timeoutMs ? 'timeout' : 'cancelled', elapsedMs: elapsed });
+      if (elapsed > timeoutMs) {
+        if (typeof postMessage === 'function') postMessage({ requestId: id, status: 'timeout', elapsedMs: elapsed });
         return;
       }
       if (!b) {

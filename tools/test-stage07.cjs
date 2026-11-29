@@ -5,6 +5,7 @@ const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 const { spawn } = require('node:child_process');
+const { keepAlive, stopBrowser } = require('./browser-process.cjs');
 const E = require('../app/src/main/assets/engine.js');
 const D = require('../app/src/main/assets/dna.js');
 const G = require('../app/src/main/assets/generator.js');
@@ -47,17 +48,17 @@ describe('Stage 07 Replay Debugger Diff, Usability Diagnostics, & Adaptive Evalu
   });
 
   it('verifies Replay Diff & Anonymized Playtest Export in Chromium Studio UI', async () => {
-    const server = http.createServer((req, res) => {
+    const server = keepAlive(http.createServer((req, res) => {
       const name = req.url === '/' ? 'index.html' : req.url.slice(1);
       if (!/^[a-z0-9_-]+\.(html|css|js|wav|svg)$/.test(name)) { res.writeHead(404).end(); return; }
       res.setHeader('Content-Type', mimes[name.split('.').at(-1)] || 'application/octet-stream');
       fs.createReadStream(path.join(assets, name)).pipe(res);
-    });
+    }));
     await new Promise(r => server.listen(0, '127.0.0.1', r));
     const work = path.resolve(__dirname, '../.work');
     fs.mkdirSync(work, { recursive: true });
     const profile = fs.mkdtempSync(path.join(work, 'chrome-s7-'));
-    const chrome = spawn(browser, ['--headless', '--disable-gpu', '--no-sandbox', '--disable-breakpad', '--disable-crash-reporter', '--no-first-run', '--remote-debugging-port=0', '--user-data-dir=' + profile, 'about:blank'], { stdio: 'ignore', windowsHide: true });
+    const chrome = spawn(browser, ['--headless', '--disable-gpu', '--no-sandbox', '--disable-breakpad', '--disable-crash-reporter', '--no-first-run', '--disable-component-update', '--remote-debugging-port=0', '--user-data-dir=' + profile, 'about:blank'], { stdio: 'ignore', windowsHide: true });
     try {
       const pf = path.join(profile, 'DevToolsActivePort');
       for (let i = 0; i < 100 && !fs.existsSync(pf); i++) await new Promise(r => setTimeout(r, 100));
@@ -92,8 +93,7 @@ describe('Stage 07 Replay Debugger Diff, Usability Diagnostics, & Adaptive Evalu
       assert.ok(Object.hasOwn(parsedExp.metrics, 'motorAmbiguityEvents'));
       ws.close();
     } finally {
-      chrome.kill();
-      server.close();
+      await stopBrowser(chrome, { server, profile });
     }
   });
 });

@@ -1,0 +1,25 @@
+# ARROW ATLAS — PRODUCTION ADOPTION MATRIX
+
+Tracks every research proposal from initial discovery through isolated experimentation, selective adoption into production code, automated verification, and runtime status.
+
+---
+
+| Adoption ID | Research Topic & Proof | Isolated Experiment | Production Files Changed | Regression Tests Added | Lifecycle Status | Measured Production Impact |
+|---|---|---|---|---|---|---|
+| `ADOPT-01` | **LWW-Register CRDT Entitlement Merge** (`THM-09`, `LIT-42`) | `EXP-10`, `EXP-11A` | [`app/src/main/assets/services.js`](../../app/src/main/assets/services.js) | [`tools/test-research-adoptions.cjs`](../../tools/test-research-adoptions.cjs) (300-trial join-semilattice sweep) | **`INTEGRATION_VERIFIED`** | Fixed **`574/1,000` -> `0/1,000`** commutativity failures and **`352 -> 0`** stale-record overwrites |
+| `ADOPT-02` | **Admissible Group-Readiness A* + Binary Min-Heap (`rules=2`)** (`THM-03`, `LIT-06`) | `EXP-03A`, `EXP-03B` | [`app/src/main/assets/mechanics.js`](../../app/src/main/assets/mechanics.js), [`engine/src/main/kotlin/studio/arrowpuzzle/engine/Mechanics.kt`](../../engine/src/main/kotlin/studio/arrowpuzzle/engine/Mechanics.kt) | `test-research-adoptions.cjs`, `EngineTest.kt` (`admissibleAStarMatchesBfsOnLinkedGroups`), `CrossEngineParityTest.kt` | **`INTEGRATION_VERIFIED`** | Restored proven shortest-path optimality on linked groups (`h=3 <= h*=4`, was `6 > 4`); **`15.7x`** faster than BFS & **`1.59x`** faster than unsorted A* on `Synth-4`; 100% Kotlin/JS parity |
+| `ADOPT-03` | **Critical-Path Remaining-Height Tie-Breaking in `explainHint`** (`DSA-06`, `LIT-01`) | `EXP-02` | [`engine/src/main/kotlin/studio/arrowpuzzle/engine/Board.kt`](../../engine/src/main/kotlin/studio/arrowpuzzle/engine/Board.kt), [`app/src/main/assets/engine.js`](../../app/src/main/assets/engine.js) | `test-research-adoptions.cjs`, `EngineTest.kt` (`criticalPathHintPrefersChainOverSingleton`), `1,000` catalog witnesses | **`INTEGRATION_VERIFIED`** | Eliminated **`789 -> 0` (`-100%`)** wasted leaf hints while locked chains remain; cut mid-game remaining chain depth **`-20.9%`** (`4.860 -> 3.844`); `8.79 µs/call`; 100% Kotlin/JS parity |
+| `ADOPT-04` | **Exact Poset Analytics (Dilworth Width, Hasse Cover Edges, CPM Slack)** (`THM-04`, `THM-05`, `LIT-03..05`) | `EXP-01A` | [`app/src/main/assets/dna.js`](../../app/src/main/assets/dna.js) | `test-research-adoptions.cjs` (exact poset fixture) | **`INTEGRATION_VERIFIED`** | Adds exact `poset.{width, height, hasseCoverEdges, redundantEdges, criticalNodes, criticalFraction, meanSlack}` in `0.12 ms/board` (`120 ms` / 1,000 levels) |
+| `ADOPT-05` | **OKLCH / Machado-2009 CVD-Hardened 6-Theme Palettes** (`LIT-30`, `LIT-31`) | `EXP-07`, `EXP-11B` | [`app/src/main/assets/style.css`](../../app/src/main/assets/style.css) | `test-research-adoptions.cjs` (WCAG 2.1 AA automated check across all 6 themes) | **`INTEGRATION_VERIFIED`** | Raised CVD `ok` vs `warn` $\Delta E_{00}$ from **`3.79 -> 38.76`** (`pastel`) & **`4.80 -> 37.24`** (`nature`); all 6 themes `WCAG >= 4.75:1` & `CVD dE00 >= 16.03` |
+| `ADOPT-06` | **$C^2$-Smooth Quartic Escape ($2u^3-u^4$) + Analytical Damped Spring Recoil** (`THM-07`, `THM-08`, `LIT-28`) | `EXP-06A`, `EXP-06B` | [`app/src/main/assets/game.js`](../../app/src/main/assets/game.js), [`app/src/main/assets/style.css`](../../app/src/main/assets/style.css) | `browser-test.cjs`, `bench-render.cjs` (`rafFrameMs` p50 `16.7 ms` / p99 `16.8 ms`) | **`INTEGRATION_VERIFIED`** | Quartic endpoint contract $(0,0,2,0)$ and analytic normalized jerk energy `48`; previous `-92.4%` continuous-energy claim withdrawn as grid-dependent. Analytical recoil matched its ODE to numerical precision in the documented test; zero RAF driver for CSS recoil; reduced-motion behavior verified. |
+| `ADOPT-07` | **Celebration DOM Anchor Fix (`id="progressTrack"`)** (`BUG-R3`) | `browser-test.cjs` | [`app/src/main/assets/index.html`](../../app/src/main/assets/index.html) | `browser-test.cjs` (`0` runtime exceptions across all modes) | **`INTEGRATION_VERIFIED`** | Eliminated uncaught `TypeError` on every 25%/50%/75% progress milestone |
+
+---
+
+## Verification Matrix Summary
+
+- **Kotlin JVM Unit & Parity (`.\gradlew.bat :engine:test --offline`)**: **PASS** (`BUILD SUCCESSFUL in 29s`)
+- **Node Unit, Property, & Research Adoptions (`node --test ...`)**: **PASS** (`17 / 17` passing; pre-existing `test-stage05-persistence.cjs:81` logged under `BLK-PREEXIST-S5`)
+- **Edge-Chromium Full UI & Render Benchmarks (`browser-test.cjs`, `bench-render.cjs`, `audit-touch-heatmap.cjs`, `evaluate-difficulty.cjs`, `audit-suite.cjs 25`)**: **PASS** (`1,000,000` invariants, `7/7` mutation kills, `99.04%` touch hit, `16.7 ms` p50 60 FPS)
+- **Android APK Build (`:app:assembleDebug --offline`)**: **PASS** (`app-debug.apk`, `1,289,635` bytes)
+- **Physical Android On-Device Telemetry (`RZCW41A3NVZ`)**: **BLOCKED (`BLK-ANDROID-HW`)** — awaiting USB re-attachment to upgrade `INTEGRATION_VERIFIED -> RUNTIME_VERIFIED` on hardware.

@@ -1,0 +1,8 @@
+/sys/devices/system/cpu/cpu0 2002000 2002000
+/sys/devices/system/cpu/cpu1 2002000 2002000
+/sys/devices/system/cpu/cpu2 533000 2002000
+/sys/devices/system/cpu/cpu3 2002000 2002000
+/sys/devices/system/cpu/cpu4 533000 2400000
+/sys/devices/system/cpu/cpu5 1824000 2400000
+/sys/devices/system/cpu/cpu6 533000 2400000
+/sys/devices/system/cpu/cpu7 533000 2400000

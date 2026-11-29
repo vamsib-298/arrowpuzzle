@@ -1,0 +1,4751 @@
+{
+ "label": "full",
+ "node": "v26.13.0",
+ "generatedBy": "research\\r002\\r002_08b_des.cjs",
+ "seeds": {
+  "base": 4592,
+  "casual": 5592,
+  "heavy": 6592,
+  "mistakeProne": 7592,
+  "analyticsOff": 8592,
+  "tzUtcMinus5": 9592,
+  "tzUtc": 10592,
+  "adConsentDenied": 11592,
+  "allColdStarts": 12592,
+  "oat": 9001,
+  "sobol": 9002
+ },
+ "inventory": {
+  "items": {
+   "xp_store": [
+    {
+     "at": "app\\src\\main\\assets\\game.js:28",
+     "code": "xp: 0,"
+    }
+   ],
+   "xp_grantReward": [
+    {
+     "at": "app\\src\\main\\assets\\game.js:260",
+     "code": "function grantReward(txnId, xpAmount, meta = {}) {"
+    },
+    {
+     "at": "app\\src\\main\\assets\\game.js:261",
+     "code": "if (!txnId || book.ledger[txnId]) return false;"
+    },
+    {
+     "at": "app\\src\\main\\assets\\game.js:262",
+     "code": "book.ledger[txnId] = { ts: Date.now(), xp: xpAmount, ...meta };"
+    },
+    {
+     "at": "app\\src\\main\\assets\\game.js:263",
+     "code": "book.xp += xpAmount;"
+    }
+   ],
+   "xp_sources": [
+    {
+     "at": "app\\src\\main\\assets\\game.js:270",
+     "code": "if (grantReward('ach:' + a.id, a.xp, { achievement: a.id })) {"
+    },
+    {
+     "at": "app\\src\\main\\assets\\game.js:302",
+     "code": "grantReward('win:' + winKey, board.rules === 2 ? 30 : 15, { mode: book.mode, index });"
+    },
+    {
+     "at": "app\\src\\main\\assets\\game.js:306",
+     "code": "grantReward('daily:' + d, 40, { date: d });"
+    },
+    {
+     "at": "app\\src\\main\\assets\\game.js:310",
+     "code": "grantReward('shape:' + activeShapeName, 35, { shape: activeShapeName });"
+    }
+   ],
+   "xp_achievements": [
+    {
+     "at": "app\\src\\main\\assets\\game.js:52",
+     "code": "{ id: 'first_clear', name: 'First Exit', desc: 'Clear any puzzle.', xp: 25, check: b => Object.keys(b.wins).length >= 1 },"
+    },
+    {
+     "at": "app\\src\\main\\assets\\game.js:53",
+     "code": "{ id: 'ten_clears', name: 'Wayfinder', desc: 'Clear 10 puzzles across any mode.', xp: 60, check: b => Object.keys(b.wins).length >= 10 },"
+    },
+    {
+     "at": "app\\src\\main\\assets\\game.js:54",
+     "code": "{ id: 'deep_chain', name: 'Chain Thinker', desc: 'Solve 5 deep dependency puzzles (depth 4+).', xp: 75, check: b => b.mastery.deepSolved >= 5 },"
+    },
+    {
+     "at": "app\\src\\main\\assets\\game.js:55",
+     "code": "{ id: 'bent_master', name: 'Corner Navigator', desc: 'Clear 5 multi-bend puzzles.', xp: 50, check: b => b.mastery.bentSolved >= 5 },"
+    },
+    {
+     "at": "app\\src\\main\\assets\\game.js:56",
+     "code": "{ id: 'silhouette_3', name: 'Shape Collector', desc: 'Complete 3 unique Silhouette shapes.', xp: 80, check: b => Object.keys(b.silhouettes).length >= 3 },"
+    },
+    {
+     "at": "app\\src\\main\\assets\\game.js:57",
+     "code": "{ id: 'daily_3', name: 'Steady Habit', desc: 'Complete 3 Daily challenges.', xp: 70, check: b => b.dailyDates.length >= 3 },"
+    },
+    {
+     "at": "app\\src\\main\\assets\\game.js:58",
+     "code": "{ id: 'adv_1', name: 'Mechanic Explorer', desc: 'Clear an Adventure rules-2 chapter puzzle.', xp: 90, check: b => Object.keys(b.wins).some(k => k.startsWith('adventure/')) }"
+    }
+   ],
+   "xp_mergeRecompute": [
+    {
+     "at": "app\\src\\main\\assets\\services.js:81",
+     "code": "base.xp = Object.values(base.ledger).reduce((s, e) => s + (Number.isInteger(e?.xp) && e.xp > 0 ? e.xp : 0), 0);"
+    }
+   ],
+   "xp_sinks_any_decrement": [],
+   "lives_initial": [
+    {
+     "at": "app\\src\\main\\assets\\engine.js:101",
+     "code": "return {live:board.arrows.map(()=>true),lives:3,mode,history:[],paused:false,serial:0};"
+    },
+    {
+     "at": "app\\src\\main\\assets\\mechanics.js:305",
+     "code": "lives: 3,"
+    }
+   ],
+   "lives_decrement": [
+    {
+     "at": "app\\src\\main\\assets\\engine.js:151",
+     "code": "else {if(!['zen','flow'].includes(s.mode)) next.lives=Math.max(0,next.lives-1);event='blocked';}"
+    },
+    {
+     "at": "app\\src\\main\\assets\\mechanics.js:369",
+     "code": "cur = { ...cur, lives: Math.max(0, cur.lives - 1), serial: cmd.seq, history: [...cur.history, { id, type: 'blocked', lives: cur.lives, snapshot: snap }] };"
+    }
+   ],
+   "lives_restore_undo_restart": [
+    {
+     "at": "app\\src\\main\\assets\\engine.js:141",
+     "code": "if(type==='restart') {next={...initial(board,s.mode),serial:cmd.seq};event='restarted';}"
+    },
+    {
+     "at": "app\\src\\main\\assets\\engine.js:146",
+     "code": "next.live=s.live.slice();next.live[last.id]=true;next.lives=last.lives;"
+    },
+    {
+     "at": "app\\src\\main\\assets\\mechanics.js:326",
+     "code": "cur = uiFromRaw(puzzle.initial, 3, false, cmd.seq, []);"
+    },
+    {
+     "at": "app\\src\\main\\assets\\mechanics.js:342",
+     "code": "cur = { ...last.snapshot, serial: cmd.seq, history: cur.history.slice(0, -1) };"
+    }
+   ],
+   "lives_unlimited_modes": [
+    {
+     "at": "app\\src\\main\\assets\\game.js:322",
+     "code": "function unlimited() { return ['zen', 'flow'].includes(book.mode); }"
+    },
+    {
+     "at": "app\\src\\main\\assets\\game.js:729",
+     "code": "by('lives').textContent = unlimited() ? '∞  Unlimited' : ('♥ '.repeat(state.lives) + '♡ '.repeat(3 - state.lives)).trim();"
+    },
+    {
+     "at": "app\\src\\main\\assets\\engine.js:151",
+     "code": "else {if(!['zen','flow'].includes(s.mode)) next.lives=Math.max(0,next.lives-1);event='blocked';}"
+    }
+   ],
+   "out_of_lives_panel": [
+    {
+     "at": "app\\src\\main\\assets\\game.js:1054",
+     "code": "panel('Out of lives', 'Undo the last attempt, retry this board, or switch to Zen mode.', ["
+    },
+    {
+     "at": "app\\src\\main\\assets\\game.js:1055",
+     "code": "['Undo last attempt', undo],"
+    },
+    {
+     "at": "app\\src\\main\\assets\\game.js:1056",
+     "code": "['Retry puzzle', restart],"
+    },
+    {
+     "at": "app\\src\\main\\assets\\game.js:1057",
+     "code": "['Continue in Zen mode', () => { book.mode = 'zen'; load(index); }]"
+    }
+   ],
+   "hints": [
+    {
+     "at": "app\\src\\main\\assets\\game.js:1490",
+     "code": "by('hint').onclick = () => {"
+    },
+    {
+     "at": "app\\src\\main\\assets\\game.js:1491",
+     "code": "if (sheet.open || Engine.status(state) !== 'playing') return;"
+    },
+    {
+     "at": "app\\src\\main\\assets\\game.js:1495",
+     "code": "boardHints++;"
+    },
+    {
+     "at": "app\\src\\main\\assets\\game.js:1496",
+     "code": "if (book.prefs.analytics) book.mastery.hintsUsed++;"
+    }
+   ],
+   "daily": [
+    {
+     "at": "app\\src\\main\\assets\\game.js:229",
+     "code": "function today() { return new Date().toISOString().slice(0, 10); }"
+    },
+    {
+     "at": "app\\src\\main\\assets\\game.js:230",
+     "code": "function key() { return book.mode === 'daily' ? 'daily/' + today() : book.mode; }"
+    },
+    {
+     "at": "app\\src\\main\\assets\\game.js:231",
+     "code": "function dailyIndex() { return Math.floor(Date.parse(today() + 'T00:00:00Z') / 86400000) % LEVELS.length; }"
+    },
+    {
+     "at": "app\\src\\main\\assets\\game.js:305",
+     "code": "if (!book.dailyDates.includes(d)) book.dailyDates.push(d);"
+    },
+    {
+     "at": "app\\src\\main\\assets\\game.js:306",
+     "code": "grantReward('daily:' + d, 40, { date: d });"
+    }
+   ],
+   "entitlements_catalog": [
+    {
+     "at": "app\\src\\main\\assets\\services.js:10",
+     "code": "remove_ads: { id: 'remove_ads', type: 'non_consumable', priceUsd: 2.99, title: 'Permanent Ad Removal (Sandbox)' },"
+    },
+    {
+     "at": "app\\src\\main\\assets\\services.js:11",
+     "code": "theme_bundle: { id: 'theme_bundle', type: 'non_consumable', priceUsd: 1.99, title: 'Premium Palette Bundle (Sandbox)' },"
+    },
+    {
+     "at": "app\\src\\main\\assets\\services.js:12",
+     "code": "founder_pass: { id: 'founder_pass', type: 'non_consumable', priceUsd: 4.99, title: 'Founder Edition All-Unlock (Sandbox)' }"
+    },
+    {
+     "at": "app\\src\\main\\assets\\services.js:61",
+     "code": "const adFreeOf = owned => Object.values(owned).some(r => r && r.state === 'owned' && (r.sku === 'remove_ads' || r.sku === 'founder_pass'));"
+    },
+    {
+     "at": "app\\src\\main\\assets\\services.js:220",
+     "code": "function hasThemeEntitlement() {"
+    }
+   ],
+   "theme_picker_ungated": [
+    {
+     "at": "app\\src\\main\\assets\\game.js:1098",
+     "code": "for (const [v, name] of Object.entries(themes)) select.add(new Option(name, v));"
+    },
+    {
+     "at": "app\\src\\main\\assets\\game.js:1100",
+     "code": "select.onchange = () => { book.prefs.theme = select.value; persist(); render(); };"
+    }
+   ],
+   "ads_adapter": [
+    {
+     "at": "app\\src\\main\\assets\\services.js:228",
+     "code": "function createAdAdapter({ cooldownMs = 180000, maxPerHour = 4 } = {}) {"
+    },
+    {
+     "at": "app\\src\\main\\assets\\services.js:232",
+     "code": "const impressions = [];"
+    },
+    {
+     "at": "app\\src\\main\\assets\\services.js:247",
+     "code": "if (boundary !== 'level_complete') return { allowed: false, reason: 'invalid_boundary' };"
+    },
+    {
+     "at": "app\\src\\main\\assets\\services.js:249",
+     "code": "if (impressions.length >= maxPerHour) return { allowed: false, reason: 'hourly_cap' };"
+    },
+    {
+     "at": "app\\src\\main\\assets\\services.js:250",
+     "code": "if (impressions.length && now - impressions.at(-1) < cooldownMs) return { allowed: false, reason: 'cooldown' };"
+    },
+    {
+     "at": "app\\src\\main\\assets\\services.js:259",
+     "code": "requestRewarded(txnId, placement = 'hint_boost') {"
+    }
+   ],
+   "ads_game_wiring": [
+    {
+     "at": "app\\src\\main\\assets\\game.js:244",
+     "code": "const adAdapter = typeof AtlasServices !== 'undefined' ? AtlasServices.createAdAdapter() : null;"
+    },
+    {
+     "at": "app\\src\\main\\assets\\game.js:245",
+     "code": "if (adAdapter) {"
+    },
+    {
+     "at": "app\\src\\main\\assets\\game.js:246",
+     "code": "adAdapter.setConsent(book.prefs.adConsent || 'unknown');"
+    },
+    {
+     "at": "app\\src\\main\\assets\\game.js:247",
+     "code": "adAdapter.setAdFree(Boolean(book.entitlements?.adFree));"
+    },
+    {
+     "at": "app\\src\\main\\assets\\game.js:249",
+     "code": "window.AtlasRuntimeServices = { purchaseMachine, adAdapter };"
+    },
+    {
+     "at": "app\\src\\main\\assets\\game.js:1114",
+     "code": "if (adAdapter) adAdapter.setConsent(consentSel.value);"
+    },
+    {
+     "at": "app\\src\\main\\assets\\game.js:1176",
+     "code": "if (adAdapter) adAdapter.setAdFree(Boolean(book.entitlements.adFree));"
+    },
+    {
+     "at": "app\\src\\main\\assets\\game.js:1202",
+     "code": "if (adAdapter) adAdapter.setAdFree(Boolean(book.entitlements?.adFree));"
+    },
+    {
+     "at": "app\\src\\main\\assets\\game.js:1215",
+     "code": "const adChk = adAdapter ? adAdapter.canShowInterstitial('level_complete') : { allowed: false, reason: 'unavailable' };"
+    }
+   ],
+   "mastery_gate": [
+    {
+     "at": "app\\src\\main\\assets\\game.js:312",
+     "code": "if (firstWin && book.analytics !== false && book.prefs.analytics) {"
+    },
+    {
+     "at": "app\\src\\main\\assets\\game.js:1127",
+     "code": "['analytics', 'Local mastery stats']"
+    }
+   ]
+  },
+  "absent": {
+   "recordInterstitial_calls_in_game_js": 0,
+   "requestRewarded_calls_in_game_js": 0,
+   "hasThemeEntitlement_calls_in_game_js": 0,
+   "coin_or_gem_or_energy_words_in_game_js": 0,
+   "streak_words_in_game_js": 0,
+   "boardHints_comparisons_in_game_js": 0,
+   "xp_spend_or_decrement_in_game_js": 0,
+   "lives_field_in_profile_defaults": 0
+  }
+ },
+ "catalogueMs": 3232,
+ "lockoutProof": {
+  "boards": 1000,
+  "acyclicBlockerGraph": 1000,
+  "hintPolicySolves": 1000,
+  "initiallyBlockedArrowsTested": 10522,
+  "lostReached": 10522,
+  "undoFromLostPlayable": 10522,
+  "undoRestoresOneLife": 10522,
+  "restartFromLostPlayable": 10522,
+  "restartRestoresThreeLives": 10522,
+  "zenNeverLoses": 10522,
+  "zenAttemptsTested": 105220,
+  "hintAvailableAfterRestart": 10522,
+  "failures": [],
+  "adventure": {
+   "levels": 11,
+   "rules2": 9,
+   "hintPolicySolves": 9,
+   "lostReached": 9,
+   "undoFromLostPlayable": 9,
+   "restartFromLostPlayable": 9,
+   "unlimitedNeverLoses": 9,
+   "noBlockedArrowAtStart": 0
+  },
+  "ms": 2473
+ },
+ "sandbox": {
+  "extractedFromGameJs": [
+   {
+    "at": "app\\src\\main\\assets\\game.js:18-50",
+    "chars": 916
+   },
+   {
+    "at": "app\\src\\main\\assets\\game.js:51-59",
+    "chars": 1040
+   },
+   {
+    "at": "app\\src\\main\\assets\\game.js:260-265",
+    "chars": 211
+   },
+   {
+    "at": "app\\src\\main\\assets\\game.js:267-275",
+    "chars": 260
+   },
+   {
+    "at": "app\\src\\main\\assets\\game.js:279-320",
+    "chars": 1597
+   }
+  ],
+  "achievements": [
+   {
+    "id": "first_clear",
+    "xp": 25
+   },
+   {
+    "id": "ten_clears",
+    "xp": 60
+   },
+   {
+    "id": "deep_chain",
+    "xp": 75
+   },
+   {
+    "id": "bent_master",
+    "xp": 50
+   },
+   {
+    "id": "silhouette_3",
+    "xp": 80
+   },
+   {
+    "id": "daily_3",
+    "xp": 70
+   },
+   {
+    "id": "adv_1",
+    "xp": 90
+   }
+  ]
+ },
+ "perfectPlayerClosedForm": {
+  "runs": 20,
+  "mismatches": 0,
+  "examples": [
+   {
+    "W": 126,
+    "expected": 2100,
+    "got": 2100
+   },
+   {
+    "W": 227,
+    "expected": 3615,
+    "got": 3615
+   },
+   {
+    "W": 207,
+    "expected": 3315,
+    "got": 3315
+   }
+  ],
+  "classicBoardsNeededFor": {
+   "first_clear": 1,
+   "ten_clears": 10,
+   "deep_chain": 14,
+   "bent_master": 13
+  }
+ },
+ "probes": {
+  "dailyAcrossUtcMidnight": {
+   "scenario": "Daily 2026-11-27 board loaded before 00:00 UTC, finished 00:01 UTC 2026-11-28; later the 2026-11-28 Daily is won.",
+   "afterFirstWin": {
+    "xp": 80,
+    "ledgerKeys": [
+     "win:daily/2026-11-27/784",
+     "daily:2026-11-28",
+     "ach:first_clear"
+    ],
+    "dailyDates": [
+     "2026-11-28"
+    ]
+   },
+   "afterSecondWin": {
+    "xp": 95,
+    "ledgerKeys": [
+     "win:daily/2026-11-27/784",
+     "daily:2026-11-28",
+     "ach:first_clear",
+     "win:daily/2026-11-28/785"
+    ],
+    "dailyDates": [
+     "2026-11-28"
+    ]
+   },
+   "expectedIfCreditedToBoardDate": {
+    "dailyDates": [
+     "2026-11-27",
+     "2026-11-28"
+    ],
+    "xp": 135
+   }
+  },
+  "analyticsOffAfter60ClassicWins": {
+   "analyticsOn": {
+    "xp": 1110,
+    "achievements": [
+     "bent_master",
+     "deep_chain",
+     "first_clear",
+     "ten_clears"
+    ],
+    "mastery": {
+     "solved": 60,
+     "mistakes": 0,
+     "ambiguities": 0,
+     "hintsUsed": 0,
+     "bentSolved": 37,
+     "deepSolved": 47
+    }
+   },
+   "analyticsOff": {
+    "xp": 985,
+    "achievements": [
+     "first_clear",
+     "ten_clears"
+    ],
+    "mastery": {
+     "solved": 0,
+     "mistakes": 0,
+     "ambiguities": 0,
+     "hintsUsed": 0,
+     "bentSolved": 0,
+     "deepSolved": 0
+    }
+   }
+  },
+  "themeBundle": {
+   "hasThemeEntitlementBefore": false,
+   "hasThemeEntitlementAfter": true,
+   "adFreeAfter": false,
+   "themesSelectableWithoutEntitlement": 6,
+   "hasThemeEntitlementCallSitesInGameJs": 0
+  },
+  "adCapAcrossProcessRestart": {
+   "shownAtMin": [
+    0,
+    3,
+    6,
+    9,
+    12,
+    15,
+    18,
+    21
+   ],
+   "sameAdapterFifthAt12min": "hourly_cap",
+   "adsWithin21min": 8
+  }
+ },
+ "assumptions": {
+  "BASE": {
+   "days": 30,
+   "sessionsPerDay": 2,
+   "sessionMin": 12,
+   "secPerArrow": 6,
+   "mistakeP": 0.06,
+   "undoProb": 0.1,
+   "hintsPerBoard": 0.5,
+   "dailyProb": 0.6,
+   "coldStartProb": 0.5,
+   "lossQuitProb": 0.15,
+   "lossZenProb": 0.1,
+   "lossUndoProb": 0.3,
+   "replayProb": 0.05,
+   "modeMix": {
+    "classic": 0.75,
+    "endless": 0.1,
+    "art": 0.1,
+    "adventure": 0.05
+   },
+   "tzOffsetMin": 330,
+   "wakeFromMin": 420,
+   "wakeToMin": 1410,
+   "analytics": true,
+   "adConsent": "non_personalized",
+   "wireAds": true
+  },
+  "note": "All behaviour parameters are assumptions (not telemetry). Reward constants, lives, ad cooldown/cap and win/daily key structure are the real code paths."
+ },
+ "scenarios": {
+  "base": {
+   "params": {},
+   "trajectories": 120,
+   "xpByDay": [
+    {
+     "day": 1,
+     "n": 120,
+     "mean": 711.7083,
+     "se": 40.5194,
+     "ci95": [
+      632.2904,
+      791.1263
+     ],
+     "p10": 123.5,
+     "p50": 670,
+     "p90": 1296,
+     "min": 0,
+     "max": 2020
+    },
+    {
+     "day": 7,
+     "n": 120,
+     "mean": 3147.2917,
+     "se": 69.4923,
+     "ci95": [
+      3011.0868,
+      3283.4966
+     ],
+     "p10": 2078,
+     "p50": 3145,
+     "p90": 3987.5,
+     "min": 1385,
+     "max": 5405
+    },
+    {
+     "day": 14,
+     "n": 120,
+     "mean": 5186.8333,
+     "se": 75.7983,
+     "ci95": [
+      5038.2687,
+      5335.398
+     ],
+     "p10": 4147,
+     "p50": 5167.5,
+     "p90": 6221.5,
+     "min": 3055,
+     "max": 7295
+    },
+    {
+     "day": 30,
+     "n": 120,
+     "mean": 9137.0417,
+     "se": 98.8446,
+     "ci95": [
+      8943.3062,
+      9330.7771
+     ],
+     "p10": 7672,
+     "p50": 9135,
+     "p90": 10382,
+     "min": 6245,
+     "max": 12395
+    }
+   ],
+   "xpPerPlayHour_renewalReward": {
+    "ratio": 804.0379,
+    "se": 4.0584,
+    "ci95": [
+     796.0835,
+     811.9923
+    ]
+   },
+   "xpPerCalendarDay": {
+    "n": 120,
+    "mean": 304.5681,
+    "se": 3.2948,
+    "ci95": [
+     298.1102,
+     311.0259
+    ],
+    "p10": 255.7333,
+    "p50": 304.5,
+    "p90": 346.0667,
+    "min": 208.1667,
+    "max": 413.1667
+   },
+   "playHoursTotal": {
+    "n": 120,
+    "mean": 11.3639,
+    "se": 0.1659,
+    "ci95": [
+     11.0388,
+     11.6891
+    ],
+    "p10": 8.6747,
+    "p50": 11.5252,
+    "p90": 13.5638,
+    "min": 6.6601,
+    "max": 15.6211
+   },
+   "winsTotal": {
+    "n": 120,
+    "mean": 497.4417,
+    "se": 6.2784,
+    "ci95": [
+     485.1361,
+     509.7473
+    ],
+    "p10": 403.9,
+    "p50": 495,
+    "p90": 577.1,
+    "min": 319,
+    "max": 705
+   },
+   "achievements": {
+    "first_clear": {
+     "xp": 25,
+     "reachedFraction": 1,
+     "reachedSE": 0,
+     "dayP10": 1,
+     "dayP50": 1,
+     "dayP90": 1,
+     "playMinP10": 0.3406,
+     "playMinP50": 1.672,
+     "playMinP90": 2.2549
+    },
+    "ten_clears": {
+     "xp": 60,
+     "reachedFraction": 1,
+     "reachedSE": 0,
+     "dayP10": 1,
+     "dayP50": 1,
+     "dayP90": 2,
+     "playMinP10": 6.1431,
+     "playMinP50": 7.9214,
+     "playMinP90": 10.0084
+    },
+    "deep_chain": {
+     "xp": 75,
+     "reachedFraction": 1,
+     "reachedSE": 0,
+     "dayP10": 1,
+     "dayP50": 1,
+     "dayP90": 2,
+     "playMinP10": 8.6939,
+     "playMinP50": 11.0454,
+     "playMinP90": 14.2756
+    },
+    "bent_master": {
+     "xp": 50,
+     "reachedFraction": 1,
+     "reachedSE": 0,
+     "dayP10": 1,
+     "dayP50": 1,
+     "dayP90": 2,
+     "playMinP10": 8.4536,
+     "playMinP50": 10.1255,
+     "playMinP90": 12.0876
+    },
+    "silhouette_3": {
+     "xp": 80,
+     "reachedFraction": 0.9833,
+     "reachedSE": 0.0117,
+     "dayP10": 1,
+     "dayP50": 4,
+     "dayP90": 13,
+     "playMinP10": 9.455,
+     "playMinP50": 79.0144,
+     "playMinP90": 265.4387
+    },
+    "daily_3": {
+     "xp": 70,
+     "reachedFraction": 1,
+     "reachedSE": 0,
+     "dayP10": 3,
+     "dayP50": 4,
+     "dayP90": 6,
+     "playMinP10": 42.3445,
+     "playMinP50": 76.4042,
+     "playMinP90": 132.3905
+    },
+    "adv_1": {
+     "xp": 90,
+     "reachedFraction": 0.9333,
+     "reachedSE": 0.0228,
+     "dayP10": 1,
+     "dayP50": 7,
+     "dayP90": 23.1,
+     "playMinP10": 10.5913,
+     "playMinP50": 156.9294,
+     "playMinP90": 563.6342
+    }
+   },
+   "achievementsCount": {
+    "n": 120,
+    "mean": 6.9167,
+    "se": 0.0253,
+    "ci95": [
+     6.867,
+     6.9663
+    ],
+    "p10": 7,
+    "p50": 7,
+    "p90": 7,
+    "min": 6,
+    "max": 7
+   },
+   "outOfLives": {
+    "perTrajectory": {
+     "n": 120,
+     "mean": 17.0167,
+     "se": 0.4986,
+     "ci95": [
+      16.0394,
+      17.9939
+     ],
+     "p10": 10,
+     "p50": 16,
+     "p90": 24,
+     "min": 3,
+     "max": 32
+    },
+    "per100LivesBoards_ratio": {
+     "ratio": 3.1781,
+     "se": 0.0808,
+     "ci95": [
+      3.0197,
+      3.3364
+     ]
+    },
+    "perPlayHour_ratio": {
+     "ratio": 1.4974,
+     "se": 0.036,
+     "ci95": [
+      1.4268,
+      1.5681
+     ]
+    },
+    "fractionOfPlayersEverOutOfLives": 1,
+    "responses": {
+     "quit": 388,
+     "zen": 274
+    }
+   },
+   "lockout": {
+    "lostStatesChecked": 2637,
+    "lockouts": 0,
+    "actionCapHit": 0,
+    "rules2DeadEndsResolvedByRestart": 0
+   },
+   "daily": {
+    "dailyWins": 2448,
+    "dailyDatesCredited": 2448,
+    "boardsFinishedAfterUtcMidnight": 0,
+    "creditedToWrongDate": 0,
+    "perPlayerPer30Days_wrongDate": 0
+   },
+   "adsHypotheticalWiring": {
+    "perPlayHour_ratio": {
+     "ratio": 13.9506,
+     "se": 0.0752,
+     "ci95": [
+      13.8031,
+      14.098
+     ]
+    },
+    "perSession_ratio": {
+     "ratio": 2.6935,
+     "se": 0.014,
+     "ci95": [
+      2.6661,
+      2.7208
+     ]
+    },
+    "maxRollingHour": {
+     "n": 120,
+     "mean": 6.7167,
+     "se": 0.1196,
+     "ci95": [
+      6.4822,
+      6.9511
+     ],
+     "p10": 5,
+     "p50": 7,
+     "p90": 8,
+     "min": 4,
+     "max": 12
+    },
+    "fractionOfPlayersWithRollingHourOver4": 0.9333,
+    "adsWhoseTrailingHourHasOver4": 683,
+    "adsTotal": 19024,
+    "coldStarts": 3577
+   },
+   "invariants": {
+    "grantCalls": 108760,
+    "grantsOk": 63908,
+    "duplicateRejected": 44852,
+    "xpDeltaMismatch": 0,
+    "grantedTwice": 0,
+    "livesOutOfRange": 0,
+    "zenLifeLost": 0,
+    "lockouts": 0,
+    "lostStatesChecked": 2637,
+    "fullChecks": 600,
+    "xpNeLedgerSum": 0,
+    "achNeLedger": 0,
+    "winsNeLedger": 0,
+    "dailyNeLedger": 0,
+    "shapesNeLedger": 0,
+    "mergeXpMismatch": 0,
+    "mergeNotIdempotent": 0,
+    "xpDecreased": 0,
+    "dailyCreditNotBoardDate": 0,
+    "actionCapHit": 0,
+    "rules2DeadEnds": 0
+   },
+   "ms": 40152
+  },
+  "casual": {
+   "params": {
+    "sessionsPerDay": 0.7,
+    "sessionMin": 8,
+    "secPerArrow": 8,
+    "mistakeP": 0.1,
+    "dailyProb": 0.4
+   },
+   "trajectories": 120,
+   "xpByDay": [
+    {
+     "day": 1,
+     "n": 120,
+     "mean": 133.875,
+     "se": 18.6177,
+     "ci95": [
+      97.3843,
+      170.3657
+     ],
+     "p10": 0,
+     "p50": 0,
+     "p90": 495.5,
+     "min": 0,
+     "max": 870
+    },
+    {
+     "day": 7,
+     "n": 120,
+     "mean": 902.7917,
+     "se": 32.7993,
+     "ci95": [
+      838.505,
+      967.0783
+     ],
+     "p10": 493.5,
+     "p50": 825,
+     "p90": 1421.5,
+     "min": 160,
+     "max": 1945
+    },
+    {
+     "day": 14,
+     "n": 120,
+     "mean": 1513.9167,
+     "se": 42.6912,
+     "ci95": [
+      1430.242,
+      1597.5914
+     ],
+     "p10": 999.5,
+     "p50": 1457.5,
+     "p90": 2161,
+     "min": 550,
+     "max": 2895
+    },
+    {
+     "day": 30,
+     "n": 120,
+     "mean": 2625.2917,
+     "se": 51.3064,
+     "ci95": [
+      2524.7312,
+      2725.8521
+     ],
+     "p10": 1820,
+     "p50": 2590,
+     "p90": 3377,
+     "min": 1160,
+     "max": 3890
+    }
+   ],
+   "xpPerPlayHour_renewalReward": {
+    "ratio": 981.1015,
+    "se": 9.784,
+    "ci95": [
+     961.9249,
+     1000.2781
+    ]
+   },
+   "xpPerCalendarDay": {
+    "n": 120,
+    "mean": 87.5097,
+    "se": 1.7102,
+    "ci95": [
+     84.1577,
+     90.8617
+    ],
+    "p10": 60.6667,
+    "p50": 86.3333,
+    "p90": 112.5667,
+    "min": 38.6667,
+    "max": 129.6667
+   },
+   "playHoursTotal": {
+    "n": 120,
+    "mean": 2.6759,
+    "se": 0.0637,
+    "ci95": [
+     2.551,
+     2.8007
+    ],
+    "p10": 1.8877,
+    "p50": 2.6805,
+    "p90": 3.7176,
+    "min": 1.1573,
+    "max": 4.706
+   },
+   "winsTotal": {
+    "n": 120,
+    "mean": 113.7583,
+    "se": 2.4488,
+    "ci95": [
+     108.9587,
+     118.5579
+    ],
+    "p10": 79.5,
+    "p50": 115.5,
+    "p90": 151.3,
+    "min": 48,
+    "max": 170
+   },
+   "achievements": {
+    "first_clear": {
+     "xp": 25,
+     "reachedFraction": 1,
+     "reachedSE": 0,
+     "dayP10": 1,
+     "dayP50": 2,
+     "dayP90": 4,
+     "playMinP10": 0.4924,
+     "playMinP50": 0.9043,
+     "playMinP90": 3.0407
+    },
+    "ten_clears": {
+     "xp": 60,
+     "reachedFraction": 1,
+     "reachedSE": 0,
+     "dayP10": 1,
+     "dayP50": 3,
+     "dayP90": 6,
+     "playMinP10": 8.1258,
+     "playMinP50": 10.4829,
+     "playMinP90": 13.3255
+    },
+    "deep_chain": {
+     "xp": 75,
+     "reachedFraction": 1,
+     "reachedSE": 0,
+     "dayP10": 1,
+     "dayP50": 3,
+     "dayP90": 7.1,
+     "playMinP10": 12.1008,
+     "playMinP50": 14.7995,
+     "playMinP90": 20.3746
+    },
+    "bent_master": {
+     "xp": 50,
+     "reachedFraction": 1,
+     "reachedSE": 0,
+     "dayP10": 1,
+     "dayP50": 3,
+     "dayP90": 6.1,
+     "playMinP10": 11.2319,
+     "playMinP50": 13.4137,
+     "playMinP90": 15.8941
+    },
+    "silhouette_3": {
+     "xp": 80,
+     "reachedFraction": 0.7417,
+     "reachedSE": 0.04,
+     "dayP10": 3,
+     "dayP50": 15.5,
+     "dayP90": ">horizon",
+     "playMinP10": 14.3363,
+     "playMinP50": 79.7744,
+     "playMinP90": ">horizon"
+    },
+    "daily_3": {
+     "xp": 70,
+     "reachedFraction": 0.95,
+     "reachedSE": 0.0199,
+     "dayP10": 7,
+     "dayP50": 13,
+     "dayP90": 24.1,
+     "playMinP10": 33.9318,
+     "playMinP50": 63.3445,
+     "playMinP90": 124.4105
+    },
+    "adv_1": {
+     "xp": 90,
+     "reachedFraction": 0.6333,
+     "reachedSE": 0.044,
+     "dayP10": 4,
+     "dayP50": 19,
+     "dayP90": ">horizon",
+     "playMinP10": 13.0711,
+     "playMinP50": 95.4171,
+     "playMinP90": ">horizon"
+    }
+   },
+   "achievementsCount": {
+    "n": 120,
+    "mean": 6.325,
+    "se": 0.0639,
+    "ci95": [
+     6.1997,
+     6.4503
+    ],
+    "p10": 5.9,
+    "p50": 6,
+    "p90": 7,
+    "min": 4,
+    "max": 7
+   },
+   "outOfLives": {
+    "perTrajectory": {
+     "n": 120,
+     "mean": 6.9583,
+     "se": 0.311,
+     "ci95": [
+      6.3489,
+      7.5678
+     ],
+     "p10": 3,
+     "p50": 7,
+     "p90": 11.1,
+     "min": 0,
+     "max": 16
+    },
+    "per100LivesBoards_ratio": {
+     "ratio": 5.4077,
+     "se": 0.2084,
+     "ci95": [
+      4.9993,
+      5.8161
+     ]
+    },
+    "perPlayHour_ratio": {
+     "ratio": 2.6004,
+     "se": 0.095,
+     "ci95": [
+      2.4142,
+      2.7866
+     ]
+    },
+    "fractionOfPlayersEverOutOfLives": 0.975,
+    "responses": {
+     "quit": 136,
+     "zen": 90
+    }
+   },
+   "lockout": {
+    "lostStatesChecked": 983,
+    "lockouts": 0,
+    "actionCapHit": 0,
+    "rules2DeadEndsResolvedByRestart": 0
+   },
+   "daily": {
+    "dailyWins": 749,
+    "dailyDatesCredited": 749,
+    "boardsFinishedAfterUtcMidnight": 0,
+    "creditedToWrongDate": 0,
+    "perPlayerPer30Days_wrongDate": 0
+   },
+   "adsHypotheticalWiring": {
+    "perPlayHour_ratio": {
+     "ratio": 15.8765,
+     "se": 0.1116,
+     "ci95": [
+      15.6577,
+      16.0953
+     ]
+    },
+    "perSession_ratio": {
+     "ratio": 2.0648,
+     "se": 0.0215,
+     "ci95": [
+      2.0227,
+      2.1069
+     ]
+    },
+    "maxRollingHour": {
+     "n": 120,
+     "mean": 4.35,
+     "se": 0.0867,
+     "ci95": [
+      4.1801,
+      4.5199
+     ],
+     "p10": 4,
+     "p50": 4,
+     "p90": 6,
+     "min": 3,
+     "max": 8
+    },
+    "fractionOfPlayersWithRollingHourOver4": 0.1833,
+    "adsWhoseTrailingHourHasOver4": 47,
+    "adsTotal": 5098,
+    "coldStarts": 1339
+   },
+   "invariants": {
+    "grantCalls": 24772,
+    "grantsOk": 15846,
+    "duplicateRejected": 8926,
+    "xpDeltaMismatch": 0,
+    "grantedTwice": 0,
+    "livesOutOfRange": 0,
+    "zenLifeLost": 0,
+    "lockouts": 0,
+    "lostStatesChecked": 983,
+    "fullChecks": 600,
+    "xpNeLedgerSum": 0,
+    "achNeLedger": 0,
+    "winsNeLedger": 0,
+    "dailyNeLedger": 0,
+    "shapesNeLedger": 0,
+    "mergeXpMismatch": 0,
+    "mergeNotIdempotent": 0,
+    "xpDecreased": 0,
+    "dailyCreditNotBoardDate": 0,
+    "actionCapHit": 0,
+    "rules2DeadEnds": 0
+   },
+   "ms": 2672
+  },
+  "heavy": {
+   "params": {
+    "sessionsPerDay": 4,
+    "sessionMin": 30,
+    "secPerArrow": 4,
+    "mistakeP": 0.04,
+    "dailyProb": 0.9
+   },
+   "trajectories": 16,
+   "xpByDay": [
+    {
+     "day": 1,
+     "n": 16,
+     "mean": 2998.125,
+     "se": 290.5336,
+     "ci95": [
+      2428.6792,
+      3567.5708
+     ],
+     "p10": 1480,
+     "p50": 2712.5,
+     "p90": 4415,
+     "min": 1285,
+     "max": 5040
+    },
+    {
+     "day": 7,
+     "n": 16,
+     "mean": 12704.375,
+     "se": 448.5263,
+     "ci95": [
+      11825.2635,
+      13583.4865
+     ],
+     "p10": 10495,
+     "p50": 12695,
+     "p90": 14795,
+     "min": 9300,
+     "max": 16300
+    },
+    {
+     "day": 14,
+     "n": 16,
+     "mean": 22644.375,
+     "se": 717.0575,
+     "ci95": [
+      21238.9423,
+      24049.8077
+     ],
+     "p10": 19110,
+     "p50": 22287.5,
+     "p90": 26240,
+     "min": 17690,
+     "max": 28405
+    },
+    {
+     "day": 30,
+     "n": 16,
+     "mean": 43197.8125,
+     "se": 1073.8902,
+     "ci95": [
+      41092.9877,
+      45302.6373
+     ],
+     "p10": 39360,
+     "p50": 43277.5,
+     "p90": 47270,
+     "min": 32730,
+     "max": 49970
+    }
+   ],
+   "xpPerPlayHour_renewalReward": {
+    "ratio": 788.9632,
+    "se": 8.4402,
+    "ci95": [
+     772.4204,
+     805.5059
+    ]
+   },
+   "xpPerCalendarDay": {
+    "n": 16,
+    "mean": 1439.9271,
+    "se": 35.7963,
+    "ci95": [
+     1369.7663,
+     1510.0879
+    ],
+    "p10": 1312,
+    "p50": 1442.5833,
+    "p90": 1575.6667,
+    "min": 1091,
+    "max": 1665.6667
+   },
+   "playHoursTotal": {
+    "n": 16,
+    "mean": 54.7526,
+    "se": 1.4603,
+    "ci95": [
+     51.8904,
+     57.6148
+    ],
+    "p10": 49.2438,
+    "p50": 55.1857,
+    "p90": 62.4316,
+    "min": 41.4831,
+    "max": 64.7336
+   },
+   "winsTotal": {
+    "n": 16,
+    "mean": 2770.3125,
+    "se": 71.1615,
+    "ci95": [
+     2630.836,
+     2909.789
+    ],
+    "p10": 2545,
+    "p50": 2781.5,
+    "p90": 3035.5,
+    "min": 2066,
+    "max": 3194
+   },
+   "achievements": {
+    "first_clear": {
+     "xp": 25,
+     "reachedFraction": 1,
+     "reachedSE": 0,
+     "dayP10": 1,
+     "dayP50": 1,
+     "dayP90": 1,
+     "playMinP10": 0.6603,
+     "playMinP50": 1.2065,
+     "playMinP90": 1.5237
+    },
+    "ten_clears": {
+     "xp": 60,
+     "reachedFraction": 1,
+     "reachedSE": 0,
+     "dayP10": 1,
+     "dayP50": 1,
+     "dayP90": 1,
+     "playMinP10": 4.705,
+     "playMinP50": 5.9639,
+     "playMinP90": 7.2717
+    },
+    "deep_chain": {
+     "xp": 75,
+     "reachedFraction": 1,
+     "reachedSE": 0,
+     "dayP10": 1,
+     "dayP50": 1,
+     "dayP90": 1,
+     "playMinP10": 4.4545,
+     "playMinP50": 6.7351,
+     "playMinP90": 7.9033
+    },
+    "bent_master": {
+     "xp": 50,
+     "reachedFraction": 1,
+     "reachedSE": 0,
+     "dayP10": 1,
+     "dayP50": 1,
+     "dayP90": 1,
+     "playMinP10": 4.5352,
+     "playMinP50": 6.2859,
+     "playMinP90": 7.3133
+    },
+    "silhouette_3": {
+     "xp": 80,
+     "reachedFraction": 1,
+     "reachedSE": 0,
+     "dayP10": 1,
+     "dayP50": 1,
+     "dayP90": 4,
+     "playMinP10": 3.1035,
+     "playMinP50": 51.9254,
+     "playMinP90": 351.9804
+    },
+    "daily_3": {
+     "xp": 70,
+     "reachedFraction": 1,
+     "reachedSE": 0,
+     "dayP10": 3,
+     "dayP50": 3,
+     "dayP90": 3,
+     "playMinP10": 131.1468,
+     "playMinP50": 207.7826,
+     "playMinP90": 284.7465
+    },
+    "adv_1": {
+     "xp": 90,
+     "reachedFraction": 1,
+     "reachedSE": 0,
+     "dayP10": 1,
+     "dayP50": 4,
+     "dayP90": 7.5,
+     "playMinP10": 67.1798,
+     "playMinP50": 308.514,
+     "playMinP90": 880.1483
+    }
+   },
+   "achievementsCount": {
+    "n": 16,
+    "mean": 7,
+    "se": 0,
+    "ci95": [
+     7,
+     7
+    ],
+    "p10": 7,
+    "p50": 7,
+    "p90": 7,
+    "min": 7,
+    "max": 7
+   },
+   "outOfLives": {
+    "perTrajectory": {
+     "n": 16,
+     "mean": 68.375,
+     "se": 3.1529,
+     "ci95": [
+      62.1954,
+      74.5546
+     ],
+     "p10": 55.5,
+     "p50": 68.5,
+     "p90": 82.5,
+     "min": 39,
+     "max": 92
+    },
+    "per100LivesBoards_ratio": {
+     "ratio": 2.5221,
+     "se": 0.0895,
+     "ci95": [
+      2.3466,
+      2.6976
+     ]
+    },
+    "perPlayHour_ratio": {
+     "ratio": 1.2488,
+     "se": 0.035,
+     "ci95": [
+      1.1802,
+      1.3174
+     ]
+    },
+    "fractionOfPlayersEverOutOfLives": 1,
+    "responses": {
+     "quit": 215,
+     "zen": 148
+    }
+   },
+   "lockout": {
+    "lostStatesChecked": 1452,
+    "lockouts": 0,
+    "actionCapHit": 0,
+    "rules2DeadEndsResolvedByRestart": 0
+   },
+   "daily": {
+    "dailyWins": 469,
+    "dailyDatesCredited": 469,
+    "boardsFinishedAfterUtcMidnight": 0,
+    "creditedToWrongDate": 0,
+    "perPlayerPer30Days_wrongDate": 0
+   },
+   "adsHypotheticalWiring": {
+    "perPlayHour_ratio": {
+     "ratio": 7.8215,
+     "se": 0.0892,
+     "ci95": [
+      7.6468,
+      7.9963
+     ]
+    },
+    "perSession_ratio": {
+     "ratio": 3.5576,
+     "se": 0.0326,
+     "ci95": [
+      3.4937,
+      3.6215
+     ]
+    },
+    "maxRollingHour": {
+     "n": 16,
+     "mean": 8.9375,
+     "se": 0.3923,
+     "ci95": [
+      8.1686,
+      9.7064
+     ],
+     "p10": 8,
+     "p50": 8,
+     "p90": 11.5,
+     "min": 8,
+     "max": 12
+    },
+    "fractionOfPlayersWithRollingHourOver4": 1,
+    "adsWhoseTrailingHourHasOver4": 604,
+    "adsTotal": 6852,
+    "coldStarts": 948
+   },
+   "invariants": {
+    "grantCalls": 84018,
+    "grantsOk": 44592,
+    "duplicateRejected": 39426,
+    "xpDeltaMismatch": 0,
+    "grantedTwice": 0,
+    "livesOutOfRange": 0,
+    "zenLifeLost": 0,
+    "lockouts": 0,
+    "lostStatesChecked": 1452,
+    "fullChecks": 80,
+    "xpNeLedgerSum": 0,
+    "achNeLedger": 0,
+    "winsNeLedger": 0,
+    "dailyNeLedger": 0,
+    "shapesNeLedger": 0,
+    "mergeXpMismatch": 0,
+    "mergeNotIdempotent": 0,
+    "xpDecreased": 0,
+    "dailyCreditNotBoardDate": 0,
+    "actionCapHit": 0,
+    "rules2DeadEnds": 0
+   },
+   "ms": 21531
+  },
+  "mistakeProne": {
+   "params": {
+    "mistakeP": 0.2,
+    "undoProb": 0,
+    "hintsPerBoard": 1
+   },
+   "trajectories": 80,
+   "xpByDay": [
+    {
+     "day": 1,
+     "n": 80,
+     "mean": 435.1875,
+     "se": 45.1124,
+     "ci95": [
+      346.7672,
+      523.6078
+     ],
+     "p10": 0,
+     "p50": 417.5,
+     "p90": 961,
+     "min": 0,
+     "max": 1815
+    },
+    {
+     "day": 7,
+     "n": 80,
+     "mean": 2018.875,
+     "se": 65.1267,
+     "ci95": [
+      1891.2267,
+      2146.5233
+     ],
+     "p10": 1345,
+     "p50": 1965,
+     "p90": 2856,
+     "min": 860,
+     "max": 3450
+    },
+    {
+     "day": 14,
+     "n": 80,
+     "mean": 3375.1875,
+     "se": 71.138,
+     "ci95": [
+      3235.7571,
+      3514.6179
+     ],
+     "p10": 2637,
+     "p50": 3362.5,
+     "p90": 4170,
+     "min": 1895,
+     "max": 4870
+    },
+    {
+     "day": 30,
+     "n": 80,
+     "mean": 5735.75,
+     "se": 77.7387,
+     "ci95": [
+      5583.3822,
+      5888.1178
+     ],
+     "p10": 4987.5,
+     "p50": 5642.5,
+     "p90": 6529.5,
+     "min": 3865,
+     "max": 7635
+    }
+   ],
+   "xpPerPlayHour_renewalReward": {
+    "ratio": 685.9283,
+    "se": 5.883,
+    "ci95": [
+     674.3976,
+     697.459
+    ]
+   },
+   "xpPerCalendarDay": {
+    "n": 80,
+    "mean": 191.1917,
+    "se": 2.5913,
+    "ci95": [
+     186.1127,
+     196.2706
+    ],
+    "p10": 166.25,
+    "p50": 188.0833,
+    "p90": 217.65,
+    "min": 128.8333,
+    "max": 254.5
+   },
+   "playHoursTotal": {
+    "n": 80,
+    "mean": 8.362,
+    "se": 0.1512,
+    "ci95": [
+     8.0656,
+     8.6585
+    ],
+    "p10": 6.7223,
+    "p50": 8.2135,
+    "p90": 10.3187,
+    "min": 5.5284,
+    "max": 12.4119
+   },
+   "winsTotal": {
+    "n": 80,
+    "mean": 306.45,
+    "se": 5.0651,
+    "ci95": [
+     296.5224,
+     316.3776
+    ],
+    "p10": 257.9,
+    "p50": 303.5,
+    "p90": 356.5,
+    "min": 196,
+    "max": 446
+   },
+   "achievements": {
+    "first_clear": {
+     "xp": 25,
+     "reachedFraction": 1,
+     "reachedSE": 0,
+     "dayP10": 1,
+     "dayP50": 1,
+     "dayP90": 2,
+     "playMinP10": 0.4876,
+     "playMinP50": 2.4421,
+     "playMinP90": 4.8186
+    },
+    "ten_clears": {
+     "xp": 60,
+     "reachedFraction": 1,
+     "reachedSE": 0,
+     "dayP10": 1,
+     "dayP50": 1,
+     "dayP90": 2,
+     "playMinP10": 7.5541,
+     "playMinP50": 10.5756,
+     "playMinP90": 17.9221
+    },
+    "deep_chain": {
+     "xp": 75,
+     "reachedFraction": 1,
+     "reachedSE": 0,
+     "dayP10": 1,
+     "dayP50": 1.5,
+     "dayP90": 3,
+     "playMinP10": 11.2972,
+     "playMinP50": 14.3824,
+     "playMinP90": 20.1454
+    },
+    "bent_master": {
+     "xp": 50,
+     "reachedFraction": 1,
+     "reachedSE": 0,
+     "dayP10": 1,
+     "dayP50": 1,
+     "dayP90": 3,
+     "playMinP10": 9.4226,
+     "playMinP50": 12.7389,
+     "playMinP90": 16.8785
+    },
+    "silhouette_3": {
+     "xp": 80,
+     "reachedFraction": 0.975,
+     "reachedSE": 0.0175,
+     "dayP10": 1,
+     "dayP50": 6,
+     "dayP90": 19.1,
+     "playMinP10": 6.0459,
+     "playMinP50": 101.2799,
+     "playMinP90": 274.8047
+    },
+    "daily_3": {
+     "xp": 70,
+     "reachedFraction": 1,
+     "reachedSE": 0,
+     "dayP10": 4,
+     "dayP50": 6,
+     "dayP90": 10,
+     "playMinP10": 44.6882,
+     "playMinP50": 95.2258,
+     "playMinP90": 161.5041
+    },
+    "adv_1": {
+     "xp": 90,
+     "reachedFraction": 0.8625,
+     "reachedSE": 0.0385,
+     "dayP10": 2,
+     "dayP50": 10,
+     "dayP90": ">horizon",
+     "playMinP10": 19.4902,
+     "playMinP50": 167.8173,
+     "playMinP90": ">horizon"
+    }
+   },
+   "achievementsCount": {
+    "n": 80,
+    "mean": 6.8375,
+    "se": 0.0452,
+    "ci95": [
+     6.749,
+     6.926
+    ],
+    "p10": 6,
+    "p50": 7,
+    "p90": 7,
+    "min": 5,
+    "max": 7
+   },
+   "outOfLives": {
+    "perTrajectory": {
+     "n": 80,
+     "mean": 121.925,
+     "se": 2.7299,
+     "ci95": [
+      116.5745,
+      127.2755
+     ],
+     "p10": 93.9,
+     "p50": 119,
+     "p90": 160,
+     "min": 76,
+     "max": 178
+    },
+    "per100LivesBoards_ratio": {
+     "ratio": 44.5755,
+     "se": 0.7205,
+     "ci95": [
+      43.1633,
+      45.9876
+     ]
+    },
+    "perPlayHour_ratio": {
+     "ratio": 14.5808,
+     "se": 0.2178,
+     "ci95": [
+      14.1539,
+      15.0076
+     ]
+    },
+    "fractionOfPlayersEverOutOfLives": 1,
+    "responses": {
+     "quit": 1824,
+     "zen": 1192
+    }
+   },
+   "lockout": {
+    "lostStatesChecked": 12190,
+    "lockouts": 0,
+    "actionCapHit": 0,
+    "rules2DeadEndsResolvedByRestart": 0
+   },
+   "daily": {
+    "dailyWins": 1177,
+    "dailyDatesCredited": 1177,
+    "boardsFinishedAfterUtcMidnight": 0,
+    "creditedToWrongDate": 0,
+    "perPlayerPer30Days_wrongDate": 0
+   },
+   "adsHypotheticalWiring": {
+    "perPlayHour_ratio": {
+     "ratio": 13.2489,
+     "se": 0.0807,
+     "ci95": [
+      13.0906,
+      13.4072
+     ]
+    },
+    "perSession_ratio": {
+     "ratio": 1.8833,
+     "se": 0.0185,
+     "ci95": [
+      1.847,
+      1.9197
+     ]
+    },
+    "maxRollingHour": {
+     "n": 80,
+     "mean": 5.5,
+     "se": 0.1581,
+     "ci95": [
+      5.1901,
+      5.8099
+     ],
+     "p10": 4,
+     "p50": 5,
+     "p90": 8,
+     "min": 4,
+     "max": 8
+    },
+    "fractionOfPlayersWithRollingHourOver4": 0.6375,
+    "adsWhoseTrailingHourHasOver4": 174,
+    "adsTotal": 8863,
+    "coldStarts": 2449
+   },
+   "invariants": {
+    "grantCalls": 44073,
+    "grantsOk": 25310,
+    "duplicateRejected": 18763,
+    "xpDeltaMismatch": 0,
+    "grantedTwice": 0,
+    "livesOutOfRange": 0,
+    "zenLifeLost": 0,
+    "lockouts": 0,
+    "lostStatesChecked": 12190,
+    "fullChecks": 400,
+    "xpNeLedgerSum": 0,
+    "achNeLedger": 0,
+    "winsNeLedger": 0,
+    "dailyNeLedger": 0,
+    "shapesNeLedger": 0,
+    "mergeXpMismatch": 0,
+    "mergeNotIdempotent": 0,
+    "xpDecreased": 0,
+    "dailyCreditNotBoardDate": 0,
+    "actionCapHit": 0,
+    "rules2DeadEnds": 0
+   },
+   "ms": 17002
+  },
+  "analyticsOff": {
+   "params": {
+    "analytics": false
+   },
+   "trajectories": 40,
+   "xpByDay": [
+    {
+     "day": 1,
+     "n": 40,
+     "mean": 563.375,
+     "se": 70.8118,
+     "ci95": [
+      424.5839,
+      702.1661
+     ],
+     "p10": 0,
+     "p50": 530,
+     "p90": 1048,
+     "min": 0,
+     "max": 1930
+    },
+    {
+     "day": 7,
+     "n": 40,
+     "mean": 3037.375,
+     "se": 109.6868,
+     "ci95": [
+      2822.3889,
+      3252.3611
+     ],
+     "p10": 2272,
+     "p50": 2967.5,
+     "p90": 4003.5,
+     "min": 2020,
+     "max": 4735
+    },
+    {
+     "day": 14,
+     "n": 40,
+     "mean": 5134.75,
+     "se": 161.911,
+     "ci95": [
+      4817.4045,
+      5452.0955
+     ],
+     "p10": 4067,
+     "p50": 4910,
+     "p90": 6528.5,
+     "min": 3310,
+     "max": 7175
+    },
+    {
+     "day": 30,
+     "n": 40,
+     "mean": 9232.875,
+     "se": 159.6821,
+     "ci95": [
+      8919.8982,
+      9545.8518
+     ],
+     "p10": 7861.5,
+     "p50": 9382.5,
+     "p90": 10527.5,
+     "min": 7095,
+     "max": 10995
+    }
+   ],
+   "xpPerPlayHour_renewalReward": {
+    "ratio": 791.887,
+    "se": 6.9753,
+    "ci95": [
+     778.2154,
+     805.5585
+    ]
+   },
+   "xpPerCalendarDay": {
+    "n": 40,
+    "mean": 307.7625,
+    "se": 5.3227,
+    "ci95": [
+     297.3299,
+     318.1951
+    ],
+    "p10": 262.05,
+    "p50": 312.75,
+    "p90": 350.9167,
+    "min": 236.5,
+    "max": 366.5
+   },
+   "playHoursTotal": {
+    "n": 40,
+    "mean": 11.6593,
+    "se": 0.2708,
+    "ci95": [
+     11.1285,
+     12.1902
+    ],
+    "p10": 9.3695,
+    "p50": 11.7399,
+    "p90": 13.9192,
+    "min": 8.198,
+    "max": 14.579
+   },
+   "winsTotal": {
+    "n": 40,
+    "mean": 511.975,
+    "se": 10.2939,
+    "ci95": [
+     491.799,
+     532.151
+    ],
+    "p10": 414.5,
+    "p50": 520,
+    "p90": 595.2,
+    "min": 376,
+    "max": 628
+   },
+   "achievements": {
+    "first_clear": {
+     "xp": 25,
+     "reachedFraction": 1,
+     "reachedSE": 0,
+     "dayP10": 1,
+     "dayP50": 1,
+     "dayP90": 2,
+     "playMinP10": 0.4392,
+     "playMinP50": 1.746,
+     "playMinP90": 2.2378
+    },
+    "ten_clears": {
+     "xp": 60,
+     "reachedFraction": 1,
+     "reachedSE": 0,
+     "dayP10": 1,
+     "dayP50": 1,
+     "dayP90": 2,
+     "playMinP10": 6.4128,
+     "playMinP50": 7.8064,
+     "playMinP90": 10.3337
+    },
+    "deep_chain": {
+     "xp": 75,
+     "reachedFraction": 0,
+     "reachedSE": 0,
+     "dayP10": ">horizon",
+     "dayP50": ">horizon",
+     "dayP90": ">horizon",
+     "playMinP10": ">horizon",
+     "playMinP50": ">horizon",
+     "playMinP90": ">horizon"
+    },
+    "bent_master": {
+     "xp": 50,
+     "reachedFraction": 0,
+     "reachedSE": 0,
+     "dayP10": ">horizon",
+     "dayP50": ">horizon",
+     "dayP90": ">horizon",
+     "playMinP10": ">horizon",
+     "playMinP50": ">horizon",
+     "playMinP90": ">horizon"
+    },
+    "silhouette_3": {
+     "xp": 80,
+     "reachedFraction": 1,
+     "reachedSE": 0,
+     "dayP10": 1,
+     "dayP50": 5,
+     "dayP90": 13.1,
+     "playMinP10": 15.1257,
+     "playMinP50": 92.078,
+     "playMinP90": 292.8952
+    },
+    "daily_3": {
+     "xp": 70,
+     "reachedFraction": 1,
+     "reachedSE": 0,
+     "dayP10": 3,
+     "dayP50": 4,
+     "dayP90": 5,
+     "playMinP10": 44.3221,
+     "playMinP50": 67.5156,
+     "playMinP90": 134.1409
+    },
+    "adv_1": {
+     "xp": 90,
+     "reachedFraction": 0.875,
+     "reachedSE": 0.0523,
+     "dayP10": 1,
+     "dayP50": 6,
+     "dayP90": ">horizon",
+     "playMinP10": 8.0347,
+     "playMinP50": 122.2868,
+     "playMinP90": ">horizon"
+    }
+   },
+   "achievementsCount": {
+    "n": 40,
+    "mean": 4.875,
+    "se": 0.053,
+    "ci95": [
+     4.7712,
+     4.9788
+    ],
+    "p10": 4,
+    "p50": 5,
+    "p90": 5,
+    "min": 4,
+    "max": 5
+   },
+   "outOfLives": {
+    "perTrajectory": {
+     "n": 40,
+     "mean": 17.05,
+     "se": 0.8359,
+     "ci95": [
+      15.4117,
+      18.6883
+     ],
+     "p10": 11,
+     "p50": 16.5,
+     "p90": 23.1,
+     "min": 8,
+     "max": 31
+    },
+    "per100LivesBoards_ratio": {
+     "ratio": 3.0865,
+     "se": 0.1193,
+     "ci95": [
+      2.8527,
+      3.3203
+     ]
+    },
+    "perPlayHour_ratio": {
+     "ratio": 1.4623,
+     "se": 0.0526,
+     "ci95": [
+      1.3593,
+      1.5654
+     ]
+    },
+    "fractionOfPlayersEverOutOfLives": 1,
+    "responses": {
+     "quit": 101,
+     "zen": 74
+    }
+   },
+   "lockout": {
+    "lostStatesChecked": 839,
+    "lockouts": 0,
+    "actionCapHit": 0,
+    "rules2DeadEndsResolvedByRestart": 0
+   },
+   "daily": {
+    "dailyWins": 824,
+    "dailyDatesCredited": 824,
+    "boardsFinishedAfterUtcMidnight": 0,
+    "creditedToWrongDate": 0,
+    "perPlayerPer30Days_wrongDate": 0
+   },
+   "adsHypotheticalWiring": {
+    "perPlayHour_ratio": {
+     "ratio": 13.9566,
+     "se": 0.135,
+     "ci95": [
+      13.692,
+      14.2212
+     ]
+    },
+    "perSession_ratio": {
+     "ratio": 2.6886,
+     "se": 0.0203,
+     "ci95": [
+      2.6488,
+      2.7284
+     ]
+    },
+    "maxRollingHour": {
+     "n": 40,
+     "mean": 6.625,
+     "se": 0.2447,
+     "ci95": [
+      6.1455,
+      7.1045
+     ],
+     "p10": 4.9,
+     "p50": 7,
+     "p90": 8,
+     "min": 4,
+     "max": 11
+    },
+    "fractionOfPlayersWithRollingHourOver4": 0.9,
+    "adsWhoseTrailingHourHasOver4": 179,
+    "adsTotal": 6509,
+    "coldStarts": 1264
+   },
+   "invariants": {
+    "grantCalls": 37691,
+    "grantsOk": 21811,
+    "duplicateRejected": 15880,
+    "xpDeltaMismatch": 0,
+    "grantedTwice": 0,
+    "livesOutOfRange": 0,
+    "zenLifeLost": 0,
+    "lockouts": 0,
+    "lostStatesChecked": 839,
+    "fullChecks": 200,
+    "xpNeLedgerSum": 0,
+    "achNeLedger": 0,
+    "winsNeLedger": 0,
+    "dailyNeLedger": 0,
+    "shapesNeLedger": 0,
+    "mergeXpMismatch": 0,
+    "mergeNotIdempotent": 0,
+    "xpDecreased": 0,
+    "dailyCreditNotBoardDate": 0,
+    "actionCapHit": 0,
+    "rules2DeadEnds": 0
+   },
+   "ms": 10638
+  },
+  "tzUtcMinus5": {
+   "params": {
+    "tzOffsetMin": -300
+   },
+   "trajectories": 100,
+   "xpByDay": [
+    {
+     "day": 1,
+     "n": 100,
+     "mean": 726.45,
+     "se": 45.6327,
+     "ci95": [
+      637.0099,
+      815.8901
+     ],
+     "p10": 0,
+     "p50": 652.5,
+     "p90": 1295.5,
+     "min": 0,
+     "max": 1900
+    },
+    {
+     "day": 7,
+     "n": 100,
+     "mean": 3203.15,
+     "se": 69.5757,
+     "ci95": [
+      3066.7816,
+      3339.5184
+     ],
+     "p10": 2351.5,
+     "p50": 3245,
+     "p90": 4095.5,
+     "min": 1480,
+     "max": 4885
+    },
+    {
+     "day": 14,
+     "n": 100,
+     "mean": 5230.25,
+     "se": 77.7276,
+     "ci95": [
+      5077.9039,
+      5382.5961
+     ],
+     "p10": 4078,
+     "p50": 5392.5,
+     "p90": 6225.5,
+     "min": 2800,
+     "max": 6630
+    },
+    {
+     "day": 30,
+     "n": 100,
+     "mean": 9329.95,
+     "se": 104.8201,
+     "ci95": [
+      9124.5026,
+      9535.3974
+     ],
+     "p10": 7915,
+     "p50": 9412.5,
+     "p90": 10449,
+     "min": 6630,
+     "max": 12030
+    }
+   ],
+   "xpPerPlayHour_renewalReward": {
+    "ratio": 809.5202,
+    "se": 4.5,
+    "ci95": [
+     800.7003,
+     818.3401
+    ]
+   },
+   "xpPerCalendarDay": {
+    "n": 100,
+    "mean": 310.9983,
+    "se": 3.494,
+    "ci95": [
+     304.1501,
+     317.8466
+    ],
+    "p10": 263.8333,
+    "p50": 313.75,
+    "p90": 348.3,
+    "min": 221,
+    "max": 401
+   },
+   "playHoursTotal": {
+    "n": 100,
+    "mean": 11.5253,
+    "se": 0.1803,
+    "ci95": [
+     11.1718,
+     11.8787
+    ],
+    "p10": 9.5027,
+    "p50": 11.5076,
+    "p90": 13.7508,
+    "min": 7.0753,
+    "max": 16.3319
+   },
+   "winsTotal": {
+    "n": 100,
+    "mean": 508.17,
+    "se": 6.5076,
+    "ci95": [
+     495.4151,
+     520.9249
+    ],
+    "p10": 428.8,
+    "p50": 514.5,
+    "p90": 581.2,
+    "min": 341,
+    "max": 678
+   },
+   "achievements": {
+    "first_clear": {
+     "xp": 25,
+     "reachedFraction": 1,
+     "reachedSE": 0,
+     "dayP10": 1,
+     "dayP50": 1,
+     "dayP90": 2,
+     "playMinP10": 0.4675,
+     "playMinP50": 1.7519,
+     "playMinP90": 2.3478
+    },
+    "ten_clears": {
+     "xp": 60,
+     "reachedFraction": 1,
+     "reachedSE": 0,
+     "dayP10": 1,
+     "dayP50": 1,
+     "dayP90": 2,
+     "playMinP10": 6.2986,
+     "playMinP50": 7.9539,
+     "playMinP90": 10.1967
+    },
+    "deep_chain": {
+     "xp": 75,
+     "reachedFraction": 1,
+     "reachedSE": 0,
+     "dayP10": 1,
+     "dayP50": 1,
+     "dayP90": 2,
+     "playMinP10": 8.0577,
+     "playMinP50": 10.9849,
+     "playMinP90": 13.6156
+    },
+    "bent_master": {
+     "xp": 50,
+     "reachedFraction": 1,
+     "reachedSE": 0,
+     "dayP10": 1,
+     "dayP50": 1,
+     "dayP90": 2,
+     "playMinP10": 7.3538,
+     "playMinP50": 10.0659,
+     "playMinP90": 11.1073
+    },
+    "silhouette_3": {
+     "xp": 80,
+     "reachedFraction": 1,
+     "reachedSE": 0,
+     "dayP10": 1,
+     "dayP50": 3.5,
+     "dayP90": 9,
+     "playMinP10": 8.1946,
+     "playMinP50": 58.1769,
+     "playMinP90": 177.5892
+    },
+    "daily_3": {
+     "xp": 70,
+     "reachedFraction": 1,
+     "reachedSE": 0,
+     "dayP10": 2,
+     "dayP50": 4,
+     "dayP90": 6,
+     "playMinP10": 35.2414,
+     "playMinP50": 67.5474,
+     "playMinP90": 109.6829
+    },
+    "adv_1": {
+     "xp": 90,
+     "reachedFraction": 0.94,
+     "reachedSE": 0.0237,
+     "dayP10": 1.9,
+     "dayP50": 7,
+     "dayP90": 23,
+     "playMinP10": 15.4188,
+     "playMinP50": 149.0594,
+     "playMinP90": 488.9176
+    }
+   },
+   "achievementsCount": {
+    "n": 100,
+    "mean": 6.94,
+    "se": 0.0239,
+    "ci95": [
+     6.8932,
+     6.9868
+    ],
+    "p10": 7,
+    "p50": 7,
+    "p90": 7,
+    "min": 6,
+    "max": 7
+   },
+   "outOfLives": {
+    "perTrajectory": {
+     "n": 100,
+     "mean": 16.04,
+     "se": 0.4508,
+     "ci95": [
+      15.1564,
+      16.9236
+     ],
+     "p10": 10,
+     "p50": 16,
+     "p90": 22.1,
+     "min": 5,
+     "max": 29
+    },
+    "per100LivesBoards_ratio": {
+     "ratio": 2.9334,
+     "se": 0.0704,
+     "ci95": [
+      2.7954,
+      3.0714
+     ]
+    },
+    "perPlayHour_ratio": {
+     "ratio": 1.3917,
+     "se": 0.0307,
+     "ci95": [
+      1.3316,
+      1.4518
+     ]
+    },
+    "fractionOfPlayersEverOutOfLives": 1,
+    "responses": {
+     "quit": 319,
+     "zen": 228
+    }
+   },
+   "lockout": {
+    "lostStatesChecked": 2098,
+    "lockouts": 0,
+    "actionCapHit": 0,
+    "rules2DeadEndsResolvedByRestart": 0
+   },
+   "daily": {
+    "dailyWins": 2104,
+    "dailyDatesCredited": 2104,
+    "boardsFinishedAfterUtcMidnight": 4,
+    "creditedToWrongDate": 4,
+    "perPlayerPer30Days_wrongDate": 0.04
+   },
+   "adsHypotheticalWiring": {
+    "perPlayHour_ratio": {
+     "ratio": 14.0864,
+     "se": 0.09,
+     "ci95": [
+      13.91,
+      14.2629
+     ]
+    },
+    "perSession_ratio": {
+     "ratio": 2.6937,
+     "se": 0.0155,
+     "ci95": [
+      2.6634,
+      2.724
+     ]
+    },
+    "maxRollingHour": {
+     "n": 100,
+     "mean": 6.64,
+     "se": 0.1487,
+     "ci95": [
+      6.3485,
+      6.9315
+     ],
+     "p10": 4.9,
+     "p50": 7,
+     "p90": 8,
+     "min": 4,
+     "max": 11
+    },
+    "fractionOfPlayersWithRollingHourOver4": 0.9,
+    "adsWhoseTrailingHourHasOver4": 593,
+    "adsTotal": 16235,
+    "coldStarts": 3028
+   },
+   "invariants": {
+    "grantCalls": 93822,
+    "grantsOk": 54377,
+    "duplicateRejected": 39445,
+    "xpDeltaMismatch": 0,
+    "grantedTwice": 0,
+    "livesOutOfRange": 0,
+    "zenLifeLost": 0,
+    "lockouts": 0,
+    "lostStatesChecked": 2098,
+    "fullChecks": 500,
+    "xpNeLedgerSum": 0,
+    "achNeLedger": 0,
+    "winsNeLedger": 0,
+    "dailyNeLedger": 0,
+    "shapesNeLedger": 0,
+    "mergeXpMismatch": 0,
+    "mergeNotIdempotent": 0,
+    "xpDecreased": 0,
+    "dailyCreditNotBoardDate": 4,
+    "actionCapHit": 0,
+    "rules2DeadEnds": 0
+   },
+   "ms": 28322
+  },
+  "tzUtc": {
+   "params": {
+    "tzOffsetMin": 0
+   },
+   "trajectories": 60,
+   "xpByDay": [
+    {
+     "day": 1,
+     "n": 60,
+     "mean": 627.75,
+     "se": 55.4132,
+     "ci95": [
+      519.14,
+      736.36
+     ],
+     "p10": 0,
+     "p50": 640,
+     "p90": 1231.5,
+     "min": 0,
+     "max": 1620
+    },
+    {
+     "day": 7,
+     "n": 60,
+     "mean": 3037.8333,
+     "se": 96.3425,
+     "ci95": [
+      2849.0021,
+      3226.6646
+     ],
+     "p10": 2084,
+     "p50": 3055,
+     "p90": 3956,
+     "min": 1560,
+     "max": 4940
+    },
+    {
+     "day": 14,
+     "n": 60,
+     "mean": 5376.9167,
+     "se": 101.2574,
+     "ci95": [
+      5178.4521,
+      5575.3812
+     ],
+     "p10": 4428.5,
+     "p50": 5387.5,
+     "p90": 6257.5,
+     "min": 3045,
+     "max": 6970
+    },
+    {
+     "day": 30,
+     "n": 60,
+     "mean": 9312.75,
+     "se": 135.0417,
+     "ci95": [
+      9048.0684,
+      9577.4316
+     ],
+     "p10": 7930.5,
+     "p50": 9265,
+     "p90": 10661,
+     "min": 6900,
+     "max": 11840
+    }
+   ],
+   "xpPerPlayHour_renewalReward": {
+    "ratio": 802.1089,
+    "se": 6.0111,
+    "ci95": [
+     790.3272,
+     813.8906
+    ]
+   },
+   "xpPerCalendarDay": {
+    "n": 60,
+    "mean": 310.425,
+    "se": 4.5014,
+    "ci95": [
+     301.6023,
+     319.2477
+    ],
+    "p10": 264.35,
+    "p50": 308.8333,
+    "p90": 355.3667,
+    "min": 230,
+    "max": 394.6667
+   },
+   "playHoursTotal": {
+    "n": 60,
+    "mean": 11.6103,
+    "se": 0.2274,
+    "ci95": [
+     11.1647,
+     12.056
+    ],
+    "p10": 9.2496,
+    "p50": 11.8008,
+    "p90": 13.7518,
+    "min": 7.6182,
+    "max": 15.5025
+   },
+   "winsTotal": {
+    "n": 60,
+    "mean": 508.8,
+    "se": 8.5391,
+    "ci95": [
+     492.0634,
+     525.5366
+    ],
+    "p10": 413.8,
+    "p50": 508,
+    "p90": 595,
+    "min": 365,
+    "max": 668
+   },
+   "achievements": {
+    "first_clear": {
+     "xp": 25,
+     "reachedFraction": 1,
+     "reachedSE": 0,
+     "dayP10": 1,
+     "dayP50": 1,
+     "dayP90": 2,
+     "playMinP10": 0.3984,
+     "playMinP50": 1.8602,
+     "playMinP90": 2.6922
+    },
+    "ten_clears": {
+     "xp": 60,
+     "reachedFraction": 1,
+     "reachedSE": 0,
+     "dayP10": 1,
+     "dayP50": 1,
+     "dayP90": 2,
+     "playMinP10": 6.5167,
+     "playMinP50": 7.7608,
+     "playMinP90": 9.9442
+    },
+    "deep_chain": {
+     "xp": 75,
+     "reachedFraction": 1,
+     "reachedSE": 0,
+     "dayP10": 1,
+     "dayP50": 1,
+     "dayP90": 2,
+     "playMinP10": 9.52,
+     "playMinP50": 10.8991,
+     "playMinP90": 12.8752
+    },
+    "bent_master": {
+     "xp": 50,
+     "reachedFraction": 1,
+     "reachedSE": 0,
+     "dayP10": 1,
+     "dayP50": 1,
+     "dayP90": 2,
+     "playMinP10": 8.7088,
+     "playMinP50": 10.0323,
+     "playMinP90": 11.6111
+    },
+    "silhouette_3": {
+     "xp": 80,
+     "reachedFraction": 0.9833,
+     "reachedSE": 0.0165,
+     "dayP10": 1,
+     "dayP50": 5,
+     "dayP90": 15,
+     "playMinP10": 13.3232,
+     "playMinP50": 108.2629,
+     "playMinP90": 358.5895
+    },
+    "daily_3": {
+     "xp": 70,
+     "reachedFraction": 1,
+     "reachedSE": 0,
+     "dayP10": 3,
+     "dayP50": 4,
+     "dayP90": 7,
+     "playMinP10": 44.3348,
+     "playMinP50": 77.6902,
+     "playMinP90": 126.1164
+    },
+    "adv_1": {
+     "xp": 90,
+     "reachedFraction": 0.95,
+     "reachedSE": 0.0281,
+     "dayP10": 1.9,
+     "dayP50": 8,
+     "dayP90": 21.3,
+     "playMinP10": 15.0999,
+     "playMinP50": 150.6474,
+     "playMinP90": 465.5294
+    }
+   },
+   "achievementsCount": {
+    "n": 60,
+    "mean": 6.9333,
+    "se": 0.0325,
+    "ci95": [
+     6.8697,
+     6.997
+    ],
+    "p10": 7,
+    "p50": 7,
+    "p90": 7,
+    "min": 6,
+    "max": 7
+   },
+   "outOfLives": {
+    "perTrajectory": {
+     "n": 60,
+     "mean": 17.15,
+     "se": 0.5975,
+     "ci95": [
+      15.979,
+      18.321
+     ],
+     "p10": 12,
+     "p50": 17,
+     "p90": 24,
+     "min": 8,
+     "max": 28
+    },
+    "per100LivesBoards_ratio": {
+     "ratio": 3.123,
+     "se": 0.1019,
+     "ci95": [
+      2.9234,
+      3.3227
+     ]
+    },
+    "perPlayHour_ratio": {
+     "ratio": 1.4771,
+     "se": 0.0466,
+     "ci95": [
+      1.3858,
+      1.5684
+     ]
+    },
+    "fractionOfPlayersEverOutOfLives": 1,
+    "responses": {
+     "quit": 175,
+     "zen": 138
+    }
+   },
+   "lockout": {
+    "lostStatesChecked": 1313,
+    "lockouts": 0,
+    "actionCapHit": 0,
+    "rules2DeadEndsResolvedByRestart": 0
+   },
+   "daily": {
+    "dailyWins": 1226,
+    "dailyDatesCredited": 1226,
+    "boardsFinishedAfterUtcMidnight": 0,
+    "creditedToWrongDate": 0,
+    "perPlayerPer30Days_wrongDate": 0
+   },
+   "adsHypotheticalWiring": {
+    "perPlayHour_ratio": {
+     "ratio": 14.1368,
+     "se": 0.1035,
+     "ci95": [
+      13.9339,
+      14.3398
+     ]
+    },
+    "perSession_ratio": {
+     "ratio": 2.7197,
+     "se": 0.0196,
+     "ci95": [
+      2.6813,
+      2.7581
+     ]
+    },
+    "maxRollingHour": {
+     "n": 60,
+     "mean": 6.6833,
+     "se": 0.2159,
+     "ci95": [
+      6.2602,
+      7.1065
+     ],
+     "p10": 4,
+     "p50": 7,
+     "p90": 8,
+     "min": 4,
+     "max": 12
+    },
+    "fractionOfPlayersWithRollingHourOver4": 0.8667,
+    "adsWhoseTrailingHourHasOver4": 335,
+    "adsTotal": 9848,
+    "coldStarts": 1819
+   },
+   "invariants": {
+    "grantCalls": 56111,
+    "grantsOk": 32633,
+    "duplicateRejected": 23478,
+    "xpDeltaMismatch": 0,
+    "grantedTwice": 0,
+    "livesOutOfRange": 0,
+    "zenLifeLost": 0,
+    "lockouts": 0,
+    "lostStatesChecked": 1313,
+    "fullChecks": 300,
+    "xpNeLedgerSum": 0,
+    "achNeLedger": 0,
+    "winsNeLedger": 0,
+    "dailyNeLedger": 0,
+    "shapesNeLedger": 0,
+    "mergeXpMismatch": 0,
+    "mergeNotIdempotent": 0,
+    "xpDecreased": 0,
+    "dailyCreditNotBoardDate": 0,
+    "actionCapHit": 0,
+    "rules2DeadEnds": 0
+   },
+   "ms": 22293
+  },
+  "adConsentDenied": {
+   "params": {
+    "adConsent": "denied"
+   },
+   "trajectories": 20,
+   "xpByDay": [
+    {
+     "day": 1,
+     "n": 20,
+     "mean": 717.5,
+     "se": 96.1095,
+     "ci95": [
+      529.1253,
+      905.8747
+     ],
+     "p10": 124,
+     "p50": 722.5,
+     "p90": 1297,
+     "min": 0,
+     "max": 1405
+    },
+    {
+     "day": 7,
+     "n": 20,
+     "mean": 2874,
+     "se": 185.6045,
+     "ci95": [
+      2510.2152,
+      3237.7848
+     ],
+     "p10": 1758.5,
+     "p50": 2962.5,
+     "p90": 3799.5,
+     "min": 1420,
+     "max": 4600
+    },
+    {
+     "day": 14,
+     "n": 20,
+     "mean": 5228.5,
+     "se": 210.8327,
+     "ci95": [
+      4815.268,
+      5641.732
+     ],
+     "p10": 4100,
+     "p50": 5167.5,
+     "p90": 6070.5,
+     "min": 3680,
+     "max": 7735
+    },
+    {
+     "day": 30,
+     "n": 20,
+     "mean": 9018,
+     "se": 246.7223,
+     "ci95": [
+      8534.4243,
+      9501.5757
+     ],
+     "p10": 7914.5,
+     "p50": 8910,
+     "p90": 10543,
+     "min": 7300,
+     "max": 11420
+    }
+   ],
+   "xpPerPlayHour_renewalReward": {
+    "ratio": 811.4426,
+    "se": 14.0568,
+    "ci95": [
+     783.8913,
+     838.994
+    ]
+   },
+   "xpPerCalendarDay": {
+    "n": 20,
+    "mean": 300.6,
+    "se": 8.2241,
+    "ci95": [
+     284.4808,
+     316.7192
+    ],
+    "p10": 263.8167,
+    "p50": 297,
+    "p90": 351.4333,
+    "min": 243.3333,
+    "max": 380.6667
+   },
+   "playHoursTotal": {
+    "n": 20,
+    "mean": 11.1135,
+    "se": 0.4777,
+    "ci95": [
+     10.1773,
+     12.0498
+    ],
+    "p10": 8.8171,
+    "p50": 11.0518,
+    "p90": 13.9665,
+    "min": 8.2674,
+    "max": 16.2515
+   },
+   "winsTotal": {
+    "n": 20,
+    "mean": 488.95,
+    "se": 16.1363,
+    "ci95": [
+     457.3228,
+     520.5772
+    ],
+    "p10": 418.2,
+    "p50": 486,
+    "p90": 583.4,
+    "min": 373,
+    "max": 653
+   },
+   "achievements": {
+    "first_clear": {
+     "xp": 25,
+     "reachedFraction": 1,
+     "reachedSE": 0,
+     "dayP10": 1,
+     "dayP50": 1,
+     "dayP90": 1,
+     "playMinP10": 0.4359,
+     "playMinP50": 1.742,
+     "playMinP90": 2.1004
+    },
+    "ten_clears": {
+     "xp": 60,
+     "reachedFraction": 1,
+     "reachedSE": 0,
+     "dayP10": 1,
+     "dayP50": 1,
+     "dayP90": 2,
+     "playMinP10": 6.9634,
+     "playMinP50": 8.3129,
+     "playMinP90": 10.0185
+    },
+    "deep_chain": {
+     "xp": 75,
+     "reachedFraction": 1,
+     "reachedSE": 0,
+     "dayP10": 1,
+     "dayP50": 1,
+     "dayP90": 2,
+     "playMinP10": 7.9123,
+     "playMinP50": 11.0517,
+     "playMinP90": 12.257
+    },
+    "bent_master": {
+     "xp": 50,
+     "reachedFraction": 1,
+     "reachedSE": 0,
+     "dayP10": 1,
+     "dayP50": 1,
+     "dayP90": 2,
+     "playMinP10": 7.8407,
+     "playMinP50": 10.2708,
+     "playMinP90": 11.3512
+    },
+    "silhouette_3": {
+     "xp": 80,
+     "reachedFraction": 1,
+     "reachedSE": 0,
+     "dayP10": 1,
+     "dayP50": 4,
+     "dayP90": 12.3,
+     "playMinP10": 5.7018,
+     "playMinP50": 89.339,
+     "playMinP90": 315.1537
+    },
+    "daily_3": {
+     "xp": 70,
+     "reachedFraction": 1,
+     "reachedSE": 0,
+     "dayP10": 3,
+     "dayP50": 4,
+     "dayP90": 7.1,
+     "playMinP10": 50.0861,
+     "playMinP50": 65.4442,
+     "playMinP90": 103.2264
+    },
+    "adv_1": {
+     "xp": 90,
+     "reachedFraction": 0.95,
+     "reachedSE": 0.0487,
+     "dayP10": 1,
+     "dayP50": 10.5,
+     "dayP90": 25.4,
+     "playMinP10": 38.4463,
+     "playMinP50": 228.2498,
+     "playMinP90": 638.8278
+    }
+   },
+   "achievementsCount": {
+    "n": 20,
+    "mean": 6.95,
+    "se": 0.05,
+    "ci95": [
+     6.852,
+     7.048
+    ],
+    "p10": 7,
+    "p50": 7,
+    "p90": 7,
+    "min": 6,
+    "max": 7
+   },
+   "outOfLives": {
+    "perTrajectory": {
+     "n": 20,
+     "mean": 17,
+     "se": 1.1074,
+     "ci95": [
+      14.8295,
+      19.1705
+     ],
+     "p10": 12.8,
+     "p50": 15,
+     "p90": 24,
+     "min": 10,
+     "max": 26
+    },
+    "per100LivesBoards_ratio": {
+     "ratio": 3.2188,
+     "se": 0.1752,
+     "ci95": [
+      2.8755,
+      3.5621
+     ]
+    },
+    "perPlayHour_ratio": {
+     "ratio": 1.5297,
+     "se": 0.0798,
+     "ci95": [
+      1.3732,
+      1.6862
+     ]
+    },
+    "fractionOfPlayersEverOutOfLives": 1,
+    "responses": {
+     "quit": 66,
+     "zen": 41
+    }
+   },
+   "lockout": {
+    "lostStatesChecked": 438,
+    "lockouts": 0,
+    "actionCapHit": 0,
+    "rules2DeadEndsResolvedByRestart": 0
+   },
+   "daily": {
+    "dailyWins": 408,
+    "dailyDatesCredited": 408,
+    "boardsFinishedAfterUtcMidnight": 0,
+    "creditedToWrongDate": 0,
+    "perPlayerPer30Days_wrongDate": 0
+   },
+   "adsHypotheticalWiring": {
+    "perPlayHour_ratio": {
+     "ratio": 0,
+     "se": 0,
+     "ci95": [
+      0,
+      0
+     ]
+    },
+    "perSession_ratio": {
+     "ratio": 0,
+     "se": 0,
+     "ci95": [
+      0,
+      0
+     ]
+    },
+    "maxRollingHour": {
+     "n": 20,
+     "mean": 0,
+     "se": 0,
+     "ci95": [
+      0,
+      0
+     ],
+     "p10": 0,
+     "p50": 0,
+     "p90": 0,
+     "min": 0,
+     "max": 0
+    },
+    "fractionOfPlayersWithRollingHourOver4": 0,
+    "adsWhoseTrailingHourHasOver4": 0,
+    "adsTotal": 0,
+    "coldStarts": 600
+   },
+   "invariants": {
+    "grantCalls": 17894,
+    "grantsOk": 10478,
+    "duplicateRejected": 7416,
+    "xpDeltaMismatch": 0,
+    "grantedTwice": 0,
+    "livesOutOfRange": 0,
+    "zenLifeLost": 0,
+    "lockouts": 0,
+    "lostStatesChecked": 438,
+    "fullChecks": 100,
+    "xpNeLedgerSum": 0,
+    "achNeLedger": 0,
+    "winsNeLedger": 0,
+    "dailyNeLedger": 0,
+    "shapesNeLedger": 0,
+    "mergeXpMismatch": 0,
+    "mergeNotIdempotent": 0,
+    "xpDecreased": 0,
+    "dailyCreditNotBoardDate": 0,
+    "actionCapHit": 0,
+    "rules2DeadEnds": 0
+   },
+   "ms": 5449
+  },
+  "allColdStarts": {
+   "params": {
+    "sessionsPerDay": 4,
+    "sessionMin": 10,
+    "coldStartProb": 1
+   },
+   "trajectories": 40,
+   "xpByDay": [
+    {
+     "day": 1,
+     "n": 40,
+     "mean": 1110.25,
+     "se": 88.465,
+     "ci95": [
+      936.8586,
+      1283.6414
+     ],
+     "p10": 639,
+     "p50": 1040,
+     "p90": 1614,
+     "min": 155,
+     "max": 3015
+    },
+    {
+     "day": 7,
+     "n": 40,
+     "mean": 4776.125,
+     "se": 123.2231,
+     "ci95": [
+      4534.6078,
+      5017.6422
+     ],
+     "p10": 3759,
+     "p50": 4902.5,
+     "p90": 5656,
+     "min": 3175,
+     "max": 6370
+    },
+    {
+     "day": 14,
+     "n": 40,
+     "mean": 7733.25,
+     "se": 124.2993,
+     "ci95": [
+      7489.6234,
+      7976.8766
+     ],
+     "p10": 6825.5,
+     "p50": 7682.5,
+     "p90": 8680,
+     "min": 6100,
+     "max": 9030
+    },
+    {
+     "day": 30,
+     "n": 40,
+     "mean": 13422.375,
+     "se": 188.8428,
+     "ci95": [
+      13052.2431,
+      13792.5069
+     ],
+     "p10": 11867.5,
+     "p50": 13495,
+     "p90": 15122.5,
+     "min": 11470,
+     "max": 15560
+    }
+   ],
+   "xpPerPlayHour_renewalReward": {
+    "ratio": 692.5601,
+    "se": 3.6325,
+    "ci95": [
+     685.4403,
+     699.6798
+    ]
+   },
+   "xpPerCalendarDay": {
+    "n": 40,
+    "mean": 447.4125,
+    "se": 6.2948,
+    "ci95": [
+     435.0748,
+     459.7502
+    ],
+    "p10": 395.5833,
+    "p50": 449.8333,
+    "p90": 504.0833,
+    "min": 382.3333,
+    "max": 518.6667
+   },
+   "playHoursTotal": {
+    "n": 40,
+    "mean": 19.3808,
+    "se": 0.3386,
+    "ci95": [
+     18.7172,
+     20.0444
+    ],
+    "p10": 16.6555,
+    "p50": 19.6052,
+    "p90": 22.8073,
+    "min": 15.8289,
+    "max": 23.3939
+   },
+   "winsTotal": {
+    "n": 40,
+    "mean": 764.1,
+    "se": 12.5206,
+    "ci95": [
+     739.5596,
+     788.6404
+    ],
+    "p10": 666.7,
+    "p50": 765,
+    "p90": 868.7,
+    "min": 630,
+    "max": 913
+   },
+   "achievements": {
+    "first_clear": {
+     "xp": 25,
+     "reachedFraction": 1,
+     "reachedSE": 0,
+     "dayP10": 1,
+     "dayP50": 1,
+     "dayP90": 1,
+     "playMinP10": 0.3996,
+     "playMinP50": 1.8363,
+     "playMinP90": 2.3993
+    },
+    "ten_clears": {
+     "xp": 60,
+     "reachedFraction": 1,
+     "reachedSE": 0,
+     "dayP10": 1,
+     "dayP50": 1,
+     "dayP90": 1,
+     "playMinP10": 6.5814,
+     "playMinP50": 8.2971,
+     "playMinP90": 9.9634
+    },
+    "deep_chain": {
+     "xp": 75,
+     "reachedFraction": 1,
+     "reachedSE": 0,
+     "dayP10": 1,
+     "dayP50": 1,
+     "dayP90": 1,
+     "playMinP10": 7.7666,
+     "playMinP50": 10.9778,
+     "playMinP90": 13.3138
+    },
+    "bent_master": {
+     "xp": 50,
+     "reachedFraction": 1,
+     "reachedSE": 0,
+     "dayP10": 1,
+     "dayP50": 1,
+     "dayP90": 1,
+     "playMinP10": 6.7082,
+     "playMinP50": 10.1013,
+     "playMinP90": 11.1426
+    },
+    "silhouette_3": {
+     "xp": 80,
+     "reachedFraction": 1,
+     "reachedSE": 0,
+     "dayP10": 1,
+     "dayP50": 2,
+     "dayP90": 7,
+     "playMinP10": 5.1912,
+     "playMinP50": 69.6581,
+     "playMinP90": 199.241
+    },
+    "daily_3": {
+     "xp": 70,
+     "reachedFraction": 1,
+     "reachedSE": 0,
+     "dayP10": 3,
+     "dayP50": 3,
+     "dayP90": 4,
+     "playMinP10": 50.3527,
+     "playMinP50": 95.4802,
+     "playMinP90": 148.4154
+    },
+    "adv_1": {
+     "xp": 90,
+     "reachedFraction": 1,
+     "reachedSE": 0,
+     "dayP10": 1,
+     "dayP50": 5,
+     "dayP90": 11,
+     "playMinP10": 41.8666,
+     "playMinP50": 194.5179,
+     "playMinP90": 357.963
+    }
+   },
+   "achievementsCount": {
+    "n": 40,
+    "mean": 7,
+    "se": 0,
+    "ci95": [
+     7,
+     7
+    ],
+    "p10": 7,
+    "p50": 7,
+    "p90": 7,
+    "min": 7,
+    "max": 7
+   },
+   "outOfLives": {
+    "perTrajectory": {
+     "n": 40,
+     "mean": 33.825,
+     "se": 0.9713,
+     "ci95": [
+      31.9212,
+      35.7288
+     ],
+     "p10": 27,
+     "p50": 33,
+     "p90": 43,
+     "min": 21,
+     "max": 47
+    },
+    "per100LivesBoards_ratio": {
+     "ratio": 3.9739,
+     "se": 0.1024,
+     "ci95": [
+      3.7732,
+      4.1747
+     ]
+    },
+    "perPlayHour_ratio": {
+     "ratio": 1.7453,
+     "se": 0.0434,
+     "ci95": [
+      1.6603,
+      1.8303
+     ]
+    },
+    "fractionOfPlayersEverOutOfLives": 1,
+    "responses": {
+     "quit": 263,
+     "zen": 174
+    }
+   },
+   "lockout": {
+    "lostStatesChecked": 1768,
+    "lockouts": 0,
+    "actionCapHit": 0,
+    "rules2DeadEndsResolvedByRestart": 0
+   },
+   "daily": {
+    "dailyWins": 1080,
+    "dailyDatesCredited": 1080,
+    "boardsFinishedAfterUtcMidnight": 0,
+    "creditedToWrongDate": 0,
+    "perPlayerPer30Days_wrongDate": 0
+   },
+   "adsHypotheticalWiring": {
+    "perPlayHour_ratio": {
+     "ratio": 15.2251,
+     "se": 0.0902,
+     "ci95": [
+      15.0483,
+      15.4019
+     ]
+    },
+    "perSession_ratio": {
+     "ratio": 2.4833,
+     "se": 0.0162,
+     "ci95": [
+      2.4514,
+      2.5151
+     ]
+    },
+    "maxRollingHour": {
+     "n": 40,
+     "mean": 8.925,
+     "se": 0.2218,
+     "ci95": [
+      8.4902,
+      9.3598
+     ],
+     "p10": 7.9,
+     "p50": 8,
+     "p90": 11,
+     "min": 7,
+     "max": 12
+    },
+    "fractionOfPlayersWithRollingHourOver4": 1,
+    "adsWhoseTrailingHourHasOver4": 1280,
+    "adsTotal": 11803,
+    "coldStarts": 4753
+   },
+   "invariants": {
+    "grantCalls": 56329,
+    "grantsOk": 32233,
+    "duplicateRejected": 24096,
+    "xpDeltaMismatch": 0,
+    "grantedTwice": 0,
+    "livesOutOfRange": 0,
+    "zenLifeLost": 0,
+    "lockouts": 0,
+    "lostStatesChecked": 1768,
+    "fullChecks": 200,
+    "xpNeLedgerSum": 0,
+    "achNeLedger": 0,
+    "winsNeLedger": 0,
+    "dailyNeLedger": 0,
+    "shapesNeLedger": 0,
+    "mergeXpMismatch": 0,
+    "mergeNotIdempotent": 0,
+    "xpDecreased": 0,
+    "dailyCreditNotBoardDate": 0,
+    "actionCapHit": 0,
+    "rules2DeadEnds": 0
+   },
+   "ms": 18386
+  }
+ },
+ "oat": {
+  "horizonDays": 7,
+  "trajectoriesPerPoint": 16,
+  "base": {
+   "xpFinal": 3227.1875,
+   "achievementsCount": 6.3125,
+   "outOfLivesPerPlayHour": 0.8584,
+   "outOfLivesPer100Boards": 1.4957,
+   "adsPerPlayHour": 14.6422,
+   "adsMaxRollingHour": 5.0625,
+   "dailyDates": 4.5625
+  },
+  "sessionsPerDay": {
+   "lo": 0.3,
+   "hi": 6,
+   "delta": {
+    "xpFinal": 5966.5625,
+    "achievementsCount": 3.625,
+    "outOfLivesPerPlayHour": 0.6149,
+    "outOfLivesPer100Boards": 1.4854,
+    "adsPerPlayHour": 1.6058,
+    "adsMaxRollingHour": 4.5625,
+    "dailyDates": 5.9375
+   },
+   "low": {
+    "xpFinal": 660.9375,
+    "achievementsCount": 3.1875,
+    "outOfLivesPerPlayHour": 0.5895,
+    "outOfLivesPer100Boards": 0.8211,
+    "adsPerPlayHour": 12.4316,
+    "adsMaxRollingHour": 2.75,
+    "dailyDates": 0.9375
+   },
+   "high": {
+    "xpFinal": 6627.5,
+    "achievementsCount": 6.8125,
+    "outOfLivesPerPlayHour": 1.2044,
+    "outOfLivesPer100Boards": 2.3065,
+    "adsPerPlayHour": 14.0375,
+    "adsMaxRollingHour": 7.3125,
+    "dailyDates": 6.875
+   }
+  },
+  "sessionMin": {
+   "lo": 3,
+   "hi": 40,
+   "delta": {
+    "xpFinal": 5191.5625,
+    "achievementsCount": 0.75,
+    "outOfLivesPerPlayHour": -0.0688,
+    "outOfLivesPer100Boards": 1.0685,
+    "adsPerPlayHour": -13.841,
+    "adsMaxRollingHour": 3.1875,
+    "dailyDates": 1.0625
+   },
+   "low": {
+    "xpFinal": 1293.4375,
+    "achievementsCount": 5.6875,
+    "outOfLivesPerPlayHour": 1.3015,
+    "outOfLivesPer100Boards": 1.684,
+    "adsPerPlayHour": 20.8987,
+    "adsMaxRollingHour": 3.375,
+    "dailyDates": 3.9375
+   },
+   "high": {
+    "xpFinal": 6485,
+    "achievementsCount": 6.4375,
+    "outOfLivesPerPlayHour": 1.2327,
+    "outOfLivesPer100Boards": 2.7524,
+    "adsPerPlayHour": 7.0577,
+    "adsMaxRollingHour": 6.5625,
+    "dailyDates": 5
+   }
+  },
+  "secPerArrow": {
+   "lo": 2,
+   "hi": 12,
+   "delta": {
+    "xpFinal": -3360,
+    "achievementsCount": -0.0625,
+    "outOfLivesPerPlayHour": -2.2925,
+    "outOfLivesPer100Boards": -1.1008,
+    "adsPerPlayHour": -3.1743,
+    "adsMaxRollingHour": -0.5625,
+    "dailyDates": 0.375
+   },
+   "low": {
+    "xpFinal": 5615,
+    "achievementsCount": 6.3125,
+    "outOfLivesPerPlayHour": 2.6926,
+    "outOfLivesPer100Boards": 2.2117,
+    "adsPerPlayHour": 16.1119,
+    "adsMaxRollingHour": 5,
+    "dailyDates": 4.75
+   },
+   "high": {
+    "xpFinal": 2255,
+    "achievementsCount": 6.25,
+    "outOfLivesPerPlayHour": 0.4001,
+    "outOfLivesPer100Boards": 1.1109,
+    "adsPerPlayHour": 12.9376,
+    "adsMaxRollingHour": 4.4375,
+    "dailyDates": 5.125
+   }
+  },
+  "mistakeP": {
+   "lo": 0,
+   "hi": 0.25,
+   "delta": {
+    "xpFinal": -1355,
+    "achievementsCount": -0.5625,
+    "outOfLivesPerPlayHour": 19.7513,
+    "outOfLivesPer100Boards": 51.634,
+    "adsPerPlayHour": -1.1254,
+    "adsMaxRollingHour": -0.9375,
+    "dailyDates": -1.5
+   },
+   "low": {
+    "xpFinal": 3164.6875,
+    "achievementsCount": 6.125,
+    "outOfLivesPerPlayHour": 0,
+    "outOfLivesPer100Boards": 0,
+    "adsPerPlayHour": 15.1277,
+    "adsMaxRollingHour": 5.375,
+    "dailyDates": 4.5625
+   },
+   "high": {
+    "xpFinal": 1809.6875,
+    "achievementsCount": 5.5625,
+    "outOfLivesPerPlayHour": 19.7513,
+    "outOfLivesPer100Boards": 51.634,
+    "adsPerPlayHour": 14.0023,
+    "adsMaxRollingHour": 4.4375,
+    "dailyDates": 3.0625
+   }
+  },
+  "undoProb": {
+   "lo": 0,
+   "hi": 0.8,
+   "delta": {
+    "xpFinal": -32.8125,
+    "achievementsCount": 0,
+    "outOfLivesPerPlayHour": -0.8727,
+    "outOfLivesPer100Boards": -1.4599,
+    "adsPerPlayHour": -0.8382,
+    "adsMaxRollingHour": -0.4375,
+    "dailyDates": 0.0625
+   },
+   "low": {
+    "xpFinal": 3332.1875,
+    "achievementsCount": 6.4375,
+    "outOfLivesPerPlayHour": 0.9841,
+    "outOfLivesPer100Boards": 1.644,
+    "adsPerPlayHour": 15.1004,
+    "adsMaxRollingHour": 5.3125,
+    "dailyDates": 5.125
+   },
+   "high": {
+    "xpFinal": 3299.375,
+    "achievementsCount": 6.4375,
+    "outOfLivesPerPlayHour": 0.1114,
+    "outOfLivesPer100Boards": 0.1841,
+    "adsPerPlayHour": 14.2622,
+    "adsMaxRollingHour": 4.875,
+    "dailyDates": 5.1875
+   }
+  },
+  "hintsPerBoard": {
+   "lo": 0,
+   "hi": 3,
+   "delta": {
+    "xpFinal": 141.5625,
+    "achievementsCount": -0.125,
+    "outOfLivesPerPlayHour": -0.3815,
+    "outOfLivesPer100Boards": -0.4422,
+    "adsPerPlayHour": -1.268,
+    "adsMaxRollingHour": -0.4375,
+    "dailyDates": -0.1875
+   },
+   "low": {
+    "xpFinal": 2985.3125,
+    "achievementsCount": 6.3125,
+    "outOfLivesPerPlayHour": 0.8549,
+    "outOfLivesPer100Boards": 1.3694,
+    "adsPerPlayHour": 15.1415,
+    "adsMaxRollingHour": 5.1875,
+    "dailyDates": 4.9375
+   },
+   "high": {
+    "xpFinal": 3126.875,
+    "achievementsCount": 6.1875,
+    "outOfLivesPerPlayHour": 0.4734,
+    "outOfLivesPer100Boards": 0.9272,
+    "adsPerPlayHour": 13.8735,
+    "adsMaxRollingHour": 4.75,
+    "dailyDates": 4.75
+   }
+  },
+  "dailyProb": {
+   "lo": 0,
+   "hi": 1,
+   "delta": {
+    "xpFinal": 397.8125,
+    "achievementsCount": 0.9375,
+    "outOfLivesPerPlayHour": 0.1126,
+    "outOfLivesPer100Boards": 0.324,
+    "adsPerPlayHour": -0.9274,
+    "adsMaxRollingHour": 0.0625,
+    "dailyDates": 6.25
+   },
+   "low": {
+    "xpFinal": 2786.875,
+    "achievementsCount": 5.375,
+    "outOfLivesPerPlayHour": 0.8914,
+    "outOfLivesPer100Boards": 1.4248,
+    "adsPerPlayHour": 15.9751,
+    "adsMaxRollingHour": 4.625,
+    "dailyDates": 0
+   },
+   "high": {
+    "xpFinal": 3184.6875,
+    "achievementsCount": 6.3125,
+    "outOfLivesPerPlayHour": 1.0041,
+    "outOfLivesPer100Boards": 1.7488,
+    "adsPerPlayHour": 15.0478,
+    "adsMaxRollingHour": 4.6875,
+    "dailyDates": 6.25
+   }
+  },
+  "coldStartProb": {
+   "lo": 0,
+   "hi": 1,
+   "delta": {
+    "xpFinal": 0,
+    "achievementsCount": 0,
+    "outOfLivesPerPlayHour": 0,
+    "outOfLivesPer100Boards": 0,
+    "adsPerPlayHour": 0.7695,
+    "adsMaxRollingHour": 2.125,
+    "dailyDates": 0
+   },
+   "low": {
+    "xpFinal": 3227.1875,
+    "achievementsCount": 6.3125,
+    "outOfLivesPerPlayHour": 0.8584,
+    "outOfLivesPer100Boards": 1.4957,
+    "adsPerPlayHour": 14.2336,
+    "adsMaxRollingHour": 4,
+    "dailyDates": 4.5625
+   },
+   "high": {
+    "xpFinal": 3227.1875,
+    "achievementsCount": 6.3125,
+    "outOfLivesPerPlayHour": 0.8584,
+    "outOfLivesPer100Boards": 1.4957,
+    "adsPerPlayHour": 15.003,
+    "adsMaxRollingHour": 6.125,
+    "dailyDates": 4.5625
+   }
+  },
+  "lossQuitProb": {
+   "lo": 0,
+   "hi": 0.5,
+   "delta": {
+    "xpFinal": -52.8125,
+    "achievementsCount": 0.125,
+    "outOfLivesPerPlayHour": -0.0646,
+    "outOfLivesPer100Boards": -0.2031,
+    "adsPerPlayHour": 0.0623,
+    "adsMaxRollingHour": -0.0625,
+    "dailyDates": 0
+   },
+   "low": {
+    "xpFinal": 3237.8125,
+    "achievementsCount": 6.25,
+    "outOfLivesPerPlayHour": 0.9495,
+    "outOfLivesPer100Boards": 1.6989,
+    "adsPerPlayHour": 14.8296,
+    "adsMaxRollingHour": 5.125,
+    "dailyDates": 4.8125
+   },
+   "high": {
+    "xpFinal": 3185,
+    "achievementsCount": 6.375,
+    "outOfLivesPerPlayHour": 0.8849,
+    "outOfLivesPer100Boards": 1.4958,
+    "adsPerPlayHour": 14.8918,
+    "adsMaxRollingHour": 5.0625,
+    "dailyDates": 4.8125
+   }
+  },
+  "lossZenProb": {
+   "lo": 0,
+   "hi": 0.4,
+   "delta": {
+    "xpFinal": 49.375,
+    "achievementsCount": 0.125,
+    "outOfLivesPerPlayHour": -0.1862,
+    "outOfLivesPer100Boards": -0.2486,
+    "adsPerPlayHour": 0.1212,
+    "adsMaxRollingHour": -0.0625,
+    "dailyDates": 0.0625
+   },
+   "low": {
+    "xpFinal": 3060.3125,
+    "achievementsCount": 6.1875,
+    "outOfLivesPerPlayHour": 0.9928,
+    "outOfLivesPer100Boards": 1.6699,
+    "adsPerPlayHour": 14.9759,
+    "adsMaxRollingHour": 4.875,
+    "dailyDates": 4.5
+   },
+   "high": {
+    "xpFinal": 3109.6875,
+    "achievementsCount": 6.3125,
+    "outOfLivesPerPlayHour": 0.8065,
+    "outOfLivesPer100Boards": 1.4213,
+    "adsPerPlayHour": 15.0971,
+    "adsMaxRollingHour": 4.8125,
+    "dailyDates": 4.5625
+   }
+  },
+  "ms": 42238
+ },
+ "sobol": {
+  "horizonDays": 7,
+  "method": "Saltelli (2010) first-order estimator, Jansen (1999) total-effect estimator, LHS base matrices, 200 bootstrap resamples",
+  "N": 24,
+  "trajectoriesPerPoint": 2,
+  "modelEvaluations": 288,
+  "trajectories": 576,
+  "indices": {
+   "xpFinal": {
+    "sessionsPerDay": {
+     "S1": -0.0163,
+     "S1ci95": [
+      -0.3659,
+      0.2623
+     ],
+     "ST": 0.1488,
+     "STci95": [
+      0.0702,
+      0.2688
+     ],
+     "spearman": 0.6959
+    },
+    "sessionMin": {
+     "S1": 0.6159,
+     "S1ci95": [
+      -0.2225,
+      1.5635
+     ],
+     "ST": 0.4779,
+     "STci95": [
+      0.1427,
+      0.9429
+     ],
+     "spearman": 0.5323
+    },
+    "secPerArrow": {
+     "S1": -0.0274,
+     "S1ci95": [
+      -0.393,
+      0.3256
+     ],
+     "ST": 0.1303,
+     "STci95": [
+      0.0665,
+      0.1997
+     ],
+     "spearman": -0.4429
+    },
+    "mistakeP": {
+     "S1": -0.0457,
+     "S1ci95": [
+      -0.2406,
+      0.1449
+     ],
+     "ST": 0.0798,
+     "STci95": [
+      0.0285,
+      0.1592
+     ],
+     "spearman": -0.4679
+    },
+    "undoProb": {
+     "S1": -0.1469,
+     "S1ci95": [
+      -0.2909,
+      -0.0303
+     ],
+     "ST": 0.0409,
+     "STci95": [
+      0.0156,
+      0.0788
+     ],
+     "spearman": 0.1084
+    },
+    "hintsPerBoard": {
+     "S1": -0.0643,
+     "S1ci95": [
+      -0.2315,
+      0.1036
+     ],
+     "ST": 0.0435,
+     "STci95": [
+      0.0147,
+      0.0808
+     ],
+     "spearman": 0.0876
+    },
+    "dailyProb": {
+     "S1": 0.1223,
+     "S1ci95": [
+      -0.0167,
+      0.2429
+     ],
+     "ST": 0.0187,
+     "STci95": [
+      0.0085,
+      0.0341
+     ],
+     "spearman": 0.1869
+    },
+    "coldStartProb": {
+     "S1": 0,
+     "S1ci95": [
+      0,
+      0
+     ],
+     "ST": 0,
+     "STci95": [
+      0,
+      0
+     ],
+     "spearman": -0.0126
+    },
+    "lossQuitProb": {
+     "S1": -0.0893,
+     "S1ci95": [
+      -0.3371,
+      0.1466
+     ],
+     "ST": 0.1922,
+     "STci95": [
+      0.0122,
+      0.4043
+     ],
+     "spearman": 0.0234
+    },
+    "lossZenProb": {
+     "S1": -0.0393,
+     "S1ci95": [
+      -0.136,
+      0.0674
+     ],
+     "ST": 0.0411,
+     "STci95": [
+      0.0038,
+      0.0915
+     ],
+     "spearman": 0.0864
+    },
+    "__outputRange": {
+     "min": 240,
+     "p50": 3940,
+     "max": 13817.5
+    }
+   },
+   "achievementsCount": {
+    "sessionsPerDay": {
+     "S1": 0.2535,
+     "S1ci95": [
+      -1.4375,
+      1.8811
+     ],
+     "ST": 0.4158,
+     "STci95": [
+      0.2252,
+      0.7207
+     ],
+     "spearman": 0.7101
+    },
+    "sessionMin": {
+     "S1": -0.9505,
+     "S1ci95": [
+      -2.4512,
+      0.0787
+     ],
+     "ST": 0.2337,
+     "STci95": [
+      0.113,
+      0.5303
+     ],
+     "spearman": 0.1286
+    },
+    "secPerArrow": {
+     "S1": -0.0079,
+     "S1ci95": [
+      -0.6732,
+      0.9592
+     ],
+     "ST": 0.0554,
+     "STci95": [
+      0.0227,
+      0.1332
+     ],
+     "spearman": -0.2445
+    },
+    "mistakeP": {
+     "S1": 0.0317,
+     "S1ci95": [
+      -1.0996,
+      1.1267
+     ],
+     "ST": 0.1386,
+     "STci95": [
+      0.0458,
+      0.33
+     ],
+     "spearman": -0.2656
+    },
+    "undoProb": {
+     "S1": -0.5544,
+     "S1ci95": [
+      -1.8209,
+      0.204
+     ],
+     "ST": 0.095,
+     "STci95": [
+      0.036,
+      0.2154
+     ],
+     "spearman": 0.0317
+    },
+    "hintsPerBoard": {
+     "S1": 0.1188,
+     "S1ci95": [
+      -0.9283,
+      1.4634
+     ],
+     "ST": 0.1624,
+     "STci95": [
+      0.0632,
+      0.3816
+     ],
+     "spearman": 0.0799
+    },
+    "dailyProb": {
+     "S1": 0.4039,
+     "S1ci95": [
+      -0.7203,
+      1.9789
+     ],
+     "ST": 0.1941,
+     "STci95": [
+      0.1178,
+      0.3509
+     ],
+     "spearman": 0.3669
+    },
+    "coldStartProb": {
+     "S1": 0,
+     "S1ci95": [
+      0,
+      0
+     ],
+     "ST": 0,
+     "STci95": [
+      0,
+      0
+     ],
+     "spearman": 0.0622
+    },
+    "lossQuitProb": {
+     "S1": -0.4515,
+     "S1ci95": [
+      -1.6216,
+      0.3965
+     ],
+     "ST": 0.1109,
+     "STci95": [
+      0.0446,
+      0.2491
+     ],
+     "spearman": -0.1023
+    },
+    "lossZenProb": {
+     "S1": -0.2693,
+     "S1ci95": [
+      -1.2902,
+      0.6851
+     ],
+     "ST": 0.0871,
+     "STci95": [
+      0.0287,
+      0.2136
+     ],
+     "spearman": -0.0747
+    },
+    "__outputRange": {
+     "min": 2,
+     "p50": 6.25,
+     "max": 7
+    }
+   },
+   "outOfLivesPerPlayHour": {
+    "sessionsPerDay": {
+     "S1": -0.2609,
+     "S1ci95": [
+      -0.5962,
+      0.2598
+     ],
+     "ST": 0.1761,
+     "STci95": [
+      0.0367,
+      0.3056
+     ],
+     "spearman": 0.0903
+    },
+    "sessionMin": {
+     "S1": 0.1406,
+     "S1ci95": [
+      -0.1808,
+      0.9443
+     ],
+     "ST": 0.2987,
+     "STci95": [
+      0.0116,
+      1.1842
+     ],
+     "spearman": -0.0745
+    },
+    "secPerArrow": {
+     "S1": -0.0024,
+     "S1ci95": [
+      -0.2853,
+      0.3025
+     ],
+     "ST": 0.1121,
+     "STci95": [
+      0.0432,
+      0.2644
+     ],
+     "spearman": -0.1638
+    },
+    "mistakeP": {
+     "S1": 0.2173,
+     "S1ci95": [
+      -0.2265,
+      1.2768
+     ],
+     "ST": 0.2833,
+     "STci95": [
+      0.1232,
+      0.7966
+     ],
+     "spearman": 0.7383
+    },
+    "undoProb": {
+     "S1": 0.0383,
+     "S1ci95": [
+      -0.3987,
+      0.3332
+     ],
+     "ST": 0.1077,
+     "STci95": [
+      0.0663,
+      0.1736
+     ],
+     "spearman": -0.4217
+    },
+    "hintsPerBoard": {
+     "S1": 0.0783,
+     "S1ci95": [
+      -0.2054,
+      0.5335
+     ],
+     "ST": 0.0632,
+     "STci95": [
+      0.0214,
+      0.1242
+     ],
+     "spearman": -0.1591
+    },
+    "dailyProb": {
+     "S1": -0.0364,
+     "S1ci95": [
+      -0.1561,
+      0.1986
+     ],
+     "ST": 0.0337,
+     "STci95": [
+      0.0112,
+      0.0737
+     ],
+     "spearman": 0.0433
+    },
+    "coldStartProb": {
+     "S1": 0,
+     "S1ci95": [
+      0,
+      0
+     ],
+     "ST": 0,
+     "STci95": [
+      0,
+      0
+     ],
+     "spearman": 0.0617
+    },
+    "lossQuitProb": {
+     "S1": -0.1684,
+     "S1ci95": [
+      -0.3004,
+      0.0684
+     ],
+     "ST": 0.0416,
+     "STci95": [
+      0.0122,
+      0.0753
+     ],
+     "spearman": -0.0725
+    },
+    "lossZenProb": {
+     "S1": -0.0843,
+     "S1ci95": [
+      -0.2835,
+      0.2132
+     ],
+     "ST": 0.0623,
+     "STci95": [
+      0.0247,
+      0.1329
+     ],
+     "spearman": -0.1546
+    },
+    "__outputRange": {
+     "min": 0,
+     "p50": 1.8883,
+     "max": 13.9241
+    }
+   },
+   "outOfLivesPer100Boards": {
+    "sessionsPerDay": {
+     "S1": 0.0073,
+     "S1ci95": [
+      -0.214,
+      0.232
+     ],
+     "ST": 0.2061,
+     "STci95": [
+      0.0333,
+      0.4897
+     ],
+     "spearman": 0.104
+    },
+    "sessionMin": {
+     "S1": 0.0084,
+     "S1ci95": [
+      -0.1493,
+      0.1894
+     ],
+     "ST": 0.2632,
+     "STci95": [
+      0.0268,
+      0.9211
+     ],
+     "spearman": 0.0009
+    },
+    "secPerArrow": {
+     "S1": -0.0025,
+     "S1ci95": [
+      -0.139,
+      0.1208
+     ],
+     "ST": 0.0454,
+     "STci95": [
+      0.0239,
+      0.0799
+     ],
+     "spearman": 0.0549
+    },
+    "mistakeP": {
+     "S1": 0.3762,
+     "S1ci95": [
+      -0.0515,
+      0.904
+     ],
+     "ST": 0.4163,
+     "STci95": [
+      0.2304,
+      0.6216
+     ],
+     "spearman": 0.7888
+    },
+    "undoProb": {
+     "S1": -0.1503,
+     "S1ci95": [
+      -0.3511,
+      0.005
+     ],
+     "ST": 0.1158,
+     "STci95": [
+      0.0517,
+      0.2067
+     ],
+     "spearman": -0.4421
+    },
+    "hintsPerBoard": {
+     "S1": -0.0345,
+     "S1ci95": [
+      -0.2064,
+      0.1565
+     ],
+     "ST": 0.0988,
+     "STci95": [
+      0.0431,
+      0.1697
+     ],
+     "spearman": -0.1789
+    },
+    "dailyProb": {
+     "S1": -0.0903,
+     "S1ci95": [
+      -0.2133,
+      0.0201
+     ],
+     "ST": 0.1067,
+     "STci95": [
+      0.039,
+      0.2067
+     ],
+     "spearman": 0.148
+    },
+    "coldStartProb": {
+     "S1": 0,
+     "S1ci95": [
+      0,
+      0
+     ],
+     "ST": 0,
+     "STci95": [
+      0,
+      0
+     ],
+     "spearman": 0.0402
+    },
+    "lossQuitProb": {
+     "S1": -0.0604,
+     "S1ci95": [
+      -0.2308,
+      0.0608
+     ],
+     "ST": 0.1146,
+     "STci95": [
+      0.0122,
+      0.2571
+     ],
+     "spearman": -0.1163
+    },
+    "lossZenProb": {
+     "S1": -0.0533,
+     "S1ci95": [
+      -0.1529,
+      0.0574
+     ],
+     "ST": 0.047,
+     "STci95": [
+      0.0205,
+      0.0833
+     ],
+     "spearman": -0.0841
+    },
+    "__outputRange": {
+     "min": 0,
+     "p50": 5.0501,
+     "max": 33.9598
+    }
+   },
+   "adsPerPlayHour": {
+    "sessionsPerDay": {
+     "S1": 0.3203,
+     "S1ci95": [
+      -0.1455,
+      0.8472
+     ],
+     "ST": 0.104,
+     "STci95": [
+      0.0479,
+      0.1932
+     ],
+     "spearman": -0.2339
+    },
+    "sessionMin": {
+     "S1": 0.2483,
+     "S1ci95": [
+      -0.7179,
+      1.4723
+     ],
+     "ST": 0.6664,
+     "STci95": [
+      0.2983,
+      1.1025
+     ],
+     "spearman": -0.9192
+    },
+    "secPerArrow": {
+     "S1": 0.1794,
+     "S1ci95": [
+      -0.1724,
+      0.7451
+     ],
+     "ST": 0.0796,
+     "STci95": [
+      0.0255,
+      0.1572
+     ],
+     "spearman": -0.1368
+    },
+    "mistakeP": {
+     "S1": -0.1167,
+     "S1ci95": [
+      -0.3816,
+      0.1095
+     ],
+     "ST": 0.0282,
+     "STci95": [
+      0.0108,
+      0.0555
+     ],
+     "spearman": 0.1227
+    },
+    "undoProb": {
+     "S1": 0.0364,
+     "S1ci95": [
+      -0.2921,
+      0.2532
+     ],
+     "ST": 0.0186,
+     "STci95": [
+      0.0055,
+      0.048
+     ],
+     "spearman": -0.0066
+    },
+    "hintsPerBoard": {
+     "S1": 0.272,
+     "S1ci95": [
+      0.0104,
+      0.6311
+     ],
+     "ST": 0.0333,
+     "STci95": [
+      0.0159,
+      0.0589
+     ],
+     "spearman": 0.0377
+    },
+    "dailyProb": {
+     "S1": 0.1179,
+     "S1ci95": [
+      -0.0959,
+      0.3235
+     ],
+     "ST": 0.0206,
+     "STci95": [
+      0.0098,
+      0.0412
+     ],
+     "spearman": -0.1972
+    },
+    "coldStartProb": {
+     "S1": -0.0772,
+     "S1ci95": [
+      -0.154,
+      0.017
+     ],
+     "ST": 0.0026,
+     "STci95": [
+      0.0008,
+      0.0043
+     ],
+     "spearman": 0.0429
+    },
+    "lossQuitProb": {
+     "S1": 0.1068,
+     "S1ci95": [
+      -0.3771,
+      0.3996
+     ],
+     "ST": 0.0383,
+     "STci95": [
+      0.0207,
+      0.0716
+     ],
+     "spearman": 0.076
+    },
+    "lossZenProb": {
+     "S1": 0.1201,
+     "S1ci95": [
+      -0.0756,
+      0.3204
+     ],
+     "ST": 0.0193,
+     "STci95": [
+      0.0071,
+      0.0425
+     ],
+     "spearman": -0.0092
+    },
+    "__outputRange": {
+     "min": 4.412,
+     "p50": 10.4165,
+     "max": 26.5455
+    }
+   },
+   "adsMaxRollingHour": {
+    "sessionsPerDay": {
+     "S1": 0.6347,
+     "S1ci95": [
+      -0.4338,
+      1.9808
+     ],
+     "ST": 0.6655,
+     "STci95": [
+      0.2623,
+      1.1841
+     ],
+     "spearman": 0.5937
+    },
+    "sessionMin": {
+     "S1": -0.032,
+     "S1ci95": [
+      -0.9698,
+      1.1242
+     ],
+     "ST": 0.5695,
+     "STci95": [
+      0.2757,
+      0.9884
+     ],
+     "spearman": 0.3745
+    },
+    "secPerArrow": {
+     "S1": 0.4232,
+     "S1ci95": [
+      -0.3192,
+      1.2906
+     ],
+     "ST": 0.1857,
+     "STci95": [
+      0.0606,
+      0.3724
+     ],
+     "spearman": -0.0592
+    },
+    "mistakeP": {
+     "S1": 0.3124,
+     "S1ci95": [
+      -0.3249,
+      1.2587
+     ],
+     "ST": 0.1808,
+     "STci95": [
+      0.0595,
+      0.3425
+     ],
+     "spearman": -0.2558
+    },
+    "undoProb": {
+     "S1": -0.1181,
+     "S1ci95": [
+      -0.5433,
+      0.4761
+     ],
+     "ST": 0.139,
+     "STci95": [
+      0.0618,
+      0.2567
+     ],
+     "spearman": 0.1094
+    },
+    "hintsPerBoard": {
+     "S1": 0.1796,
+     "S1ci95": [
+      -0.3154,
+      0.8776
+     ],
+     "ST": 0.0947,
+     "STci95": [
+      0.0375,
+      0.182
+     ],
+     "spearman": -0.0978
+    },
+    "dailyProb": {
+     "S1": 0.4256,
+     "S1ci95": [
+      -0.2089,
+      1.1872
+     ],
+     "ST": 0.1661,
+     "STci95": [
+      0.0428,
+      0.3528
+     ],
+     "spearman": 0.446
+    },
+    "coldStartProb": {
+     "S1": -0.032,
+     "S1ci95": [
+      -0.5681,
+      0.5636
+     ],
+     "ST": 0.1525,
+     "STci95": [
+      0.0744,
+      0.2422
+     ],
+     "spearman": 0.3314
+    },
+    "lossQuitProb": {
+     "S1": -0.0935,
+     "S1ci95": [
+      -0.5934,
+      0.5141
+     ],
+     "ST": 0.2423,
+     "STci95": [
+      0.0708,
+      0.4568
+     ],
+     "spearman": -0.1834
+    },
+    "lossZenProb": {
+     "S1": 0.1525,
+     "S1ci95": [
+      -0.2274,
+      0.6081
+     ],
+     "ST": 0.0812,
+     "STci95": [
+      0.0245,
+      0.1651
+     ],
+     "spearman": -0.0218
+    },
+    "__outputRange": {
+     "min": 2,
+     "p50": 5.5,
+     "max": 9.5
+    }
+   },
+   "dailyDates": {
+    "sessionsPerDay": {
+     "S1": 0.25,
+     "S1ci95": [
+      -0.3006,
+      0.8328
+     ],
+     "ST": 0.2802,
+     "STci95": [
+      0.0775,
+      0.5411
+     ],
+     "spearman": 0.5545
+    },
+    "sessionMin": {
+     "S1": -0.1875,
+     "S1ci95": [
+      -0.4882,
+      0.0616
+     ],
+     "ST": 0.0644,
+     "STci95": [
+      0.0317,
+      0.1168
+     ],
+     "spearman": 0.1617
+    },
+    "secPerArrow": {
+     "S1": -0.1172,
+     "S1ci95": [
+      -0.5116,
+      0.2328
+     ],
+     "ST": 0.0557,
+     "STci95": [
+      0.018,
+      0.1004
+     ],
+     "spearman": -0.145
+    },
+    "mistakeP": {
+     "S1": -0.2168,
+     "S1ci95": [
+      -0.6557,
+      0.1533
+     ],
+     "ST": 0.081,
+     "STci95": [
+      0.0395,
+      0.149
+     ],
+     "spearman": -0.3007
+    },
+    "undoProb": {
+     "S1": -0.125,
+     "S1ci95": [
+      -0.4928,
+      0.1787
+     ],
+     "ST": 0.1123,
+     "STci95": [
+      0.0498,
+      0.1944
+     ],
+     "spearman": -0.0042
+    },
+    "hintsPerBoard": {
+     "S1": -0.1679,
+     "S1ci95": [
+      -0.647,
+      0.2048
+     ],
+     "ST": 0.1055,
+     "STci95": [
+      0.0506,
+      0.1843
+     ],
+     "spearman": -0.0357
+    },
+    "dailyProb": {
+     "S1": 0.7557,
+     "S1ci95": [
+      0.2056,
+      1.4514
+     ],
+     "ST": 0.5995,
+     "STci95": [
+      0.3009,
+      1.0586
+     ],
+     "spearman": 0.6773
+    },
+    "coldStartProb": {
+     "S1": 0,
+     "S1ci95": [
+      0,
+      0
+     ],
+     "ST": 0,
+     "STci95": [
+      0,
+      0
+     ],
+     "spearman": 0.0531
+    },
+    "lossQuitProb": {
+     "S1": -0.0703,
+     "S1ci95": [
+      -0.2596,
+      0.1269
+     ],
+     "ST": 0.0576,
+     "STci95": [
+      0.0191,
+      0.1137
+     ],
+     "spearman": -0.1563
+    },
+    "lossZenProb": {
+     "S1": -0.2382,
+     "S1ci95": [
+      -0.4605,
+      -0.0535
+     ],
+     "ST": 0.0332,
+     "STci95": [
+      0.0109,
+      0.0641
+     ],
+     "spearman": -0.1468
+    },
+    "__outputRange": {
+     "min": 0,
+     "p50": 5,
+     "max": 7
+    }
+   }
+  },
+  "ms": 125741
+ },
+ "totalMs": 343292
+}

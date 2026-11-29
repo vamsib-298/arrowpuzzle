@@ -1,0 +1,2609 @@
+{
+ "generatedAt": "2026-11-28T13:24:11.420Z",
+ "node": "v26.13.0",
+ "command": "node research/r002/r002_06c_curves.cjs",
+ "constants": {
+  "UNIT": 28,
+  "PAD": 15,
+  "T": 0.36,
+  "DRAW_R": 7.5,
+  "SW": 3.5,
+  "phone": {
+   "model": "SM-A546E",
+   "physW": 1080,
+   "physH": 2340,
+   "density": 450,
+   "xDpi": 403.411,
+   "fps": [
+    60,
+    120
+   ]
+  },
+  "DPR": 2.8125,
+  "CSS_W": 384,
+  "CSS_H": 832,
+  "BOARD_W": 354,
+  "BOARD_H_MAX": 424.32,
+  "mmPerCssPx": 0.177084,
+  "cssPxPerCell": {
+   "5": 69.803,
+   "7": 50.061,
+   "9": 39.024,
+   "11": 31.974,
+   "13": 27.082,
+   "15": 23.488
+  },
+  "widthBoundCondition": "board is width-bound (scale = 354/span) iff 0.51*svh >= 354 CSS px, i.e. svh >= 694.118 CSS px (svh not measured in the WebView)"
+ },
+ "A_parameterisation": {
+  "arrows": 16930,
+  "straightArrows": 7217,
+  "bentArrows": 9713,
+  "cornersPerArrowHistogram": {
+   "0": 7217,
+   "1": 5826,
+   "2": 2898,
+   "3": 858,
+   "4": 119,
+   "5": 12
+  },
+  "nonUnitSegments": 0,
+  "reversalVertices": 0,
+  "samplesChecked": 689608,
+  "maxTailErrorUnits": 0,
+  "maxHeadErrorUnits": 0,
+  "maxWindowLengthErrorUnits": 5.684341886080802e-14,
+  "interiorPointsNotPolylineVertices": 0,
+  "maxHeadLateralDeviationUnits": 0,
+  "conclusion": "Window [travel, travel+L] slides along the extended polyline by arc length (snake motion). Interior points are the fixed polyline vertices; only the tail end turns corners; the head moves on a straight line (the extension is collinear with the last segment). Rigid translation only for straight arrows.",
+  "drawnCornerMorphAsTailApproaches": [
+   {
+    "tailToVertexUnits": 28,
+    "drawnCornerRadius": 7.5,
+    "drawnCurveGapFromVertex": 2.652
+   },
+   {
+    "tailToVertexUnits": 20,
+    "drawnCornerRadius": 7.5,
+    "drawnCurveGapFromVertex": 2.652
+   },
+   {
+    "tailToVertexUnits": 17.857,
+    "drawnCornerRadius": 7.5,
+    "drawnCurveGapFromVertex": 2.652
+   },
+   {
+    "tailToVertexUnits": 15,
+    "drawnCornerRadius": 6.3,
+    "drawnCurveGapFromVertex": 2.227
+   },
+   {
+    "tailToVertexUnits": 10,
+    "drawnCornerRadius": 4.2,
+    "drawnCurveGapFromVertex": 1.485
+   },
+   {
+    "tailToVertexUnits": 5,
+    "drawnCornerRadius": 2.1,
+    "drawnCurveGapFromVertex": 0.742
+   },
+   {
+    "tailToVertexUnits": 1,
+    "drawnCornerRadius": 0.42,
+    "drawnCurveGapFromVertex": 0.148
+   },
+   {
+    "tailToVertexUnits": 0.005,
+    "drawnCornerRadius": 0,
+    "drawnCurveGapFromVertex": 0
+   }
+  ]
+ },
+ "B_profiles": {
+  "solvedCoefficients": {
+   "flashHogan": [
+    0,
+    0,
+    0,
+    10,
+    -15,
+    6
+   ],
+   "septic": [
+    0,
+    0,
+    0,
+    0,
+    35,
+    -84,
+    70,
+    -20
+   ],
+   "sexticCurrentBC": [
+    0,
+    0,
+    0,
+    0,
+    5,
+    -6,
+    2
+   ]
+  },
+  "table": [
+   {
+    "name": "a_current_quartic_2u3-u4",
+    "bc": "s(0)=v(0)=a(0)=0, s(1)=1, a(1)=0; exits at v=2 (game.js:903)",
+    "coeffs": [
+     0,
+     0,
+     0,
+     2,
+     -1
+    ],
+    "peakSpeed": 2,
+    "atU": 1,
+    "peakAbsAccel": 3,
+    "atUa": 0.5,
+    "peakAbsJerk": 12,
+    "atUj": 0,
+    "exitSpeed": 2,
+    "exitAccel": 0,
+    "startJerk": 12,
+    "jerkL2": 48,
+    "snapL2": 576,
+    "monotone": true
+   },
+   {
+    "name": "b_minJerk_quintic_FlashHogan",
+    "bc": "rest-to-rest: s,v,a = 0 at u=0; s=1, v=a=0 at u=1",
+    "coeffs": [
+     0,
+     0,
+     0,
+     10,
+     -15,
+     6
+    ],
+    "peakSpeed": 1.875,
+    "atU": 0.5,
+    "peakAbsAccel": 5.773503,
+    "atUa": 0.788675,
+    "peakAbsJerk": 60,
+    "atUj": 0,
+    "exitSpeed": 0,
+    "exitAccel": 0,
+    "startJerk": 60,
+    "jerkL2": 720,
+    "snapL2": 43200,
+    "monotone": true
+   },
+   {
+    "name": "c_minSnap_septic_restToRest",
+    "bc": "rest-to-rest with jerk = 0 at both ends",
+    "coeffs": [
+     0,
+     0,
+     0,
+     0,
+     35,
+     -84,
+     70,
+     -20
+    ],
+    "peakSpeed": 2.1875,
+    "atU": 0.5,
+    "peakAbsAccel": 7.513188,
+    "atUa": 0.723605,
+    "peakAbsJerk": 52.5,
+    "atUj": 0.5,
+    "exitSpeed": 0,
+    "exitAccel": 0,
+    "startJerk": 0,
+    "jerkL2": 1120,
+    "snapL2": 100800,
+    "monotone": true
+   },
+   {
+    "name": "c2_minSnap_sextic_currentBC",
+    "bc": "current BCs plus j(0)=j(1)=0 (exit speed free, solved)",
+    "coeffs": [
+     0,
+     0,
+     0,
+     0,
+     5,
+     -6,
+     2
+    ],
+    "peakSpeed": 2,
+    "atU": 1,
+    "peakAbsAccel": 3.75,
+    "atUa": 0.5,
+    "peakAbsJerk": 11.547005,
+    "atUj": 0.788675,
+    "exitSpeed": 2,
+    "exitAccel": 0,
+    "startJerk": 0,
+    "jerkL2": 68.571429,
+    "snapL2": 2880,
+    "monotone": true
+   },
+   {
+    "name": "d_Scurve7_restToRest_equalPhases",
+    "bc": "7 equal phases, jerk in {+J,0,-J}, rest-to-rest",
+    "jerkLevels": [
+     42.875,
+     0,
+     -42.875,
+     0,
+     -42.875,
+     0,
+     42.875
+    ],
+    "peakSpeed": 1.75,
+    "atU": 0.428575,
+    "peakAbsAccel": 6.125,
+    "atUa": 0.14286,
+    "peakAbsJerk": 42.875,
+    "atUj": 0,
+    "exitSpeed": 0,
+    "exitAccel": 0,
+    "startJerk": 42.875,
+    "jerkL2": 1050.4375,
+    "snapL2": "infinite (jerk steps => Dirac snap)",
+    "monotone": true
+   },
+   {
+    "name": "d2_Scurve3_currentBC_equalThirds",
+    "bc": "3 equal phases, v(0)=a(0)=0, a(1)=0, exits at speed",
+    "jerkLevels": [
+     9,
+     0,
+     -9
+    ],
+    "peakSpeed": 2,
+    "atU": 1,
+    "peakAbsAccel": 3,
+    "atUa": 0.333335,
+    "peakAbsJerk": 9,
+    "atUj": 0,
+    "exitSpeed": 2,
+    "exitAccel": 0,
+    "startJerk": 9,
+    "jerkL2": 54,
+    "snapL2": "infinite (jerk steps => Dirac snap)",
+    "monotone": true
+   }
+  ]
+ },
+ "C_E_corners_and_onscreen": {
+  "arrows": 16930,
+  "corners": 14732,
+  "distanceD": {
+   "count": 16930,
+   "min": 340,
+   "p50": 788,
+   "p95": 956,
+   "max": 1040,
+   "mean": 769.892
+  },
+  "perProfile": {
+   "a_current_quartic_2u3-u4": {
+    "tailSpeedAtCornerCssPxPerS": {
+     "count": 14732,
+     "min": 718.926,
+     "p50": 1228.837,
+     "p95": 2029.651,
+     "max": 2461.616,
+     "mean": 1257.666
+    },
+    "tailSpeedAtCornerCellsPerS": {
+     "count": 14732,
+     "min": 21.502,
+     "p50": 42.256,
+     "p95": 74.014,
+     "max": 85.333,
+     "mean": 42.857
+    },
+    "sharpCornerVelocityJumpCssPxPerS": {
+     "count": 14732,
+     "min": 1016.714,
+     "p50": 1737.838,
+     "p95": 2870.36,
+     "max": 3481.251,
+     "mean": 1778.608
+    },
+    "tailStepPer60HzFrameAtCornerCells": {
+     "count": 14732,
+     "min": 0.358,
+     "p50": 0.704,
+     "p95": 1.234,
+     "max": 1.422,
+     "mean": 0.714
+    },
+    "cornerCrossingTimeFractionU": {
+     "count": 14732,
+     "min": 0.249,
+     "p50": 0.334,
+     "p95": 0.44,
+     "max": 0.484,
+     "mean": 0.334
+    },
+    "drawnCornerMorphDurationMs": {
+     "count": 14732,
+     "min": 7.773,
+     "p50": 16.875,
+     "p95": 32.127,
+     "max": 39.087,
+     "mean": 20.637
+    },
+    "cornersFasterThanCapForLateralLeqTangentialPeak_circle7_5": 14732,
+    "roundedCorners": {
+     "circle": {
+      "peakLateralAccelCssPxPerS2": {
+       "count": 14732,
+       "min": 98197.008,
+       "p50": 224629.042,
+       "p95": 537380.632,
+       "max": 711045.722,
+       "mean": 236086.235
+      },
+      "peakTotalAccelCssPxPerS2": {
+       "count": 14732,
+       "min": 99229.036,
+       "p50": 225346.519,
+       "p95": 537776.965,
+       "max": 711358.621,
+       "mean": 236919.622
+      },
+      "peakJerkInsideCornerCssPxPerS3": {
+       "count": 14732,
+       "min": 13226765.617,
+       "p50": 38932114.02,
+       "p95": 142214933.453,
+       "max": 215248574.373,
+       "mean": 48093630.03
+      },
+      "lateralAccelStepAtEntryCssPxPerS2": {
+       "count": 14732,
+       "min": 55431.913,
+       "p50": 169688.375,
+       "p95": 472778.063,
+       "max": 644877.267,
+       "mean": 182153.801
+      },
+      "timeInCornerMs": {
+       "count": 14732,
+       "min": 4.965,
+       "p50": 10.319,
+       "p95": 16.739,
+       "max": 20.458,
+       "mean": 11.51
+      },
+      "ratioPeakLateralToWholeFlightPeakTangential": {
+       "count": 14732,
+       "min": 5.294,
+       "p50": 11.355,
+       "p95": 25.946,
+       "max": 33.634,
+       "mean": 11.794
+      },
+      "cornersTraversedWithinOne120HzFrame": 3837,
+      "cornersTraversedWithinOne60HzFrame": 13994
+     },
+     "bezier": {
+      "peakLateralAccelCssPxPerS2": {
+       "count": 14732,
+       "min": 109883.695,
+       "p50": 282679.492,
+       "p95": 718720.947,
+       "max": 960302.034,
+       "mean": 298381.756
+      },
+      "peakTotalAccelCssPxPerS2": {
+       "count": 14732,
+       "min": 110734.21,
+       "p50": 283232.362,
+       "p95": 719007.043,
+       "max": 960533.046,
+       "mean": 299049.81
+      },
+      "peakJerkInsideCornerCssPxPerS3": {
+       "count": 14732,
+       "min": 19898128.268,
+       "p50": 69806211.79,
+       "p95": 276052678.885,
+       "max": 423920996.976,
+       "mean": 88658397.749
+      },
+      "lateralAccelStepAtEntryCssPxPerS2": {
+       "count": 14732,
+       "min": 27715.956,
+       "p50": 85533.988,
+       "p95": 237462.628,
+       "max": 322438.634,
+       "mean": 91500.905
+      },
+      "timeInCornerMs": {
+       "count": 14732,
+       "min": 5.127,
+       "p50": 10.641,
+       "p95": 17.226,
+       "max": 21.055,
+       "mean": 11.845
+      },
+      "ratioPeakLateralToWholeFlightPeakTangential": {
+       "count": 14732,
+       "min": 5.92,
+       "p50": 14.289,
+       "p95": 34.592,
+       "max": 45.424,
+       "mean": 14.888
+      },
+      "cornersTraversedWithinOne120HzFrame": 3658,
+      "cornersTraversedWithinOne60HzFrame": 13107
+     },
+     "clothoid": {
+      "peakLateralAccelCssPxPerS2": {
+       "count": 14732,
+       "min": 145396.425,
+       "p50": 378369.692,
+       "p95": 953548.217,
+       "max": 1272095.643,
+       "mean": 397227.386
+      },
+      "peakTotalAccelCssPxPerS2": {
+       "count": 14732,
+       "min": 146039.254,
+       "p50": 378753.697,
+       "p95": 953761.043,
+       "max": 1272270.065,
+       "mean": 397731.211
+      },
+      "peakJerkInsideCornerCssPxPerS3": {
+       "count": 14732,
+       "min": 40893754.843,
+       "p50": 143570808.261,
+       "p95": 554828788.927,
+       "max": 850247071.409,
+       "mean": 180326935.795
+      },
+      "lateralAccelStepAtEntryCssPxPerS2": {
+       "count": 14732,
+       "min": 0,
+       "p50": 0,
+       "p95": 0,
+       "max": 0,
+       "mean": 0
+      },
+      "timeInCornerMs": {
+       "count": 14732,
+       "min": 5.302,
+       "p50": 10.988,
+       "p95": 17.749,
+       "max": 21.696,
+       "mean": 12.204
+      },
+      "ratioPeakLateralToWholeFlightPeakTangential": {
+       "count": 14732,
+       "min": 7.833,
+       "p50": 19.137,
+       "p95": 45.945,
+       "max": 60.173,
+       "mean": 19.819
+      },
+      "cornersTraversedWithinOne120HzFrame": 3585,
+      "cornersTraversedWithinOne60HzFrame": 12457
+     },
+     "circle_d11.76": {
+      "peakLateralAccelCssPxPerS2": {
+       "count": 14732,
+       "min": 68576.227,
+       "p50": 145246.203,
+       "p95": 344835.175,
+       "max": 462199.544,
+       "mean": 155308.405
+      },
+      "peakTotalAccelCssPxPerS2": {
+       "count": 14732,
+       "min": 70092.853,
+       "p50": 146346.695,
+       "p95": 345452.9,
+       "max": 462681.252,
+       "mean": 156555.058
+      },
+      "peakJerkInsideCornerCssPxPerS3": {
+       "count": 14732,
+       "min": 6636946.426,
+       "p50": 16717206.222,
+       "p95": 60458075.693,
+       "max": 90622679.879,
+       "mean": 20776104.95
+      },
+      "lateralAccelStepAtEntryCssPxPerS2": {
+       "count": 14732,
+       "min": 26298.052,
+       "p50": 90630.945,
+       "p95": 281480.255,
+       "max": 396057.94,
+       "mean": 101786.633
+      },
+      "timeInCornerMs": {
+       "count": 14732,
+       "min": 7.819,
+       "p50": 16.654,
+       "p95": 27.238,
+       "max": 33.263,
+       "mean": 18.625
+      },
+      "ratioPeakLateralToWholeFlightPeakTangential": {
+       "count": 14732,
+       "min": 3.698,
+       "p50": 7.335,
+       "p95": 16.953,
+       "max": 21.863,
+       "mean": 7.763
+      },
+      "cornersTraversedWithinOne120HzFrame": 157,
+      "cornersTraversedWithinOne60HzFrame": 7400
+     },
+     "clothoid_d11.76": {
+      "peakLateralAccelCssPxPerS2": {
+       "count": 14732,
+       "min": 89768.135,
+       "p50": 230404.134,
+       "p95": 596962.569,
+       "max": 806717.934,
+       "mean": 246058.423
+      },
+      "peakTotalAccelCssPxPerS2": {
+       "count": 14732,
+       "min": 90793.403,
+       "p50": 231069.73,
+       "p95": 597316.328,
+       "max": 806992.834,
+       "mean": 246863.52
+      },
+      "peakJerkInsideCornerCssPxPerS3": {
+       "count": 14732,
+       "min": 17227857.156,
+       "p50": 56663243.699,
+       "p95": 227028526.741,
+       "max": 347570757.53,
+       "mean": 72584293.044
+      },
+      "lateralAccelStepAtEntryCssPxPerS2": {
+       "count": 14732,
+       "min": 0,
+       "p50": 0,
+       "p95": 0,
+       "max": 0,
+       "mean": 0
+      },
+      "timeInCornerMs": {
+       "count": 14732,
+       "min": 8.341,
+       "p50": 17.42,
+       "p95": 28.746,
+       "max": 35.116,
+       "mean": 19.65
+      },
+      "ratioPeakLateralToWholeFlightPeakTangential": {
+       "count": 14732,
+       "min": 4.836,
+       "p50": 11.625,
+       "p95": 29.027,
+       "max": 38.159,
+       "mean": 12.276
+      },
+      "cornersTraversedWithinOne120HzFrame": 0,
+      "cornersTraversedWithinOne60HzFrame": 6357
+     }
+    },
+    "onScreen": {
+     "maxSpeedSquareViewBoxCssPxPerS": {
+      "count": 16930,
+      "min": 951.946,
+      "p50": 2553.644,
+      "p95": 3801.129,
+      "max": 4299.896,
+      "mean": 2566.123
+     },
+     "maxSpeedTallBoundCssPxPerS": {
+      "count": 16930,
+      "min": 951.946,
+      "p50": 2701.1,
+      "p95": 3887.515,
+      "max": 4422.581,
+      "mean": 2695.881
+     },
+     "maxSpeedTallBoundCellsPerS": {
+      "count": 16930,
+      "min": 27.533,
+      "p50": 88.478,
+      "p95": 138.741,
+      "max": 179.428,
+      "mean": 89.661
+     },
+     "maxSpeedTallBoundMmPerS": {
+      "count": 16930,
+      "min": 168.574,
+      "p50": 478.321,
+      "p95": 688.415,
+      "max": 783.167,
+      "mean": 477.397
+     },
+     "maxAccelTallBoundCssPxPerS2": {
+      "count": 16930,
+      "min": 14916.184,
+      "p50": 19080.801,
+      "p95": 20777.171,
+      "max": 21808.836,
+      "mean": 18945.568
+     },
+     "cellsPerFrameAt60Hz": {
+      "count": 16930,
+      "min": 0.459,
+      "p50": 1.475,
+      "p95": 2.312,
+      "max": 2.99,
+      "mean": 1.494
+     },
+     "cellsPerFrameAt120Hz": {
+      "count": 16930,
+      "min": 0.229,
+      "p50": 0.737,
+      "p95": 1.156,
+      "max": 1.495,
+      "mean": 0.747
+     },
+     "tailExitTimeFractionU": {
+      "count": 16930,
+      "min": 0.309,
+      "p50": 0.553,
+      "p95": 0.728,
+      "max": 0.776,
+      "mean": 0.56
+     }
+    }
+   },
+   "b_minJerk_quintic_FlashHogan": {
+    "tailSpeedAtCornerCssPxPerS": {
+     "count": 14732,
+     "min": 1136.68,
+     "p50": 1879.62,
+     "p95": 2968.962,
+     "max": 3506.319,
+     "mean": 1911.865
+    },
+    "tailSpeedAtCornerCellsPerS": {
+     "count": 14732,
+     "min": 32.642,
+     "p50": 63.983,
+     "p95": 109.635,
+     "max": 124.421,
+     "mean": 65.136
+    },
+    "sharpCornerVelocityJumpCssPxPerS": {
+     "count": 14732,
+     "min": 1607.509,
+     "p50": 2658.185,
+     "p95": 4198.746,
+     "max": 4958.684,
+     "mean": 2703.786
+    },
+    "tailStepPer60HzFrameAtCornerCells": {
+     "count": 14732,
+     "min": 0.544,
+     "p50": 1.066,
+     "p95": 1.827,
+     "max": 2.074,
+     "mean": 1.086
+    },
+    "cornerCrossingTimeFractionU": {
+     "count": 14732,
+     "min": 0.151,
+     "p50": 0.205,
+     "p95": 0.276,
+     "max": 0.306,
+     "mean": 0.206
+    },
+    "drawnCornerMorphDurationMs": {
+     "count": 14732,
+     "min": 5.301,
+     "p50": 11.031,
+     "p95": 20.287,
+     "max": 25.176,
+     "mean": 13.175
+    },
+    "cornersFasterThanCapForLateralLeqTangentialPeak_circle7_5": 14732,
+    "roundedCorners": {
+     "circle": {
+      "peakLateralAccelCssPxPerS2": {
+       "count": 14732,
+       "min": 243062.035,
+       "p50": 522607.205,
+       "p95": 1142091.524,
+       "max": 1453678.112,
+       "mean": 535784.52
+      },
+      "peakTotalAccelCssPxPerS2": {
+       "count": 14732,
+       "min": 245331.882,
+       "p50": 523991.576,
+       "p95": 1142668.005,
+       "max": 1454107.077,
+       "mean": 537461.544
+      },
+      "peakJerkInsideCornerCssPxPerS3": {
+       "count": 14732,
+       "min": 45650901.194,
+       "p50": 135387338.801,
+       "p95": 452622015.345,
+       "max": 661496923.915,
+       "mean": 160951553.991
+      },
+      "lateralAccelStepAtEntryCssPxPerS2": {
+       "count": 14732,
+       "min": 141260.117,
+       "p50": 404960.149,
+       "p95": 1026583.745,
+       "max": 1340977.077,
+       "mean": 419635.296
+      },
+      "timeInCornerMs": {
+       "count": 14732,
+       "min": 3.402,
+       "p50": 6.818,
+       "p95": 10.716,
+       "max": 13.421,
+       "mean": 7.433
+      },
+      "ratioPeakLateralToWholeFlightPeakTangential": {
+       "count": 14732,
+       "min": 6.864,
+       "p50": 13.727,
+       "p95": 29.003,
+       "max": 35.982,
+       "mean": 13.922
+      },
+      "cornersTraversedWithinOne120HzFrame": 8240,
+      "cornersTraversedWithinOne60HzFrame": 14732
+     },
+     "bezier": {
+      "peakLateralAccelCssPxPerS2": {
+       "count": 14732,
+       "min": 275423.9,
+       "p50": 664067.115,
+       "p95": 1536729.318,
+       "max": 1979390.843,
+       "mean": 681796.593
+      },
+      "peakTotalAccelCssPxPerS2": {
+       "count": 14732,
+       "min": 277340.555,
+       "p50": 665157.02,
+       "p95": 1537168.825,
+       "max": 1979715.616,
+       "mean": 683180.787
+      },
+      "peakJerkInsideCornerCssPxPerS3": {
+       "count": 14732,
+       "min": 71933088.501,
+       "p50": 247003072.692,
+       "p95": 886765381.007,
+       "max": 1314033588.215,
+       "mean": 298869752.424
+      },
+      "lateralAccelStepAtEntryCssPxPerS2": {
+       "count": 14732,
+       "min": 70630.058,
+       "p50": 203548.545,
+       "p95": 513291.872,
+       "max": 670488.538,
+       "mean": 210670.259
+      },
+      "timeInCornerMs": {
+       "count": 14732,
+       "min": 3.513,
+       "p50": 7.033,
+       "p95": 11.03,
+       "max": 13.818,
+       "mean": 7.651
+      },
+      "ratioPeakLateralToWholeFlightPeakTangential": {
+       "count": 14732,
+       "min": 7.766,
+       "p50": 17.442,
+       "p95": 38.993,
+       "max": 48.901,
+       "mean": 17.696
+      },
+      "cornersTraversedWithinOne120HzFrame": 8240,
+      "cornersTraversedWithinOne60HzFrame": 14732
+     },
+     "clothoid": {
+      "peakLateralAccelCssPxPerS2": {
+       "count": 14732,
+       "min": 364518.126,
+       "p50": 888798.815,
+       "p95": 2036000.922,
+       "max": 2621262.362,
+       "mean": 907037.126
+      },
+      "peakTotalAccelCssPxPerS2": {
+       "count": 14732,
+       "min": 365967.139,
+       "p50": 889613.541,
+       "p95": 2036332.368,
+       "max": 2621507.344,
+       "mean": 908081.062
+      },
+      "peakJerkInsideCornerCssPxPerS3": {
+       "count": 14732,
+       "min": 146972427.814,
+       "p50": 505979632.426,
+       "p95": 1779356274.178,
+       "max": 2632592505.268,
+       "mean": 606544988.443
+      },
+      "lateralAccelStepAtEntryCssPxPerS2": {
+       "count": 14732,
+       "min": 0,
+       "p50": 0,
+       "p95": 0,
+       "max": 0,
+       "mean": 0
+      },
+      "timeInCornerMs": {
+       "count": 14732,
+       "min": 3.633,
+       "p50": 7.264,
+       "p95": 11.368,
+       "max": 14.245,
+       "mean": 7.886
+      },
+      "ratioPeakLateralToWholeFlightPeakTangential": {
+       "count": 14732,
+       "min": 10.278,
+       "p50": 23.345,
+       "p95": 51.664,
+       "max": 64.763,
+       "mean": 23.541
+      },
+      "cornersTraversedWithinOne120HzFrame": 8235,
+      "cornersTraversedWithinOne60HzFrame": 14732
+     }
+    },
+    "onScreen": {
+     "maxSpeedSquareViewBoxCssPxPerS": {
+      "count": 16930,
+      "min": 1476.484,
+      "p50": 3542.395,
+      "p95": 4512.095,
+      "max": 4806.313,
+      "mean": 3406.494
+     },
+     "maxSpeedTallBoundCssPxPerS": {
+      "count": 16930,
+      "min": 1476.484,
+      "p50": 3663.889,
+      "p95": 4533.506,
+      "max": 4806.313,
+      "mean": 3533.244
+     },
+     "maxSpeedTallBoundCellsPerS": {
+      "count": 16930,
+      "min": 40.224,
+      "p50": 117.591,
+      "p95": 165.143,
+      "max": 193.452,
+      "mean": 117.573
+     },
+     "maxSpeedTallBoundMmPerS": {
+      "count": 16930,
+      "min": 261.461,
+      "p50": 648.815,
+      "p95": 802.81,
+      "max": 851.12,
+      "mean": 625.68
+     },
+     "maxAccelTallBoundCssPxPerS2": {
+      "count": 16930,
+      "min": 33319.752,
+      "p50": 36755.778,
+      "p95": 39985.683,
+      "max": 41971.125,
+      "mean": 36736.592
+     },
+     "cellsPerFrameAt60Hz": {
+      "count": 16930,
+      "min": 0.67,
+      "p50": 1.96,
+      "p95": 2.752,
+      "max": 3.224,
+      "mean": 1.96
+     },
+     "cellsPerFrameAt120Hz": {
+      "count": 16930,
+      "min": 0.335,
+      "p50": 0.98,
+      "p95": 1.376,
+      "max": 1.612,
+      "mean": 0.98
+     },
+     "tailExitTimeFractionU": {
+      "count": 16930,
+      "min": 0.189,
+      "p50": 0.356,
+      "p95": 0.495,
+      "max": 0.538,
+      "mean": 0.364
+     }
+    }
+   },
+   "c_minSnap_septic_restToRest": {
+    "tailSpeedAtCornerCssPxPerS": {
+     "count": 14732,
+     "min": 1161.28,
+     "p50": 2015.153,
+     "p95": 3303.607,
+     "max": 3956.458,
+     "mean": 2052.086
+    },
+    "tailSpeedAtCornerCellsPerS": {
+     "count": 14732,
+     "min": 35.275,
+     "p50": 69.32,
+     "p95": 120.977,
+     "max": 138.715,
+     "mean": 69.919
+    },
+    "sharpCornerVelocityJumpCssPxPerS": {
+     "count": 14732,
+     "min": 1642.299,
+     "p50": 2849.857,
+     "p95": 4672.006,
+     "max": 5595.276,
+     "mean": 2902.087
+    },
+    "tailStepPer60HzFrameAtCornerCells": {
+     "count": 14732,
+     "min": 0.588,
+     "p50": 1.155,
+     "p95": 2.016,
+     "max": 2.312,
+     "mean": 1.165
+    },
+    "cornerCrossingTimeFractionU": {
+     "count": 14732,
+     "min": 0.188,
+     "p50": 0.241,
+     "p95": 0.305,
+     "max": 0.332,
+     "mean": 0.24
+    },
+    "drawnCornerMorphDurationMs": {
+     "count": 14732,
+     "min": 4.771,
+     "p50": 10.293,
+     "p95": 19.953,
+     "max": 23.967,
+     "mean": 12.801
+    },
+    "cornersFasterThanCapForLateralLeqTangentialPeak_circle7_5": 14732,
+    "roundedCorners": {
+     "circle": {
+      "peakLateralAccelCssPxPerS2": {
+       "count": 14732,
+       "min": 258291.789,
+       "p50": 604384.902,
+       "p95": 1421188.219,
+       "max": 1844452.505,
+       "mean": 629532.383
+      },
+      "peakTotalAccelCssPxPerS2": {
+       "count": 14732,
+       "min": 261241.213,
+       "p50": 606338.979,
+       "p95": 1422140.197,
+       "max": 1845115.035,
+       "mean": 631825.833
+      },
+      "peakJerkInsideCornerCssPxPerS3": {
+       "count": 14732,
+       "min": 57093469.233,
+       "p50": 171835416.717,
+       "p95": 613861491.585,
+       "max": 921414388.121,
+       "mean": 209290389.695
+      },
+      "lateralAccelStepAtEntryCssPxPerS2": {
+       "count": 14732,
+       "min": 141654.995,
+       "p50": 454903.692,
+       "p95": 1256751.195,
+       "max": 1687318.75,
+       "mean": 484826.646
+      },
+      "timeInCornerMs": {
+       "count": 14732,
+       "min": 3.053,
+       "p50": 6.291,
+       "p95": 10.278,
+       "max": 12.476,
+       "mean": 7.075
+      },
+      "ratioPeakLateralToWholeFlightPeakTangential": {
+       "count": 14732,
+       "min": 5.525,
+       "p50": 12.199,
+       "p95": 27.505,
+       "max": 34.837,
+       "mean": 12.558
+      },
+      "cornersTraversedWithinOne120HzFrame": 8240,
+      "cornersTraversedWithinOne60HzFrame": 14732
+     },
+     "bezier": {
+      "peakLateralAccelCssPxPerS2": {
+       "count": 14732,
+       "min": 286067.693,
+       "p50": 759789.345,
+       "p95": 1904791.798,
+       "max": 2501672.856,
+       "mean": 795192.545
+      },
+      "peakTotalAccelCssPxPerS2": {
+       "count": 14732,
+       "min": 288517.285,
+       "p50": 761312.042,
+       "p95": 1905455.432,
+       "max": 2502172.573,
+       "mean": 797054.592
+      },
+      "peakJerkInsideCornerCssPxPerS3": {
+       "count": 14732,
+       "min": 84100081.569,
+       "p50": 307399267.725,
+       "p95": 1195577000.652,
+       "max": 1821152076.955,
+       "mean": 385716762.73
+      },
+      "lateralAccelStepAtEntryCssPxPerS2": {
+       "count": 14732,
+       "min": 70827.498,
+       "p50": 229296.917,
+       "p95": 631133.713,
+       "max": 843659.375,
+       "mean": 243528.269
+      },
+      "timeInCornerMs": {
+       "count": 14732,
+       "min": 3.153,
+       "p50": 6.487,
+       "p95": 10.576,
+       "max": 12.841,
+       "mean": 7.28
+      },
+      "ratioPeakLateralToWholeFlightPeakTangential": {
+       "count": 14732,
+       "min": 6.109,
+       "p50": 15.335,
+       "p95": 36.774,
+       "max": 47.251,
+       "mean": 15.843
+      },
+      "cornersTraversedWithinOne120HzFrame": 8240,
+      "cornersTraversedWithinOne60HzFrame": 14732
+     },
+     "clothoid": {
+      "peakLateralAccelCssPxPerS2": {
+       "count": 14732,
+       "min": 378353.549,
+       "p50": 1013447.541,
+       "p95": 2524145.464,
+       "max": 3313405.502,
+       "mean": 1058415.422
+      },
+      "peakTotalAccelCssPxPerS2": {
+       "count": 14732,
+       "min": 380194.985,
+       "p50": 1014521.996,
+       "p95": 2524646.033,
+       "max": 3313782.505,
+       "mean": 1059816.392
+      },
+      "peakJerkInsideCornerCssPxPerS3": {
+       "count": 14732,
+       "min": 173172092.336,
+       "p50": 632409795.304,
+       "p95": 2414916651.77,
+       "max": 3650800602.054,
+       "mean": 784191112.933
+      },
+      "lateralAccelStepAtEntryCssPxPerS2": {
+       "count": 14732,
+       "min": 0,
+       "p50": 0,
+       "p95": 0,
+       "max": 0,
+       "mean": 0
+      },
+      "timeInCornerMs": {
+       "count": 14732,
+       "min": 3.26,
+       "p50": 6.699,
+       "p95": 10.895,
+       "max": 13.231,
+       "mean": 7.5
+      },
+      "ratioPeakLateralToWholeFlightPeakTangential": {
+       "count": 14732,
+       "min": 8.079,
+       "p50": 20.541,
+       "p95": 48.734,
+       "max": 62.582,
+       "mean": 21.086
+      },
+      "cornersTraversedWithinOne120HzFrame": 8240,
+      "cornersTraversedWithinOne60HzFrame": 14732
+     }
+    },
+    "onScreen": {
+     "maxSpeedSquareViewBoxCssPxPerS": {
+      "count": 16930,
+      "min": 1555.955,
+      "p50": 4037.258,
+      "p95": 5256.502,
+      "max": 5604.595,
+      "mean": 3891.021
+     },
+     "maxSpeedTallBoundCssPxPerS": {
+      "count": 16930,
+      "min": 1555.955,
+      "p50": 4202.757,
+      "p95": 5286.571,
+      "max": 5604.595,
+      "mean": 4048.49
+     },
+     "maxSpeedTallBoundCellsPerS": {
+      "count": 16930,
+      "min": 44.793,
+      "p50": 134.395,
+      "p95": 191.596,
+      "max": 225.694,
+      "mean": 134.695
+     },
+     "maxSpeedTallBoundMmPerS": {
+      "count": 16930,
+      "min": 275.534,
+      "p50": 744.24,
+      "p95": 936.165,
+      "max": 992.482,
+      "mean": 716.921
+     },
+     "maxAccelTallBoundCssPxPerS2": {
+      "count": 16930,
+      "min": 40911.763,
+      "p50": 47831.118,
+      "p95": 52034.266,
+      "max": 54617.966,
+      "mean": 47760.869
+     },
+     "cellsPerFrameAt60Hz": {
+      "count": 16930,
+      "min": 0.747,
+      "p50": 2.24,
+      "p95": 3.193,
+      "max": 3.762,
+      "mean": 2.245
+     },
+     "cellsPerFrameAt120Hz": {
+      "count": 16930,
+      "min": 0.373,
+      "p50": 1.12,
+      "p95": 1.597,
+      "max": 1.881,
+      "mean": 1.122
+     },
+     "tailExitTimeFractionU": {
+      "count": 16930,
+      "min": 0.225,
+      "p50": 0.376,
+      "p95": 0.496,
+      "max": 0.533,
+      "mean": 0.382
+     }
+    }
+   },
+   "c2_minSnap_sextic_currentBC": {
+    "tailSpeedAtCornerCssPxPerS": {
+     "count": 14732,
+     "min": 753.442,
+     "p50": 1333.225,
+     "p95": 2244.874,
+     "max": 2732.95,
+     "mean": 1363.273
+    },
+    "tailSpeedAtCornerCellsPerS": {
+     "count": 14732,
+     "min": 23.442,
+     "p50": 46.138,
+     "p95": 81.584,
+     "max": 94.446,
+     "mean": 46.456
+    },
+    "sharpCornerVelocityJumpCssPxPerS": {
+     "count": 14732,
+     "min": 1065.528,
+     "p50": 1885.465,
+     "p95": 3174.732,
+     "max": 3864.976,
+     "mean": 1927.959
+    },
+    "tailStepPer60HzFrameAtCornerCells": {
+     "count": 14732,
+     "min": 0.391,
+     "p50": 0.769,
+     "p95": 1.36,
+     "max": 1.574,
+     "mean": 0.774
+    },
+    "cornerCrossingTimeFractionU": {
+     "count": 14732,
+     "min": 0.299,
+     "p50": 0.379,
+     "p95": 0.475,
+     "max": 0.515,
+     "mean": 0.378
+    },
+    "drawnCornerMorphDurationMs": {
+     "count": 14732,
+     "min": 7.032,
+     "p50": 15.559,
+     "p95": 30.787,
+     "max": 36.55,
+     "mean": 19.631
+    },
+    "cornersFasterThanCapForLateralLeqTangentialPeak_circle7_5": 14732,
+    "roundedCorners": {
+     "circle": {
+      "peakLateralAccelCssPxPerS2": {
+       "count": 14732,
+       "min": 109363.077,
+       "p50": 265429.058,
+       "p95": 658600.183,
+       "max": 875900.426,
+       "mean": 280968.86
+      },
+      "peakTotalAccelCssPxPerS2": {
+       "count": 14732,
+       "min": 110694.242,
+       "p50": 266379.72,
+       "p95": 659103.218,
+       "max": 876298.446,
+       "mean": 282060.011
+      },
+      "peakJerkInsideCornerCssPxPerS3": {
+       "count": 14732,
+       "min": 15787578.345,
+       "p50": 49786170.693,
+       "p95": 193130678.16,
+       "max": 293692711.897,
+       "mean": 63238001.353
+      },
+      "lateralAccelStepAtEntryCssPxPerS2": {
+       "count": 14732,
+       "min": 58952.51,
+       "p50": 196490.21,
+       "p95": 578081.176,
+       "max": 792894.902,
+       "mean": 214541.632
+      },
+      "timeInCornerMs": {
+       "count": 14732,
+       "min": 4.487,
+       "p50": 9.449,
+       "p95": 15.729,
+       "max": 18.819,
+       "mean": 10.775
+      },
+      "ratioPeakLateralToWholeFlightPeakTangential": {
+       "count": 14732,
+       "min": 4.665,
+       "p50": 10.734,
+       "p95": 25.359,
+       "max": 33.146,
+       "mean": 11.222
+      },
+      "cornersTraversedWithinOne120HzFrame": 4081,
+      "cornersTraversedWithinOne60HzFrame": 14703
+     },
+     "bezier": {
+      "peakLateralAccelCssPxPerS2": {
+       "count": 14732,
+       "min": 120281.135,
+       "p50": 330603.27,
+       "p95": 876228.155,
+       "max": 1181983.305,
+       "mean": 353549.742
+      },
+      "peakTotalAccelCssPxPerS2": {
+       "count": 14732,
+       "min": 121372.534,
+       "p50": 331274.54,
+       "p95": 876603.17,
+       "max": 1182278.639,
+       "mean": 354422.393
+      },
+      "peakJerkInsideCornerCssPxPerS3": {
+       "count": 14732,
+       "min": 22962761.648,
+       "p50": 88337901.244,
+       "p95": 374046328.05,
+       "max": 578389651.495,
+       "mean": 116064831.61
+      },
+      "lateralAccelStepAtEntryCssPxPerS2": {
+       "count": 14732,
+       "min": 29476.255,
+       "p50": 99365.051,
+       "p95": 289040.588,
+       "max": 396447.451,
+       "mean": 107803.096
+      },
+      "timeInCornerMs": {
+       "count": 14732,
+       "min": 4.633,
+       "p50": 9.743,
+       "p95": 16.182,
+       "max": 19.364,
+       "mean": 11.085
+      },
+      "ratioPeakLateralToWholeFlightPeakTangential": {
+       "count": 14732,
+       "min": 5.125,
+       "p50": 13.416,
+       "p95": 33.835,
+       "max": 44.728,
+       "mean": 14.103
+      },
+      "cornersTraversedWithinOne120HzFrame": 3903,
+      "cornersTraversedWithinOne60HzFrame": 14583
+     },
+     "clothoid": {
+      "peakLateralAccelCssPxPerS2": {
+       "count": 14732,
+       "min": 158993.469,
+       "p50": 439589.796,
+       "p95": 1166273.78,
+       "max": 1565805.558,
+       "mean": 470747.901
+      },
+      "peakTotalAccelCssPxPerS2": {
+       "count": 14732,
+       "min": 159813.141,
+       "p50": 440139.309,
+       "p95": 1166567.589,
+       "max": 1566028.505,
+       "mean": 471403.505
+      },
+      "peakJerkInsideCornerCssPxPerS3": {
+       "count": 14732,
+       "min": 47355444.445,
+       "p50": 182056967.289,
+       "p95": 751587662.259,
+       "max": 1160019264.414,
+       "mean": 236280204.077
+      },
+      "lateralAccelStepAtEntryCssPxPerS2": {
+       "count": 14732,
+       "min": 0,
+       "p50": 0,
+       "p95": 0,
+       "max": 0,
+       "mean": 0
+      },
+      "timeInCornerMs": {
+       "count": 14732,
+       "min": 4.791,
+       "p50": 10.06,
+       "p95": 16.668,
+       "max": 19.949,
+       "mean": 11.418
+      },
+      "ratioPeakLateralToWholeFlightPeakTangential": {
+       "count": 14732,
+       "min": 6.773,
+       "p50": 17.977,
+       "p95": 45.018,
+       "max": 59.253,
+       "mean": 18.778
+      },
+      "cornersTraversedWithinOne120HzFrame": 3903,
+      "cornersTraversedWithinOne60HzFrame": 13994
+     }
+    },
+    "onScreen": {
+     "maxSpeedSquareViewBoxCssPxPerS": {
+      "count": 16930,
+      "min": 1021.006,
+      "p50": 2834.651,
+      "p95": 4126.916,
+      "max": 4602.798,
+      "mean": 2822.429
+     },
+     "maxSpeedTallBoundCssPxPerS": {
+      "count": 16930,
+      "min": 1021.006,
+      "p50": 2998.148,
+      "p95": 4198.699,
+      "max": 4702.421,
+      "mean": 2962.598
+     },
+     "maxSpeedTallBoundCellsPerS": {
+      "count": 16930,
+      "min": 30.462,
+      "p50": 97.937,
+      "p95": 150.45,
+      "max": 190.901,
+      "mean": 98.533
+     },
+     "maxSpeedTallBoundMmPerS": {
+      "count": 16930,
+      "min": 180.804,
+      "p50": 530.923,
+      "p95": 743.521,
+      "max": 832.722,
+      "mean": 524.628
+     },
+     "maxAccelTallBoundCssPxPerS2": {
+      "count": 16930,
+      "min": 18338.547,
+      "p50": 23873.578,
+      "p95": 25971.463,
+      "max": 27261.045,
+      "mean": 23719.89
+     },
+     "cellsPerFrameAt60Hz": {
+      "count": 16930,
+      "min": 0.508,
+      "p50": 1.632,
+      "p95": 2.508,
+      "max": 3.182,
+      "mean": 1.642
+     },
+     "cellsPerFrameAt120Hz": {
+      "count": 16930,
+      "min": 0.254,
+      "p50": 0.816,
+      "p95": 1.254,
+      "max": 1.591,
+      "mean": 0.821
+     },
+     "tailExitTimeFractionU": {
+      "count": 16930,
+      "min": 0.355,
+      "p50": 0.577,
+      "p95": 0.737,
+      "max": 0.781,
+      "mean": 0.584
+     }
+    }
+   },
+   "d_Scurve7_restToRest_equalPhases": {
+    "tailSpeedAtCornerCssPxPerS": {
+     "count": 14732,
+     "min": 1195.81,
+     "p50": 1962.462,
+     "p95": 3097.116,
+     "max": 3675.945,
+     "mean": 1999.158
+    },
+    "tailSpeedAtCornerCellsPerS": {
+     "count": 14732,
+     "min": 34.018,
+     "p50": 66.647,
+     "p95": 114.114,
+     "max": 129.903,
+     "mean": 68.11
+    },
+    "sharpCornerVelocityJumpCssPxPerS": {
+     "count": 14732,
+     "min": 1691.13,
+     "p50": 2775.341,
+     "p95": 4379.983,
+     "max": 5198.571,
+     "mean": 2827.236
+    },
+    "tailStepPer60HzFrameAtCornerCells": {
+     "count": 14732,
+     "min": 0.567,
+     "p50": 1.111,
+     "p95": 1.902,
+     "max": 2.165,
+     "mean": 1.135
+    },
+    "cornerCrossingTimeFractionU": {
+     "count": 14732,
+     "min": 0.156,
+     "p50": 0.208,
+     "p95": 0.275,
+     "max": 0.305,
+     "mean": 0.208
+    },
+    "drawnCornerMorphDurationMs": {
+     "count": 14732,
+     "min": 5.084,
+     "p50": 10.564,
+     "p95": 19.386,
+     "max": 24.011,
+     "mean": 12.65
+    },
+    "cornersFasterThanCapForLateralLeqTangentialPeak_circle7_5": 14732,
+    "roundedCorners": {
+     "circle": {
+      "peakLateralAccelCssPxPerS2": {
+       "count": 14732,
+       "min": 269285.895,
+       "p50": 568825.04,
+       "p95": 1246439.6,
+       "max": 1598303.245,
+       "mean": 584564.63
+      },
+      "peakTotalAccelCssPxPerS2": {
+       "count": 14732,
+       "min": 271787.528,
+       "p50": 570257.229,
+       "p95": 1247139.502,
+       "max": 1598773.812,
+       "mean": 586356.614
+      },
+      "peakJerkInsideCornerCssPxPerS3": {
+       "count": 14732,
+       "min": 51302406.617,
+       "p50": 152747173.021,
+       "p95": 510828600.78,
+       "max": 754608018.723,
+       "mean": 183138557.502
+      },
+      "lateralAccelStepAtEntryCssPxPerS2": {
+       "count": 14732,
+       "min": 153704.016,
+       "p50": 445338.983,
+       "p95": 1113463.12,
+       "max": 1471797.978,
+       "mean": 457638.576
+      },
+      "timeInCornerMs": {
+       "count": 14732,
+       "min": 3.259,
+       "p50": 6.546,
+       "p95": 10.196,
+       "max": 12.863,
+       "mean": 7.094
+      },
+      "ratioPeakLateralToWholeFlightPeakTangential": {
+       "count": 14732,
+       "min": 7.164,
+       "p50": 14.083,
+       "p95": 29.719,
+       "max": 37.125,
+       "mean": 14.319
+      },
+      "cornersTraversedWithinOne120HzFrame": 8325,
+      "cornersTraversedWithinOne60HzFrame": 14732
+     },
+     "bezier": {
+      "peakLateralAccelCssPxPerS2": {
+       "count": 14732,
+       "min": 304545.595,
+       "p50": 724755.965,
+       "p95": 1673025.688,
+       "max": 2175528.687,
+       "mean": 744133.028
+      },
+      "peakTotalAccelCssPxPerS2": {
+       "count": 14732,
+       "min": 306759.818,
+       "p50": 725880.563,
+       "p95": 1673547.195,
+       "max": 2175900.309,
+       "mean": 745643.072
+      },
+      "peakJerkInsideCornerCssPxPerS3": {
+       "count": 14732,
+       "min": 81333600.953,
+       "p50": 279538027.365,
+       "p95": 1001461233.483,
+       "max": 1495308426.765,
+       "mean": 340215445.065
+      },
+      "lateralAccelStepAtEntryCssPxPerS2": {
+       "count": 14732,
+       "min": 76852.008,
+       "p50": 223247.916,
+       "p95": 557597.722,
+       "max": 735898.989,
+       "mean": 229745.754
+      },
+      "timeInCornerMs": {
+       "count": 14732,
+       "min": 3.366,
+       "p50": 6.752,
+       "p95": 10.497,
+       "max": 13.245,
+       "mean": 7.303
+      },
+      "ratioPeakLateralToWholeFlightPeakTangential": {
+       "count": 14732,
+       "min": 8.059,
+       "p50": 17.944,
+       "p95": 39.882,
+       "max": 50.43,
+       "mean": 18.207
+      },
+      "cornersTraversedWithinOne120HzFrame": 8240,
+      "cornersTraversedWithinOne60HzFrame": 14732
+     },
+     "clothoid": {
+      "peakLateralAccelCssPxPerS2": {
+       "count": 14732,
+       "min": 403023.121,
+       "p50": 969754.587,
+       "p95": 2216766.525,
+       "max": 2881086.546,
+       "mean": 989989.41
+      },
+      "peakTotalAccelCssPxPerS2": {
+       "count": 14732,
+       "min": 404698.904,
+       "p50": 970521.715,
+       "p95": 2217160.14,
+       "max": 2881366.422,
+       "mean": 991129.124
+      },
+      "peakJerkInsideCornerCssPxPerS3": {
+       "count": 14732,
+       "min": 166119071.885,
+       "p50": 569971404.931,
+       "p95": 2010078446.302,
+       "max": 2996913068.105,
+       "mean": 690395115.503
+      },
+      "lateralAccelStepAtEntryCssPxPerS2": {
+       "count": 14732,
+       "min": 0,
+       "p50": 0,
+       "p95": 0,
+       "max": 0,
+       "mean": 0
+      },
+      "timeInCornerMs": {
+       "count": 14732,
+       "min": 3.48,
+       "p50": 6.974,
+       "p95": 10.819,
+       "max": 13.654,
+       "mean": 7.527
+      },
+      "ratioPeakLateralToWholeFlightPeakTangential": {
+       "count": 14732,
+       "min": 10.664,
+       "p50": 24.012,
+       "p95": 52.845,
+       "max": 66.791,
+       "mean": 24.221
+      },
+      "cornersTraversedWithinOne120HzFrame": 8240,
+      "cornersTraversedWithinOne60HzFrame": 14732
+     }
+    },
+    "onScreen": {
+     "maxSpeedSquareViewBoxCssPxPerS": {
+      "count": 16930,
+      "min": 1548.626,
+      "p50": 3632.479,
+      "p95": 4295.981,
+      "max": 4573.333,
+      "mean": 3427.53
+     },
+     "maxSpeedTallBoundCssPxPerS": {
+      "count": 16930,
+      "min": 1548.626,
+      "p50": 3726.774,
+      "p95": 4296.992,
+      "max": 4579.856,
+      "mean": 3540.017
+     },
+     "maxSpeedTallBoundCellsPerS": {
+      "count": 16930,
+      "min": 41.974,
+      "p50": 119.112,
+      "p95": 160.706,
+      "max": 180.556,
+      "mean": 117.837
+     },
+     "maxSpeedTallBoundMmPerS": {
+      "count": 16930,
+      "min": 274.236,
+      "p50": 659.951,
+      "p95": 760.927,
+      "max": 811.018,
+      "mean": 626.879
+     },
+     "maxAccelTallBoundCssPxPerS2": {
+      "count": 16930,
+      "min": 35680.786,
+      "p50": 38993.511,
+      "p95": 42420.057,
+      "max": 44526.374,
+      "mean": 38975.265
+     },
+     "cellsPerFrameAt60Hz": {
+      "count": 16930,
+      "min": 0.7,
+      "p50": 1.985,
+      "p95": 2.678,
+      "max": 3.009,
+      "mean": 1.964
+     },
+     "cellsPerFrameAt120Hz": {
+      "count": 16930,
+      "min": 0.35,
+      "p50": 0.993,
+      "p95": 1.339,
+      "max": 1.505,
+      "mean": 0.982
+     },
+     "tailExitTimeFractionU": {
+      "count": 16930,
+      "min": 0.192,
+      "p50": 0.352,
+      "p95": 0.495,
+      "max": 0.541,
+      "mean": 0.362
+     }
+    }
+   },
+   "d2_Scurve3_currentBC_equalThirds": {
+    "tailSpeedAtCornerCssPxPerS": {
+     "count": 14732,
+     "min": 719.716,
+     "p50": 1272.212,
+     "p95": 2090.551,
+     "max": 2517.635,
+     "mean": 1290.718
+    },
+    "tailSpeedAtCornerCellsPerS": {
+     "count": 14732,
+     "min": 22.302,
+     "p50": 43.836,
+     "p95": 76.506,
+     "max": 87.811,
+     "mean": 43.979
+    },
+    "sharpCornerVelocityJumpCssPxPerS": {
+     "count": 14732,
+     "min": 1017.833,
+     "p50": 1799.179,
+     "p95": 2956.486,
+     "max": 3560.474,
+     "mean": 1825.351
+    },
+    "tailStepPer60HzFrameAtCornerCells": {
+     "count": 14732,
+     "min": 0.372,
+     "p50": 0.731,
+     "p95": 1.275,
+     "max": 1.464,
+     "mean": 0.733
+    },
+    "cornerCrossingTimeFractionU": {
+     "count": 14732,
+     "min": 0.262,
+     "p50": 0.346,
+     "p95": 0.448,
+     "max": 0.491,
+     "mean": 0.345
+    },
+    "drawnCornerMorphDurationMs": {
+     "count": 14732,
+     "min": 7.541,
+     "p50": 16.316,
+     "p95": 32.159,
+     "max": 38.31,
+     "mean": 20.517
+    },
+    "cornersFasterThanCapForLateralLeqTangentialPeak_circle7_5": 14732,
+    "roundedCorners": {
+     "circle": {
+      "peakLateralAccelCssPxPerS2": {
+       "count": 14732,
+       "min": 99530.31,
+       "p50": 241240.223,
+       "p95": 569112.261,
+       "max": 745110.128,
+       "mean": 250333.178
+      },
+      "peakTotalAccelCssPxPerS2": {
+       "count": 14732,
+       "min": 100717.146,
+       "p50": 242050.023,
+       "p95": 569504.781,
+       "max": 745409.976,
+       "mean": 251283.546
+      },
+      "peakJerkInsideCornerCssPxPerS3": {
+       "count": 14732,
+       "min": 13668098.437,
+       "p50": 43330410.515,
+       "p95": 155301728.035,
+       "max": 233968402.497,
+       "mean": 52722235.938
+      },
+      "lateralAccelStepAtEntryCssPxPerS2": {
+       "count": 14732,
+       "min": 54328.998,
+       "p50": 179090.031,
+       "p95": 502696.803,
+       "max": 678694.67,
+       "mean": 192237.775
+      },
+      "timeInCornerMs": {
+       "count": 14732,
+       "min": 4.824,
+       "p50": 9.948,
+       "p95": 16.494,
+       "max": 19.76,
+       "mean": 11.316
+      },
+      "ratioPeakLateralToWholeFlightPeakTangential": {
+       "count": 14732,
+       "min": 5.317,
+       "p50": 12.194,
+       "p95": 27.571,
+       "max": 35.245,
+       "mean": 12.504
+      },
+      "cornersTraversedWithinOne120HzFrame": 3903,
+      "cornersTraversedWithinOne60HzFrame": 14278
+     },
+     "bezier": {
+      "peakLateralAccelCssPxPerS2": {
+       "count": 14732,
+       "min": 109830.092,
+       "p50": 301182.542,
+       "p95": 762585.932,
+       "max": 1008349.519,
+       "mean": 315769.496
+      },
+      "peakTotalAccelCssPxPerS2": {
+       "count": 14732,
+       "min": 110790.997,
+       "p50": 301812.81,
+       "p95": 762878.911,
+       "max": 1008571.109,
+       "mean": 316530.3
+      },
+      "peakJerkInsideCornerCssPxPerS3": {
+       "count": 14732,
+       "min": 19992414.847,
+       "p50": 77077313.367,
+       "p95": 302676153.116,
+       "max": 461936011.646,
+       "mean": 97039002.711
+      },
+      "lateralAccelStepAtEntryCssPxPerS2": {
+       "count": 14732,
+       "min": 27164.499,
+       "p50": 90582.192,
+       "p95": 252456.785,
+       "max": 339347.335,
+       "mean": 96571.098
+      },
+      "timeInCornerMs": {
+       "count": 14732,
+       "min": 4.981,
+       "p50": 10.259,
+       "p95": 16.969,
+       "max": 20.336,
+       "mean": 11.643
+      },
+      "ratioPeakLateralToWholeFlightPeakTangential": {
+       "count": 14732,
+       "min": 5.868,
+       "p50": 15.286,
+       "p95": 36.844,
+       "max": 47.697,
+       "mean": 15.752
+      },
+      "cornersTraversedWithinOne120HzFrame": 3837,
+      "cornersTraversedWithinOne60HzFrame": 13499
+     },
+     "clothoid": {
+      "peakLateralAccelCssPxPerS2": {
+       "count": 14732,
+       "min": 145232.175,
+       "p50": 400936.328,
+       "p95": 1011003.448,
+       "max": 1335639.541,
+       "mean": 420304.883
+      },
+      "peakTotalAccelCssPxPerS2": {
+       "count": 14732,
+       "min": 145953.133,
+       "p50": 401442.365,
+       "p95": 1011210.492,
+       "max": 1335806.84,
+       "mean": 420875.83
+      },
+      "peakJerkInsideCornerCssPxPerS3": {
+       "count": 14732,
+       "min": 41219880.433,
+       "p50": 158647028.65,
+       "p95": 610969015.781,
+       "max": 926199615.287,
+       "mean": 197344861.566
+      },
+      "lateralAccelStepAtEntryCssPxPerS2": {
+       "count": 14732,
+       "min": 0,
+       "p50": 0,
+       "p95": 0,
+       "max": 0,
+       "mean": 0
+      },
+      "timeInCornerMs": {
+       "count": 14732,
+       "min": 5.151,
+       "p50": 10.594,
+       "p95": 17.478,
+       "max": 20.954,
+       "mean": 11.993
+      },
+      "ratioPeakLateralToWholeFlightPeakTangential": {
+       "count": 14732,
+       "min": 7.759,
+       "p50": 20.479,
+       "p95": 48.827,
+       "max": 63.179,
+       "mean": 20.966
+      },
+      "cornersTraversedWithinOne120HzFrame": 3776,
+      "cornersTraversedWithinOne60HzFrame": 12638
+     }
+    },
+    "onScreen": {
+     "maxSpeedSquareViewBoxCssPxPerS": {
+      "count": 16930,
+      "min": 973.829,
+      "p50": 2595.301,
+      "p95": 3887.205,
+      "max": 4391.465,
+      "mean": 2621.144
+     },
+     "maxSpeedTallBoundCssPxPerS": {
+      "count": 16930,
+      "min": 973.829,
+      "p50": 2747.459,
+      "p95": 3976.646,
+      "max": 4508.451,
+      "mean": 2751.928
+     },
+     "maxSpeedTallBoundCellsPerS": {
+      "count": 16930,
+      "min": 28.349,
+      "p50": 89.997,
+      "p95": 141.9,
+      "max": 182.946,
+      "mean": 91.526
+     },
+     "maxSpeedTallBoundMmPerS": {
+      "count": 16930,
+      "min": 172.449,
+      "p50": 486.53,
+      "p95": 704.199,
+      "max": 798.373,
+      "mean": 487.321
+     },
+     "maxAccelTallBoundCssPxPerS2": {
+      "count": 16930,
+      "min": 16841.881,
+      "p50": 19098.863,
+      "p95": 20777.171,
+      "max": 21808.836,
+      "mean": 19087.942
+     },
+     "cellsPerFrameAt60Hz": {
+      "count": 16930,
+      "min": 0.472,
+      "p50": 1.5,
+      "p95": 2.365,
+      "max": 3.049,
+      "mean": 1.525
+     },
+     "cellsPerFrameAt120Hz": {
+      "count": 16930,
+      "min": 0.236,
+      "p50": 0.75,
+      "p95": 1.182,
+      "max": 1.525,
+      "mean": 0.763
+     },
+     "tailExitTimeFractionU": {
+      "count": 16930,
+      "min": 0.321,
+      "p50": 0.559,
+      "p95": 0.731,
+      "max": 0.777,
+      "mean": 0.566
+     }
+    }
+   }
+  },
+  "example_n9_currentProfile": [
+   {
+    "level": "atlas-0011",
+    "arrow": 3,
+    "cells": 4,
+    "cornerIndex": 1,
+    "D": 620,
+    "cssPxPerUnit": 1.394,
+    "tailCrossesAtMs": 107.4,
+    "vTailUnitsPerS": 736.6,
+    "vTailCssPxPerS": 1026.5,
+    "sharpImpulseCssPxPerS": 1451.7,
+    "circleR7_5_peakLateralCssPxPerS2": 120212.1,
+    "circleR7_5_timeInCornerMs": 16.739
+   },
+   {
+    "level": "atlas-0015",
+    "arrow": 4,
+    "cells": 4,
+    "cornerIndex": 2,
+    "D": 620,
+    "cssPxPerUnit": 1.394,
+    "tailCrossesAtMs": 137.6,
+    "vTailUnitsPerS": 1124.8,
+    "vTailCssPxPerS": 1567.7,
+    "sharpImpulseCssPxPerS": 2217.1,
+    "circleR7_5_peakLateralCssPxPerS2": 256799.6,
+    "circleR7_5_timeInCornerMs": 10.679
+   },
+   {
+    "level": "atlas-0015",
+    "arrow": 5,
+    "cells": 3,
+    "cornerIndex": 1,
+    "D": 592,
+    "cssPxPerUnit": 1.394,
+    "tailCrossesAtMs": 109.2,
+    "vTailUnitsPerS": 723.7,
+    "vTailCssPxPerS": 1008.6,
+    "sharpImpulseCssPxPerS": 1426.4,
+    "circleR7_5_peakLateralCssPxPerS2": 116022.3,
+    "circleR7_5_timeInCornerMs": 17.034
+   },
+   {
+    "level": "atlas-0019",
+    "arrow": 6,
+    "cells": 3,
+    "cornerIndex": 1,
+    "D": 592,
+    "cssPxPerUnit": 1.394,
+    "tailCrossesAtMs": 109.2,
+    "vTailUnitsPerS": 723.7,
+    "vTailCssPxPerS": 1008.6,
+    "sharpImpulseCssPxPerS": 1426.4,
+    "circleR7_5_peakLateralCssPxPerS2": 116022.3,
+    "circleR7_5_timeInCornerMs": 17.034
+   },
+   {
+    "level": "atlas-0020",
+    "arrow": 3,
+    "cells": 4,
+    "cornerIndex": 1,
+    "D": 620,
+    "cssPxPerUnit": 1.394,
+    "tailCrossesAtMs": 107.4,
+    "vTailUnitsPerS": 736.6,
+    "vTailCssPxPerS": 1026.5,
+    "sharpImpulseCssPxPerS": 1451.7,
+    "circleR7_5_peakLateralCssPxPerS2": 120212.1,
+    "circleR7_5_timeInCornerMs": 16.739
+   },
+   {
+    "level": "atlas-0021",
+    "arrow": 1,
+    "cells": 3,
+    "cornerIndex": 1,
+    "D": 592,
+    "cssPxPerUnit": 1.394,
+    "tailCrossesAtMs": 109.2,
+    "vTailUnitsPerS": 723.7,
+    "vTailCssPxPerS": 1008.6,
+    "sharpImpulseCssPxPerS": 1426.4,
+    "circleR7_5_peakLateralCssPxPerS2": 116022.3,
+    "circleR7_5_timeInCornerMs": 17.034
+   }
+  ],
+  "geometry": {
+   "circle": {
+    "d": 7.5,
+    "arcLength": 11.780972,
+    "kappaMax": 0.133333,
+    "minRadiusOfCurvature": 7.5,
+    "kappaAtEntry": 0.133333,
+    "maxGapFromSharpVertex": 3.106602,
+    "continuity": "G1 (curvature step 0 -> 1/d)"
+   },
+   "bezier": {
+    "d": 7.5,
+    "arcLength": 12.174189,
+    "kappaMax": 0.188562,
+    "minRadiusOfCurvature": 5.303301,
+    "kappaAtEntry": 0.066667,
+    "maxGapFromSharpVertex": 2.65165,
+    "continuity": "G1 (curvature step 0 -> 1/(2d)), as drawn by Touch.roundedPolyline"
+   },
+   "clothoid": {
+    "d": 7.5,
+    "arcLength": 12.599325,
+    "kappaMax": 0.249346,
+    "minRadiusOfCurvature": 4.01049,
+    "kappaAtEntry": 0,
+    "maxGapFromSharpVertex": 2.231617,
+    "continuity": "G2 (curvature continuous, linear in arc length)",
+    "R": 4.01049,
+    "Lc": 6.299662,
+    "fresnelC": 0.664717,
+    "fresnelS": 0.177122,
+    "simpsonCheck": {
+     "xe": 5.922008,
+     "ye": 1.577992,
+     "tangentLength": 7.5,
+     "endTangentDeg": 45
+    }
+   },
+   "circle_d11.76": {
+    "d": 11.76,
+    "arcLength": 18.472565,
+    "kappaMax": 0.085034,
+    "minRadiusOfCurvature": 11.76,
+    "kappaAtEntry": 0.085034,
+    "maxGapFromSharpVertex": 4.871151,
+    "continuity": "G1 (curvature step 0 -> 1/d)"
+   },
+   "clothoid_d11.76": {
+    "d": 11.76,
+    "arcLength": 19.755741,
+    "kappaMax": 0.159022,
+    "minRadiusOfCurvature": 6.288448,
+    "kappaAtEntry": 0,
+    "maxGapFromSharpVertex": 3.499176,
+    "continuity": "G2 (curvature continuous, linear in arc length)",
+    "R": 6.288448,
+    "Lc": 9.877871,
+    "fresnelC": 0.664717,
+    "fresnelS": 0.177122,
+    "simpsonCheck": {
+     "xe": 9.285709,
+     "ye": 2.474291,
+     "tangentLength": 11.76,
+     "endTangentDeg": 45
+    }
+   },
+   "sharp": {
+    "d": 0,
+    "arcLength": 15,
+    "kappa": "Dirac: turning 90 deg at a point",
+    "velocityJump": "|dv| = sqrt(2) |v| (acceleration = sqrt(2)|v| delta(t - t_c))"
+   }
+  }
+ },
+ "D_arcLength": {
+  "polyline": "Touch.prepareTravel uses cumulative Euclidean segment lengths + linear interpolation: on straight segments parameter = arc length, so the error is 0 (see partA max errors).",
+  "indexUniformAlternative": {
+   "note": "if each extended-polyline segment got equal parameter time, the extension segment (length D) would be traversed at D/28 times the speed of body segments",
+   "ratioRangeForShippedLevels": {
+    "min": 12.143,
+    "max": 37.143
+   }
+  },
+  "quadraticBezierCorner": {
+   "d": 7.5,
+   "arcLength": 12.174189,
+   "arcLengthOverD": 1.623225,
+   "closedForm": "L = 2d(1/2 + (sqrt2/4) ln(1+sqrt2))",
+   "paramSpeedRange": [
+    10.606602,
+    15
+   ],
+   "speedRatioMaxOverMin": 1.414214,
+   "maxPositionErrorUniformT": 0.290305,
+   "atT": 0.218295,
+   "gridCheck100001": 0.290305,
+   "relativeSpeedErrorRange": [
+    -0.128763,
+    0.232115
+   ]
+  }
+ },
+ "F_rules2": {
+  "F1_postEscapeGeometry": [
+   {
+    "scenario": "rotate_once_then_escape",
+    "spec": {
+     "rules": 2,
+     "n": 5,
+     "paths": [
+      [
+       11,
+       12
+      ],
+      [
+       13,
+       14
+      ]
+     ],
+     "rotating": [
+      0
+     ]
+    },
+    "events": [
+     "rotated",
+     "removed"
+    ],
+    "stateAfterEscape": {
+     "turns": [
+      0,
+      0
+     ],
+     "reversed": [
+      false,
+      false
+     ],
+     "live": [
+      false,
+      true
+     ]
+    },
+    "escapeDirectionUsedByEngine": [
+     0,
+     1
+    ],
+    "ghostDirectionFromPostEscapeState": [
+     1,
+     0
+    ],
+    "cosine": 0
+   },
+   {
+    "scenario": "flip_then_escape",
+    "spec": {
+     "rules": 2,
+     "n": 5,
+     "paths": [
+      [
+       11,
+       12
+      ],
+      [
+       13,
+       14
+      ]
+     ],
+     "reversible": [
+      0
+     ]
+    },
+    "events": [
+     "reversed",
+     "removed"
+    ],
+    "stateAfterEscape": {
+     "turns": [
+      0,
+      0
+     ],
+     "reversed": [
+      false,
+      false
+     ],
+     "live": [
+      false,
+      true
+     ]
+    },
+    "escapeDirectionUsedByEngine": [
+     -1,
+     0
+    ],
+    "ghostDirectionFromPostEscapeState": [
+     1,
+     0
+    ],
+    "cosine": -1
+   }
+  ],
+  "F2_latentExtension": {
+   "cases": 9,
+   "finalPointInsideViewBox": 1,
+   "examples": [
+    {
+     "src": "synthetic",
+     "arrow": 0,
+     "turns": 1,
+     "D": 368,
+     "extensionLength": 92,
+     "extensionOverD": 0.25,
+     "finalGhost": [
+      [
+       71,
+       170
+      ],
+      [
+       71,
+       170
+      ]
+     ],
+     "collapsedToPoint": true,
+     "finalPointInsideViewBox": false,
+     "headStopsAtMs": 200.7,
+     "headSpeedJustBeforeStopCssPxPerS": 2986.3
+    },
+    {
+     "src": "synthetic",
+     "arrow": 0,
+     "turns": 2,
+     "D": 368,
+     "extensionLength": 92,
+     "extensionOverD": 0.25,
+     "finalGhost": [
+      [
+       -28,
+       71
+      ],
+      [
+       -28,
+       71
+      ]
+     ],
+     "collapsedToPoint": true,
+     "finalPointInsideViewBox": false,
+     "headStopsAtMs": 200.7,
+     "headSpeedJustBeforeStopCssPxPerS": 2986.3
+    },
+    {
+     "src": "synthetic",
+     "arrow": 0,
+     "turns": 3,
+     "D": 368,
+     "extensionLength": 92,
+     "extensionOverD": 0.25,
+     "finalGhost": [
+      [
+       71,
+       -28
+      ],
+      [
+       71,
+       -28
+      ]
+     ],
+     "collapsedToPoint": true,
+     "finalPointInsideViewBox": false,
+     "headStopsAtMs": 200.7,
+     "headSpeedJustBeforeStopCssPxPerS": 2986.3
+    },
+    {
+     "src": "ch4/Ch 4-1 · Quarter Turn",
+     "arrow": 0,
+     "turns": 1,
+     "D": 368,
+     "extensionLength": 92,
+     "extensionOverD": 0.25,
+     "finalGhost": [
+      [
+       43,
+       170
+      ],
+      [
+       43,
+       170
+      ]
+     ],
+     "collapsedToPoint": true,
+     "finalPointInsideViewBox": false,
+     "headStopsAtMs": 200.7,
+     "headSpeedJustBeforeStopCssPxPerS": 2986.3
+    },
+    {
+     "src": "ch4/Ch 4-1 · Quarter Turn",
+     "arrow": 0,
+     "turns": 2,
+     "D": 368,
+     "extensionLength": 92,
+     "extensionOverD": 0.25,
+     "finalGhost": [
+      [
+       -56,
+       71
+      ],
+      [
+       -56,
+       71
+      ]
+     ],
+     "collapsedToPoint": true,
+     "finalPointInsideViewBox": false,
+     "headStopsAtMs": 200.7,
+     "headSpeedJustBeforeStopCssPxPerS": 2986.3
+    },
+    {
+     "src": "ch4/Ch 4-1 · Quarter Turn",
+     "arrow": 0,
+     "turns": 3,
+     "D": 368,
+     "extensionLength": 92,
+     "extensionOverD": 0.25,
+     "finalGhost": [
+      [
+       43,
+       -28
+      ],
+      [
+       43,
+       -28
+      ]
+     ],
+     "collapsedToPoint": true,
+     "finalPointInsideViewBox": false,
+     "headStopsAtMs": 200.7,
+     "headSpeedJustBeforeStopCssPxPerS": 2986.3
+    },
+    {
+     "src": "ch6/Ch 6-1 · Clockwork Vault",
+     "arrow": 0,
+     "turns": 1,
+     "D": 424,
+     "extensionLength": 106,
+     "extensionOverD": 0.25,
+     "finalGhost": [
+      [
+       43,
+       156
+      ],
+      [
+       43,
+       156
+      ]
+     ],
+     "collapsedToPoint": true,
+     "finalPointInsideViewBox": true,
+     "headStopsAtMs": 200.7,
+     "headSpeedJustBeforeStopCssPxPerS": 2874.1
+    },
+    {
+     "src": "ch6/Ch 6-1 · Clockwork Vault",
+     "arrow": 0,
+     "turns": 2,
+     "D": 424,
+     "extensionLength": 106,
+     "extensionOverD": 0.25,
+     "finalGhost": [
+      [
+       -70,
+       43
+      ],
+      [
+       -70,
+       43
+      ]
+     ],
+     "collapsedToPoint": true,
+     "finalPointInsideViewBox": false,
+     "headStopsAtMs": 200.7,
+     "headSpeedJustBeforeStopCssPxPerS": 2874.1
+    }
+   ]
+  }
+ },
+ "runtimeSeconds": 58.686,
+ "runtimeBrowser": {
+  "generatedAt": "2026-11-28T13:15:28.943Z",
+  "viewport": [
+   384,
+   832,
+   2.8125
+  ],
+  "scenarios": [
+   {
+    "scenario": "rotate_once_then_escape",
+    "intendedDirection": [
+     0,
+     1
+    ],
+    "ghostHeadDirection": [
+     1,
+     0
+    ],
+    "cosine": 0,
+    "turnsAfter": [
+     0,
+     0
+    ],
+    "reversedAfter": [
+     false,
+     false
+    ],
+    "liveAfter": [
+     false,
+     true
+    ],
+    "ghostFound": true,
+    "framesSampled": 22,
+    "firstHead": [
+     70.99516617578709,
+     71
+    ],
+    "lastHead": [
+     410.62222236130515,
+     71
+    ],
+    "sampleD": [
+     "M43.00,71.00 L71.00,71.00 M63.99516617578709,76 L70.99516617578709,71 L63.99516617578709,66",
+     "M43.01,71.00 L71.00,71.00 L71.01,71.00 M64.01353093508763,76 L71.01353093508763,71 L64.01353093508763,66"
+    ]
+   },
+   {
+    "scenario": "flip_then_escape",
+    "intendedDirection": [
+     -1,
+     0
+    ],
+    "ghostHeadDirection": [
+     1,
+     0
+    ],
+    "cosine": -1,
+    "turnsAfter": [
+     0,
+     0
+    ],
+    "reversedAfter": [
+     false,
+     false
+    ],
+    "liveAfter": [
+     false,
+     true
+    ],
+    "ghostFound": true,
+    "framesSampled": 22,
+    "firstHead": [
+     71.00853773576625,
+     71
+    ],
+    "lastHead": [
+     408.16671573148693,
+     71
+    ],
+    "sampleD": [
+     "M43.01,71.00 L71.00,71.00 L71.01,71.00 M64.00853773576625,76 L71.00853773576625,71 L64.00853773576625,66",
+     "M43.22,71.00 L71.00,71.00 L71.22,71.00 M64.2224397454839,76 L71.2224397454839,71 L64.2224397454839,66"
+    ]
+   }
+  ],
+  "boardRect": {
+   "w": 354,
+   "h": 424.3125,
+   "viewBox": "0 0 142 142",
+   "n": 5,
+   "span": 142
+  },
+  "pageErrors": []
+ }
+}

@@ -1,149 +1,149 @@
 {
-  "batchPerCategory": 50,
+  "batchPerCategory": 25,
   "generatorMatrix": [
     {
       "category": "3-8",
-      "attempts": 50,
-      "accepted": 37,
-      "exhausted": 13,
-      "acceptanceRate": 0.74,
+      "attempts": 25,
+      "accepted": 19,
+      "exhausted": 6,
+      "acceptanceRate": 0.76,
       "rejectionReasons": {
-        "budget_exhausted": 10,
-        "capacity": 3
+        "capacity": 3,
+        "budget_exhausted": 3
       },
       "generationMs": {
-        "1": 5.6468,
-        "0.5": 0.2416,
-        "0.95": 3.354,
-        "0.99": 5.6468
+        "1": 9.6819,
+        "0.5": 0.3061,
+        "0.95": 6.0258,
+        "0.99": 9.6819
       },
       "solverMs": {
-        "1": 0.8169,
-        "0.5": 0.0429,
-        "0.95": 0.1567,
-        "0.99": 0.8169
+        "1": 0.8956,
+        "0.5": 0.065,
+        "0.95": 0.8956,
+        "0.99": 0.8956
       },
-      "depthMean": 2.19
+      "depthMean": 2.37
     },
     {
       "category": "9-20",
-      "attempts": 50,
-      "accepted": 30,
-      "exhausted": 20,
+      "attempts": 25,
+      "accepted": 15,
+      "exhausted": 10,
       "acceptanceRate": 0.6,
       "rejectionReasons": {
-        "budget_exhausted": 19,
+        "budget_exhausted": 9,
         "capacity": 1
       },
       "generationMs": {
-        "1": 2.236,
-        "0.5": 0.2838,
-        "0.95": 1.6364,
-        "0.99": 2.236
+        "1": 2.5341,
+        "0.5": 0.4736,
+        "0.95": 2.1403,
+        "0.99": 2.5341
       },
       "solverMs": {
-        "1": 0.6333,
-        "0.5": 0.073,
-        "0.95": 0.4881,
-        "0.99": 0.6333
+        "1": 1.7042,
+        "0.5": 0.1232,
+        "0.95": 1.7042,
+        "0.99": 1.7042
       },
-      "depthMean": 3.73
+      "depthMean": 3.67
     },
     {
       "category": "21-40",
-      "attempts": 50,
-      "accepted": 39,
-      "exhausted": 11,
-      "acceptanceRate": 0.78,
+      "attempts": 25,
+      "accepted": 17,
+      "exhausted": 8,
+      "acceptanceRate": 0.68,
       "rejectionReasons": {
-        "budget_exhausted": 8,
-        "capacity": 3
+        "budget_exhausted": 6,
+        "capacity": 2
       },
       "generationMs": {
-        "1": 5.8135,
-        "0.5": 0.9466,
-        "0.95": 3.978,
-        "0.99": 5.8135
+        "1": 14.7312,
+        "0.5": 0.7365,
+        "0.95": 9.2553,
+        "0.99": 14.7312
       },
       "solverMs": {
-        "1": 1.224,
-        "0.5": 0.2957,
-        "0.95": 1.1736,
-        "0.99": 1.224
+        "1": 3.899,
+        "0.5": 0.3274,
+        "0.95": 3.899,
+        "0.99": 3.899
       },
-      "depthMean": 5.72
+      "depthMean": 5.59
     },
     {
       "category": "41-80",
-      "attempts": 50,
-      "accepted": 34,
-      "exhausted": 16,
-      "acceptanceRate": 0.68,
+      "attempts": 25,
+      "accepted": 22,
+      "exhausted": 3,
+      "acceptanceRate": 0.88,
       "rejectionReasons": {
-        "budget_exhausted": 13,
-        "capacity": 3
+        "budget_exhausted": 2,
+        "capacity": 1
       },
       "generationMs": {
-        "1": 6.5558,
-        "0.5": 1.3309,
-        "0.95": 5.2778,
-        "0.99": 6.5558
+        "1": 26.8323,
+        "0.5": 3.0395,
+        "0.95": 16.7801,
+        "0.99": 26.8323
       },
       "solverMs": {
-        "1": 2.4005,
-        "0.5": 0.6832,
-        "0.95": 1.8687,
-        "0.99": 2.4005
+        "1": 9.2225,
+        "0.5": 0.9773,
+        "0.95": 5.5064,
+        "0.99": 9.2225
       },
-      "depthMean": 7.53
+      "depthMean": 7.64
     },
     {
       "category": "81-150",
-      "attempts": 50,
-      "accepted": 30,
-      "exhausted": 20,
-      "acceptanceRate": 0.6,
+      "attempts": 25,
+      "accepted": 13,
+      "exhausted": 12,
+      "acceptanceRate": 0.52,
       "rejectionReasons": {
-        "budget_exhausted": 17,
-        "capacity": 3
+        "budget_exhausted": 10,
+        "capacity": 2
       },
       "generationMs": {
-        "1": 14.7758,
-        "0.5": 5.2157,
-        "0.95": 10.615,
-        "0.99": 14.7758
+        "1": 33.5656,
+        "0.5": 8.8411,
+        "0.95": 30.2899,
+        "0.99": 33.5656
       },
       "solverMs": {
-        "1": 6.3165,
-        "0.5": 3.071,
-        "0.95": 5.0216,
-        "0.99": 6.3165
+        "1": 10.173,
+        "0.5": 3.0616,
+        "0.95": 10.173,
+        "0.99": 10.173
       },
-      "depthMean": 9.6
+      "depthMean": 9.69
     },
     {
       "category": "151-300",
-      "attempts": 50,
-      "accepted": 17,
-      "exhausted": 33,
-      "acceptanceRate": 0.34,
+      "attempts": 25,
+      "accepted": 9,
+      "exhausted": 16,
+      "acceptanceRate": 0.36,
       "rejectionReasons": {
-        "budget_exhausted": 26,
-        "capacity": 7
+        "budget_exhausted": 14,
+        "capacity": 2
       },
       "generationMs": {
-        "1": 27.0353,
-        "0.5": 11.1583,
-        "0.95": 23.7936,
-        "0.99": 27.0353
+        "1": 38.8659,
+        "0.5": 17.6135,
+        "0.95": 36.077,
+        "0.99": 38.8659
       },
       "solverMs": {
-        "1": 20.4685,
-        "0.5": 11.4383,
-        "0.95": 20.4685,
-        "0.99": 20.4685
+        "1": 36.8796,
+        "0.5": 22.4741,
+        "0.95": 36.8796,
+        "0.99": 36.8796
       },
-      "depthMean": 13.76
+      "depthMean": 15.11
     },
     {
       "category": "max-1152",
@@ -153,16 +153,16 @@
       "acceptanceRate": 1,
       "rejectionReasons": {},
       "generationMs": {
-        "1": 17.5617,
-        "0.5": 9.5963,
-        "0.95": 17.5617,
-        "0.99": 17.5617
+        "1": 87.5882,
+        "0.5": 18.8765,
+        "0.95": 87.5882,
+        "0.99": 87.5882
       },
       "solverMs": {
-        "1": 274.7785,
-        "0.5": 196.67,
-        "0.95": 274.7785,
-        "0.99": 274.7785
+        "1": 992.4878,
+        "0.5": 312.6287,
+        "0.95": 992.4878,
+        "0.99": 992.4878
       },
       "depthMean": 24
     }
@@ -246,16 +246,16 @@
     "sample": 150,
     "v1Baseline": {
       "avgDepth": 2.68,
-      "avgCleanupRatio": 0.562,
-      "avgQuality": 0.469,
+      "avgCleanupRatio": 0.696,
+      "avgQuality": 0.54,
       "mapElitesCellsCovered": 21
     },
     "v2Optimized": {
-      "avgDepth": 6.52,
-      "avgCleanupRatio": 0.118,
-      "avgQuality": 0.784,
-      "mapElitesCellsCovered": 33
+      "avgDepth": 6.513,
+      "avgCleanupRatio": 0.178,
+      "avgQuality": 0.751,
+      "mapElitesCellsCovered": 31
     }
   },
-  "peakRssKiB": 97112
+  "peakRssKiB": 110740
 }

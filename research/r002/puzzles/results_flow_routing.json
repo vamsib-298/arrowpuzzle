@@ -1,0 +1,1314 @@
+{
+ "agent": "P05-FLOW",
+ "command": "node research\\r002\\puzzles\\flow_routing.cjs",
+ "node": "v26.13.0",
+ "quick": false,
+ "verification": [
+  {
+   "name": "exhaustive 2x2, 18 cell symbols (# E, 4 fixed, 4 ROT facings, each arrow with/without source)",
+   "boards": 104976,
+   "orientationsSimulated": 11473296,
+   "mismatches": {},
+   "firstCounterexample": {},
+   "flowValueHistogram": {
+    "0": 91936,
+    "1": 12872,
+    "2": 168
+   },
+   "uniqueCutBoards": 94992,
+   "multiCutBoards": 9984,
+   "maxMinCutCount": 4,
+   "gapLabelled": {
+    "eligible": 384,
+    "gap": 26,
+    "maxGap": 2,
+    "example": {
+     "board": [
+      "E Sv",
+      "S^ E"
+     ],
+     "F": 2,
+     "matchedOptimum": 0,
+     "colouredSources": [
+      1,
+      2
+     ],
+     "colouredExits": [
+      0,
+      3
+     ]
+    }
+   },
+   "expectedBoards": 104976,
+   "ms": 24598
+  },
+  {
+   "name": "exhaustive 1x4, 18 cell symbols (# E, 4 fixed, 4 ROT facings, each arrow with/without source)",
+   "boards": 104976,
+   "orientationsSimulated": 11473296,
+   "mismatches": {},
+   "firstCounterexample": {},
+   "flowValueHistogram": {
+    "0": 94600,
+    "1": 10276,
+    "2": 100
+   },
+   "uniqueCutBoards": 95854,
+   "multiCutBoards": 9122,
+   "maxMinCutCount": 4,
+   "gapLabelled": {
+    "eligible": 384,
+    "gap": 36,
+    "maxGap": 1,
+    "example": {
+     "board": [
+      "S>",
+      "Sv",
+      "E",
+      "E"
+     ],
+     "F": 1,
+     "matchedOptimum": 0,
+     "colouredSources": [
+      0,
+      1
+     ],
+     "colouredExits": [
+      2,
+      3
+     ]
+    }
+   },
+   "expectedBoards": 104976,
+   "ms": 30287
+  },
+  {
+   "name": "exhaustive 2x3, 8 cell symbols (# E > v < @ S> S@; ROT facing right)",
+   "boards": 262144,
+   "orientationsSimulated": 15059072,
+   "mismatches": {},
+   "firstCounterexample": {},
+   "flowValueHistogram": {
+    "0": 193580,
+    "1": 64349,
+    "2": 4176,
+    "3": 39
+   },
+   "uniqueCutBoards": 207985,
+   "multiCutBoards": 54159,
+   "maxMinCutCount": 9,
+   "gapLabelled": {
+    "eligible": 9000,
+    "gap": 699,
+    "maxGap": 2,
+    "example": {
+     "board": [
+      "S> v",
+      "E E",
+      "S@> #"
+     ],
+     "F": 2,
+     "matchedOptimum": 0,
+     "colouredSources": [
+      0,
+      4
+     ],
+     "colouredExits": [
+      2,
+      3
+     ]
+    }
+   },
+   "expectedBoards": 262144,
+   "ms": 66885
+  },
+  {
+   "name": "sampled 3x3: 20000 boards, splitmix32 seed 20261128, 18 symbols uniform, conditioned on <= 7 ROT cells (redraw otherwise)",
+   "boards": 20000,
+   "orientationsSimulated": 54969730,
+   "mismatches": {},
+   "firstCounterexample": {},
+   "flowValueHistogram": {
+    "0": 13343,
+    "1": 5832,
+    "2": 792,
+    "3": 33
+   },
+   "uniqueCutBoards": 16049,
+   "multiCutBoards": 3951,
+   "maxMinCutCount": 15,
+   "gapLabelled": {
+    "eligible": 315,
+    "gap": 53,
+    "maxGap": 2,
+    "example": {
+     "board": [
+      "v Sv Sv",
+      "@> < E",
+      "@> E @<"
+     ],
+     "F": 2,
+     "matchedOptimum": 0,
+     "colouredSources": [
+      1,
+      2
+     ],
+     "colouredExits": [
+      5,
+      7
+     ]
+    }
+   },
+   "redraws": 193,
+   "ms": 106576
+  }
+ ],
+ "generator": {
+  "baseSeed": 659918,
+  "configs": "alternating 6x6 (wall 0.25, decoy ROT 0.25, 4 sources left column, 3 exits right column, 3 planted disjoint routes with ROT prob 0.5) and 7x7 (wall 0.3, decoy ROT 0.25, 5 sources, 4 exits, 3 planted routes)",
+  "tierRule": "reject: F<2; intro: every source order of the no-reroute greedy reaches F; medium: some order reaches F, some do not; hard: no order of the no-reroute greedy reaches F",
+  "deterministic": true,
+  "determinismRecheckedAttempts": 60,
+  "sha256": "7b36d054de689afc58c5338d1e9555d76656f2ad2eb7dcf6bc2a53d0e3e98065",
+  "attempts": 300,
+  "tierCounts": {
+   "medium": 90,
+   "intro": 206,
+   "hard": 1,
+   "reject": 3
+  },
+  "aggregateOverAccepted": {
+   "uniqueMinCut": 0,
+   "accepted": 297,
+   "sumF": 875,
+   "sumSlack": 460,
+   "sumParTaps": 3678,
+   "withCancellation": 45,
+   "densityZeroInSample": 210
+  },
+  "levels": {
+   "intro": [
+    {
+     "seed": 659920,
+     "cfg": {
+      "w": 6,
+      "h": 6,
+      "wallP": 0.25,
+      "decoyRotP": 0.25,
+      "routeRotP": 0.5,
+      "sources": 4,
+      "exits": 3,
+      "planted": 3
+     },
+     "board": [
+      "^ @> > > v >",
+      "S> > @< > > E",
+      "> # < # # v",
+      "S> @v > @^ @> E",
+      "S> @> @^ > @^ >",
+      "S> > v > @^ E"
+     ],
+     "metrics": {
+      "F": 3,
+      "sources": 4,
+      "exits": 3,
+      "slack": 1,
+      "rotCells": 9,
+      "log2OrientationSpace": 18,
+      "parTaps": 9,
+      "uniqueMinCut": false,
+      "minCut": [
+       6,
+       18,
+       24
+      ],
+      "minCutCount": 100,
+      "minCutCountRelevantCells": 23,
+      "ekAugmentingPathCells": [
+       6,
+       6,
+       7
+      ],
+      "ekCancellations": 0,
+      "dinicPhases": 2,
+      "greedyIndexOrder": 3,
+      "bestGreedy": 3,
+      "worstGreedy": 3,
+      "trapOrderFraction": 0,
+      "routeLengths": [
+       7,
+       6,
+       8
+      ],
+      "solutionDensity": {
+       "exact": false,
+       "optimal": 0,
+       "of": 10000,
+       "density": 0
+      },
+      "tier": "intro",
+      "witnessDelivers": true
+     }
+    },
+    {
+     "seed": 659921,
+     "cfg": {
+      "w": 7,
+      "h": 7,
+      "wallP": 0.3,
+      "decoyRotP": 0.25,
+      "routeRotP": 0.5,
+      "sources": 5,
+      "exits": 4,
+      "planted": 3
+     },
+     "board": [
+      "S> > @^ > @< @> E",
+      "> > # # > > E",
+      "S> > > @v > @v E",
+      "< > v > @^ @^ E",
+      "S@^ ^ v < ^ v #",
+      "S@v > > > @v # @>",
+      "S> @< v > < ^ >"
+     ],
+     "metrics": {
+      "F": 3,
+      "sources": 5,
+      "exits": 4,
+      "slack": 2,
+      "rotCells": 12,
+      "log2OrientationSpace": 24,
+      "parTaps": 13,
+      "uniqueMinCut": false,
+      "minCut": [
+       0,
+       14,
+       37
+      ],
+      "minCutCount": 125,
+      "minCutCountRelevantCells": 34,
+      "ekAugmentingPathCells": [
+       7,
+       7,
+       9
+      ],
+      "ekCancellations": 0,
+      "dinicPhases": 2,
+      "greedyIndexOrder": 3,
+      "bestGreedy": 3,
+      "worstGreedy": 3,
+      "trapOrderFraction": 0,
+      "routeLengths": [
+       10,
+       8,
+       7
+      ],
+      "solutionDensity": {
+       "exact": false,
+       "optimal": 1,
+       "of": 10000,
+       "density": 0.0001
+      },
+      "tier": "intro",
+      "witnessDelivers": true
+     }
+    },
+    {
+     "seed": 659922,
+     "cfg": {
+      "w": 6,
+      "h": 6,
+      "wallP": 0.25,
+      "decoyRotP": 0.25,
+      "routeRotP": 0.5,
+      "sources": 4,
+      "exits": 3,
+      "planted": 3
+     },
+     "board": [
+      "S@^ > @< > > @>",
+      "# # ^ < ^ E",
+      "S> v v > @> E",
+      "S> @^ @^ > @v >",
+      "^ @> @> v # #",
+      "S@> @> @^ @^ @^ E"
+     ],
+     "metrics": {
+      "F": 3,
+      "sources": 4,
+      "exits": 3,
+      "slack": 1,
+      "rotCells": 14,
+      "log2OrientationSpace": 28,
+      "parTaps": 10,
+      "uniqueMinCut": false,
+      "minCut": [
+       0,
+       19,
+       30
+      ],
+      "minCutCount": 107,
+      "minCutCountRelevantCells": 30,
+      "ekAugmentingPathCells": [
+       6,
+       7,
+       7
+      ],
+      "ekCancellations": 0,
+      "dinicPhases": 2,
+      "greedyIndexOrder": 3,
+      "bestGreedy": 3,
+      "worstGreedy": 3,
+      "trapOrderFraction": 0,
+      "routeLengths": [
+       8,
+       7,
+       7
+      ],
+      "solutionDensity": {
+       "exact": false,
+       "optimal": 0,
+       "of": 10000,
+       "density": 0
+      },
+      "tier": "intro",
+      "witnessDelivers": true
+     }
+    },
+    {
+     "seed": 659925,
+     "cfg": {
+      "w": 7,
+      "h": 7,
+      "wallP": 0.3,
+      "decoyRotP": 0.25,
+      "routeRotP": 0.5,
+      "sources": 5,
+      "exits": 4,
+      "planted": 3
+     },
+     "board": [
+      "S@> ^ # > < # #",
+      "S@< @v @v @^ > > v",
+      "S> v # # @v v E",
+      "S> > @^ @< @< > E",
+      "Sv # < v ^ # E",
+      "@^ # > > # # #",
+      "> > > @> > > E"
+     ],
+     "metrics": {
+      "F": 3,
+      "sources": 5,
+      "exits": 4,
+      "slack": 2,
+      "rotCells": 11,
+      "log2OrientationSpace": 22,
+      "parTaps": 16,
+      "uniqueMinCut": false,
+      "minCut": [
+       7,
+       22,
+       28
+      ],
+      "minCutCount": 360,
+      "minCutCountRelevantCells": 30,
+      "ekAugmentingPathCells": [
+       7,
+       8,
+       9
+      ],
+      "ekCancellations": 0,
+      "dinicPhases": 3,
+      "greedyIndexOrder": 3,
+      "bestGreedy": 3,
+      "worstGreedy": 3,
+      "trapOrderFraction": 0,
+      "routeLengths": [
+       9,
+       7,
+       8
+      ],
+      "solutionDensity": {
+       "exact": false,
+       "optimal": 0,
+       "of": 10000,
+       "density": 0
+      },
+      "tier": "intro",
+      "witnessDelivers": true
+     }
+    },
+    {
+     "seed": 659926,
+     "cfg": {
+      "w": 6,
+      "h": 6,
+      "wallP": 0.25,
+      "decoyRotP": 0.25,
+      "routeRotP": 0.5,
+      "sources": 4,
+      "exits": 3,
+      "planted": 3
+     },
+     "board": [
+      "> > > > @> E",
+      "S> @> ^ > > E",
+      "S@^ > @^ @^ # #",
+      "# ^ < < @^ E",
+      "S> @v > > ^ @>",
+      "S> @> @> > ^ v"
+     ],
+     "metrics": {
+      "F": 3,
+      "sources": 4,
+      "exits": 3,
+      "slack": 1,
+      "rotCells": 10,
+      "log2OrientationSpace": 20,
+      "parTaps": 3,
+      "uniqueMinCut": false,
+      "minCut": [
+       6,
+       13,
+       28
+      ],
+      "minCutCount": 72,
+      "minCutCountRelevantCells": 30,
+      "ekAugmentingPathCells": [
+       7,
+       7,
+       7
+      ],
+      "ekCancellations": 0,
+      "dinicPhases": 1,
+      "greedyIndexOrder": 3,
+      "bestGreedy": 3,
+      "worstGreedy": 3,
+      "trapOrderFraction": 0,
+      "routeLengths": [
+       8,
+       7,
+       7
+      ],
+      "solutionDensity": {
+       "exact": false,
+       "optimal": 5,
+       "of": 10000,
+       "density": 0.0005
+      },
+      "tier": "intro",
+      "witnessDelivers": true
+     }
+    },
+    {
+     "seed": 659927,
+     "cfg": {
+      "w": 7,
+      "h": 7,
+      "wallP": 0.3,
+      "decoyRotP": 0.25,
+      "routeRotP": 0.5,
+      "sources": 5,
+      "exits": 4,
+      "planted": 3
+     },
+     "board": [
+      "< > > ^ v # >",
+      "S@< @v @v v # @> v",
+      "S> < > @> @^ @> E",
+      "S> @> > > v @^ v",
+      "S@v @v # # > > E",
+      "S> @< @v > @> @< E",
+      "# v @< # > < E"
+     ],
+     "metrics": {
+      "F": 3,
+      "sources": 5,
+      "exits": 4,
+      "slack": 2,
+      "rotCells": 16,
+      "log2OrientationSpace": 32,
+      "parTaps": 13,
+      "uniqueMinCut": false,
+      "minCut": [
+       7,
+       22,
+       36
+      ],
+      "minCutCount": 184,
+      "minCutCountRelevantCells": 31,
+      "ekAugmentingPathCells": [
+       7,
+       8,
+       8
+      ],
+      "ekCancellations": 0,
+      "dinicPhases": 2,
+      "greedyIndexOrder": 3,
+      "bestGreedy": 3,
+      "worstGreedy": 3,
+      "trapOrderFraction": 0,
+      "routeLengths": [
+       7,
+       8,
+       8
+      ],
+      "solutionDensity": {
+       "exact": false,
+       "optimal": 0,
+       "of": 10000,
+       "density": 0
+      },
+      "tier": "intro",
+      "witnessDelivers": true
+     }
+    },
+    {
+     "seed": 659929,
+     "cfg": {
+      "w": 7,
+      "h": 7,
+      "wallP": 0.3,
+      "decoyRotP": 0.25,
+      "routeRotP": 0.5,
+      "sources": 5,
+      "exits": 4,
+      "planted": 3
+     },
+     "board": [
+      "S@> v > ^ ^ # v",
+      "S> @< @> > > > E",
+      "^ > # > # > E",
+      "S> > > @^ @^ > E",
+      "S> @< @< # @v ^ v",
+      "@^ # @^ @< @> > E",
+      "S> > v # # @v #"
+     ],
+     "metrics": {
+      "F": 3,
+      "sources": 5,
+      "exits": 4,
+      "slack": 2,
+      "rotCells": 13,
+      "log2OrientationSpace": 26,
+      "parTaps": 12,
+      "uniqueMinCut": false,
+      "minCut": [
+       8,
+       21,
+       28
+      ],
+      "minCutCount": 174,
+      "minCutCountRelevantCells": 26,
+      "ekAugmentingPathCells": [
+       7,
+       7,
+       8
+      ],
+      "ekCancellations": 0,
+      "dinicPhases": 2,
+      "greedyIndexOrder": 3,
+      "bestGreedy": 3,
+      "worstGreedy": 3,
+      "trapOrderFraction": 0,
+      "routeLengths": [
+       8,
+       7,
+       7
+      ],
+      "solutionDensity": {
+       "exact": false,
+       "optimal": 0,
+       "of": 10000,
+       "density": 0
+      },
+      "tier": "intro",
+      "witnessDelivers": true
+     }
+    },
+    {
+     "seed": 659930,
+     "cfg": {
+      "w": 6,
+      "h": 6,
+      "wallP": 0.25,
+      "decoyRotP": 0.25,
+      "routeRotP": 0.5,
+      "sources": 4,
+      "exits": 3,
+      "planted": 3
+     },
+     "board": [
+      "S> > @< @< @^ E",
+      "S> > @< > @> E",
+      "S> @v > > # #",
+      "# v # @^ > E",
+      "> ^ v @v @v @v",
+      "S> @< @< @> ^ #"
+     ],
+     "metrics": {
+      "F": 3,
+      "sources": 4,
+      "exits": 3,
+      "slack": 1,
+      "rotCells": 13,
+      "log2OrientationSpace": 26,
+      "parTaps": 13,
+      "uniqueMinCut": false,
+      "minCut": [
+       0,
+       7,
+       30
+      ],
+      "minCutCount": 80,
+      "minCutCountRelevantCells": 26,
+      "ekAugmentingPathCells": [
+       6,
+       6,
+       8
+      ],
+      "ekCancellations": 0,
+      "dinicPhases": 2,
+      "greedyIndexOrder": 3,
+      "bestGreedy": 3,
+      "worstGreedy": 3,
+      "trapOrderFraction": 0,
+      "routeLengths": [
+       8,
+       6,
+       6
+      ],
+      "solutionDensity": {
+       "exact": false,
+       "optimal": 0,
+       "of": 10000,
+       "density": 0
+      },
+      "tier": "intro",
+      "witnessDelivers": true
+     }
+    }
+   ],
+   "medium": [
+    {
+     "seed": 659918,
+     "cfg": {
+      "w": 6,
+      "h": 6,
+      "wallP": 0.25,
+      "decoyRotP": 0.25,
+      "routeRotP": 0.5,
+      "sources": 4,
+      "exits": 3,
+      "planted": 3
+     },
+     "board": [
+      "S> # > > > E",
+      "< > @< @v v E",
+      "S> @< > @< > ^",
+      "S> > @> > > E",
+      "S> @^ @v @v @< >",
+      "# @< > > # ^"
+     ],
+     "metrics": {
+      "F": 3,
+      "sources": 4,
+      "exits": 3,
+      "slack": 1,
+      "rotCells": 10,
+      "log2OrientationSpace": 20,
+      "parTaps": 13,
+      "uniqueMinCut": false,
+      "minCut": [
+       12,
+       18,
+       24
+      ],
+      "minCutCount": 56,
+      "minCutCountRelevantCells": 27,
+      "ekAugmentingPathCells": [
+       6,
+       7,
+       10
+      ],
+      "ekCancellations": 2,
+      "dinicPhases": 3,
+      "greedyIndexOrder": 2,
+      "bestGreedy": 3,
+      "worstGreedy": 2,
+      "trapOrderFraction": 0.8333333333333334,
+      "routeLengths": [
+       7,
+       8,
+       8
+      ],
+      "solutionDensity": {
+       "exact": false,
+       "optimal": 0,
+       "of": 10000,
+       "density": 0
+      },
+      "tier": "medium",
+      "witnessDelivers": true
+     }
+    },
+    {
+     "seed": 659919,
+     "cfg": {
+      "w": 7,
+      "h": 7,
+      "wallP": 0.3,
+      "decoyRotP": 0.25,
+      "routeRotP": 0.5,
+      "sources": 5,
+      "exits": 4,
+      "planted": 3
+     },
+     "board": [
+      "< # ^ # @> < @<",
+      "S> # @< > < > E",
+      "S> @v @> > > @v E",
+      "> > ^ ^ < < E",
+      "S> > @> @^ @> @< @>",
+      "S> @< @v > > > E",
+      "S@< # # # # ^ >"
+     ],
+     "metrics": {
+      "F": 3,
+      "sources": 5,
+      "exits": 4,
+      "slack": 2,
+      "rotCells": 14,
+      "log2OrientationSpace": 28,
+      "parTaps": 13,
+      "uniqueMinCut": false,
+      "minCut": [
+       14,
+       28,
+       35
+      ],
+      "minCutCount": 122,
+      "minCutCountRelevantCells": 31,
+      "ekAugmentingPathCells": [
+       7,
+       7,
+       8
+      ],
+      "ekCancellations": 0,
+      "dinicPhases": 2,
+      "greedyIndexOrder": 2,
+      "bestGreedy": 3,
+      "worstGreedy": 2,
+      "trapOrderFraction": 0.3333333333333333,
+      "routeLengths": [
+       7,
+       8,
+       10
+      ],
+      "solutionDensity": {
+       "exact": false,
+       "optimal": 0,
+       "of": 10000,
+       "density": 0
+      },
+      "tier": "medium",
+      "witnessDelivers": true
+     }
+    },
+    {
+     "seed": 659923,
+     "cfg": {
+      "w": 7,
+      "h": 7,
+      "wallP": 0.3,
+      "decoyRotP": 0.25,
+      "routeRotP": 0.5,
+      "sources": 5,
+      "exits": 4,
+      "planted": 3
+     },
+     "board": [
+      "S> v @^ < > @< E",
+      "S@v > > @< @v @v E",
+      "S@v @> > > @v > @>",
+      "S@< @< > # # > >",
+      "S> @v @< @< > > E",
+      "v @< # # @> < >",
+      "> # > > < > E"
+     ],
+     "metrics": {
+      "F": 3,
+      "sources": 5,
+      "exits": 4,
+      "slack": 2,
+      "rotCells": 17,
+      "log2OrientationSpace": 34,
+      "parTaps": 22,
+      "uniqueMinCut": false,
+      "minCut": [
+       8,
+       15,
+       29
+      ],
+      "minCutCount": 114,
+      "minCutCountRelevantCells": 31,
+      "ekAugmentingPathCells": [
+       7,
+       7,
+       9
+      ],
+      "ekCancellations": 1,
+      "dinicPhases": 2,
+      "greedyIndexOrder": 2,
+      "bestGreedy": 3,
+      "worstGreedy": 2,
+      "trapOrderFraction": 0.6333333333333333,
+      "routeLengths": [
+       7,
+       8,
+       9
+      ],
+      "solutionDensity": {
+       "exact": false,
+       "optimal": 0,
+       "of": 10000,
+       "density": 0
+      },
+      "tier": "medium",
+      "witnessDelivers": true
+     }
+    },
+    {
+     "seed": 659924,
+     "cfg": {
+      "w": 6,
+      "h": 6,
+      "wallP": 0.25,
+      "decoyRotP": 0.25,
+      "routeRotP": 0.5,
+      "sources": 4,
+      "exits": 3,
+      "planted": 3
+     },
+     "board": [
+      "^ > # > @> E",
+      "S@^ # > ^ v E",
+      "S@^ > ^ @v > @^",
+      "# < < > @< E",
+      "S> @^ @^ @v ^ ^",
+      "S> > @< @v @> ^"
+     ],
+     "metrics": {
+      "F": 3,
+      "sources": 4,
+      "exits": 3,
+      "slack": 1,
+      "rotCells": 12,
+      "log2OrientationSpace": 24,
+      "parTaps": 11,
+      "uniqueMinCut": false,
+      "minCut": [
+       12,
+       24,
+       30
+      ],
+      "minCutCount": 143,
+      "minCutCountRelevantCells": 28,
+      "ekAugmentingPathCells": [
+       7,
+       8,
+       10
+      ],
+      "ekCancellations": 1,
+      "dinicPhases": 3,
+      "greedyIndexOrder": 2,
+      "bestGreedy": 3,
+      "worstGreedy": 2,
+      "trapOrderFraction": 0.5,
+      "routeLengths": [
+       8,
+       9,
+       8
+      ],
+      "solutionDensity": {
+       "exact": false,
+       "optimal": 0,
+       "of": 10000,
+       "density": 0
+      },
+      "tier": "medium",
+      "witnessDelivers": true
+     }
+    },
+    {
+     "seed": 659928,
+     "cfg": {
+      "w": 6,
+      "h": 6,
+      "wallP": 0.25,
+      "decoyRotP": 0.25,
+      "routeRotP": 0.5,
+      "sources": 4,
+      "exits": 3,
+      "planted": 3
+     },
+     "board": [
+      "# @^ > @^ @v E",
+      "S@v ^ > @^ > @<",
+      "S@v @^ @v v # @v",
+      "S@> # > > < E",
+      "^ # > > @v E",
+      "S> @v ^ ^ @> >"
+     ],
+     "metrics": {
+      "F": 3,
+      "sources": 4,
+      "exits": 3,
+      "slack": 1,
+      "rotCells": 14,
+      "log2OrientationSpace": 28,
+      "parTaps": 24,
+      "uniqueMinCut": false,
+      "minCut": [
+       6,
+       12,
+       30
+      ],
+      "minCutCount": 217,
+      "minCutCountRelevantCells": 27,
+      "ekAugmentingPathCells": [
+       7,
+       7,
+       9
+      ],
+      "ekCancellations": 0,
+      "dinicPhases": 2,
+      "greedyIndexOrder": 3,
+      "bestGreedy": 3,
+      "worstGreedy": 2,
+      "trapOrderFraction": 0.6666666666666666,
+      "routeLengths": [
+       7,
+       9,
+       7
+      ],
+      "solutionDensity": {
+       "exact": false,
+       "optimal": 0,
+       "of": 10000,
+       "density": 0
+      },
+      "tier": "medium",
+      "witnessDelivers": true
+     }
+    },
+    {
+     "seed": 659933,
+     "cfg": {
+      "w": 7,
+      "h": 7,
+      "wallP": 0.3,
+      "decoyRotP": 0.25,
+      "routeRotP": 0.5,
+      "sources": 5,
+      "exits": 4,
+      "planted": 3
+     },
+     "board": [
+      "S@< < # @> > @^ E",
+      "S> # > v @> > @>",
+      "# < > # @< @> E",
+      "< # # @v ^ ^ E",
+      "S@^ > > ^ > ^ E",
+      "S@> @< @> @> > ^ ^",
+      "S@^ @> > @> > > @^"
+     ],
+     "metrics": {
+      "F": 3,
+      "sources": 5,
+      "exits": 4,
+      "slack": 2,
+      "rotCells": 17,
+      "log2OrientationSpace": 34,
+      "parTaps": 11,
+      "uniqueMinCut": false,
+      "minCut": [
+       28,
+       35,
+       42
+      ],
+      "minCutCount": 227,
+      "minCutCountRelevantCells": 32,
+      "ekAugmentingPathCells": [
+       9,
+       9,
+       12
+      ],
+      "ekCancellations": 1,
+      "dinicPhases": 2,
+      "greedyIndexOrder": 2,
+      "bestGreedy": 3,
+      "worstGreedy": 2,
+      "trapOrderFraction": 0.5,
+      "routeLengths": [
+       9,
+       10,
+       11
+      ],
+      "solutionDensity": {
+       "exact": false,
+       "optimal": 0,
+       "of": 10000,
+       "density": 0
+      },
+      "tier": "medium",
+      "witnessDelivers": true
+     }
+    },
+    {
+     "seed": 659936,
+     "cfg": {
+      "w": 6,
+      "h": 6,
+      "wallP": 0.25,
+      "decoyRotP": 0.25,
+      "routeRotP": 0.5,
+      "sources": 4,
+      "exits": 3,
+      "planted": 3
+     },
+     "board": [
+      "@v < v > > E",
+      "S> > > @> > @>",
+      "S@^ @v @v @v > E",
+      "S> ^ ^ @v @v E",
+      "S> > > @v > v",
+      "# # ^ > # >"
+     ],
+     "metrics": {
+      "F": 3,
+      "sources": 4,
+      "exits": 3,
+      "slack": 1,
+      "rotCells": 10,
+      "log2OrientationSpace": 20,
+      "parTaps": 20,
+      "uniqueMinCut": false,
+      "minCut": [
+       6,
+       13,
+       24
+      ],
+      "minCutCount": 56,
+      "minCutCountRelevantCells": 25,
+      "ekAugmentingPathCells": [
+       6,
+       7,
+       7
+      ],
+      "ekCancellations": 0,
+      "dinicPhases": 2,
+      "greedyIndexOrder": 2,
+      "bestGreedy": 3,
+      "worstGreedy": 2,
+      "trapOrderFraction": 0.3333333333333333,
+      "routeLengths": [
+       7,
+       7,
+       7
+      ],
+      "solutionDensity": {
+       "exact": false,
+       "optimal": 0,
+       "of": 10000,
+       "density": 0
+      },
+      "tier": "medium",
+      "witnessDelivers": true
+     }
+    },
+    {
+     "seed": 659938,
+     "cfg": {
+      "w": 6,
+      "h": 6,
+      "wallP": 0.25,
+      "decoyRotP": 0.25,
+      "routeRotP": 0.5,
+      "sources": 4,
+      "exits": 3,
+      "planted": 3
+     },
+     "board": [
+      "> @< @^ @< > E",
+      "S^ > @v # > E",
+      "> > @< > @^ v",
+      "S@< > v @^ > <",
+      "S@^ > @^ > > E",
+      "S@> > > # > >"
+     ],
+     "metrics": {
+      "F": 3,
+      "sources": 4,
+      "exits": 3,
+      "slack": 1,
+      "rotCells": 11,
+      "log2OrientationSpace": 22,
+      "parTaps": 10,
+      "uniqueMinCut": false,
+      "minCut": [
+       6,
+       18,
+       24
+      ],
+      "minCutCount": 134,
+      "minCutCountRelevantCells": 26,
+      "ekAugmentingPathCells": [
+       6,
+       7,
+       8
+      ],
+      "ekCancellations": 0,
+      "dinicPhases": 3,
+      "greedyIndexOrder": 2,
+      "bestGreedy": 3,
+      "worstGreedy": 2,
+      "trapOrderFraction": 0.3333333333333333,
+      "routeLengths": [
+       6,
+       8,
+       7
+      ],
+      "solutionDensity": {
+       "exact": false,
+       "optimal": 1,
+       "of": 10000,
+       "density": 0.0001
+      },
+      "tier": "medium",
+      "witnessDelivers": true
+     }
+    }
+   ],
+   "hard": [
+    {
+     "seed": 659994,
+     "cfg": {
+      "w": 6,
+      "h": 6,
+      "wallP": 0.25,
+      "decoyRotP": 0.25,
+      "routeRotP": 0.5,
+      "sources": 4,
+      "exits": 3,
+      "planted": 3
+     },
+     "board": [
+      "S> > @> > @^ E",
+      "< ^ ^ # @v E",
+      "S@< # > @> ^ <",
+      "S@< @< @> ^ > @<",
+      "S@^ ^ > > > E",
+      "> > @< @^ ^ <"
+     ],
+     "metrics": {
+      "F": 3,
+      "sources": 4,
+      "exits": 3,
+      "slack": 1,
+      "rotCells": 12,
+      "log2OrientationSpace": 24,
+      "parTaps": 11,
+      "uniqueMinCut": false,
+      "minCut": [
+       0,
+       18,
+       24
+      ],
+      "minCutCount": 101,
+      "minCutCountRelevantCells": 28,
+      "ekAugmentingPathCells": [
+       6,
+       7,
+       9
+      ],
+      "ekCancellations": 1,
+      "dinicPhases": 3,
+      "greedyIndexOrder": 2,
+      "bestGreedy": 2,
+      "worstGreedy": 2,
+      "trapOrderFraction": 1,
+      "routeLengths": [
+       8,
+       8,
+       6
+      ],
+      "solutionDensity": {
+       "exact": false,
+       "optimal": 1,
+       "of": 10000,
+       "density": 0.0001
+      },
+      "tier": "hard",
+      "witnessDelivers": true
+     }
+    }
+   ]
+  }
+ },
+ "benchmark": [
+  {
+   "size": "10x10",
+   "boards": 200,
+   "meanF": 2.95,
+   "dinicMs": {
+    "mean": 0.5952,
+    "max": 11.5845
+   },
+   "ekMs": {
+    "mean": 0.3426,
+    "max": 7.8435
+   },
+   "mcmfMs": {
+    "mean": 0.6449,
+    "max": 24.6821
+   }
+  },
+  {
+   "size": "15x15",
+   "boards": 100,
+   "meanF": 4.81,
+   "dinicMs": {
+    "mean": 2.4239,
+    "max": 42.0884
+   },
+   "ekMs": {
+    "mean": 0.8863,
+    "max": 29.1245
+   },
+   "mcmfMs": {
+    "mean": 3.8765,
+    "max": 52.399
+   }
+  },
+  {
+   "size": "30x30",
+   "boards": 20,
+   "meanF": 9.1,
+   "dinicMs": {
+    "mean": 4.2059,
+    "max": 32.9145
+   },
+   "ekMs": {
+    "mean": 5.0669,
+    "max": 78.522
+   },
+   "mcmfMs": {
+    "mean": 24.4274,
+    "max": 143.5521
+   }
+  }
+ ],
+ "totalMs": 251037,
+ "totalMismatches": 0
+}

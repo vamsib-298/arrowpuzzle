@@ -26,9 +26,9 @@ async function run() {
   const profile = fs.mkdtempSync(path.join(out, 'chrome-s8-'));
   const chrome = spawn(browser, [
     '--headless', '--disable-gpu', '--no-sandbox', '--disable-breakpad',
-    '--disable-crash-reporter', '--no-first-run', '--remote-debugging-port=0',
+    '--disable-crash-reporter', '--no-first-run', '--disable-component-update', '--remote-debugging-port=0',
     '--user-data-dir=' + profile, 'about:blank'
-  ], { stdio: 'ignore', windowsHide: true, env: { ...process.env, TMP: out, TEMP: out } });
+  ], { stdio: 'ignore', windowsHide: true, env: { ...process.env, TMP: profile, TEMP: profile } });
 
   try {
     const pf = path.join(profile, 'DevToolsActivePort');

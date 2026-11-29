@@ -5,6 +5,7 @@ const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 const { spawn } = require('node:child_process');
+const { keepAlive, stopBrowser } = require('./browser-process.cjs');
 const E = require('../app/src/main/assets/engine.js');
 const S = require('../app/src/main/assets/services.js');
 const { startLocalBackend } = require('./local-backend.cjs');
@@ -176,21 +177,34 @@ describe('Stage 06 P20 Local Backend, Competitive Validation, Ads & Storefront C
     assert.equal(pm.cancelPurchase('t-cancel').status, 'canceled');
     pm.commitPurchase('theme_bundle', 't-own', 'sandbox-ok');
     assert.equal(pm.hasThemeEntitlement(), true);
-    assert.equal(pm.revokePurchase('theme_bundle', 't-ref', 'refund').status, 'refunded');
+    // A refund for a different transaction must not revoke the current purchase, and it is remembered.
+    assert.equal(pm.revokePurchase('theme_bundle', 't-ref', 'refund').status, 'not_found');
+    assert.equal(pm.hasThemeEntitlement(), true);
+    assert.equal(pm.commitPurchase('theme_bundle', 't-ref', 'sandbox-ok').status, 'terminal_ignored');
+    assert.equal(dummyBook.entitlements.owned.theme_bundle.txnId, 't-own');
+    const refund = pm.revokePurchase('theme_bundle', 't-own', 'refund', 'r-1');
+    assert.equal(refund.status, 'refunded');
+    assert.equal(pm.hasThemeEntitlement(), false);
+    assert.equal(dummyBook.entitlements.owned.theme_bundle.txnId, 't-own');
+    assert.equal(dummyBook.entitlements.owned.theme_bundle.refundId, 'r-1');
+    assert.equal(pm.revokePurchase('theme_bundle', 't-own', 'refund', 'r-1').status, 'duplicate_ignored');
+    // A late or replayed store callback for a refunded transaction cannot grant the item again.
+    assert.equal(pm.commitPurchase('theme_bundle', 't-own', 'sandbox-ok').status, 'terminal_ignored');
+    pm.restore([{ sku: 'theme_bundle', txnId: 't-own', state: 'owned', token: 'sandbox-ok' }]);
     assert.equal(pm.hasThemeEntitlement(), false);
 
     // Chromium UI test for Shop & Compliance dialogs
-    const server = http.createServer((req, res) => {
+    const server = keepAlive(http.createServer((req, res) => {
       const name = req.url === '/' ? 'index.html' : req.url.slice(1);
       if (!/^[a-z0-9_-]+\.(html|css|js|wav|svg)$/.test(name)) { res.writeHead(404).end(); return; }
       res.setHeader('Content-Type', mimes[name.split('.').at(-1)] || 'application/octet-stream');
       fs.createReadStream(path.join(assets, name)).pipe(res);
-    });
+    }));
     await new Promise(r => server.listen(0, '127.0.0.1', r));
     const work = path.resolve(__dirname, '../.work');
     fs.mkdirSync(work, { recursive: true });
     const profile = fs.mkdtempSync(path.join(work, 'chrome-s6-'));
-    const chrome = spawn(browser, ['--headless', '--disable-gpu', '--no-sandbox', '--disable-breakpad', '--disable-crash-reporter', '--no-first-run', '--remote-debugging-port=0', '--user-data-dir=' + profile, 'about:blank'], { stdio: 'ignore', windowsHide: true });
+    const chrome = spawn(browser, ['--headless', '--disable-gpu', '--no-sandbox', '--disable-breakpad', '--disable-crash-reporter', '--no-first-run', '--disable-component-update', '--remote-debugging-port=0', '--user-data-dir=' + profile, 'about:blank'], { stdio: 'ignore', windowsHide: true });
     try {
       const pf = path.join(profile, 'DevToolsActivePort');
       for (let i = 0; i < 100 && !fs.existsSync(pf); i++) await new Promise(r => setTimeout(r, 100));
@@ -216,13 +230,15 @@ describe('Stage 06 P20 Local Backend, Competitive Validation, Ads & Storefront C
       assert.equal(await js('book.entitlements.adFree'), true);
       await js(`document.querySelector('dialog .badge-item button').click()`); // Refund (Test)
       assert.equal(await js('book.entitlements.adFree'), false);
+      assert.equal(await js('book.entitlements.owned.remove_ads.state'), 'refunded');
+      assert.match(await js('book.entitlements.owned.remove_ads.txnId'), /^txn-remove_ads-/);
+      assert.match(await js('book.entitlements.owned.remove_ads.refundId'), /^refund-/);
       await js(`[...document.querySelectorAll('dialog button')].find(b=>b.textContent==='Back to Settings').click()`);
       await js(`[...document.querySelectorAll('dialog button')].find(b=>b.textContent==='Cloud & Leaderboard Status').click()`);
       assert.ok((await js(`by('sheetTitle').textContent`)).includes('Online & Compliance Status'));
       ws.close();
     } finally {
-      chrome.kill();
-      server.close();
+      await stopBrowser(chrome, { server, profile });
     }
   });
 });

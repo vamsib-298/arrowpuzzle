@@ -45,6 +45,25 @@ const deadlocked = M.compile({ rules: 2, n: 5, paths: [[10, 11], [12, 7], [23, 2
 const branchAnalysis = M.analyzeSolvability(deadlocked, 8000);
 assert.equal(branchAnalysis.hasSolution, false);
 assert.ok(branchAnalysis.deadEndCount >= 1);
+assert.equal(branchAnalysis.deadEndCount, branchAnalysis.exploredStates, 'an exhaustively unsolvable puzzle has only dead ends');
+assert.equal(branchAnalysis.truncated, false);
+
+// A state budget cut must never invent dead ends: unexpanded frontier states are undetermined, not dead.
+const spinners = M.compile({ rules: 2, n: 6, paths: [[0, 1], [12, 13], [24, 25]], rotating: [0, 1, 2] });
+const spinnersFull = M.analyzeSolvability(spinners, 1e6);
+assert.equal(spinnersFull.exploredStates, 125);
+assert.equal(spinnersFull.deadEndCount, 0);
+assert.equal(spinnersFull.truncated, false);
+assert.equal(spinnersFull.allReachableSolvable, true);
+const spinnersCut = M.analyzeSolvability(spinners, 40);
+assert.equal(spinnersCut.hasSolution, true);
+assert.equal(spinnersCut.truncated, true);
+assert.equal(spinnersCut.deadEndCount, 0, 'truncation reported false dead ends');
+assert.ok(spinnersCut.undeterminedStates > 0);
+assert.equal(spinnersCut.allReachableSolvable, false, 'a truncated search cannot prove all states solvable');
+const spinnersBudget = M.analyzeSolvability(spinners, 5);
+assert.equal(spinnersBudget.truncated, true);
+assert.equal(spinnersBudget.deadEndCount, 0);
 
 // Linked group partial-failure safety (if one link is blocked, neither exits nor changes lives unfairly inconsistently)
 const linked = M.compile({ rules: 2, n: 5, paths: [[10, 11], [12, 7], [23, 24]], links: [[0, 2]] });

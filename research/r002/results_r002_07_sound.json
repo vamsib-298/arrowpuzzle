@@ -1,0 +1,1029 @@
+{
+  "id": "R002-07-SOUND",
+  "command": "node research\\r002\\r002_07_sound.cjs --check",
+  "dir": "app\\src\\main\\assets",
+  "files": {
+    "sfx_tap.wav": {
+      "bytes": 2028,
+      "sha256": "93a87deea6058b289db95087339fc46b43dd7a94cffa523f9f13bccfa9473827",
+      "header": {
+        "formatTag": 1,
+        "channels": 1,
+        "sampleRate": 22050,
+        "byteRate": 44100,
+        "blockAlign": 2,
+        "bitsPerSample": 16,
+        "riffSize": 2020,
+        "riffSizeConsistent": true,
+        "byteRateConsistent": true,
+        "chunks": [
+          {
+            "id": "fmt ",
+            "size": 16
+          },
+          {
+            "id": "data",
+            "size": 1984
+          }
+        ],
+        "frames": 992
+      },
+      "durationS": 0.045,
+      "peakDbfs": -7.271,
+      "truePeakDbtpApprox": -7.271,
+      "rmsDbfs": -17.644,
+      "crestDb": 10.373,
+      "dcOffset": 0.004,
+      "firstSample": 0,
+      "lastSample": 0,
+      "lastSampleDbfs": "-Infinity",
+      "loudness": {
+        "clipLufsUngated": -18.404,
+        "momentaryMaxLufs": -27.894
+      },
+      "envelope": {
+        "t10ms": 0,
+        "t90ms": 0,
+        "peakAtMs": 0,
+        "tailLastTwoMsRelPeakDb": -57.017
+      },
+      "clicks": {
+        "onsetHfPeakDbfs": -39.291,
+        "onsetAtMs": 0.045,
+        "interiorHfPeakDbfs": -89.33,
+        "interiorAtMs": 3.084,
+        "endHfPeakDbfs": -93.025,
+        "endAtMs": 43.265
+      },
+      "spectralCentroidHz": 360.598,
+      "spectralPeakHz": 359.335,
+      "bandShare": [
+        0.008,
+        0.021,
+        0.122,
+        0.645,
+        0.183,
+        0.015,
+        0.004,
+        0.001,
+        0.000577,
+        0.00032,
+        0.000175,
+        0.000105,
+        0.000065,
+        0.00004,
+        0.000026,
+        0.000017,
+        0.000012,
+        0.000008,
+        0.000005,
+        0.000004,
+        0.000003,
+        0.000002,
+        0.000002,
+        0
+      ]
+    },
+    "sfx_escape.wav": {
+      "bytes": 6218,
+      "sha256": "ea28bcfc0b1cd2b8be6648a28643b6fd992286d3b5e049ffd4c320d9260a0314",
+      "header": {
+        "formatTag": 1,
+        "channels": 1,
+        "sampleRate": 22050,
+        "byteRate": 44100,
+        "blockAlign": 2,
+        "bitsPerSample": 16,
+        "riffSize": 6210,
+        "riffSizeConsistent": true,
+        "byteRateConsistent": true,
+        "chunks": [
+          {
+            "id": "fmt ",
+            "size": 16
+          },
+          {
+            "id": "data",
+            "size": 6174
+          }
+        ],
+        "frames": 3087
+      },
+      "durationS": 0.14,
+      "peakDbfs": -9.576,
+      "truePeakDbtpApprox": -9.576,
+      "rmsDbfs": -19.064,
+      "crestDb": 9.488,
+      "dcOffset": -0.000013,
+      "firstSample": 0,
+      "lastSample": 0,
+      "lastSampleDbfs": "-Infinity",
+      "loudness": {
+        "clipLufsUngated": -19.666,
+        "momentaryMaxLufs": -24.226
+      },
+      "envelope": {
+        "t10ms": 1,
+        "t90ms": 9,
+        "peakAtMs": 10,
+        "tailLastTwoMsRelPeakDb": -43.831
+      },
+      "clicks": {
+        "onsetHfPeakDbfs": -82.882,
+        "onsetAtMs": 0.181,
+        "interiorHfPeakDbfs": -75.216,
+        "interiorAtMs": 10.113,
+        "endHfPeakDbfs": -89.53,
+        "endAtMs": 137.143
+      },
+      "spectralCentroidHz": 562.439,
+      "spectralPeakHz": 503.339,
+      "bandShare": [
+        0.000001,
+        0.000004,
+        0.00003,
+        0.000993,
+        0.341,
+        0.467,
+        0.15,
+        0.04,
+        0.002,
+        0.000001,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "sfx_blocked.wav": {
+      "bytes": 5776,
+      "sha256": "68d943badb5039cb327b290b8e92645c5fa88820e6ae68fcc1611fa76eb499d5",
+      "header": {
+        "formatTag": 1,
+        "channels": 1,
+        "sampleRate": 22050,
+        "byteRate": 44100,
+        "blockAlign": 2,
+        "bitsPerSample": 16,
+        "riffSize": 5768,
+        "riffSizeConsistent": true,
+        "byteRateConsistent": true,
+        "chunks": [
+          {
+            "id": "fmt ",
+            "size": 16
+          },
+          {
+            "id": "data",
+            "size": 5732
+          }
+        ],
+        "frames": 2866
+      },
+      "durationS": 0.13,
+      "peakDbfs": -4.64,
+      "truePeakDbtpApprox": -4.64,
+      "rmsDbfs": -17.214,
+      "crestDb": 12.573,
+      "dcOffset": 0.005,
+      "firstSample": 0,
+      "lastSample": 0,
+      "lastSampleDbfs": "-Infinity",
+      "loudness": {
+        "clipLufsUngated": -18.515,
+        "momentaryMaxLufs": -23.397
+      },
+      "envelope": {
+        "t10ms": 0,
+        "t90ms": 1,
+        "peakAtMs": 1,
+        "tailLastTwoMsRelPeakDb": -50.705
+      },
+      "clicks": {
+        "onsetHfPeakDbfs": -45.321,
+        "onsetAtMs": 0.045,
+        "interiorHfPeakDbfs": -92.871,
+        "interiorAtMs": 61.859,
+        "endHfPeakDbfs": -93.995,
+        "endAtMs": 127.438
+      },
+      "spectralCentroidHz": 153.365,
+      "spectralPeakHz": 165.536,
+      "bandShare": [
+        0.079,
+        0.897,
+        0.021,
+        0.002,
+        0.000634,
+        0.000255,
+        0.000122,
+        0.000059,
+        0.000032,
+        0.000019,
+        0.000011,
+        0.000007,
+        0.000005,
+        0.000003,
+        0.000002,
+        0.000001,
+        0.000001,
+        0.000001,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "sfx_breakthrough.wav": {
+      "bytes": 9746,
+      "sha256": "5af16954689f7d42ecd9d2f3e7b7be970695e5367cadf107b189011e0c8ad6e7",
+      "header": {
+        "formatTag": 1,
+        "channels": 1,
+        "sampleRate": 22050,
+        "byteRate": 44100,
+        "blockAlign": 2,
+        "bitsPerSample": 16,
+        "riffSize": 9738,
+        "riffSizeConsistent": true,
+        "byteRateConsistent": true,
+        "chunks": [
+          {
+            "id": "fmt ",
+            "size": 16
+          },
+          {
+            "id": "data",
+            "size": 9702
+          }
+        ],
+        "frames": 4851
+      },
+      "durationS": 0.22,
+      "peakDbfs": -5.715,
+      "truePeakDbtpApprox": -5.715,
+      "rmsDbfs": -16.335,
+      "crestDb": 10.62,
+      "dcOffset": 0.000848,
+      "firstSample": 0,
+      "lastSample": 0,
+      "lastSampleDbfs": "-Infinity",
+      "loudness": {
+        "clipLufsUngated": -16.855,
+        "momentaryMaxLufs": -19.452
+      },
+      "envelope": {
+        "t10ms": 0,
+        "t90ms": 50,
+        "peakAtMs": 50,
+        "tailLastTwoMsRelPeakDb": -42.315
+      },
+      "clicks": {
+        "onsetHfPeakDbfs": -38.837,
+        "onsetAtMs": 0.045,
+        "interiorHfPeakDbfs": -36.598,
+        "interiorAtMs": 50.113,
+        "endHfPeakDbfs": -93.58,
+        "endAtMs": 217.234
+      },
+      "spectralCentroidHz": 649.505,
+      "spectralPeakHz": 523.526,
+      "bandShare": [
+        0.000728,
+        0.000832,
+        0.001,
+        0.002,
+        0.025,
+        0.482,
+        0.024,
+        0.463,
+        0.001,
+        0.000324,
+        0.000133,
+        0.000068,
+        0.000037,
+        0.000021,
+        0.000013,
+        0.000008,
+        0.000005,
+        0.000003,
+        0.000002,
+        0.000001,
+        0.000001,
+        0,
+        0,
+        0
+      ]
+    },
+    "sfx_won.wav": {
+      "bytes": 15920,
+      "sha256": "0055318176bce0792fd23fe550b9c8e22aaf41639ef1a48a67a5a89279117eb4",
+      "header": {
+        "formatTag": 1,
+        "channels": 1,
+        "sampleRate": 22050,
+        "byteRate": 44100,
+        "blockAlign": 2,
+        "bitsPerSample": 16,
+        "riffSize": 15912,
+        "riffSizeConsistent": true,
+        "byteRateConsistent": true,
+        "chunks": [
+          {
+            "id": "fmt ",
+            "size": 16
+          },
+          {
+            "id": "data",
+            "size": 15876
+          }
+        ],
+        "frames": 7938
+      },
+      "durationS": 0.36,
+      "peakDbfs": -7.989,
+      "truePeakDbtpApprox": -7.958,
+      "rmsDbfs": -17.438,
+      "crestDb": 9.449,
+      "dcOffset": 0.000582,
+      "firstSample": 0,
+      "lastSample": 0,
+      "lastSampleDbfs": "-Infinity",
+      "loudness": {
+        "clipLufsUngated": -17.965,
+        "momentaryMaxLufs": -18.422
+      },
+      "envelope": {
+        "t10ms": 0,
+        "t90ms": 90,
+        "peakAtMs": 90,
+        "tailLastTwoMsRelPeakDb": -33.223
+      },
+      "clicks": {
+        "onsetHfPeakDbfs": -41.488,
+        "onsetAtMs": 0.045,
+        "interiorHfPeakDbfs": -37.964,
+        "interiorAtMs": 180.045,
+        "endHfPeakDbfs": -91.181,
+        "endAtMs": 358.639
+      },
+      "spectralCentroidHz": 652.115,
+      "spectralPeakHz": 523.526,
+      "bandShare": [
+        0.000466,
+        0.000525,
+        0.000689,
+        0.001,
+        0.011,
+        0.333,
+        0.344,
+        0.308,
+        0.000701,
+        0.000216,
+        0.000092,
+        0.000047,
+        0.000027,
+        0.000015,
+        0.00001,
+        0.000006,
+        0.000004,
+        0.000003,
+        0.000002,
+        0.000001,
+        0.000001,
+        0.000001,
+        0,
+        0
+      ]
+    },
+    "ambient_calm.wav": {
+      "bytes": 88244,
+      "sha256": "aabafd283f62c8c4000ad7f6dba6899f14c3a96ad0dc4fa1451113b66df20317",
+      "header": {
+        "formatTag": 1,
+        "channels": 1,
+        "sampleRate": 22050,
+        "byteRate": 44100,
+        "blockAlign": 2,
+        "bitsPerSample": 16,
+        "riffSize": 88236,
+        "riffSizeConsistent": true,
+        "byteRateConsistent": true,
+        "chunks": [
+          {
+            "id": "fmt ",
+            "size": 16
+          },
+          {
+            "id": "data",
+            "size": 88200
+          }
+        ],
+        "frames": 44100
+      },
+      "durationS": 2,
+      "peakDbfs": -16.48,
+      "truePeakDbtpApprox": -16.479,
+      "rmsDbfs": -22.043,
+      "crestDb": 5.563,
+      "dcOffset": 0,
+      "firstSample": 0,
+      "lastSample": -0.013,
+      "lastSampleDbfs": -37.721,
+      "loudness": {
+        "clipLufsUngated": -22.846,
+        "momentaryMaxLufs": -22.818,
+        "integratedLufs": -22.846
+      },
+      "envelope": {
+        "t10ms": 0,
+        "t90ms": 0,
+        "peakAtMs": 474,
+        "tailLastTwoMsRelPeakDb": -0.431
+      },
+      "clicks": {
+        "onsetHfPeakDbfs": -51.583,
+        "onsetAtMs": 0.045,
+        "interiorHfPeakDbfs": -90.235,
+        "interiorAtMs": 908.299,
+        "endHfPeakDbfs": -51.606,
+        "endAtMs": 2000.045
+      },
+      "spectralCentroidHz": 287.614,
+      "spectralPeakHz": 261.427,
+      "bandShare": [
+        0.00023,
+        0.000478,
+        0.799,
+        0.199,
+        0.000872,
+        0.000051,
+        0.000018,
+        0.000007,
+        0.000004,
+        0.000002,
+        0.000001,
+        0.000001,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "loop": {
+        "hfEventsAboveMinus60": [],
+        "seamValueJump": 0.013,
+        "slopeBefore": 0.013,
+        "slopeAfter": 0.013,
+        "seamSecondDiff": 0.000092,
+        "seamHfPeakDbfs": -93.712,
+        "interiorHfPeakDbfs": -90.235,
+        "interiorHfAtS": 0.908,
+        "maxSampleStep": 0.013,
+        "maxSampleStepAtS": 0.023,
+        "rmsFrameMaxDbfs": -21.125,
+        "rmsFrameMinDbfs": -22.824,
+        "msBelowHalfRms": 0
+      }
+    }
+  },
+  "kweighting": {
+    "published48k": {
+      "pre": {
+        "b": [
+          1.53512485958697,
+          -2.69169618940638,
+          1.19839281085285
+        ],
+        "a": [
+          -1.69065929318241,
+          0.73248077421585
+        ]
+      },
+      "rlb": {
+        "b": [
+          1,
+          -2,
+          1
+        ],
+        "a": [
+          -1.99004745483398,
+          0.99007225036621
+        ]
+      }
+    },
+    "derived22050": {
+      "pre": {
+        "b": [
+          1.4798253588353445,
+          -2.1707286862101247,
+          0.8608425267940913
+        ],
+        "a": [
+          -1.3383053866726287,
+          0.5082445860919386
+        ]
+      },
+      "rlb": {
+        "b": [
+          0.994169099240584,
+          -1.988338198481168,
+          0.994169099240584
+        ],
+        "a": [
+          -1.9783976026379786,
+          0.9785144195505932
+        ]
+      }
+    },
+    "matchFrequenciesHz": {
+      "pre": 1681.97,
+      "rlb": 38.13
+    },
+    "roundTrip48kMaxAbsCoeffError": 2.220446049250313e-16,
+    "response22050vs48kMaxDevDb_20Hz_10kHz": 0.03085030065273875,
+    "response22050vs48kMaxDevAtHz": 2628.5815125100744,
+    "responseAt997Hz_48k_db": 0.6910140954660133,
+    "responseAt997Hz_22050_db": 0.6695361894478042,
+    "selfTest_997Hz_minus20dBFS_sine_48k_LUFS": -23.01027028934214,
+    "selfTest_997Hz_minus20dBFS_sine_22050_LUFS": -23.03174552279115,
+    "expectedSelfTestLUFS": -23.01
+  },
+  "consistency": {
+    "clipLufsSpreadAll": 2.811,
+    "clipLufsSpreadPlayed": 2.811,
+    "momentaryMaxSpreadAll": 9.471,
+    "gameGainNodeDb": -2.499,
+    "ambientGainNodeDb": -12.041
+  },
+  "webaudio": {
+    "removed": {
+      "voices": 1,
+      "peakDbfs": -29.136,
+      "clipLufsUngated": -41.267,
+      "firstSample": 0,
+      "stops": [
+        {
+          "gainAtStop": 0.001,
+          "gainAtStopDbfs": -60,
+          "floorRelPeakDb": -30.881,
+          "lastOutputSample": 0.000304
+        }
+      ],
+      "maxSampleStep": 0.002,
+      "spectralCentroidHz": 468.893
+    },
+    "removed_flow8": {
+      "voices": 1,
+      "peakDbfs": -29.14,
+      "clipLufsUngated": -41.033,
+      "firstSample": 0,
+      "stops": [
+        {
+          "gainAtStop": 0.001,
+          "gainAtStopDbfs": -60,
+          "floorRelPeakDb": -30.881,
+          "lastOutputSample": -0.000049
+        }
+      ],
+      "maxSampleStep": 0.003,
+      "spectralCentroidHz": 747.35
+    },
+    "breakthrough": {
+      "voices": 2,
+      "peakDbfs": -28.14,
+      "clipLufsUngated": -39.561,
+      "firstSample": 0,
+      "stops": [
+        {
+          "gainAtStop": 0.001,
+          "gainAtStopDbfs": -60,
+          "floorRelPeakDb": -32.041,
+          "lastOutputSample": 0.000829
+        },
+        {
+          "gainAtStop": 0.001,
+          "gainAtStopDbfs": -60,
+          "floorRelPeakDb": -29.542,
+          "lastOutputSample": -0.000263
+        }
+      ],
+      "maxSampleStep": 0.003,
+      "spectralCentroidHz": 656.914
+    },
+    "blocked": {
+      "voices": 1,
+      "peakDbfs": -28.028,
+      "clipLufsUngated": -42.378,
+      "firstSample": 0,
+      "stops": [
+        {
+          "gainAtStop": 0.001,
+          "gainAtStopDbfs": -60,
+          "floorRelPeakDb": -32.041,
+          "lastOutputSample": 0.000312
+        }
+      ],
+      "maxSampleStep": 0.000665,
+      "spectralCentroidHz": 179.365
+    },
+    "hint": {
+      "voices": 1,
+      "peakDbfs": -30.518,
+      "clipLufsUngated": -42.346,
+      "firstSample": 0,
+      "stops": [
+        {
+          "gainAtStop": 0.001,
+          "gainAtStopDbfs": -60,
+          "floorRelPeakDb": -29.542,
+          "lastOutputSample": -0.000639
+        }
+      ],
+      "maxSampleStep": 0.002,
+      "spectralCentroidHz": 627.686
+    },
+    "won": {
+      "voices": 3,
+      "peakDbfs": -27.952,
+      "clipLufsUngated": -39.635,
+      "firstSample": 0,
+      "stops": [
+        {
+          "gainAtStop": 0.001,
+          "gainAtStopDbfs": -60,
+          "floorRelPeakDb": -30.881,
+          "lastOutputSample": 0.000967
+        },
+        {
+          "gainAtStop": 0.001,
+          "gainAtStopDbfs": -60,
+          "floorRelPeakDb": -30.881,
+          "lastOutputSample": 0.001
+        },
+        {
+          "gainAtStop": 0.001,
+          "gainAtStopDbfs": -60,
+          "floorRelPeakDb": -32.041,
+          "lastOutputSample": -0.000934
+        }
+      ],
+      "maxSampleStep": 0.004,
+      "spectralCentroidHz": 707.778
+    },
+    "tap": {
+      "voices": 1,
+      "peakDbfs": -33.982,
+      "clipLufsUngated": -45.622,
+      "firstSample": 0,
+      "stops": [
+        {
+          "gainAtStop": 0.001,
+          "gainAtStopDbfs": -60,
+          "floorRelPeakDb": -26.021,
+          "lastOutputSample": 0.000754
+        }
+      ],
+      "maxSampleStep": 0.000986,
+      "spectralCentroidHz": 390.206
+    },
+    "chime1": {
+      "voices": 1,
+      "peakDbfs": -19.235,
+      "clipLufsUngated": -34.724,
+      "firstSample": 0,
+      "stops": [
+        {
+          "gainAtStop": 0.0001,
+          "gainAtStopDbfs": -80,
+          "floorRelPeakDb": -60.828,
+          "lastOutputSample": -0.000073
+        }
+      ],
+      "maxSampleStep": 0.009,
+      "spectralCentroidHz": 622.046
+    },
+    "chime2": {
+      "voices": 1,
+      "peakDbfs": -19.235,
+      "clipLufsUngated": -34.642,
+      "firstSample": 0,
+      "stops": [
+        {
+          "gainAtStop": 0.0001,
+          "gainAtStopDbfs": -80,
+          "floorRelPeakDb": -60.828,
+          "lastOutputSample": 0.000066
+        }
+      ],
+      "maxSampleStep": 0.011,
+      "spectralCentroidHz": 701.329
+    },
+    "chime3": {
+      "voices": 1,
+      "peakDbfs": -19.267,
+      "clipLufsUngated": -34.321,
+      "firstSample": 0,
+      "stops": [
+        {
+          "gainAtStop": 0.0001,
+          "gainAtStopDbfs": -80,
+          "floorRelPeakDb": -60.828,
+          "lastOutputSample": 0.000095
+        }
+      ],
+      "maxSampleStep": 0.015,
+      "spectralCentroidHz": 903.063
+    },
+    "chime4": {
+      "voices": 1,
+      "peakDbfs": -19.235,
+      "clipLufsUngated": -34.009,
+      "firstSample": 0,
+      "stops": [
+        {
+          "gainAtStop": 0.0001,
+          "gainAtStopDbfs": -80,
+          "floorRelPeakDb": -60.828,
+          "lastOutputSample": -0.000068
+        }
+      ],
+      "maxSampleStep": 0.019,
+      "spectralCentroidHz": 979.805
+    }
+  },
+  "pathGap": {
+    "tap": {
+      "wavPathLufs": -20.903,
+      "oscPathLufs": -45.622,
+      "oscMinusWavDb": -24.719
+    },
+    "removed": {
+      "wavPathLufs": -22.165,
+      "oscPathLufs": -41.267,
+      "oscMinusWavDb": -19.102
+    },
+    "blocked": {
+      "wavPathLufs": -21.014,
+      "oscPathLufs": -42.378,
+      "oscMinusWavDb": -21.364
+    },
+    "breakthrough": {
+      "wavPathLufs": -19.354,
+      "oscPathLufs": -39.561,
+      "oscMinusWavDb": -20.207
+    },
+    "won": {
+      "wavPathLufs": -20.464,
+      "oscPathLufs": -39.635,
+      "oscMinusWavDb": -19.172
+    }
+  },
+  "masking": {
+    "pairs": {
+      "sfx_escape.wav+sfx_breakthrough.wav": {
+        "spectralOverlap": 0.558
+      },
+      "sfx_escape.wav+sfx_blocked.wav": {
+        "spectralOverlap": 0.002
+      },
+      "sfx_escape.wav+sfx_tap.wav": {
+        "spectralOverlap": 0.204
+      },
+      "sfx_breakthrough.wav+sfx_blocked.wav": {
+        "spectralOverlap": 0.006
+      },
+      "sfx_escape.wav+ambient_calm.wav": {
+        "spectralOverlap": 0.002
+      },
+      "sfx_breakthrough.wav+ambient_calm.wav": {
+        "spectralOverlap": 0.005
+      },
+      "sfx_blocked.wav+ambient_calm.wav": {
+        "spectralOverlap": 0.025
+      },
+      "sfx_tap.wav+ambient_calm.wav": {
+        "spectralOverlap": 0.322
+      }
+    },
+    "sfxVsAmbient": {
+      "sfx_tap.wav": {
+        "bandsWithAtLeast5PctEnergy": [
+          "200-300Hz:5.8dB",
+          "300-400Hz:19.0dB",
+          "400-510Hz:37.2dB"
+        ],
+        "minRatioDb": 5.768,
+        "ambientLevelDiffLufs": 13.985
+      },
+      "sfx_escape.wav": {
+        "bandsWithAtLeast5PctEnergy": [
+          "400-510Hz:38.4dB",
+          "510-630Hz:52.1dB",
+          "630-770Hz:51.8dB"
+        ],
+        "minRatioDb": 38.438,
+        "ambientLevelDiffLufs": 12.722
+      },
+      "sfx_blocked.wav": {
+        "bandsWithAtLeast5PctEnergy": [
+          "0-100Hz:39.7dB",
+          "100-200Hz:47.1dB"
+        ],
+        "minRatioDb": 39.713,
+        "ambientLevelDiffLufs": 13.874
+      },
+      "sfx_breakthrough.wav": {
+        "bandsWithAtLeast5PctEnergy": [
+          "510-630Hz:55.0dB",
+          "770-920Hz:63.3dB"
+        ],
+        "minRatioDb": 54.994,
+        "ambientLevelDiffLufs": 15.533
+      },
+      "sfx_won.wav": {
+        "bandsWithAtLeast5PctEnergy": [
+          "510-630Hz:52.3dB",
+          "630-770Hz:57.1dB",
+          "770-920Hz:60.4dB"
+        ],
+        "minRatioDb": 52.288,
+        "ambientLevelDiffLufs": 14.424
+      }
+    },
+    "mixPeaks": {
+      "escape+escape": {
+        "peakLinear": 0.498,
+        "peakDbfs": -6.055,
+        "atGapMs": 0,
+        "worstPeakDbfsForGapsAtLeast100ms": -10.831
+      },
+      "escape+breakthrough": {
+        "peakLinear": 0.525,
+        "peakDbfs": -5.594,
+        "atGapMs": 9,
+        "worstPeakDbfsForGapsAtLeast100ms": -8.214
+      },
+      "blocked+blocked": {
+        "peakLinear": 0.879,
+        "peakDbfs": -1.118,
+        "atGapMs": 0,
+        "worstPeakDbfsForGapsAtLeast100ms": -6.532
+      },
+      "4x blocked (voice cap 4)": {
+        "peakLinear": 1.758,
+        "peakDbfs": 4.902,
+        "atGapMs": 0,
+        "worstPeakDbfsForGapsAtLeast100ms": -6.53
+      },
+      "4x breakthrough (voice cap 4)": {
+        "peakLinear": 1.554,
+        "peakDbfs": 3.828,
+        "atGapMs": 0,
+        "worstPeakDbfsForGapsAtLeast100ms": -6.083
+      }
+    },
+    "timeOverlapMs": {
+      "sfx_tap.wav": 44.989,
+      "sfx_escape.wav": 140,
+      "sfx_blocked.wav": 129.977,
+      "sfx_breakthrough.wav": 220,
+      "sfx_won.wav": 360
+    },
+    "chimeVsEscape": {
+      "spectralCentroidChime4Hz": 979.805,
+      "spectralCentroidEscapeHz": 562.439
+    }
+  },
+  "checks": [
+    {
+      "id": "C0-format",
+      "file": "sfx_tap.wav",
+      "pass": true,
+      "detail": "PCM16 mono 22050, riff/byteRate consistent, peak -7.27 dBFS (< -0.17 = 0.98 FS clamp), DC 3.78e-3 (not limited, transient)"
+    },
+    {
+      "id": "C1-end-step",
+      "file": "sfx_tap.wav",
+      "pass": true,
+      "detail": "last sample 0.00000 (-Infinity dBFS); limit 0.001 (-60 dBFS, the game.js envelope floor)"
+    },
+    {
+      "id": "C2-end-click",
+      "file": "sfx_tap.wav",
+      "pass": true,
+      "detail": "HF(>4 kHz) peak at end -93.0 dBFS; limit -60"
+    },
+    {
+      "id": "C0-format",
+      "file": "sfx_escape.wav",
+      "pass": true,
+      "detail": "PCM16 mono 22050, riff/byteRate consistent, peak -9.58 dBFS (< -0.17 = 0.98 FS clamp), DC -1.26e-5 (not limited, transient)"
+    },
+    {
+      "id": "C1-end-step",
+      "file": "sfx_escape.wav",
+      "pass": true,
+      "detail": "last sample 0.00000 (-Infinity dBFS); limit 0.001 (-60 dBFS, the game.js envelope floor)"
+    },
+    {
+      "id": "C2-end-click",
+      "file": "sfx_escape.wav",
+      "pass": true,
+      "detail": "HF(>4 kHz) peak at end -89.5 dBFS; limit -60"
+    },
+    {
+      "id": "C0-format",
+      "file": "sfx_blocked.wav",
+      "pass": true,
+      "detail": "PCM16 mono 22050, riff/byteRate consistent, peak -4.64 dBFS (< -0.17 = 0.98 FS clamp), DC 5.31e-3 (not limited, transient)"
+    },
+    {
+      "id": "C1-end-step",
+      "file": "sfx_blocked.wav",
+      "pass": true,
+      "detail": "last sample 0.00000 (-Infinity dBFS); limit 0.001 (-60 dBFS, the game.js envelope floor)"
+    },
+    {
+      "id": "C2-end-click",
+      "file": "sfx_blocked.wav",
+      "pass": true,
+      "detail": "HF(>4 kHz) peak at end -94.0 dBFS; limit -60"
+    },
+    {
+      "id": "C0-format",
+      "file": "sfx_breakthrough.wav",
+      "pass": true,
+      "detail": "PCM16 mono 22050, riff/byteRate consistent, peak -5.71 dBFS (< -0.17 = 0.98 FS clamp), DC 8.48e-4 (not limited, transient)"
+    },
+    {
+      "id": "C1-end-step",
+      "file": "sfx_breakthrough.wav",
+      "pass": true,
+      "detail": "last sample 0.00000 (-Infinity dBFS); limit 0.001 (-60 dBFS, the game.js envelope floor)"
+    },
+    {
+      "id": "C2-end-click",
+      "file": "sfx_breakthrough.wav",
+      "pass": true,
+      "detail": "HF(>4 kHz) peak at end -93.6 dBFS; limit -60"
+    },
+    {
+      "id": "C0-format",
+      "file": "sfx_won.wav",
+      "pass": true,
+      "detail": "PCM16 mono 22050, riff/byteRate consistent, peak -7.99 dBFS (< -0.17 = 0.98 FS clamp), DC 5.82e-4 (not limited, transient)"
+    },
+    {
+      "id": "C1-end-step",
+      "file": "sfx_won.wav",
+      "pass": true,
+      "detail": "last sample 0.00000 (-Infinity dBFS); limit 0.001 (-60 dBFS, the game.js envelope floor)"
+    },
+    {
+      "id": "C2-end-click",
+      "file": "sfx_won.wav",
+      "pass": true,
+      "detail": "HF(>4 kHz) peak at end -91.2 dBFS; limit -60"
+    },
+    {
+      "id": "C0-format",
+      "file": "ambient_calm.wav",
+      "pass": true,
+      "detail": "PCM16 mono 22050, riff/byteRate consistent, peak -16.48 dBFS (< -0.17 = 0.98 FS clamp), DC 0.00e+0 (limit 1e-3)"
+    },
+    {
+      "id": "C3-loop-seam",
+      "file": "ambient_calm.wav",
+      "pass": true,
+      "detail": "seam HF peak -93.7 dBFS, value jump 0.01300"
+    },
+    {
+      "id": "C4-loop-interior",
+      "file": "ambient_calm.wav",
+      "pass": true,
+      "detail": "interior HF peak -90.2 dBFS at 0.9083 s; max sample step 0.01303 at 0.0229 s"
+    }
+  ],
+  "checksFailed": 0,
+  "runtimeMs": 3890
+}

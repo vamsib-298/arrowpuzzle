@@ -1,0 +1,91 @@
+{
+  "generatedAt": "2026-11-28T10:41:39.260Z",
+  "label": "after_fix",
+  "assets": "app/src/main/assets",
+  "results": [
+    {
+      "name": "default motion",
+      "blockedArrow": 1,
+      "osReducedMotion": false,
+      "inAppReduced": false,
+      "immediately": {
+        "present": true,
+        "recoilClass": true,
+        "opacity": 1,
+        "animationName": "recoil-nudge",
+        "runningAnimations": 1
+      },
+      "after400ms": {
+        "present": true,
+        "recoilClass": false,
+        "opacity": 1,
+        "animationName": "none",
+        "runningAnimations": 0
+      },
+      "afterRedraw": {
+        "present": true,
+        "recoilClass": false,
+        "opacity": 1,
+        "animationName": "none",
+        "runningAnimations": 0
+      },
+      "errors": []
+    },
+    {
+      "name": "OS prefers-reduced-motion",
+      "blockedArrow": 1,
+      "osReducedMotion": true,
+      "inAppReduced": false,
+      "immediately": {
+        "present": true,
+        "recoilClass": false,
+        "opacity": 1,
+        "animationName": "none",
+        "runningAnimations": 0
+      },
+      "after400ms": {
+        "present": true,
+        "recoilClass": false,
+        "opacity": 1,
+        "animationName": "none",
+        "runningAnimations": 0
+      },
+      "afterRedraw": {
+        "present": true,
+        "recoilClass": false,
+        "opacity": 1,
+        "animationName": "none",
+        "runningAnimations": 0
+      },
+      "errors": []
+    },
+    {
+      "name": "in-app reduced motion",
+      "blockedArrow": 1,
+      "osReducedMotion": false,
+      "inAppReduced": true,
+      "immediately": {
+        "present": true,
+        "recoilClass": false,
+        "opacity": 1,
+        "animationName": "none",
+        "runningAnimations": 0
+      },
+      "after400ms": {
+        "present": true,
+        "recoilClass": false,
+        "opacity": 1,
+        "animationName": "none",
+        "runningAnimations": 0
+      },
+      "afterRedraw": {
+        "present": true,
+        "recoilClass": false,
+        "opacity": 1,
+        "animationName": "none",
+        "runningAnimations": 0
+      },
+      "errors": []
+    }
+  ]
+}

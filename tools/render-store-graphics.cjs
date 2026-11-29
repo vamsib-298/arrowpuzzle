@@ -15,7 +15,7 @@ async function renderSvg(svgName, pngName, width, height) {
   const profile = fs.mkdtempSync(path.join(workDir, 'svg-'));
   const chrome = spawn(browser, [
     '--headless', '--disable-gpu', '--no-sandbox', '--disable-breakpad',
-    '--disable-crash-reporter', '--no-first-run', '--remote-debugging-port=0',
+    '--disable-crash-reporter', '--no-first-run', '--disable-component-update', '--remote-debugging-port=0',
     '--user-data-dir=' + profile, 'about:blank'
   ], { stdio: 'ignore', windowsHide: true });
 

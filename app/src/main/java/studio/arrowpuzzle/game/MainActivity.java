@@ -37,7 +37,8 @@ public final class MainActivity extends Activity {
     private WebView web;
     private AudioManager audioManager;
     private AudioFocusRequest focusRequest;
-    private boolean hasAudioFocus;
+    private volatile boolean hasAudioFocus;
+    private volatile boolean focusLossReported;
     private boolean vibratorSupported;
     private boolean lastLightBg = true;
     private static final String HOST = "game.arrowatlas.invalid";
@@ -45,13 +46,22 @@ public final class MainActivity extends Activity {
     private static final int REQ_NOTIF_PERMISSION = 401;
 
     private final AudioManager.OnAudioFocusChangeListener focusListener = focusChange -> {
+        if (focusChange == AudioManager.AUDIOFOCUS_LOSS) {
+            // A permanently lost request is dropped by the system and never receives AUDIOFOCUS_GAIN.
+            hasAudioFocus = false;
+        }
+        focusLossReported = focusChange < 0;
+        notifyPageAudioFocus(focusChange);
+    };
+
+    private void notifyPageAudioFocus(int focusChange) {
         final String jsCall = "window.atlasAudioFocus && atlasAudioFocus(" + focusChange + ")";
         runOnUiThread(() -> {
             if (web != null) {
                 web.evaluateJavascript(jsCall, null);
             }
         });
-    };
+    }
 
     @Override
     public void onCreate(Bundle state) {
@@ -222,6 +232,11 @@ public final class MainActivity extends Activity {
             }
             int res = audioManager.requestAudioFocus(focusRequest);
             hasAudioFocus = (res == AudioManager.AUDIOFOCUS_REQUEST_GRANTED);
+            if (hasAudioFocus && focusLossReported) {
+                // A granted request has no listener callback, so lift the mute/duck the page applied on the earlier loss.
+                focusLossReported = false;
+                notifyPageAudioFocus(AudioManager.AUDIOFOCUS_GAIN);
+            }
             return hasAudioFocus;
         }
 
@@ -301,9 +316,10 @@ public final class MainActivity extends Activity {
         @JavascriptInterface
         public void haptic(String kind) {
             final int code;
-            if ("error".equals(kind) && Build.VERSION.SDK_INT >= 30) {
+            // game.js reports a collision as "blocked"; it must get the error effect, not the success tap.
+            if (("error".equals(kind) || "blocked".equals(kind)) && Build.VERSION.SDK_INT >= 30) {
                 code = HapticFeedbackConstants.REJECT;
-            } else if ("error".equals(kind)) {
+            } else if ("error".equals(kind) || "blocked".equals(kind)) {
                 code = HapticFeedbackConstants.LONG_PRESS;
             } else if (("won".equals(kind) || "breakthrough".equals(kind)) && Build.VERSION.SDK_INT >= 30) {
                 code = HapticFeedbackConstants.CONFIRM;

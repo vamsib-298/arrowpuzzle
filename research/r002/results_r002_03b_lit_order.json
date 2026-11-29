@@ -1,0 +1,2931 @@
+{
+  "agent": "LIT-A",
+  "generatedAt": "2026-11-28T13:31:11.764Z",
+  "runtimeMs": 83919,
+  "method": "Crossref works/<doi> + title Jaccard>=0.5 + author surname + |year delta|<=2; fallback Crossref query.bibliographic+query.author; second source OpenAlex works/doi:. Review level is BIBLIOGRAPHIC_VERIFIED only (no abstracts or full texts were read by this script).",
+  "excludedKnownDois": 210,
+  "candidates": 51,
+  "counts": {
+    "BIBLIOGRAPHIC_VERIFIED": 49,
+    "REJECTED_NO_MATCH": 1,
+    "SKIPPED_DUPLICATE": 1
+  },
+  "entries": [
+    {
+      "requestedDoi": "10.1137/S0097539791202647",
+      "expected": {
+        "title": "Generating linear extensions fast",
+        "author": "Pruesse",
+        "year": 1994
+      },
+      "method": "Linear-extension enumeration (order ideals / solution counting)",
+      "relatedAgent": "R002-02 proof audit; A04L",
+      "crossrefStatus": 200,
+      "doi": "10.1137/s0097539791202647",
+      "crossref": {
+        "doi": "10.1137/s0097539791202647",
+        "title": "Generating Linear Extensions Fast",
+        "authors": [
+          "Gara Pruesse",
+          "Frank Ruskey"
+        ],
+        "families": [
+          "Pruesse",
+          "Ruskey"
+        ],
+        "year": 1994,
+        "venue": "SIAM Journal on Computing",
+        "publisher": "Society for Industrial & Applied Mathematics (SIAM)",
+        "type": "journal-article",
+        "url": "https://doi.org/10.1137/s0097539791202647",
+        "citedBy": 76
+      },
+      "titleSimilarity": 1,
+      "yearDelta": 0,
+      "openalexStatus": 200,
+      "openalex": {
+        "id": "https://openalex.org/W2056239531",
+        "title": "Generating Linear Extensions Fast",
+        "year": 1994,
+        "type": "article",
+        "authors": [
+          "Gara Pruesse",
+          "Frank Ruskey"
+        ],
+        "venue": "SIAM Journal on Computing",
+        "citedBy": 154,
+        "referencedWorks": 22,
+        "openAccess": false,
+        "oaUrl": null,
+        "hasAbstractIndex": true
+      },
+      "openalexTitleSimilarity": 1,
+      "verdict": "BIBLIOGRAPHIC_VERIFIED",
+      "duplicateOfExisting": false
+    },
+    {
+      "requestedDoi": "10.1016/S0012-365X(98)00333-1",
+      "expected": {
+        "title": "Faster random generation of linear extensions",
+        "author": "Bubley",
+        "year": 1999
+      },
+      "method": "Approximate counting/sampling of linear extensions (solution-count difficulty proxy)",
+      "relatedAgent": "R002-02; A04F",
+      "crossrefStatus": 200,
+      "doi": "10.1016/s0012-365x(98)00333-1",
+      "crossref": {
+        "doi": "10.1016/s0012-365x(98)00333-1",
+        "title": "Faster random generation of linear extensions",
+        "authors": [
+          "Russ Bubley",
+          "Martin Dyer"
+        ],
+        "families": [
+          "Bubley",
+          "Dyer"
+        ],
+        "year": 1999,
+        "venue": "Discrete Mathematics",
+        "publisher": "Elsevier BV",
+        "type": "journal-article",
+        "url": "https://doi.org/10.1016/s0012-365x(98)00333-1",
+        "citedBy": 91
+      },
+      "titleSimilarity": 1,
+      "yearDelta": 0,
+      "openalexStatus": 200,
+      "openalex": {
+        "id": "https://openalex.org/W2043805242",
+        "title": "Faster random generation of linear extensions",
+        "year": 1999,
+        "type": "article",
+        "authors": [
+          "Russ Bubley",
+          "Martin Dyer"
+        ],
+        "venue": "Discrete Mathematics",
+        "citedBy": 182,
+        "referencedWorks": 16,
+        "openAccess": true,
+        "oaUrl": "https://doi.org/10.1016/s0012-365x(98)00333-1",
+        "hasAbstractIndex": false
+      },
+      "openalexTitleSimilarity": 1,
+      "verdict": "BIBLIOGRAPHIC_VERIFIED",
+      "duplicateOfExisting": false
+    },
+    {
+      "requestedDoi": "10.1007/BF00383443",
+      "expected": {
+        "title": "On the conductance of order Markov chains",
+        "author": "Karzanov",
+        "year": 1991
+      },
+      "method": "Linear-extension sampling Markov chain (counting proxy)",
+      "relatedAgent": "R002-02",
+      "crossrefStatus": 200,
+      "searchUsed": true,
+      "doi": "10.1007/bf00385809",
+      "crossref": {
+        "doi": "10.1007/bf00385809",
+        "title": "On the conductance of order Markov chains",
+        "authors": [
+          "Alexander Karzanov",
+          "Leonid Khachiyan"
+        ],
+        "families": [
+          "Karzanov",
+          "Khachiyan"
+        ],
+        "year": 1991,
+        "venue": "Order",
+        "publisher": "Springer Science and Business Media LLC",
+        "type": "journal-article",
+        "url": "https://doi.org/10.1007/bf00385809",
+        "citedBy": 59
+      },
+      "titleSimilarity": 1,
+      "yearDelta": 0,
+      "openalexStatus": 200,
+      "openalex": {
+        "id": "https://openalex.org/W1999067727",
+        "title": "On the conductance of order Markov chains",
+        "year": 1991,
+        "type": "article",
+        "authors": [
+          "Alexander V. Karzanov",
+          "Leonid G. Khachiyan"
+        ],
+        "venue": "Order",
+        "citedBy": 129,
+        "referencedWorks": 9,
+        "openAccess": false,
+        "oaUrl": null,
+        "hasAbstractIndex": false
+      },
+      "openalexTitleSimilarity": 1,
+      "verdict": "BIBLIOGRAPHIC_VERIFIED",
+      "duplicateOfExisting": false
+    },
+    {
+      "requestedDoi": "10.2307/2033375",
+      "expected": {
+        "title": "Note on Dilworth's decomposition theorem for partially ordered sets",
+        "author": "Fulkerson",
+        "year": 1956
+      },
+      "method": "Dilworth width via bipartite matching",
+      "relatedAgent": "A04F (width parameters)",
+      "crossrefStatus": 200,
+      "doi": "10.2307/2033375",
+      "crossref": {
+        "doi": "10.2307/2033375",
+        "title": "Note on Dilworth's Decomposition Theorem for Partially Ordered Sets",
+        "authors": [
+          "D. R. Fulkerson"
+        ],
+        "families": [
+          "Fulkerson"
+        ],
+        "year": 1956,
+        "venue": "Proceedings of the American Mathematical Society",
+        "publisher": "JSTOR",
+        "type": "journal-article",
+        "url": "https://doi.org/10.2307/2033375",
+        "citedBy": 23
+      },
+      "titleSimilarity": 1,
+      "yearDelta": 0,
+      "openalexStatus": 200,
+      "openalex": {
+        "id": "https://openalex.org/W1989047664",
+        "title": "Note on Dilworth's Decomposition Theorem for Partially Ordered Sets",
+        "year": 1956,
+        "type": "article",
+        "authors": [
+          "Delbert R. Fulkerson"
+        ],
+        "venue": "Proceedings of the American Mathematical Society",
+        "citedBy": 188,
+        "referencedWorks": 1,
+        "openAccess": true,
+        "oaUrl": "https://www.ams.org/proc/1956-007-04/S0002-9939-1956-0078334-6/S0002-9939-1956-0078334-6.pdf",
+        "hasAbstractIndex": true
+      },
+      "openalexTitleSimilarity": 1,
+      "verdict": "BIBLIOGRAPHIC_VERIFIED",
+      "duplicateOfExisting": false
+    },
+    {
+      "requestedDoi": "10.1023/B:ORDE.0000026489.93166.cb",
+      "expected": {
+        "title": "Recognition Algorithms for Orders of Small Width and Graphs of Small Dilworth Number",
+        "author": "Felsner",
+        "year": 2003
+      },
+      "method": "Dilworth width algorithms",
+      "relatedAgent": "A04F",
+      "crossrefStatus": 200,
+      "searchUsed": true,
+      "doi": "10.1023/b:orde.0000034609.99940.fb",
+      "crossref": {
+        "doi": "10.1023/b:orde.0000034609.99940.fb",
+        "title": "Recognition Algorithms for Orders of Small Width and Graphs of Small Dilworth Number",
+        "authors": [
+          "Stefan Felsner",
+          "Vijay Raghavan",
+          "Jeremy Spinrad"
+        ],
+        "families": [
+          "Felsner",
+          "Raghavan",
+          "Spinrad"
+        ],
+        "year": 2003,
+        "venue": "Order",
+        "publisher": "Springer Science and Business Media LLC",
+        "type": "journal-article",
+        "url": "https://doi.org/10.1023/b:orde.0000034609.99940.fb",
+        "citedBy": 43
+      },
+      "titleSimilarity": 1,
+      "yearDelta": 0,
+      "openalexStatus": 200,
+      "openalex": {
+        "id": "https://openalex.org/W2069161802",
+        "title": "Recognition Algorithms for Orders of Small Width and Graphs of Small Dilworth Number",
+        "year": 2003,
+        "type": "article",
+        "authors": [
+          "Stefan Felsner",
+          "Vijay V. Raghavan",
+          "Jeremy Spinrad"
+        ],
+        "venue": "Order",
+        "citedBy": 79,
+        "referencedWorks": 24,
+        "openAccess": true,
+        "oaUrl": "https://doi.org/10.17169/refubium-22108",
+        "hasAbstractIndex": false
+      },
+      "openalexTitleSimilarity": 1,
+      "verdict": "BIBLIOGRAPHIC_VERIFIED",
+      "duplicateOfExisting": false
+    },
+    {
+      "requestedDoi": "10.1016/0012-365X(93)90164-O",
+      "expected": {
+        "title": "On the calculation of transitive reduction-closure of orders",
+        "author": "Habib",
+        "year": 1993
+      },
+      "method": "Transitive reduction of blocker DAG",
+      "relatedAgent": "A04G; A04D",
+      "crossrefStatus": 200,
+      "doi": "10.1016/0012-365x(93)90164-o",
+      "crossref": {
+        "doi": "10.1016/0012-365x(93)90164-o",
+        "title": "On the calculation of transitive reduction—closure of orders",
+        "authors": [
+          "M. Habib",
+          "M. Morvan",
+          "J.-X. Rampon"
+        ],
+        "families": [
+          "Habib",
+          "Morvan",
+          "Rampon"
+        ],
+        "year": 1993,
+        "venue": "Discrete Mathematics",
+        "publisher": "Elsevier BV",
+        "type": "journal-article",
+        "url": "https://doi.org/10.1016/0012-365x(93)90164-o",
+        "citedBy": 17
+      },
+      "titleSimilarity": 1,
+      "yearDelta": 0,
+      "openalexStatus": 200,
+      "openalex": {
+        "id": "https://openalex.org/W1977497904",
+        "title": "On the calculation of transitive reduction—closure of orders",
+        "year": 1993,
+        "type": "article",
+        "authors": [
+          "Michel Habib",
+          "M. Morvan",
+          "Jean-Xavier Rampon"
+        ],
+        "venue": "Discrete Mathematics",
+        "citedBy": 23,
+        "referencedWorks": 14,
+        "openAccess": true,
+        "oaUrl": "https://doi.org/10.1016/0012-365x(93)90164-o",
+        "hasAbstractIndex": false
+      },
+      "openalexTitleSimilarity": 1,
+      "verdict": "BIBLIOGRAPHIC_VERIFIED",
+      "duplicateOfExisting": false
+    },
+    {
+      "requestedDoi": "10.1007/3-540-10854-8_22",
+      "expected": {
+        "title": "Mathematical structures underlying greedy algorithms",
+        "author": "Korte",
+        "year": 1981
+      },
+      "method": "Greedoid/antimatroid view of monotone (escape-first) removal",
+      "relatedAgent": "A04A (escape-first dominance)",
+      "crossrefStatus": 200,
+      "doi": "10.1007/3-540-10854-8_22",
+      "crossref": {
+        "doi": "10.1007/3-540-10854-8_22",
+        "title": "Mathematical structures underlying greedy algorithms",
+        "authors": [
+          "B. Korte",
+          "L. Lovász"
+        ],
+        "families": [
+          "Korte",
+          "Lovász"
+        ],
+        "year": 1981,
+        "venue": "Lecture Notes in Computer Science",
+        "publisher": "Springer Berlin Heidelberg",
+        "type": "book-chapter",
+        "url": "https://doi.org/10.1007/3-540-10854-8_22",
+        "citedBy": 50
+      },
+      "titleSimilarity": 1,
+      "yearDelta": 0,
+      "openalexStatus": 200,
+      "openalex": {
+        "id": "https://openalex.org/W1527517713",
+        "title": "Mathematical structures underlying greedy algorithms",
+        "year": 1981,
+        "type": "conference-paper",
+        "authors": [
+          "Bernhard Körte",
+          "László Lovász"
+        ],
+        "venue": "Lecture notes in computer science",
+        "citedBy": 116,
+        "referencedWorks": 4,
+        "openAccess": false,
+        "oaUrl": null,
+        "hasAbstractIndex": false
+      },
+      "openalexTitleSimilarity": 1,
+      "verdict": "BIBLIOGRAPHIC_VERIFIED",
+      "duplicateOfExisting": false
+    },
+    {
+      "requestedDoi": "10.1017/CBO9780511662041.009",
+      "expected": {
+        "title": "Introduction to Greedoids",
+        "author": "Björner",
+        "year": 1992
+      },
+      "method": "Antimatroid shelling = feasible removal sequences",
+      "relatedAgent": "A04A",
+      "crossrefStatus": 200,
+      "doi": "10.1017/cbo9780511662041.009",
+      "crossref": {
+        "doi": "10.1017/cbo9780511662041.009",
+        "title": "Introduction to Greedoids",
+        "authors": [
+          "Anders Björner",
+          "Günter M. Ziegler"
+        ],
+        "families": [
+          "Björner",
+          "Ziegler"
+        ],
+        "year": 1992,
+        "venue": "Matroid Applications",
+        "publisher": "Cambridge University Press",
+        "type": "book-chapter",
+        "url": "https://doi.org/10.1017/cbo9780511662041.009",
+        "citedBy": 31
+      },
+      "titleSimilarity": 1,
+      "yearDelta": 0,
+      "openalexStatus": 200,
+      "openalex": {
+        "id": "https://openalex.org/W2131096251",
+        "title": "Introduction to Greedoids",
+        "year": 1992,
+        "type": "book-chapter",
+        "authors": [
+          "Anders Björner",
+          "Günter M. Ziegler"
+        ],
+        "venue": "Cambridge University Press eBooks",
+        "citedBy": 118,
+        "referencedWorks": 0,
+        "openAccess": false,
+        "oaUrl": null,
+        "hasAbstractIndex": false
+      },
+      "openalexTitleSimilarity": 1,
+      "verdict": "BIBLIOGRAPHIC_VERIFIED",
+      "duplicateOfExisting": false
+    },
+    {
+      "requestedDoi": "10.1016/0095-8956(87)90061-X",
+      "expected": {
+        "title": "A circuit set characterization of antimatroids",
+        "author": "Dietrich",
+        "year": 1987
+      },
+      "method": "Antimatroid characterisation of removal orders",
+      "relatedAgent": "A04A",
+      "crossrefStatus": 200,
+      "searchUsed": true,
+      "doi": "10.1016/0095-8956(87)90007-4",
+      "crossref": {
+        "doi": "10.1016/0095-8956(87)90007-4",
+        "title": "A circuit set characterization of antimatroids",
+        "authors": [
+          "Brenda L Dietrich"
+        ],
+        "families": [
+          "Dietrich"
+        ],
+        "year": 1987,
+        "venue": "Journal of Combinatorial Theory, Series B",
+        "publisher": "Elsevier BV",
+        "type": "journal-article",
+        "url": "https://doi.org/10.1016/0095-8956(87)90007-4",
+        "citedBy": 25
+      },
+      "titleSimilarity": 1,
+      "yearDelta": 0,
+      "openalexStatus": 200,
+      "openalex": {
+        "id": "https://openalex.org/W2047348140",
+        "title": "A circuit set characterization of antimatroids",
+        "year": 1987,
+        "type": "article",
+        "authors": [
+          "Brenda L. Dietrich"
+        ],
+        "venue": "Journal of Combinatorial Theory Series B",
+        "citedBy": 40,
+        "referencedWorks": 6,
+        "openAccess": true,
+        "oaUrl": "https://doi.org/10.1016/0095-8956(87)90007-4",
+        "hasAbstractIndex": false
+      },
+      "openalexTitleSimilarity": 1,
+      "verdict": "BIBLIOGRAPHIC_VERIFIED",
+      "duplicateOfExisting": false
+    },
+    {
+      "requestedDoi": "10.1007/BF00334861",
+      "expected": {
+        "title": "Shelling structures, convexity and a happy end",
+        "author": "Korte",
+        "year": 1984
+      },
+      "method": "Shelling structures (antimatroids)",
+      "relatedAgent": "A04A",
+      "crossrefStatus": 200,
+      "searchUsed": true,
+      "verdict": "REJECTED_NO_MATCH",
+      "searchTop": [
+        {
+          "doi": "10.1016/s0045-6535(97)00232-4",
+          "title": "Happy birthday, Prof. Dr. Werner Klein!",
+          "year": 1997
+        },
+        {
+          "doi": "10.1007/978-3-642-58191-5_3",
+          "title": "Abstract Convexity — Antimatroids",
+          "year": 1991
+        },
+        {
+          "doi": "10.1006/eesa.1996.0074",
+          "title": "Happy Birthday, Prof. Dr. Werner Klein!",
+          "year": 1996
+        }
+      ]
+    },
+    {
+      "requestedDoi": "10.1137/S0097539797317263",
+      "expected": {
+        "title": "Dominators in Linear Time",
+        "author": "Alstrup",
+        "year": 1999
+      },
+      "method": "Dominator tree of dependency/state graph",
+      "relatedAgent": "A04D (dominators)",
+      "crossrefStatus": 200,
+      "doi": "10.1137/s0097539797317263",
+      "crossref": {
+        "doi": "10.1137/s0097539797317263",
+        "title": "Dominators in Linear Time",
+        "authors": [
+          "Stephen Alstrup",
+          "Dov Harel",
+          "Peter W. Lauridsen",
+          "Mikkel Thorup"
+        ],
+        "families": [
+          "Alstrup",
+          "Harel",
+          "Lauridsen",
+          "Thorup"
+        ],
+        "year": 1999,
+        "venue": "SIAM Journal on Computing",
+        "publisher": "Society for Industrial & Applied Mathematics (SIAM)",
+        "type": "journal-article",
+        "url": "https://doi.org/10.1137/s0097539797317263",
+        "citedBy": 86
+      },
+      "titleSimilarity": 1,
+      "yearDelta": 0,
+      "openalexStatus": 200,
+      "openalex": {
+        "id": "https://openalex.org/W1985245264",
+        "title": "Dominators in Linear Time",
+        "year": 1999,
+        "type": "article",
+        "authors": [
+          "Stephen Alstrup",
+          "Dov Harel",
+          "Peter W. Lauridsen",
+          "Mikkel Thorup"
+        ],
+        "venue": "SIAM Journal on Computing",
+        "citedBy": 176,
+        "referencedWorks": 21,
+        "openAccess": false,
+        "oaUrl": null,
+        "hasAbstractIndex": true
+      },
+      "openalexTitleSimilarity": 1,
+      "verdict": "BIBLIOGRAPHIC_VERIFIED",
+      "duplicateOfExisting": false
+    },
+    {
+      "requestedDoi": "10.1145/115372.115320",
+      "expected": {
+        "title": "Efficiently computing static single assignment form and the control dependence graph",
+        "author": "Cytron",
+        "year": 1991
+      },
+      "method": "Dominance frontiers",
+      "relatedAgent": "A04D",
+      "crossrefStatus": 200,
+      "doi": "10.1145/115372.115320",
+      "crossref": {
+        "doi": "10.1145/115372.115320",
+        "title": "Efficiently computing static single assignment form and the control dependence graph",
+        "authors": [
+          "Ron Cytron",
+          "Jeanne Ferrante",
+          "Barry K. Rosen",
+          "Mark N. Wegman",
+          "F. Kenneth Zadeck"
+        ],
+        "families": [
+          "Cytron",
+          "Ferrante",
+          "Rosen",
+          "Wegman",
+          "Zadeck"
+        ],
+        "year": 1991,
+        "venue": "ACM Transactions on Programming Languages and Systems",
+        "publisher": "Association for Computing Machinery (ACM)",
+        "type": "journal-article",
+        "url": "https://doi.org/10.1145/115372.115320",
+        "citedBy": 1613
+      },
+      "titleSimilarity": 1,
+      "yearDelta": 0,
+      "openalexStatus": 200,
+      "openalex": {
+        "id": "https://openalex.org/W1982205631",
+        "title": "Efficiently computing static single assignment form and the control dependence graph",
+        "year": 1991,
+        "type": "article",
+        "authors": [
+          "Ron K. Cytron",
+          "Jeanne Ferrante",
+          "Barry K. Rosen",
+          "Mark N. Wegman",
+          "Frank Kenneth Zadeck"
+        ],
+        "venue": "ACM Transactions on Programming Languages and Systems",
+        "citedBy": 2678,
+        "referencedWorks": 13,
+        "openAccess": true,
+        "oaUrl": "https://dl.acm.org/doi/pdf/10.1145/115372.115320",
+        "hasAbstractIndex": true
+      },
+      "openalexTitleSimilarity": 1,
+      "verdict": "BIBLIOGRAPHIC_VERIFIED",
+      "duplicateOfExisting": false
+    },
+    {
+      "requestedDoi": "10.1145/1460299.1460314",
+      "expected": {
+        "title": "Applications of Boolean matrices to the analysis of flow diagrams",
+        "author": "Prosser",
+        "year": 1959
+      },
+      "method": "Origin of dominator relation",
+      "relatedAgent": "A04D",
+      "crossrefStatus": 200,
+      "doi": "10.1145/1460299.1460314",
+      "crossref": {
+        "doi": "10.1145/1460299.1460314",
+        "title": "Applications of Boolean matrices to the analysis of flow diagrams",
+        "authors": [
+          "Reese T. Prosser"
+        ],
+        "families": [
+          "Prosser"
+        ],
+        "year": 1959,
+        "venue": "Papers presented at the December 1-3, 1959, eastern joint IRE-AIEE-ACM computer conference on - IRE-AIEE-ACM '59 (Eastern)",
+        "publisher": "ACM Press",
+        "type": "proceedings-article",
+        "url": "https://doi.org/10.1145/1460299.1460314",
+        "citedBy": 63
+      },
+      "titleSimilarity": 1,
+      "yearDelta": 0,
+      "openalexStatus": 200,
+      "openalex": {
+        "id": "https://openalex.org/W1992792191",
+        "title": "Applications of Boolean matrices to the analysis of flow diagrams",
+        "year": 1959,
+        "type": "conference-paper",
+        "authors": [
+          "Reese T. Prosser"
+        ],
+        "venue": "IRE-AIEE-ACM Eastern Joint Computer Conference (EJCC)",
+        "citedBy": 152,
+        "referencedWorks": 5,
+        "openAccess": false,
+        "oaUrl": null,
+        "hasAbstractIndex": true
+      },
+      "openalexTitleSimilarity": 1,
+      "verdict": "BIBLIOGRAPHIC_VERIFIED",
+      "duplicateOfExisting": false
+    },
+    {
+      "requestedDoi": "10.1145/1146809.1146812",
+      "expected": {
+        "title": "Finding dominators in practice",
+        "author": "Georgiadis",
+        "year": 2006
+      },
+      "method": "Practical dominator algorithms (iterative vs Lengauer-Tarjan)",
+      "relatedAgent": "A04D",
+      "crossrefStatus": 200,
+      "searchUsed": true,
+      "doi": "10.7155/jgaa.00119",
+      "crossref": {
+        "doi": "10.7155/jgaa.00119",
+        "title": "Finding Dominators in Practice",
+        "authors": [
+          "Loukas Georgiadis",
+          "Robert E. Tarjan",
+          "Renato F. Werneck"
+        ],
+        "families": [
+          "Georgiadis",
+          "Tarjan",
+          "Werneck"
+        ],
+        "year": 2006,
+        "venue": "Journal of Graph Algorithms and Applications",
+        "publisher": "Journal of Graph Algorithms and Applications",
+        "type": "journal-article",
+        "url": "https://doi.org/10.7155/jgaa.00119",
+        "citedBy": 37
+      },
+      "titleSimilarity": 1,
+      "yearDelta": 0,
+      "openalexStatus": 200,
+      "openalex": {
+        "id": "https://openalex.org/W2111117034",
+        "title": "Finding Dominators in Practice",
+        "year": 2006,
+        "type": "article",
+        "authors": [
+          "Loukas Georgiadis",
+          "Robert Endre Tarjan",
+          "Renato F. Werneck"
+        ],
+        "venue": "Journal of Graph Algorithms and Applications",
+        "citedBy": 68,
+        "referencedWorks": 31,
+        "openAccess": true,
+        "oaUrl": "https://doi.org/10.7155/jgaa.00119",
+        "hasAbstractIndex": true
+      },
+      "openalexTitleSimilarity": 1,
+      "verdict": "BIBLIOGRAPHIC_VERIFIED",
+      "duplicateOfExisting": false
+    },
+    {
+      "requestedDoi": "10.1287/opre.9.3.296",
+      "expected": {
+        "title": "Critical-Path Planning and Scheduling: Mathematical Basis",
+        "author": "Kelley",
+        "year": 1961
+      },
+      "method": "Critical path (longest chain) in blocker DAG",
+      "relatedAgent": "A04F; difficulty metrics",
+      "crossrefStatus": 200,
+      "doi": "10.1287/opre.9.3.296",
+      "crossref": {
+        "doi": "10.1287/opre.9.3.296",
+        "title": "Critical-Path Planning and Scheduling: Mathematical Basis",
+        "authors": [
+          "James E. Kelley"
+        ],
+        "families": [
+          "Kelley"
+        ],
+        "year": 1961,
+        "venue": "Operations Research",
+        "publisher": "Institute for Operations Research and the Management Sciences (INFORMS)",
+        "type": "journal-article",
+        "url": "https://doi.org/10.1287/opre.9.3.296",
+        "citedBy": 565
+      },
+      "titleSimilarity": 1,
+      "yearDelta": 0,
+      "openalexStatus": 200,
+      "openalex": {
+        "id": "https://openalex.org/W2155467293",
+        "title": "Critical-Path Planning and Scheduling: Mathematical Basis",
+        "year": 1961,
+        "type": "article",
+        "authors": [
+          "James E. Kelley"
+        ],
+        "venue": "Operations Research",
+        "citedBy": 978,
+        "referencedWorks": 5,
+        "openAccess": false,
+        "oaUrl": null,
+        "hasAbstractIndex": true
+      },
+      "openalexTitleSimilarity": 1,
+      "verdict": "BIBLIOGRAPHIC_VERIFIED",
+      "duplicateOfExisting": false
+    },
+    {
+      "requestedDoi": "10.1287/opre.9.6.841",
+      "expected": {
+        "title": "Parallel Sequencing and Assembly Line Problems",
+        "author": "Hu",
+        "year": 1961
+      },
+      "method": "Level/critical-path scheduling of precedence DAG",
+      "relatedAgent": "A04F",
+      "crossrefStatus": 200,
+      "doi": "10.1287/opre.9.6.841",
+      "crossref": {
+        "doi": "10.1287/opre.9.6.841",
+        "title": "Parallel Sequencing and Assembly Line Problems",
+        "authors": [
+          "T. C. Hu"
+        ],
+        "families": [
+          "Hu"
+        ],
+        "year": 1961,
+        "venue": "Operations Research",
+        "publisher": "Institute for Operations Research and the Management Sciences (INFORMS)",
+        "type": "journal-article",
+        "url": "https://doi.org/10.1287/opre.9.6.841",
+        "citedBy": 629
+      },
+      "titleSimilarity": 1,
+      "yearDelta": 0,
+      "openalexStatus": 200,
+      "openalex": {
+        "id": "https://openalex.org/W2027077493",
+        "title": "Parallel Sequencing and Assembly Line Problems",
+        "year": 1961,
+        "type": "article",
+        "authors": [
+          "T. C. Hu"
+        ],
+        "venue": "Operations Research",
+        "citedBy": 1008,
+        "referencedWorks": 1,
+        "openAccess": false,
+        "oaUrl": null,
+        "hasAbstractIndex": true
+      },
+      "openalexTitleSimilarity": 1,
+      "verdict": "BIBLIOGRAPHIC_VERIFIED",
+      "duplicateOfExisting": false
+    },
+    {
+      "requestedDoi": "10.1007/BF00288685",
+      "expected": {
+        "title": "Optimal scheduling for two-processor systems",
+        "author": "Coffman",
+        "year": 1972
+      },
+      "method": "Precedence-constrained scheduling (Coffman-Graham layering)",
+      "relatedAgent": "A04F",
+      "crossrefStatus": 200,
+      "doi": "10.1007/bf00288685",
+      "crossref": {
+        "doi": "10.1007/bf00288685",
+        "title": "Optimal scheduling for two-processor systems",
+        "authors": [
+          "E. G. Coffman",
+          "R. L. Graham"
+        ],
+        "families": [
+          "Coffman",
+          "Graham"
+        ],
+        "year": 1972,
+        "venue": "Acta Informatica",
+        "publisher": "Springer Science and Business Media LLC",
+        "type": "journal-article",
+        "url": "https://doi.org/10.1007/bf00288685",
+        "citedBy": 454
+      },
+      "titleSimilarity": 1,
+      "yearDelta": 0,
+      "openalexStatus": 200,
+      "openalex": {
+        "id": "https://openalex.org/W2092333800",
+        "title": "Optimal scheduling for two-processor systems",
+        "year": 1972,
+        "type": "article",
+        "authors": [
+          "E. G. Coffman",
+          "Ron L. Graham"
+        ],
+        "venue": "Acta Informatica",
+        "citedBy": 721,
+        "referencedWorks": 8,
+        "openAccess": false,
+        "oaUrl": null,
+        "hasAbstractIndex": false
+      },
+      "openalexTitleSimilarity": 1,
+      "verdict": "BIBLIOGRAPHIC_VERIFIED",
+      "duplicateOfExisting": false
+    },
+    {
+      "requestedDoi": "10.1145/2071379.2071382",
+      "expected": {
+        "title": "Incremental Cycle Detection, Topological Ordering, and Strong Component Maintenance",
+        "author": "Haeupler",
+        "year": 2012
+      },
+      "method": "Incremental topological order (createIncrementalGraph)",
+      "relatedAgent": "A04G (incremental dependency updates)",
+      "crossrefStatus": 200,
+      "doi": "10.1145/2071379.2071382",
+      "crossref": {
+        "doi": "10.1145/2071379.2071382",
+        "title": "Incremental Cycle Detection, Topological Ordering, and Strong Component Maintenance",
+        "authors": [
+          "Bernhard Haeupler",
+          "Telikepalli Kavitha",
+          "Rogers Mathew",
+          "Siddhartha Sen",
+          "Robert E. Tarjan"
+        ],
+        "families": [
+          "Haeupler",
+          "Kavitha",
+          "Mathew",
+          "Sen",
+          "Tarjan"
+        ],
+        "year": 2012,
+        "venue": "ACM Transactions on Algorithms",
+        "publisher": "Association for Computing Machinery (ACM)",
+        "type": "journal-article",
+        "url": "https://doi.org/10.1145/2071379.2071382",
+        "citedBy": 48
+      },
+      "titleSimilarity": 1,
+      "yearDelta": 0,
+      "openalexStatus": 200,
+      "openalex": {
+        "id": "https://openalex.org/W2055688322",
+        "title": "Incremental Cycle Detection, Topological Ordering, and Strong Component Maintenance",
+        "year": 2012,
+        "type": "article",
+        "authors": [
+          "Bernhard Haeupler",
+          "Telikepalli Kavitha",
+          "Rogers Mathew",
+          "Siddhartha Sen",
+          "Robert Endre Tarjan"
+        ],
+        "venue": "ACM Transactions on Algorithms",
+        "citedBy": 108,
+        "referencedWorks": 50,
+        "openAccess": true,
+        "oaUrl": "https://arxiv.org/pdf/1105.2397",
+        "hasAbstractIndex": true
+      },
+      "openalexTitleSimilarity": 1,
+      "verdict": "SKIPPED_DUPLICATE",
+      "duplicateOfExisting": true
+    },
+    {
+      "requestedDoi": "10.1145/2756553",
+      "expected": {
+        "title": "A New Approach to Incremental Cycle Detection and Related Problems",
+        "author": "Bender",
+        "year": 2016
+      },
+      "method": "Incremental cycle detection/topological order",
+      "relatedAgent": "A04G",
+      "crossrefStatus": 200,
+      "doi": "10.1145/2756553",
+      "crossref": {
+        "doi": "10.1145/2756553",
+        "title": "A New Approach to Incremental Cycle Detection and Related Problems",
+        "authors": [
+          "Michael A. Bender",
+          "Jeremy T. Fineman",
+          "Seth Gilbert",
+          "Robert E. Tarjan"
+        ],
+        "families": [
+          "Bender",
+          "Fineman",
+          "Gilbert",
+          "Tarjan"
+        ],
+        "year": 2015,
+        "venue": "ACM Transactions on Algorithms",
+        "publisher": "Association for Computing Machinery (ACM)",
+        "type": "journal-article",
+        "url": "https://doi.org/10.1145/2756553",
+        "citedBy": 32
+      },
+      "titleSimilarity": 1,
+      "yearDelta": -1,
+      "openalexStatus": 200,
+      "openalex": {
+        "id": "https://openalex.org/W1558383352",
+        "title": "A New Approach to Incremental Cycle Detection and Related Problems",
+        "year": 2015,
+        "type": "article",
+        "authors": [
+          "Michael A. Bender",
+          "Jeremy T. Fineman",
+          "Seth Lewis Gilbert",
+          "Robert Endre Tarjan"
+        ],
+        "venue": "ACM Transactions on Algorithms",
+        "citedBy": 80,
+        "referencedWorks": 35,
+        "openAccess": true,
+        "oaUrl": "https://arxiv.org/pdf/1112.0784",
+        "hasAbstractIndex": true
+      },
+      "openalexTitleSimilarity": 1,
+      "verdict": "BIBLIOGRAPHIC_VERIFIED",
+      "duplicateOfExisting": false
+    },
+    {
+      "requestedDoi": "10.1145/3828.3830",
+      "expected": {
+        "title": "Generalized best-first search strategies and the optimality of A*",
+        "author": "Dechter",
+        "year": 1985
+      },
+      "method": "A* optimality with admissible/consistent heuristics",
+      "relatedAgent": "A04K (heuristics); A04C",
+      "crossrefStatus": 200,
+      "doi": "10.1145/3828.3830",
+      "crossref": {
+        "doi": "10.1145/3828.3830",
+        "title": "Generalized best-first search strategies and the optimality of A*",
+        "authors": [
+          "Rina Dechter",
+          "Judea Pearl"
+        ],
+        "families": [
+          "Dechter",
+          "Pearl"
+        ],
+        "year": 1985,
+        "venue": "Journal of the ACM",
+        "publisher": "Association for Computing Machinery (ACM)",
+        "type": "journal-article",
+        "url": "https://doi.org/10.1145/3828.3830",
+        "citedBy": 756
+      },
+      "titleSimilarity": 1,
+      "yearDelta": 0,
+      "openalexStatus": 200,
+      "openalex": {
+        "id": "https://openalex.org/W2134634502",
+        "title": "Generalized best-first search strategies and the optimality of A*",
+        "year": 1985,
+        "type": "article",
+        "authors": [
+          "Rina Dechter",
+          "Judea Pearl"
+        ],
+        "venue": "Journal of the ACM",
+        "citedBy": 1297,
+        "referencedWorks": 11,
+        "openAccess": true,
+        "oaUrl": "https://dl.acm.org/doi/pdf/10.1145/3828.3830",
+        "hasAbstractIndex": true
+      },
+      "openalexTitleSimilarity": 1,
+      "verdict": "BIBLIOGRAPHIC_VERIFIED",
+      "duplicateOfExisting": false
+    },
+    {
+      "requestedDoi": "10.1016/0004-3702(70)90007-X",
+      "expected": {
+        "title": "Heuristic search viewed as path finding in a graph",
+        "author": "Pohl",
+        "year": 1970
+      },
+      "method": "Weighted heuristic search / A* analysis",
+      "relatedAgent": "A04K; A04C",
+      "crossrefStatus": 200,
+      "doi": "10.1016/0004-3702(70)90007-x",
+      "crossref": {
+        "doi": "10.1016/0004-3702(70)90007-x",
+        "title": "Heuristic search viewed as path finding in a graph",
+        "authors": [
+          "Ira Pohl"
+        ],
+        "families": [
+          "Pohl"
+        ],
+        "year": 1970,
+        "venue": "Artificial Intelligence",
+        "publisher": "Elsevier BV",
+        "type": "journal-article",
+        "url": "https://doi.org/10.1016/0004-3702(70)90007-x",
+        "citedBy": 241
+      },
+      "titleSimilarity": 1,
+      "yearDelta": 0,
+      "openalexStatus": 200,
+      "openalex": {
+        "id": "https://openalex.org/W2035601288",
+        "title": "Heuristic search viewed as path finding in a graph",
+        "year": null,
+        "type": "article",
+        "authors": [
+          "Ira Pohl"
+        ],
+        "venue": "Artificial Intelligence",
+        "citedBy": 580,
+        "referencedWorks": 18,
+        "openAccess": false,
+        "oaUrl": null,
+        "hasAbstractIndex": false
+      },
+      "openalexTitleSimilarity": 1,
+      "verdict": "BIBLIOGRAPHIC_VERIFIED",
+      "duplicateOfExisting": false
+    },
+    {
+      "requestedDoi": "10.1016/0004-3702(77)90013-3",
+      "expected": {
+        "title": "On the complexity of admissible search algorithms",
+        "author": "Martelli",
+        "year": 1977
+      },
+      "method": "Node re-expansion with inconsistent heuristics",
+      "relatedAgent": "A04K",
+      "crossrefStatus": 200,
+      "searchUsed": true,
+      "doi": "10.1016/0004-3702(77)90002-9",
+      "crossref": {
+        "doi": "10.1016/0004-3702(77)90002-9",
+        "title": "On the complexity of admissible search algorithms",
+        "authors": [
+          "Alberto Martelli"
+        ],
+        "families": [
+          "Martelli"
+        ],
+        "year": 1977,
+        "venue": "Artificial Intelligence",
+        "publisher": "Elsevier BV",
+        "type": "journal-article",
+        "url": "https://doi.org/10.1016/0004-3702(77)90002-9",
+        "citedBy": 87
+      },
+      "titleSimilarity": 1,
+      "yearDelta": 0,
+      "openalexStatus": 200,
+      "openalex": {
+        "id": "https://openalex.org/W2083105191",
+        "title": "On the complexity of admissible search algorithms",
+        "year": 1977,
+        "type": "article",
+        "authors": [
+          "Alberto Martelli"
+        ],
+        "venue": "Artificial Intelligence",
+        "citedBy": 174,
+        "referencedWorks": 8,
+        "openAccess": false,
+        "oaUrl": null,
+        "hasAbstractIndex": false
+      },
+      "openalexTitleSimilarity": 1,
+      "verdict": "BIBLIOGRAPHIC_VERIFIED",
+      "duplicateOfExisting": false
+    },
+    {
+      "requestedDoi": "10.1016/S0004-3702(01)00092-3",
+      "expected": {
+        "title": "Disjoint pattern database heuristics",
+        "author": "Korf",
+        "year": 2002
+      },
+      "method": "Additive pattern databases",
+      "relatedAgent": "A04K",
+      "crossrefStatus": 200,
+      "doi": "10.1016/s0004-3702(01)00092-3",
+      "crossref": {
+        "doi": "10.1016/s0004-3702(01)00092-3",
+        "title": "Disjoint pattern database heuristics",
+        "authors": [
+          "Richard E. Korf",
+          "Ariel Felner"
+        ],
+        "families": [
+          "Korf",
+          "Felner"
+        ],
+        "year": 2002,
+        "venue": "Artificial Intelligence",
+        "publisher": "Elsevier BV",
+        "type": "journal-article",
+        "url": "https://doi.org/10.1016/s0004-3702(01)00092-3",
+        "citedBy": 68
+      },
+      "titleSimilarity": 1,
+      "yearDelta": 0,
+      "openalexStatus": 200,
+      "openalex": {
+        "id": "https://openalex.org/W1968808691",
+        "title": "Disjoint pattern database heuristics",
+        "year": 2002,
+        "type": "article",
+        "authors": [
+          "Richard E. Korf",
+          "Ariel Felner"
+        ],
+        "venue": "Artificial Intelligence",
+        "citedBy": 223,
+        "referencedWorks": 12,
+        "openAccess": true,
+        "oaUrl": "https://www.sciencedirect.com/science/article/pii/S0004370201000923/pdf",
+        "hasAbstractIndex": false
+      },
+      "openalexTitleSimilarity": 1,
+      "verdict": "BIBLIOGRAPHIC_VERIFIED",
+      "duplicateOfExisting": false
+    },
+    {
+      "requestedDoi": "10.1613/jair.1480",
+      "expected": {
+        "title": "Additive Pattern Database Heuristics",
+        "author": "Felner",
+        "year": 2004
+      },
+      "method": "Additive pattern databases",
+      "relatedAgent": "A04K",
+      "crossrefStatus": 200,
+      "doi": "10.1613/jair.1480",
+      "crossref": {
+        "doi": "10.1613/jair.1480",
+        "title": "Additive Pattern Database Heuristics",
+        "authors": [
+          "A. Felner",
+          "R. E. Korf",
+          "S. Hanan"
+        ],
+        "families": [
+          "Felner",
+          "Korf",
+          "Hanan"
+        ],
+        "year": 2004,
+        "venue": "Journal of Artificial Intelligence Research",
+        "publisher": "AI Access Foundation",
+        "type": "journal-article",
+        "url": "https://doi.org/10.1613/jair.1480",
+        "citedBy": 57
+      },
+      "titleSimilarity": 1,
+      "yearDelta": 0,
+      "openalexStatus": 200,
+      "openalex": {
+        "id": "https://openalex.org/W2155675331",
+        "title": "Additive Pattern Database Heuristics",
+        "year": 2004,
+        "type": "article",
+        "authors": [
+          "Ariel Felner",
+          "Richard E. Korf",
+          "S. Hanan"
+        ],
+        "venue": "Journal of Artificial Intelligence Research",
+        "citedBy": 231,
+        "referencedWorks": 22,
+        "openAccess": true,
+        "oaUrl": "https://jair.org/index.php/jair/article/download/10391/24885",
+        "hasAbstractIndex": true
+      },
+      "openalexTitleSimilarity": 1,
+      "verdict": "BIBLIOGRAPHIC_VERIFIED",
+      "duplicateOfExisting": false
+    },
+    {
+      "requestedDoi": "10.1016/j.artint.2006.09.003",
+      "expected": {
+        "title": "Maximizing over multiple pattern databases speeds up heuristic search",
+        "author": "Holte",
+        "year": 2006
+      },
+      "method": "Max over multiple PDB heuristics",
+      "relatedAgent": "A04K",
+      "crossrefStatus": 200,
+      "searchUsed": true,
+      "doi": "10.1016/j.artint.2006.09.002",
+      "crossref": {
+        "doi": "10.1016/j.artint.2006.09.002",
+        "title": "Maximizing over multiple pattern databases speeds up heuristic search",
+        "authors": [
+          "Robert C. Holte",
+          "Ariel Felner",
+          "Jack Newton",
+          "Ram Meshulam",
+          "David Furcy"
+        ],
+        "families": [
+          "Holte",
+          "Felner",
+          "Newton",
+          "Meshulam",
+          "Furcy"
+        ],
+        "year": 2006,
+        "venue": "Artificial Intelligence",
+        "publisher": "Elsevier BV",
+        "type": "journal-article",
+        "url": "https://doi.org/10.1016/j.artint.2006.09.002",
+        "citedBy": 10
+      },
+      "titleSimilarity": 1,
+      "yearDelta": 0,
+      "openalexStatus": 200,
+      "openalex": {
+        "id": "https://openalex.org/W2114629047",
+        "title": "Maximizing over multiple pattern databases speeds up heuristic search",
+        "year": 2006,
+        "type": "article",
+        "authors": [
+          "Robert C. Holte",
+          "Ariel Felner",
+          "Jack Newton",
+          "Ram Meshulam",
+          "David Furcy"
+        ],
+        "venue": "Artificial Intelligence",
+        "citedBy": 66,
+        "referencedWorks": 21,
+        "openAccess": true,
+        "oaUrl": "https://www.sciencedirect.com/science/article/pii/S0004370206000804/pdf",
+        "hasAbstractIndex": false
+      },
+      "openalexTitleSimilarity": 1,
+      "verdict": "BIBLIOGRAPHIC_VERIFIED",
+      "duplicateOfExisting": false
+    },
+    {
+      "requestedDoi": "10.1016/S0004-3702(01)00094-7",
+      "expected": {
+        "title": "Time complexity of iterative-deepening-A*",
+        "author": "Korf",
+        "year": 2001
+      },
+      "method": "IDA* node-count prediction",
+      "relatedAgent": "A04K; A04C",
+      "crossrefStatus": 200,
+      "doi": "10.1016/s0004-3702(01)00094-7",
+      "crossref": {
+        "doi": "10.1016/s0004-3702(01)00094-7",
+        "title": "Time complexity of iterative-deepening-A∗",
+        "authors": [
+          "Richard E. Korf",
+          "Michael Reid",
+          "Stefan Edelkamp"
+        ],
+        "families": [
+          "Korf",
+          "Reid",
+          "Edelkamp"
+        ],
+        "year": 2001,
+        "venue": "Artificial Intelligence",
+        "publisher": "Elsevier BV",
+        "type": "journal-article",
+        "url": "https://doi.org/10.1016/s0004-3702(01)00094-7",
+        "citedBy": 61
+      },
+      "titleSimilarity": 1,
+      "yearDelta": 0,
+      "openalexStatus": 200,
+      "openalex": {
+        "id": "https://openalex.org/W2045734422",
+        "title": "Time complexity of iterative-deepening-A∗",
+        "year": 2001,
+        "type": "article",
+        "authors": [
+          "Richard E. Korf",
+          "Michael Reid",
+          "Stefan Edelkamp"
+        ],
+        "venue": "Artificial Intelligence",
+        "citedBy": 164,
+        "referencedWorks": 8,
+        "openAccess": true,
+        "oaUrl": "https://doi.org/10.1016/s0004-3702(01)00094-7",
+        "hasAbstractIndex": false
+      },
+      "openalexTitleSimilarity": 1,
+      "verdict": "BIBLIOGRAPHIC_VERIFIED",
+      "duplicateOfExisting": false
+    },
+    {
+      "requestedDoi": "10.1016/S0004-3702(01)00109-6",
+      "expected": {
+        "title": "Sokoban: Enhancing general single-agent search methods using domain knowledge",
+        "author": "Junghanns",
+        "year": 2001
+      },
+      "method": "Domain-specific pruning in single-agent puzzle search",
+      "relatedAgent": "A04A; A04K",
+      "crossrefStatus": 200,
+      "doi": "10.1016/s0004-3702(01)00109-6",
+      "crossref": {
+        "doi": "10.1016/s0004-3702(01)00109-6",
+        "title": "Sokoban: Enhancing general single-agent search methods using domain knowledge",
+        "authors": [
+          "Andreas Junghanns",
+          "Jonathan Schaeffer"
+        ],
+        "families": [
+          "Junghanns",
+          "Schaeffer"
+        ],
+        "year": 2001,
+        "venue": "Artificial Intelligence",
+        "publisher": "Elsevier BV",
+        "type": "journal-article",
+        "url": "https://doi.org/10.1016/s0004-3702(01)00109-6",
+        "citedBy": 41
+      },
+      "titleSimilarity": 1,
+      "yearDelta": 0,
+      "openalexStatus": 200,
+      "openalex": {
+        "id": "https://openalex.org/W1971439026",
+        "title": "Sokoban: Enhancing general single-agent search methods using domain knowledge",
+        "year": 2001,
+        "type": "article",
+        "authors": [
+          "Andreas Junghanns",
+          "Jonathan Schaeffer"
+        ],
+        "venue": "Artificial Intelligence",
+        "citedBy": 136,
+        "referencedWorks": 21,
+        "openAccess": true,
+        "oaUrl": "https://www.sciencedirect.com/science/article/pii/S0004370201001096/pdf",
+        "hasAbstractIndex": false
+      },
+      "openalexTitleSimilarity": 1,
+      "verdict": "BIBLIOGRAPHIC_VERIFIED",
+      "duplicateOfExisting": false
+    },
+    {
+      "requestedDoi": "10.1016/j.artint.2011.02.001",
+      "expected": {
+        "title": "Inconsistent heuristics in theory and practice",
+        "author": "Felner",
+        "year": 2011
+      },
+      "method": "Admissible but inconsistent heuristics",
+      "relatedAgent": "A04K",
+      "crossrefStatus": 200,
+      "doi": "10.1016/j.artint.2011.02.001",
+      "crossref": {
+        "doi": "10.1016/j.artint.2011.02.001",
+        "title": "Inconsistent heuristics in theory and practice",
+        "authors": [
+          "Ariel Felner",
+          "Uzi Zahavi",
+          "Robert Holte",
+          "Jonathan Schaeffer",
+          "Nathan Sturtevant",
+          "Zhifu Zhang"
+        ],
+        "families": [
+          "Felner",
+          "Zahavi",
+          "Holte",
+          "Schaeffer",
+          "Sturtevant",
+          "Zhang"
+        ],
+        "year": 2011,
+        "venue": "Artificial Intelligence",
+        "publisher": "Elsevier BV",
+        "type": "journal-article",
+        "url": "https://doi.org/10.1016/j.artint.2011.02.001",
+        "citedBy": 19
+      },
+      "titleSimilarity": 1,
+      "yearDelta": 0,
+      "openalexStatus": 200,
+      "openalex": {
+        "id": "https://openalex.org/W2102323131",
+        "title": "Inconsistent heuristics in theory and practice",
+        "year": 2011,
+        "type": "article",
+        "authors": [
+          "Ariel Felner",
+          "Uzi Zahavi",
+          "Robert C. Holte",
+          "Jonathan Schaeffer",
+          "Nathan Sturtevant",
+          "Zhifu Zhang"
+        ],
+        "venue": "Artificial Intelligence",
+        "citedBy": 68,
+        "referencedWorks": 42,
+        "openAccess": true,
+        "oaUrl": "https://www.sciencedirect.com/science/article/pii/S0004370211000221/pdf",
+        "hasAbstractIndex": false
+      },
+      "openalexTitleSimilarity": 1,
+      "verdict": "BIBLIOGRAPHIC_VERIFIED",
+      "duplicateOfExisting": false
+    },
+    {
+      "requestedDoi": "10.1109/34.297949",
+      "expected": {
+        "title": "Enhanced iterative-deepening search",
+        "author": "Reinefeld",
+        "year": 1994
+      },
+      "method": "Transposition tables in IDA*",
+      "relatedAgent": "A04C; A04E",
+      "crossrefStatus": 200,
+      "searchUsed": true,
+      "doi": "10.1109/34.297950",
+      "crossref": {
+        "doi": "10.1109/34.297950",
+        "title": "Enhanced iterative-deepening search",
+        "authors": [
+          "A. Reinefeld",
+          "T.A. Marsland"
+        ],
+        "families": [
+          "Reinefeld",
+          "Marsland"
+        ],
+        "year": 1994,
+        "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+        "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+        "type": "journal-article",
+        "url": "https://doi.org/10.1109/34.297950",
+        "citedBy": 63
+      },
+      "titleSimilarity": 1,
+      "yearDelta": 0,
+      "openalexStatus": 200,
+      "openalex": {
+        "id": "https://openalex.org/W2163727243",
+        "title": "Enhanced iterative-deepening search",
+        "year": 1994,
+        "type": "article",
+        "authors": [
+          "Alexander Reinefeld",
+          "T.A. Marsland"
+        ],
+        "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+        "citedBy": 162,
+        "referencedWorks": 23,
+        "openAccess": false,
+        "oaUrl": null,
+        "hasAbstractIndex": true
+      },
+      "openalexTitleSimilarity": 1,
+      "verdict": "BIBLIOGRAPHIC_VERIFIED",
+      "duplicateOfExisting": false
+    },
+    {
+      "requestedDoi": "10.1016/S0004-3702(01)00108-4",
+      "expected": {
+        "title": "Planning as heuristic search",
+        "author": "Bonet",
+        "year": 2001
+      },
+      "method": "Domain-independent heuristics for rules-2 planning",
+      "relatedAgent": "A04K; A04L",
+      "crossrefStatus": 200,
+      "doi": "10.1016/s0004-3702(01)00108-4",
+      "crossref": {
+        "doi": "10.1016/s0004-3702(01)00108-4",
+        "title": "Planning as heuristic search",
+        "authors": [
+          "Blai Bonet",
+          "Héctor Geffner"
+        ],
+        "families": [
+          "Bonet",
+          "Geffner"
+        ],
+        "year": 2001,
+        "venue": "Artificial Intelligence",
+        "publisher": "Elsevier BV",
+        "type": "journal-article",
+        "url": "https://doi.org/10.1016/s0004-3702(01)00108-4",
+        "citedBy": 369
+      },
+      "titleSimilarity": 1,
+      "yearDelta": 0,
+      "openalexStatus": 200,
+      "openalex": {
+        "id": "https://openalex.org/W2122054842",
+        "title": "Planning as heuristic search",
+        "year": 2001,
+        "type": "article",
+        "authors": [
+          "Blai Bonet",
+          "Héctor Geffner"
+        ],
+        "venue": "Artificial Intelligence",
+        "citedBy": 1218,
+        "referencedWorks": 38,
+        "openAccess": true,
+        "oaUrl": "https://www.sciencedirect.com/science/article/pii/S0004370201001084/pdf",
+        "hasAbstractIndex": false
+      },
+      "openalexTitleSimilarity": 1,
+      "verdict": "BIBLIOGRAPHIC_VERIFIED",
+      "duplicateOfExisting": false
+    },
+    {
+      "requestedDoi": "10.1613/jair.1705",
+      "expected": {
+        "title": "The Fast Downward Planning System",
+        "author": "Helmert",
+        "year": 2006
+      },
+      "method": "Planning-system baseline for rules-2 as planning",
+      "relatedAgent": "A04L",
+      "crossrefStatus": 200,
+      "doi": "10.1613/jair.1705",
+      "crossref": {
+        "doi": "10.1613/jair.1705",
+        "title": "The Fast Downward Planning System",
+        "authors": [
+          "M. Helmert"
+        ],
+        "families": [
+          "Helmert"
+        ],
+        "year": 2006,
+        "venue": "Journal of Artificial Intelligence Research",
+        "publisher": "AI Access Foundation",
+        "type": "journal-article",
+        "url": "https://doi.org/10.1613/jair.1705",
+        "citedBy": 530
+      },
+      "titleSimilarity": 1,
+      "yearDelta": 0,
+      "openalexStatus": 200,
+      "openalex": {
+        "id": "https://openalex.org/W2161414194",
+        "title": "The Fast Downward Planning System",
+        "year": 2006,
+        "type": "article",
+        "authors": [
+          "Malte Helmert"
+        ],
+        "venue": "Journal of Artificial Intelligence Research",
+        "citedBy": 2069,
+        "referencedWorks": 29,
+        "openAccess": true,
+        "oaUrl": "https://jair.org/index.php/jair/article/download/10457/25068",
+        "hasAbstractIndex": true
+      },
+      "openalexTitleSimilarity": 1,
+      "verdict": "BIBLIOGRAPHIC_VERIFIED",
+      "duplicateOfExisting": false
+    },
+    {
+      "requestedDoi": "10.1016/0004-3702(94)90081-7",
+      "expected": {
+        "title": "The computational complexity of propositional STRIPS planning",
+        "author": "Bylander",
+        "year": 1994
+      },
+      "method": "Complexity of rules-2 as STRIPS planning",
+      "relatedAgent": "A04L; A04K",
+      "crossrefStatus": 200,
+      "doi": "10.1016/0004-3702(94)90081-7",
+      "crossref": {
+        "doi": "10.1016/0004-3702(94)90081-7",
+        "title": "The computational complexity of propositional STRIPS planning",
+        "authors": [
+          "Tom Bylander"
+        ],
+        "families": [
+          "Bylander"
+        ],
+        "year": 1994,
+        "venue": "Artificial Intelligence",
+        "publisher": "Elsevier BV",
+        "type": "journal-article",
+        "url": "https://doi.org/10.1016/0004-3702(94)90081-7",
+        "citedBy": 376
+      },
+      "titleSimilarity": 1,
+      "yearDelta": 0,
+      "openalexStatus": 200,
+      "openalex": {
+        "id": "https://openalex.org/W2061146398",
+        "title": "The computational complexity of propositional STRIPS planning",
+        "year": 1994,
+        "type": "article",
+        "authors": [
+          "Tom Bylander"
+        ],
+        "venue": "Artificial Intelligence",
+        "citedBy": 1096,
+        "referencedWorks": 29,
+        "openAccess": false,
+        "oaUrl": null,
+        "hasAbstractIndex": false
+      },
+      "openalexTitleSimilarity": 1,
+      "verdict": "BIBLIOGRAPHIC_VERIFIED",
+      "duplicateOfExisting": false
+    },
+    {
+      "requestedDoi": "10.1007/3-540-53863-1_36",
+      "expected": {
+        "title": "Stubborn sets for reduced state space generation",
+        "author": "Valmari",
+        "year": 1991
+      },
+      "method": "Commutation-based state-space reduction (escape-first pruning)",
+      "relatedAgent": "A04A",
+      "crossrefStatus": 200,
+      "doi": "10.1007/3-540-53863-1_36",
+      "crossref": {
+        "doi": "10.1007/3-540-53863-1_36",
+        "title": "Stubborn sets for reduced state space generation",
+        "authors": [
+          "Antti Valmari"
+        ],
+        "families": [
+          "Valmari"
+        ],
+        "year": 1991,
+        "venue": "Lecture Notes in Computer Science",
+        "publisher": "Springer Berlin Heidelberg",
+        "type": "book-chapter",
+        "url": "https://doi.org/10.1007/3-540-53863-1_36",
+        "citedBy": 233
+      },
+      "titleSimilarity": 1,
+      "yearDelta": 0,
+      "openalexStatus": 200,
+      "openalex": {
+        "id": "https://openalex.org/W2016300863",
+        "title": "Stubborn sets for reduced state space generation",
+        "year": 1991,
+        "type": "conference-paper",
+        "authors": [
+          "Antti Valmari"
+        ],
+        "venue": "Lecture notes in computer science",
+        "citedBy": 422,
+        "referencedWorks": 13,
+        "openAccess": false,
+        "oaUrl": null,
+        "hasAbstractIndex": false
+      },
+      "openalexTitleSimilarity": 1,
+      "verdict": "BIBLIOGRAPHIC_VERIFIED",
+      "duplicateOfExisting": false
+    },
+    {
+      "requestedDoi": "10.1007/3-540-56922-7_34",
+      "expected": {
+        "title": "All from one, one for all: on model checking using representatives",
+        "author": "Peled",
+        "year": 1993
+      },
+      "method": "Ample sets / partial-order reduction",
+      "relatedAgent": "A04A",
+      "crossrefStatus": 200,
+      "doi": "10.1007/3-540-56922-7_34",
+      "crossref": {
+        "doi": "10.1007/3-540-56922-7_34",
+        "title": "All from one, one for all: on model checking using representatives",
+        "authors": [
+          "Doron Peled"
+        ],
+        "families": [
+          "Peled"
+        ],
+        "year": 1993,
+        "venue": "Lecture Notes in Computer Science",
+        "publisher": "Springer Berlin Heidelberg",
+        "type": "book-chapter",
+        "url": "https://doi.org/10.1007/3-540-56922-7_34",
+        "citedBy": 271
+      },
+      "titleSimilarity": 1,
+      "yearDelta": 0,
+      "openalexStatus": 200,
+      "openalex": {
+        "id": "https://openalex.org/W1528441743",
+        "title": "All from one, one for all: on model checking using representatives",
+        "year": 1993,
+        "type": "conference-paper",
+        "authors": [
+          "Doron Peled"
+        ],
+        "venue": "Lecture notes in computer science",
+        "citedBy": 612,
+        "referencedWorks": 13,
+        "openAccess": true,
+        "oaUrl": "https://link.springer.com/content/pdf/10.1007%2F3-540-56922-7_34.pdf",
+        "hasAbstractIndex": false
+      },
+      "openalexTitleSimilarity": 1,
+      "verdict": "BIBLIOGRAPHIC_VERIFIED",
+      "duplicateOfExisting": false
+    },
+    {
+      "requestedDoi": "10.1145/1040305.1040315",
+      "expected": {
+        "title": "Dynamic partial-order reduction for model checking software",
+        "author": "Flanagan",
+        "year": 2005
+      },
+      "method": "Dynamic partial-order reduction",
+      "relatedAgent": "A04A",
+      "crossrefStatus": 200,
+      "doi": "10.1145/1040305.1040315",
+      "crossref": {
+        "doi": "10.1145/1040305.1040315",
+        "title": "Dynamic partial-order reduction for model checking software",
+        "authors": [
+          "Cormac Flanagan",
+          "Patrice Godefroid"
+        ],
+        "families": [
+          "Flanagan",
+          "Godefroid"
+        ],
+        "year": 2005,
+        "venue": "Proceedings of the 32nd ACM SIGPLAN-SIGACT symposium on Principles of programming languages",
+        "publisher": "ACM",
+        "type": "proceedings-article",
+        "url": "https://doi.org/10.1145/1040305.1040315",
+        "citedBy": 360
+      },
+      "titleSimilarity": 1,
+      "yearDelta": 0,
+      "openalexStatus": 200,
+      "openalex": {
+        "id": "https://openalex.org/W2169870841",
+        "title": "Dynamic partial-order reduction for model checking software",
+        "year": 2005,
+        "type": "conference-paper",
+        "authors": [
+          "Cormac Flanagan",
+          "Patrice Godefroid"
+        ],
+        "venue": "ACM SIGPLAN-SIGACT Symposium on Principles of Programming Languages (POPL)",
+        "citedBy": 732,
+        "referencedWorks": 27,
+        "openAccess": true,
+        "oaUrl": "https://escholarship.org/content/qt47c9f29c/qt47c9f29c.pdf?t=lnq21j",
+        "hasAbstractIndex": true
+      },
+      "openalexTitleSimilarity": 1,
+      "verdict": "BIBLIOGRAPHIC_VERIFIED",
+      "duplicateOfExisting": false
+    },
+    {
+      "requestedDoi": "10.1145/2535838.2535845",
+      "expected": {
+        "title": "Optimal dynamic partial order reduction",
+        "author": "Abdulla",
+        "year": 2014
+      },
+      "method": "Optimal POR (one execution per trace)",
+      "relatedAgent": "A04A",
+      "crossrefStatus": 200,
+      "doi": "10.1145/2535838.2535845",
+      "crossref": {
+        "doi": "10.1145/2535838.2535845",
+        "title": "Optimal dynamic partial order reduction",
+        "authors": [
+          "Parosh Abdulla",
+          "Stavros Aronis",
+          "Bengt Jonsson",
+          "Konstantinos Sagonas"
+        ],
+        "families": [
+          "Abdulla",
+          "Aronis",
+          "Jonsson",
+          "Sagonas"
+        ],
+        "year": 2014,
+        "venue": "Proceedings of the 41st ACM SIGPLAN-SIGACT Symposium on Principles of Programming Languages",
+        "publisher": "ACM",
+        "type": "proceedings-article",
+        "url": "https://doi.org/10.1145/2535838.2535845",
+        "citedBy": 139
+      },
+      "titleSimilarity": 1,
+      "yearDelta": 0,
+      "openalexStatus": 200,
+      "openalex": {
+        "id": "https://openalex.org/W2008078972",
+        "title": "Optimal dynamic partial order reduction",
+        "year": 2014,
+        "type": "conference-paper",
+        "authors": [
+          "Parosh Aziz Abdulla",
+          "Stavros Aronis",
+          "Bengt Jönsson",
+          "Konstantinos Sagonas"
+        ],
+        "venue": "ACM SIGPLAN-SIGACT Symposium on Principles of Programming Languages (POPL)",
+        "citedBy": 222,
+        "referencedWorks": 18,
+        "openAccess": false,
+        "oaUrl": null,
+        "hasAbstractIndex": true
+      },
+      "openalexTitleSimilarity": 1,
+      "verdict": "BIBLIOGRAPHIC_VERIFIED",
+      "duplicateOfExisting": false
+    },
+    {
+      "requestedDoi": "10.1007/3-540-17906-2_30",
+      "expected": {
+        "title": "Trace theory",
+        "author": "Mazurkiewicz",
+        "year": 1987
+      },
+      "method": "Trace equivalence of commuting removals",
+      "relatedAgent": "A04A; R002-02",
+      "crossrefStatus": 200,
+      "doi": "10.1007/3-540-17906-2_30",
+      "crossref": {
+        "doi": "10.1007/3-540-17906-2_30",
+        "title": "Trace theory",
+        "authors": [
+          "Antoni Mazurkiewicz"
+        ],
+        "families": [
+          "Mazurkiewicz"
+        ],
+        "year": 1987,
+        "venue": "Lecture Notes in Computer Science",
+        "publisher": "Springer Berlin Heidelberg",
+        "type": "book-chapter",
+        "url": "https://doi.org/10.1007/3-540-17906-2_30",
+        "citedBy": 173
+      },
+      "titleSimilarity": 1,
+      "yearDelta": 0,
+      "openalexStatus": 200,
+      "openalex": {
+        "id": "https://openalex.org/W4232306982",
+        "title": "Trace theory",
+        "year": 1987,
+        "type": "conference-paper",
+        "authors": [
+          "Antoni W. Mazurkiewicz"
+        ],
+        "venue": "Lecture notes in computer science",
+        "citedBy": 275,
+        "referencedWorks": 38,
+        "openAccess": false,
+        "oaUrl": null,
+        "hasAbstractIndex": false
+      },
+      "openalexTitleSimilarity": 1,
+      "verdict": "BIBLIOGRAPHIC_VERIFIED",
+      "duplicateOfExisting": false
+    },
+    {
+      "requestedDoi": "10.1016/0020-0190(79)90016-4",
+      "expected": {
+        "title": "A technique for implementing backtrack algorithms and its application",
+        "author": "Hitotumatu",
+        "year": 1979
+      },
+      "method": "Origin of dancing-links list trick",
+      "relatedAgent": "A04M (DLX); P05-EXACT",
+      "crossrefStatus": 200,
+      "doi": "10.1016/0020-0190(79)90016-4",
+      "crossref": {
+        "doi": "10.1016/0020-0190(79)90016-4",
+        "title": "A technique for implementing backtrack algorithms and its application",
+        "authors": [
+          "Hirosi Hitotumatu",
+          "Kohei Noshita"
+        ],
+        "families": [
+          "Hitotumatu",
+          "Noshita"
+        ],
+        "year": 1979,
+        "venue": "Information Processing Letters",
+        "publisher": "Elsevier BV",
+        "type": "journal-article",
+        "url": "https://doi.org/10.1016/0020-0190(79)90016-4",
+        "citedBy": 6
+      },
+      "titleSimilarity": 1,
+      "yearDelta": 0,
+      "openalexStatus": 200,
+      "openalex": {
+        "id": "https://openalex.org/W2014767907",
+        "title": "A technique for implementing backtrack algorithms and its application",
+        "year": 1979,
+        "type": "article",
+        "authors": [
+          "Hirosi Hitotumatu",
+          "Kohei Noshita"
+        ],
+        "venue": "Information Processing Letters",
+        "citedBy": 22,
+        "referencedWorks": 4,
+        "openAccess": false,
+        "oaUrl": null,
+        "hasAbstractIndex": false
+      },
+      "openalexTitleSimilarity": 1,
+      "verdict": "BIBLIOGRAPHIC_VERIFIED",
+      "duplicateOfExisting": false
+    },
+    {
+      "requestedDoi": "10.1137/0608024",
+      "expected": {
+        "title": "Complexity of Finding Embeddings in a k-Tree",
+        "author": "Arnborg",
+        "year": 1987
+      },
+      "method": "Treewidth NP-hardness / exact algorithm",
+      "relatedAgent": "A04F",
+      "crossrefStatus": 200,
+      "doi": "10.1137/0608024",
+      "crossref": {
+        "doi": "10.1137/0608024",
+        "title": "Complexity of Finding Embeddings in a\n                    <i>k</i>\n                    -Tree",
+        "authors": [
+          "Stefan Arnborg",
+          "Derek G. Corneil",
+          "Andrzej Proskurowski"
+        ],
+        "families": [
+          "Arnborg",
+          "Corneil",
+          "Proskurowski"
+        ],
+        "year": 1987,
+        "venue": "SIAM Journal on Algebraic Discrete Methods",
+        "publisher": "Society for Industrial & Applied Mathematics (SIAM)",
+        "type": "journal-article",
+        "url": "https://doi.org/10.1137/0608024",
+        "citedBy": 854
+      },
+      "titleSimilarity": 1,
+      "yearDelta": 0,
+      "openalexStatus": 200,
+      "openalex": {
+        "id": "https://openalex.org/W2085550081",
+        "title": "Complexity of Finding Embeddings in a k -Tree",
+        "year": 1987,
+        "type": "article",
+        "authors": [
+          "Stefan Arnborg",
+          "Derek Gordon Corneil",
+          "Andrzej Proskurowski"
+        ],
+        "venue": "SIAM Journal on Algebraic and Discrete Methods",
+        "citedBy": 1541,
+        "referencedWorks": 15,
+        "openAccess": false,
+        "oaUrl": null,
+        "hasAbstractIndex": true
+      },
+      "openalexTitleSimilarity": 1,
+      "verdict": "BIBLIOGRAPHIC_VERIFIED",
+      "duplicateOfExisting": false
+    },
+    {
+      "requestedDoi": "10.1016/j.ic.2009.03.008",
+      "expected": {
+        "title": "Treewidth computations I. Upper bounds",
+        "author": "Bodlaender",
+        "year": 2010
+      },
+      "method": "Treewidth upper-bound heuristics (min-degree/min-fill)",
+      "relatedAgent": "A04F",
+      "crossrefStatus": 200,
+      "doi": "10.1016/j.ic.2009.03.008",
+      "crossref": {
+        "doi": "10.1016/j.ic.2009.03.008",
+        "title": "Treewidth computations I. Upper bounds",
+        "authors": [
+          "Hans L. Bodlaender",
+          "Arie M.C.A. Koster"
+        ],
+        "families": [
+          "Bodlaender",
+          "Koster"
+        ],
+        "year": 2010,
+        "venue": "Information and Computation",
+        "publisher": "Elsevier BV",
+        "type": "journal-article",
+        "url": "https://doi.org/10.1016/j.ic.2009.03.008",
+        "citedBy": 132
+      },
+      "titleSimilarity": 1,
+      "yearDelta": 0,
+      "openalexStatus": 200,
+      "openalex": {
+        "id": "https://openalex.org/W2116793595",
+        "title": "Treewidth computations I. Upper bounds",
+        "year": 2009,
+        "type": "article",
+        "authors": [
+          "Hans L. Bodlaender",
+          "Arie M. C. A. Koster"
+        ],
+        "venue": "Information and Computation",
+        "citedBy": 263,
+        "referencedWorks": 84,
+        "openAccess": true,
+        "oaUrl": "https://doi.org/10.1016/j.ic.2009.03.008",
+        "hasAbstractIndex": false
+      },
+      "openalexTitleSimilarity": 1,
+      "verdict": "BIBLIOGRAPHIC_VERIFIED",
+      "duplicateOfExisting": false
+    },
+    {
+      "requestedDoi": "10.1016/S0304-3975(01)00173-6",
+      "expected": {
+        "title": "Rush Hour is PSPACE-complete, or \"Why you should generously tip parking lot attendants\"",
+        "author": "Flake",
+        "year": 2002
+      },
+      "method": "Complexity of sliding/removal puzzles (rules-2)",
+      "relatedAgent": "A04L; A04K",
+      "crossrefStatus": 200,
+      "doi": "10.1016/s0304-3975(01)00173-6",
+      "crossref": {
+        "doi": "10.1016/s0304-3975(01)00173-6",
+        "title": "Rush Hour is PSPACE-complete, or “Why you should generously tip parking lot attendants”",
+        "authors": [
+          "Gary William Flake",
+          "Eric B. Baum"
+        ],
+        "families": [
+          "Flake",
+          "Baum"
+        ],
+        "year": 2002,
+        "venue": "Theoretical Computer Science",
+        "publisher": "Elsevier BV",
+        "type": "journal-article",
+        "url": "https://doi.org/10.1016/s0304-3975(01)00173-6",
+        "citedBy": 61
+      },
+      "titleSimilarity": 1,
+      "yearDelta": 0,
+      "openalexStatus": 200,
+      "openalex": {
+        "id": "https://openalex.org/W2032056620",
+        "title": "Rush Hour is PSPACE-complete, or “Why you should generously tip parking lot attendants”",
+        "year": 2002,
+        "type": "article",
+        "authors": [
+          "Gary William Flake",
+          "Eric B. Baum"
+        ],
+        "venue": "Theoretical Computer Science",
+        "citedBy": 139,
+        "referencedWorks": 17,
+        "openAccess": true,
+        "oaUrl": "https://www.sciencedirect.com/science/article/pii/S0304397501001736/pdf",
+        "hasAbstractIndex": false
+      },
+      "openalexTitleSimilarity": 1,
+      "verdict": "BIBLIOGRAPHIC_VERIFIED",
+      "duplicateOfExisting": false
+    },
+    {
+      "requestedDoi": "10.1016/S0747-7171(08)80001-6",
+      "expected": {
+        "title": "The (n2-1)-puzzle and related relocation problems",
+        "author": "Ratner",
+        "year": 1990
+      },
+      "method": "NP-hardness of optimal sliding puzzles",
+      "relatedAgent": "A04K",
+      "crossrefStatus": 200,
+      "doi": "10.1016/s0747-7171(08)80001-6",
+      "crossref": {
+        "doi": "10.1016/s0747-7171(08)80001-6",
+        "title": "The (n2−1)-puzzle and related relocation problems",
+        "authors": [
+          "Daniel Ratner",
+          "Manfred Warmuth"
+        ],
+        "families": [
+          "Ratner",
+          "Warmuth"
+        ],
+        "year": 1990,
+        "venue": "Journal of Symbolic Computation",
+        "publisher": "Elsevier BV",
+        "type": "journal-article",
+        "url": "https://doi.org/10.1016/s0747-7171(08)80001-6",
+        "citedBy": 134
+      },
+      "titleSimilarity": 1,
+      "yearDelta": 0,
+      "openalexStatus": 200,
+      "openalex": {
+        "id": "https://openalex.org/W2034604437",
+        "title": "The (n2−1)-puzzle and related relocation problems",
+        "year": 1990,
+        "type": "article",
+        "authors": [
+          "Daniel Ratner",
+          "Manfred K. Warmuth"
+        ],
+        "venue": "Journal of Symbolic Computation",
+        "citedBy": 233,
+        "referencedWorks": 17,
+        "openAccess": true,
+        "oaUrl": "https://doi.org/10.1016/s0747-7171(08)80001-6",
+        "hasAbstractIndex": false
+      },
+      "openalexTitleSimilarity": 1,
+      "verdict": "BIBLIOGRAPHIC_VERIFIED",
+      "duplicateOfExisting": false
+    },
+    {
+      "requestedDoi": "10.1007/BF03025367",
+      "expected": {
+        "title": "Minesweeper is NP-complete",
+        "author": "Kaye",
+        "year": 2000
+      },
+      "method": "Puzzle complexity reductions",
+      "relatedAgent": "P05 puzzle families",
+      "crossrefStatus": 200,
+      "doi": "10.1007/bf03025367",
+      "crossref": {
+        "doi": "10.1007/bf03025367",
+        "title": "Minesweeper is NP-complete",
+        "authors": [
+          "Richard Kaye"
+        ],
+        "families": [
+          "Kaye"
+        ],
+        "year": 2000,
+        "venue": "The Mathematical Intelligencer",
+        "publisher": "Springer Science and Business Media LLC",
+        "type": "journal-article",
+        "url": "https://doi.org/10.1007/bf03025367",
+        "citedBy": 55
+      },
+      "titleSimilarity": 1,
+      "yearDelta": 0,
+      "openalexStatus": 200,
+      "openalex": {
+        "id": "https://openalex.org/W2091711673",
+        "title": "Minesweeper is NP-complete",
+        "year": 2000,
+        "type": "article",
+        "authors": [
+          "Richard W. Kaye"
+        ],
+        "venue": "The Mathematical Intelligencer",
+        "citedBy": 192,
+        "referencedWorks": 0,
+        "openAccess": false,
+        "oaUrl": null,
+        "hasAbstractIndex": false
+      },
+      "openalexTitleSimilarity": 1,
+      "verdict": "BIBLIOGRAPHIC_VERIFIED",
+      "duplicateOfExisting": false
+    },
+    {
+      "requestedDoi": "10.1007/3-540-44683-4_3",
+      "expected": {
+        "title": "Playing Games with Algorithms: Algorithmic Combinatorial Game Theory",
+        "author": "Demaine",
+        "year": 2001
+      },
+      "method": "Survey of puzzle complexity",
+      "relatedAgent": "A04L; P05",
+      "crossrefStatus": 200,
+      "doi": "10.1007/3-540-44683-4_3",
+      "crossref": {
+        "doi": "10.1007/3-540-44683-4_3",
+        "title": "Playing Games with Algorithms: Algorithmic Combinatorial Game Theory",
+        "authors": [
+          "Erik D. Demaine"
+        ],
+        "families": [
+          "Demaine"
+        ],
+        "year": 2001,
+        "venue": "Lecture Notes in Computer Science",
+        "publisher": "Springer Berlin Heidelberg",
+        "type": "book-chapter",
+        "url": "https://doi.org/10.1007/3-540-44683-4_3",
+        "citedBy": 46
+      },
+      "titleSimilarity": 1,
+      "yearDelta": 0,
+      "openalexStatus": 200,
+      "openalex": {
+        "id": "https://openalex.org/W2160080538",
+        "title": "Playing Games with Algorithms: Algorithmic Combinatorial Game Theory",
+        "year": 2001,
+        "type": "conference-paper",
+        "authors": [
+          "Erik D. Demaine"
+        ],
+        "venue": "Lecture notes in computer science",
+        "citedBy": 128,
+        "referencedWorks": 31,
+        "openAccess": false,
+        "oaUrl": null,
+        "hasAbstractIndex": false
+      },
+      "openalexTitleSimilarity": 1,
+      "verdict": "BIBLIOGRAPHIC_VERIFIED",
+      "duplicateOfExisting": false
+    },
+    {
+      "requestedDoi": "10.1201/b10581",
+      "expected": {
+        "title": "Games, Puzzles, and Computation",
+        "author": "Hearn",
+        "year": 2009
+      },
+      "method": "Constraint-logic framework for puzzle complexity",
+      "relatedAgent": "A04L; A04K",
+      "crossrefStatus": 200,
+      "doi": "10.1201/b10581",
+      "crossref": {
+        "doi": "10.1201/b10581",
+        "title": "Games, Puzzles, and Computation",
+        "authors": [
+          "Robert A. Hearn",
+          "Erik D. Demaine"
+        ],
+        "families": [
+          "Hearn",
+          "Demaine"
+        ],
+        "year": 2009,
+        "venue": "",
+        "publisher": "A K Peters/CRC Press",
+        "type": "reference-book",
+        "url": "https://doi.org/10.1201/b10581",
+        "citedBy": 122
+      },
+      "titleSimilarity": 1,
+      "yearDelta": 0,
+      "openalexStatus": 200,
+      "openalex": {
+        "id": "https://openalex.org/W4214952174",
+        "title": "Games, Puzzles, and Computation",
+        "year": 2009,
+        "type": "reference-entry",
+        "authors": [
+          "Robert A. Hearn",
+          "Erik D. Demaine"
+        ],
+        "venue": "A K Peters/CRC Press eBooks",
+        "citedBy": 213,
+        "referencedWorks": 0,
+        "openAccess": false,
+        "oaUrl": null,
+        "hasAbstractIndex": true
+      },
+      "openalexTitleSimilarity": 1,
+      "verdict": "BIBLIOGRAPHIC_VERIFIED",
+      "duplicateOfExisting": false
+    },
+    {
+      "requestedDoi": "10.1016/0095-8956(74)90098-7",
+      "expected": {
+        "title": "Graph puzzles, homotopy, and the alternating group",
+        "author": "Wilson",
+        "year": 1974
+      },
+      "method": "Permutation groups of token puzzles",
+      "relatedAgent": "P05-REV",
+      "crossrefStatus": 200,
+      "doi": "10.1016/0095-8956(74)90098-7",
+      "crossref": {
+        "doi": "10.1016/0095-8956(74)90098-7",
+        "title": "Graph puzzles, homotopy, and the alternating group",
+        "authors": [
+          "Richard M Wilson"
+        ],
+        "families": [
+          "Wilson"
+        ],
+        "year": 1974,
+        "venue": "Journal of Combinatorial Theory, Series B",
+        "publisher": "Elsevier BV",
+        "type": "journal-article",
+        "url": "https://doi.org/10.1016/0095-8956(74)90098-7",
+        "citedBy": 115
+      },
+      "titleSimilarity": 1,
+      "yearDelta": 0,
+      "openalexStatus": 200,
+      "openalex": {
+        "id": "https://openalex.org/W2048036606",
+        "title": "Graph puzzles, homotopy, and the alternating group",
+        "year": 1974,
+        "type": "article",
+        "authors": [
+          "Richard M. Wilson"
+        ],
+        "venue": "Journal of Combinatorial Theory Series B",
+        "citedBy": 221,
+        "referencedWorks": 3,
+        "openAccess": true,
+        "oaUrl": "https://www.sciencedirect.com/science/article/pii/0095895674900987/pdf",
+        "hasAbstractIndex": false
+      },
+      "openalexTitleSimilarity": 1,
+      "verdict": "BIBLIOGRAPHIC_VERIFIED",
+      "duplicateOfExisting": false
+    },
+    {
+      "requestedDoi": "10.2307/2369492",
+      "expected": {
+        "title": "Notes on the \"15\" puzzle",
+        "author": "Johnson",
+        "year": 1879
+      },
+      "method": "Parity invariants of reversible puzzles",
+      "relatedAgent": "P05-REV",
+      "crossrefStatus": 200,
+      "doi": "10.2307/2369492",
+      "crossref": {
+        "doi": "10.2307/2369492",
+        "title": "Notes on the \"15\" Puzzle",
+        "authors": [
+          "Wm. Woolsey Johnson",
+          "William E. Story"
+        ],
+        "families": [
+          "Johnson",
+          "Story"
+        ],
+        "year": 1879,
+        "venue": "American Journal of Mathematics",
+        "publisher": "JSTOR",
+        "type": "journal-article",
+        "url": "https://doi.org/10.2307/2369492",
+        "citedBy": 95
+      },
+      "titleSimilarity": 1,
+      "yearDelta": 0,
+      "openalexStatus": 200,
+      "openalex": {
+        "id": "https://openalex.org/W2321811561",
+        "title": "Notes on the \"15\" Puzzle",
+        "year": 1879,
+        "type": "article",
+        "authors": [
+          "Wm. Woolsey Johnson",
+          "William Edward Story"
+        ],
+        "venue": "American Journal of Mathematics",
+        "citedBy": 194,
+        "referencedWorks": 0,
+        "openAccess": true,
+        "oaUrl": "https://archive.org/download/jstor-2369492/2369492.pdf",
+        "hasAbstractIndex": false
+      },
+      "openalexTitleSimilarity": 1,
+      "verdict": "BIBLIOGRAPHIC_VERIFIED",
+      "duplicateOfExisting": false
+    },
+    {
+      "requestedDoi": "10.3233/ICG-2008-31103",
+      "expected": {
+        "title": "A Survey of NP-Complete Puzzles",
+        "author": "Kendall",
+        "year": 2008
+      },
+      "method": "Survey of puzzle NP-completeness",
+      "relatedAgent": "P05",
+      "crossrefStatus": 200,
+      "doi": "10.3233/icg-2008-31103",
+      "crossref": {
+        "doi": "10.3233/icg-2008-31103",
+        "title": "A SURVEY OF NP-COMPLETE PUZZLES",
+        "authors": [
+          "Graham Kendall",
+          "Andrew Parkes",
+          "Kristian Spoerer"
+        ],
+        "families": [
+          "Kendall",
+          "Parkes",
+          "Spoerer"
+        ],
+        "year": 2008,
+        "venue": "ICGA Journal",
+        "publisher": "SAGE Publications",
+        "type": "journal-article",
+        "url": "https://doi.org/10.3233/icg-2008-31103",
+        "citedBy": 66
+      },
+      "titleSimilarity": 1,
+      "yearDelta": 0,
+      "openalexStatus": 200,
+      "openalex": {
+        "id": "https://openalex.org/W47380661",
+        "title": "A SURVEY OF NP-COMPLETE PUZZLES",
+        "year": 2008,
+        "type": "article",
+        "authors": [
+          "Graham Kendall",
+          "Andrew J. Parkes",
+          "Kristian Spoerer"
+        ],
+        "venue": "ICGA Journal",
+        "citedBy": 189,
+        "referencedWorks": 73,
+        "openAccess": false,
+        "oaUrl": null,
+        "hasAbstractIndex": true
+      },
+      "openalexTitleSimilarity": 1,
+      "verdict": "BIBLIOGRAPHIC_VERIFIED",
+      "duplicateOfExisting": false
+    },
+    {
+      "requestedDoi": "10.1080/01621459.1927.10502953",
+      "expected": {
+        "title": "Probable Inference, the Law of Succession, and Statistical Inference",
+        "author": "Wilson",
+        "year": 1927
+      },
+      "method": "Wilson score interval",
+      "relatedAgent": "E08-DES; A04C; M06-FRAME",
+      "crossrefStatus": 200,
+      "doi": "10.1080/01621459.1927.10502953",
+      "crossref": {
+        "doi": "10.1080/01621459.1927.10502953",
+        "title": "Probable Inference, the Law of Succession, and Statistical Inference",
+        "authors": [
+          "Edwin B. Wilson"
+        ],
+        "families": [
+          "Wilson"
+        ],
+        "year": 1927,
+        "venue": "Journal of the American Statistical Association",
+        "publisher": "Informa UK Limited",
+        "type": "journal-article",
+        "url": "https://doi.org/10.1080/01621459.1927.10502953",
+        "citedBy": 5252
+      },
+      "titleSimilarity": 1,
+      "yearDelta": 0,
+      "openalexStatus": 200,
+      "openalex": {
+        "id": "https://openalex.org/W2020018978",
+        "title": "Probable Inference, the Law of Succession, and Statistical Inference",
+        "year": 1927,
+        "type": "article",
+        "authors": [
+          "Edwin Bidwell Wilson"
+        ],
+        "venue": "Journal of the American Statistical Association",
+        "citedBy": 6466,
+        "referencedWorks": 0,
+        "openAccess": false,
+        "oaUrl": null,
+        "hasAbstractIndex": true
+      },
+      "openalexTitleSimilarity": 1,
+      "verdict": "BIBLIOGRAPHIC_VERIFIED",
+      "duplicateOfExisting": false
+    },
+    {
+      "requestedDoi": "10.1080/00031305.1998.10480550",
+      "expected": {
+        "title": "Approximate Is Better than \"Exact\" for Interval Estimation of Binomial Proportions",
+        "author": "Agresti",
+        "year": 1998
+      },
+      "method": "Binomial interval choice (Wilson vs exact)",
+      "relatedAgent": "E08-DES; M06-FRAME",
+      "crossrefStatus": 200,
+      "doi": "10.1080/00031305.1998.10480550",
+      "crossref": {
+        "doi": "10.1080/00031305.1998.10480550",
+        "title": "Approximate is Better than “Exact” for Interval Estimation of Binomial Proportions",
+        "authors": [
+          "Alan Agresti",
+          "Brent A. Coull"
+        ],
+        "families": [
+          "Agresti",
+          "Coull"
+        ],
+        "year": 1998,
+        "venue": "The American Statistician",
+        "publisher": "Informa UK Limited",
+        "type": "journal-article",
+        "url": "https://doi.org/10.1080/00031305.1998.10480550",
+        "citedBy": 550
+      },
+      "titleSimilarity": 1,
+      "yearDelta": 0,
+      "openalexStatus": 200,
+      "openalex": {
+        "id": "https://openalex.org/W2162445884",
+        "title": "Approximate is Better than “Exact” for Interval Estimation of Binomial Proportions",
+        "year": 1998,
+        "type": "article",
+        "authors": [
+          "Alan Agresti",
+          "Brent A. Coull"
+        ],
+        "venue": "The American Statistician",
+        "citedBy": 3470,
+        "referencedWorks": 18,
+        "openAccess": false,
+        "oaUrl": null,
+        "hasAbstractIndex": true
+      },
+      "openalexTitleSimilarity": 1,
+      "verdict": "BIBLIOGRAPHIC_VERIFIED",
+      "duplicateOfExisting": false
+    },
+    {
+      "requestedDoi": "10.1214/ss/1009213286",
+      "expected": {
+        "title": "Interval Estimation for a Binomial Proportion",
+        "author": "Brown",
+        "year": 2001
+      },
+      "method": "Binomial interval coverage (recommends Wilson)",
+      "relatedAgent": "E08-DES; M06-FRAME",
+      "crossrefStatus": 200,
+      "doi": "10.1214/ss/1009213286",
+      "crossref": {
+        "doi": "10.1214/ss/1009213286",
+        "title": "Interval Estimation for a Binomial Proportion",
+        "authors": [
+          "Lawrence D. Brown",
+          "T. Tony Cai",
+          "Anirban DasGupta"
+        ],
+        "families": [
+          "Brown",
+          "Cai",
+          "DasGupta"
+        ],
+        "year": 2001,
+        "venue": "Statistical Science",
+        "publisher": "Institute of Mathematical Statistics",
+        "type": "journal-article",
+        "url": "https://doi.org/10.1214/ss/1009213286",
+        "citedBy": 3006
+      },
+      "titleSimilarity": 1,
+      "yearDelta": 0,
+      "openalexStatus": 200,
+      "openalex": {
+        "id": "https://openalex.org/W2106578604",
+        "title": "Interval Estimation for a Binomial Proportion",
+        "year": 2001,
+        "type": "article",
+        "authors": [
+          "Lawrence D. Brown",
+          "Tommaso Cai",
+          "Anirban Dasgupta"
+        ],
+        "venue": "Statistical Science",
+        "citedBy": 4403,
+        "referencedWorks": 42,
+        "openAccess": false,
+        "oaUrl": null,
+        "hasAbstractIndex": true
+      },
+      "openalexTitleSimilarity": 1,
+      "verdict": "BIBLIOGRAPHIC_VERIFIED",
+      "duplicateOfExisting": false
+    }
+  ],
+  "discovery": [
+    {
+      "seed": "10.1007/bf00383444",
+      "label": "Brightwell & Winkler, Counting linear extensions",
+      "openalexId": "W1974745849",
+      "citedBy": 358,
+      "forwardTop": [
+        {
+          "id": "https://openalex.org/W4302771278",
+          "doi": "https://doi.org/10.1007/978-1-84800-070-4",
+          "title": "The Algorithm Design Manual",
+          "publication_year": 2008,
+          "cited_by_count": 744
+        },
+        {
+          "id": "https://openalex.org/W2022841964",
+          "doi": "https://doi.org/10.1137/s0097539792228228",
+          "title": "Fixed-Parameter Tractability and Completeness I: Basic Results",
+          "publication_year": 1995,
+          "cited_by_count": 610
+        },
+        {
+          "id": "https://openalex.org/W2046815858",
+          "doi": "https://doi.org/10.1137/s0036144595295272",
+          "title": "A Survey of Combinatorial Gray Codes",
+          "publication_year": 1997,
+          "cited_by_count": 576
+        },
+        {
+          "id": "https://openalex.org/W1967241521",
+          "doi": "https://doi.org/10.1214/aoap/1075828054",
+          "title": "Mixing times of lozenge tiling and card shuffling Markov chains",
+          "publication_year": 2004,
+          "cited_by_count": 321
+        },
+        {
+          "id": "https://openalex.org/W2999338250",
+          "doi": "https://doi.org/10.1109/tvt.2020.2966500",
+          "title": "Mobility-Aware Multi-User Offloading Optimization for Mobile Edge Computing",
+          "publication_year": 2020,
+          "cited_by_count": 219
+        },
+        {
+          "id": "https://openalex.org/W2043805242",
+          "doi": "https://doi.org/10.1016/s0012-365x(98)00333-1",
+          "title": "Faster random generation of linear extensions",
+          "publication_year": 1999,
+          "cited_by_count": 182
+        },
+        {
+          "id": "https://openalex.org/W2056239531",
+          "doi": "https://doi.org/10.1137/s0097539791202647",
+          "title": "Generating Linear Extensions Fast",
+          "publication_year": 1994,
+          "cited_by_count": 154
+        },
+        {
+          "id": "https://openalex.org/W2126496459",
+          "doi": "https://doi.org/10.1016/j.cie.2015.10.017",
+          "title": "Local and random searches for dispatch and conflict-free routing problem of capacitated AGV systems",
+          "publication_year": 2015,
+          "cited_by_count": 148
+        }
+      ],
+      "backwardTop": [
+        {
+          "id": "https://openalex.org/W2006912660",
+          "doi": "https://doi.org/10.1145/3749740.3749748",
+          "title": "The Complexity of Computing the Permanent",
+          "publication_year": 1979,
+          "cited_by_count": 2264
+        },
+        {
+          "id": "https://openalex.org/W2115826669",
+          "doi": "https://doi.org/10.1145/3749740.3749749",
+          "title": "The Complexity of Enumeration and Reliability Problems",
+          "publication_year": 1979,
+          "cited_by_count": 1824
+        },
+        {
+          "id": "https://openalex.org/W1998076865",
+          "doi": "https://doi.org/10.1137/0212053",
+          "title": "The Complexity of Counting Cuts and of Computing the Probability that a Graph is Connected",
+          "publication_year": 1983,
+          "cited_by_count": 850
+        },
+        {
+          "id": "https://openalex.org/W2072211488",
+          "doi": "https://doi.org/10.1016/0890-5401(89)90067-9",
+          "title": "Approximate counting, uniform generation and rapidly mixing Markov chains",
+          "publication_year": 1989,
+          "cited_by_count": 827
+        },
+        {
+          "id": "https://openalex.org/W1592882366",
+          "doi": "https://doi.org/10.1137/1.9781611970203",
+          "title": "An Algorithmic Theory of Numbers, Graphs and Convexity",
+          "publication_year": 1986,
+          "cited_by_count": 377
+        },
+        {
+          "id": "https://openalex.org/W1987679122",
+          "doi": "https://doi.org/10.1137/0217060",
+          "title": "On the Complexity of Computing the Volume of a Polyhedron",
+          "publication_year": 1988,
+          "cited_by_count": 370
+        },
+        {
+          "id": "https://openalex.org/W2151536080",
+          "doi": "https://doi.org/10.1109/sfcs.1989.63527",
+          "title": "On the computational power of PP and (+)P",
+          "publication_year": 1989,
+          "cited_by_count": 264
+        },
+        {
+          "id": "https://openalex.org/W2076125241",
+          "doi": "https://doi.org/10.1145/62212.62234",
+          "title": "Conductance and the rapid mixing property for Markov chains: the approximation of permanent resolved",
+          "publication_year": 1988,
+          "cited_by_count": 244
+        }
+      ]
+    },
+    {
+      "seed": "10.1016/s0004-3702(01)00092-3",
+      "label": "Korf & Felner, Disjoint pattern database heuristics",
+      "openalexId": "W1968808691",
+      "citedBy": 223,
+      "forwardTop": [
+        {
+          "id": "https://openalex.org/W2960567166",
+          "doi": "https://doi.org/10.1038/s42256-019-0070-z",
+          "title": "Solving the Rubik’s cube with deep reinforcement learning and search",
+          "publication_year": 2019,
+          "cited_by_count": 261
+        },
+        {
+          "id": "https://openalex.org/W227764756",
+          "doi": "https://doi.org/10.1016/j.artint.2005.12.002",
+          "title": "Breadth-first heuristic search",
+          "publication_year": 2006,
+          "cited_by_count": 242
+        },
+        {
+          "id": "https://openalex.org/W2155675331",
+          "doi": "https://doi.org/10.1613/jair.1480",
+          "title": "Additive Pattern Database Heuristics",
+          "publication_year": 2004,
+          "cited_by_count": 231
+        },
+        {
+          "id": "https://openalex.org/W47380661",
+          "doi": "https://doi.org/10.3233/icg-2008-31103",
+          "title": "A SURVEY OF NP-COMPLETE PUZZLES",
+          "publication_year": 2008,
+          "cited_by_count": 189
+        },
+        {
+          "id": "https://openalex.org/W1140243306",
+          "doi": "https://doi.org/10.1177/0278364915594029",
+          "title": "Multi-Heuristic A*",
+          "publication_year": 2015,
+          "cited_by_count": 188
+        },
+        {
+          "id": "https://openalex.org/W2045734422",
+          "doi": "https://doi.org/10.1016/s0004-3702(01)00094-7",
+          "title": "Time complexity of iterative-deepening-A∗",
+          "publication_year": 2001,
+          "cited_by_count": 164
+        },
+        {
+          "id": "https://openalex.org/W2131910799",
+          "doi": null,
+          "title": "New admissible heuristics for domain-independent planning",
+          "publication_year": 2005,
+          "cited_by_count": 157
+        },
+        {
+          "id": "https://openalex.org/W2158118484",
+          "doi": "https://doi.org/10.1016/j.artint.2011.08.001",
+          "title": "Learning heuristic functions for large state spaces",
+          "publication_year": 2011,
+          "cited_by_count": 134
+        }
+      ],
+      "backwardTop": [
+        {
+          "id": "https://openalex.org/W1969483458",
+          "doi": "https://doi.org/10.1109/tssc.1968.300136",
+          "title": "A Formal Basis for the Heuristic Determination of Minimum Cost Paths",
+          "publication_year": 1968,
+          "cited_by_count": 16480
+        },
+        {
+          "id": "https://openalex.org/W2150470619",
+          "doi": "https://doi.org/10.1016/0004-3702(85)90084-0",
+          "title": "Depth-first iterative-deepening",
+          "publication_year": 1985,
+          "cited_by_count": 1964
+        },
+        {
+          "id": "https://openalex.org/W4249771336",
+          "doi": "https://doi.org/10.1111/0824-7935.00065",
+          "title": "Pattern Databases",
+          "publication_year": 1998,
+          "cited_by_count": 366
+        },
+        {
+          "id": "https://openalex.org/W2165040934",
+          "doi": null,
+          "title": "Finding Optimal Solutions to Rubik's Cube Using Pattern Databases",
+          "publication_year": null,
+          "cited_by_count": 259
+        },
+        {
+          "id": "https://openalex.org/W2321811561",
+          "doi": "https://doi.org/10.2307/2369492",
+          "title": "Notes on the \"15\" Puzzle",
+          "publication_year": 1879,
+          "cited_by_count": 194
+        },
+        {
+          "id": "https://openalex.org/W2045734422",
+          "doi": "https://doi.org/10.1016/s0004-3702(01)00094-7",
+          "title": "Time complexity of iterative-deepening-A∗",
+          "publication_year": 2001,
+          "cited_by_count": 164
+        },
+        {
+          "id": "https://openalex.org/W2110927808",
+          "doi": null,
+          "title": "Finding Optimal Solutions to the Twenty-Four Puzzle",
+          "publication_year": null,
+          "cited_by_count": 98
+        },
+        {
+          "id": "https://openalex.org/W1974700506",
+          "doi": "https://doi.org/10.1016/0020-0255(92)90070-o",
+          "title": "Criticizing solutions to relaxed models yields powerful admissible heuristics",
+          "publication_year": 1992,
+          "cited_by_count": 63
+        }
+      ]
+    }
+  ]
+}

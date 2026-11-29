@@ -1,0 +1,5609 @@
+{
+  "generatedAt": "2026-11-28T13:04:01.235Z",
+  "node": "v26.13.0",
+  "seeds": [
+    "0xa04c01",
+    "0xa04c02",
+    "0xa04c03"
+  ],
+  "trialsPerSeed": {
+    "small": 120,
+    "medium": 60,
+    "large": 15
+  },
+  "limit": 400000,
+  "universeCap": 200000,
+  "tiers": {
+    "small": {
+      "minArrows": 2,
+      "spread": 6,
+      "sizes": [
+        4,
+        5
+      ]
+    },
+    "medium": {
+      "minArrows": 6,
+      "spread": 7,
+      "sizes": [
+        5,
+        6
+      ]
+    },
+    "large": {
+      "minArrows": 8,
+      "spread": 7,
+      "sizes": [
+        6,
+        7
+      ]
+    }
+  },
+  "rules1": {
+    "levels": 1000,
+    "solved": 1000,
+    "orderIsPermutation": 1000,
+    "orderReplays": 1000,
+    "ms": 968
+  },
+  "studio": {
+    "summary": {
+      "instances": 9,
+      "solvable": 9,
+      "unsolvable": 0,
+      "budget": 0,
+      "maxArrows": 4,
+      "statusMismatch": 0,
+      "lengthMismatch": 0,
+      "hStarMismatch": 0,
+      "proof": {
+        "universeChecked": 9,
+        "universeSkipped": 0,
+        "statesChecked": 136,
+        "edgesChecked": 289,
+        "predMissing": 0,
+        "predExtra": 0,
+        "predActionWrong": 0,
+        "nonCanonicalSuccessor": 0,
+        "refSuccMismatch": 0,
+        "reachEdgesChecked": 147,
+        "reachPredMissing": 0,
+        "reachPredWrong": 0,
+        "maxUniverse": 60,
+        "instancesWithOrientation": 3,
+        "mutantStatesWrong": {
+          "orientZero": 36,
+          "noClearCheck": 82
+        },
+        "mutantInstancesCaught": {
+          "orientZero": 3,
+          "noClearCheck": 9
+        }
+      },
+      "space": {
+        "fwdReachableSum": 80,
+        "bwdReachableSum": 136,
+        "fwdReachableMax": 36,
+        "bwdReachableMax": 60,
+        "maxIn": 7,
+        "maxOut": 5,
+        "bwdOverFwdGeoMean": 1.637,
+        "meanOutDegInitial": 1.667,
+        "meanInDegGoal": 3.556,
+        "meanInDegGoalDistinctGroups": 2.889,
+        "meanAvgOutDegreeOverReachable": 1.173,
+        "meanAvgInDegreeOverCoreachable": 1.369
+      },
+      "bi": {
+        "fwdGenerated": 75,
+        "bwdGenerated": 23,
+        "fwdExpansions": 38,
+        "bwdExpansions": 5,
+        "fwdStored": 59,
+        "bwdStored": 32,
+        "exhaustedForward": 0,
+        "exhaustedBackward": 0,
+        "fwdByType": {
+          "escape": 43,
+          "rotate": 17,
+          "reverse": 15
+        },
+        "bwdByType": {
+          "escape": 23,
+          "rotate": 0,
+          "reverse": 0
+        },
+        "bwdUnescapeGroupSlots": 17,
+        "fwdBranching": 1.974,
+        "bwdBranching": 4.6,
+        "bwdUnescapePerExpansion": 4.6,
+        "bwdUnescapeGroupsPerExpansion": 3.4,
+        "bwdOrientationMultiplicity": 1.353,
+        "fwdEscapePerExpansion": 1.132
+      },
+      "wins": {
+        "biFewerExpansionsThanAStar": 3,
+        "biFewerGeneratedThanAStar": 1,
+        "biFasterThanAStar": 6,
+        "biFewerExpansionsThanFwdBFS": 4,
+        "biFewerGeneratedThanFwdBFS": 2,
+        "biFewerStoredThanFwdBFS": 0,
+        "biFasterThanFwdBFS": 0
+      },
+      "algs": {
+        "aStar": {
+          "generated": 68,
+          "expansions": 41,
+          "stored": 60,
+          "ms": 0.44,
+          "storedMax": 18,
+          "msMax": 0.13,
+          "solvedOnly": {
+            "generated": 68,
+            "expansions": 41,
+            "stored": 60,
+            "ms": 0.44
+          }
+        },
+        "prodBFS": {
+          "generated": 114,
+          "expansions": 55,
+          "stored": 66,
+          "ms": 0.41,
+          "storedMax": 31,
+          "msMax": 0.2,
+          "solvedOnly": {
+            "generated": 114,
+            "expansions": 55,
+            "stored": 66,
+            "ms": 0.41
+          }
+        },
+        "fwdBFS": {
+          "generated": 112,
+          "expansions": 55,
+          "stored": 75,
+          "ms": 0.41,
+          "storedMax": 32,
+          "msMax": 0.21,
+          "solvedOnly": {
+            "generated": 112,
+            "expansions": 55,
+            "stored": 75,
+            "ms": 0.41
+          }
+        },
+        "biBFS": {
+          "generated": 98,
+          "expansions": 43,
+          "stored": 91,
+          "ms": 0.53,
+          "storedMax": 32,
+          "msMax": 0.22,
+          "solvedOnly": {
+            "generated": 98,
+            "expansions": 43,
+            "stored": 91,
+            "ms": 0.53
+          }
+        }
+      },
+      "perInstanceRatioQuantiles": {
+        "expansions_biOverAStar": {
+          "n": 9,
+          "min": 0.714,
+          "p10": 0.714,
+          "median": 1,
+          "p90": 1.778,
+          "max": 1.778,
+          "countBelow1": 3
+        },
+        "generated_biOverAStar": {
+          "n": 9,
+          "min": 0.917,
+          "p10": 0.917,
+          "median": 1,
+          "p90": 2.125,
+          "max": 2.125,
+          "countBelow1": 1
+        },
+        "ms_biOverAStar": {
+          "n": 9,
+          "min": 0.899,
+          "p10": 0.899,
+          "median": 0.991,
+          "p90": 1.694,
+          "max": 1.694,
+          "countBelow1": 6
+        },
+        "expansions_biOverFwdBFS": {
+          "n": 9,
+          "min": 0.667,
+          "p10": 0.667,
+          "median": 1,
+          "p90": 1,
+          "max": 1,
+          "countBelow1": 4
+        },
+        "generated_biOverFwdBFS": {
+          "n": 9,
+          "min": 0.75,
+          "p10": 0.75,
+          "median": 1,
+          "p90": 1.5,
+          "max": 1.5,
+          "countBelow1": 2
+        },
+        "stored_biOverFwdBFS": {
+          "n": 9,
+          "min": 1,
+          "p10": 1,
+          "median": 1.333,
+          "p90": 1.667,
+          "max": 1.667,
+          "countBelow1": 0
+        },
+        "ms_biOverFwdBFS": {
+          "n": 9,
+          "min": 1.029,
+          "p10": 1.029,
+          "median": 1.509,
+          "p90": 1.908,
+          "max": 1.908,
+          "countBelow1": 0
+        }
+      },
+      "ratios": {
+        "biOverAStar": {
+          "generated": 1.441,
+          "expansions": 1.049,
+          "stored": 1.517,
+          "ms": 1.205
+        },
+        "biOverFwdBFS": {
+          "generated": 0.875,
+          "expansions": 0.782,
+          "stored": 1.213,
+          "ms": 1.293
+        },
+        "biOverProdBFS": {
+          "generated": 0.86,
+          "expansions": 0.782,
+          "stored": 1.379,
+          "ms": 1.293
+        },
+        "solvedOnly_biOverAStar": {
+          "generated": 1.441,
+          "expansions": 1.049,
+          "ms": 1.205
+        },
+        "solvedOnly_biOverFwdBFS": {
+          "generated": 0.875,
+          "expansions": 0.782,
+          "ms": 1.293
+        }
+      }
+    },
+    "levels": [
+      {
+        "label": "Ch 2-1 · Brass Lock",
+        "arrows": 3,
+        "n": 5,
+        "mechanics": [
+          "locks"
+        ],
+        "hStar": 3,
+        "proof": {
+          "universe": 8,
+          "checked": true,
+          "predMissing": 0,
+          "predExtra": 0,
+          "refSuccMismatch": 0,
+          "fwdReachable": 4,
+          "bwdReachable": 8,
+          "outDegInitial": 1,
+          "inDegGoal": 3
+        },
+        "solvers": {
+          "aStar": {
+            "status": "solved",
+            "length": 3,
+            "generated": 3,
+            "expansions": 3,
+            "stored": 4,
+            "ms": 0.0286
+          },
+          "prodBFS": {
+            "status": "solved",
+            "length": 3,
+            "generated": 3,
+            "expansions": 3,
+            "stored": 3,
+            "ms": 0.0229
+          },
+          "fwdBFS": {
+            "status": "solved",
+            "length": 3,
+            "generated": 3,
+            "expansions": 3,
+            "stored": 4,
+            "ms": 0.0176
+          },
+          "biBFS": {
+            "status": "solved",
+            "length": 3,
+            "generated": 3,
+            "expansions": 3,
+            "stored": 5,
+            "ms": 0.0257
+          }
+        }
+      },
+      {
+        "label": "Ch 2-2 · Double Key",
+        "arrows": 4,
+        "n": 6,
+        "mechanics": [
+          "locks"
+        ],
+        "hStar": 4,
+        "proof": {
+          "universe": 16,
+          "checked": true,
+          "predMissing": 0,
+          "predExtra": 0,
+          "refSuccMismatch": 0,
+          "fwdReachable": 6,
+          "bwdReachable": 16,
+          "outDegInitial": 2,
+          "inDegGoal": 4
+        },
+        "solvers": {
+          "aStar": {
+            "status": "solved",
+            "length": 4,
+            "generated": 6,
+            "expansions": 5,
+            "stored": 6,
+            "ms": 0.0486
+          },
+          "prodBFS": {
+            "status": "solved",
+            "length": 4,
+            "generated": 6,
+            "expansions": 5,
+            "stored": 5,
+            "ms": 0.0415
+          },
+          "fwdBFS": {
+            "status": "solved",
+            "length": 4,
+            "generated": 6,
+            "expansions": 5,
+            "stored": 6,
+            "ms": 0.0306
+          },
+          "biBFS": {
+            "status": "solved",
+            "length": 4,
+            "generated": 9,
+            "expansions": 5,
+            "stored": 10,
+            "ms": 0.0584
+          }
+        }
+      },
+      {
+        "label": "Ch 3-1 · Twin Escapes",
+        "arrows": 3,
+        "n": 5,
+        "mechanics": [
+          "links"
+        ],
+        "hStar": 2,
+        "proof": {
+          "universe": 4,
+          "checked": true,
+          "predMissing": 0,
+          "predExtra": 0,
+          "refSuccMismatch": 0,
+          "fwdReachable": 3,
+          "bwdReachable": 4,
+          "outDegInitial": 1,
+          "inDegGoal": 2
+        },
+        "solvers": {
+          "aStar": {
+            "status": "solved",
+            "length": 2,
+            "generated": 2,
+            "expansions": 2,
+            "stored": 3,
+            "ms": 0.0225
+          },
+          "prodBFS": {
+            "status": "solved",
+            "length": 2,
+            "generated": 2,
+            "expansions": 2,
+            "stored": 2,
+            "ms": 0.0123
+          },
+          "fwdBFS": {
+            "status": "solved",
+            "length": 2,
+            "generated": 2,
+            "expansions": 2,
+            "stored": 3,
+            "ms": 0.0136
+          },
+          "biBFS": {
+            "status": "solved",
+            "length": 2,
+            "generated": 2,
+            "expansions": 2,
+            "stored": 4,
+            "ms": 0.0223
+          }
+        }
+      },
+      {
+        "label": "Ch 3-2 · Synchronized Trio",
+        "arrows": 4,
+        "n": 6,
+        "mechanics": [
+          "locks",
+          "links"
+        ],
+        "hStar": 3,
+        "proof": {
+          "universe": 8,
+          "checked": true,
+          "predMissing": 0,
+          "predExtra": 0,
+          "refSuccMismatch": 0,
+          "fwdReachable": 5,
+          "bwdReachable": 8,
+          "outDegInitial": 2,
+          "inDegGoal": 3
+        },
+        "solvers": {
+          "aStar": {
+            "status": "solved",
+            "length": 3,
+            "generated": 5,
+            "expansions": 4,
+            "stored": 5,
+            "ms": 0.0451
+          },
+          "prodBFS": {
+            "status": "solved",
+            "length": 3,
+            "generated": 7,
+            "expansions": 4,
+            "stored": 4,
+            "ms": 0.0323
+          },
+          "fwdBFS": {
+            "status": "solved",
+            "length": 3,
+            "generated": 5,
+            "expansions": 4,
+            "stored": 5,
+            "ms": 0.0271
+          },
+          "biBFS": {
+            "status": "solved",
+            "length": 3,
+            "generated": 6,
+            "expansions": 3,
+            "stored": 8,
+            "ms": 0.0409
+          }
+        }
+      },
+      {
+        "label": "Ch 4-1 · Quarter Turn",
+        "arrows": 3,
+        "n": 5,
+        "mechanics": [
+          "locks",
+          "rotating"
+        ],
+        "hStar": 4,
+        "proof": {
+          "universe": 20,
+          "checked": true,
+          "predMissing": 0,
+          "predExtra": 0,
+          "refSuccMismatch": 0,
+          "fwdReachable": 12,
+          "bwdReachable": 20,
+          "outDegInitial": 2,
+          "inDegGoal": 5
+        },
+        "solvers": {
+          "aStar": {
+            "status": "solved",
+            "length": 4,
+            "generated": 12,
+            "expansions": 7,
+            "stored": 10,
+            "ms": 0.0647
+          },
+          "prodBFS": {
+            "status": "solved",
+            "length": 4,
+            "generated": 13,
+            "expansions": 7,
+            "stored": 10,
+            "ms": 0.046
+          },
+          "fwdBFS": {
+            "status": "solved",
+            "length": 4,
+            "generated": 13,
+            "expansions": 7,
+            "stored": 11,
+            "ms": 0.0493
+          },
+          "biBFS": {
+            "status": "solved",
+            "length": 4,
+            "generated": 12,
+            "expansions": 5,
+            "stored": 13,
+            "ms": 0.0636
+          }
+        }
+      },
+      {
+        "label": "Ch 4-2 · Two-Way Flip",
+        "arrows": 3,
+        "n": 5,
+        "mechanics": [
+          "locks",
+          "reversible"
+        ],
+        "hStar": 4,
+        "proof": {
+          "universe": 12,
+          "checked": true,
+          "predMissing": 0,
+          "predExtra": 0,
+          "refSuccMismatch": 0,
+          "fwdReachable": 8,
+          "bwdReachable": 12,
+          "outDegInitial": 2,
+          "inDegGoal": 4
+        },
+        "solvers": {
+          "aStar": {
+            "status": "solved",
+            "length": 4,
+            "generated": 12,
+            "expansions": 7,
+            "stored": 8,
+            "ms": 0.0639
+          },
+          "prodBFS": {
+            "status": "solved",
+            "length": 4,
+            "generated": 11,
+            "expansions": 6,
+            "stored": 7,
+            "ms": 0.0403
+          },
+          "fwdBFS": {
+            "status": "solved",
+            "length": 4,
+            "generated": 11,
+            "expansions": 6,
+            "stored": 8,
+            "ms": 0.0438
+          },
+          "biBFS": {
+            "status": "solved",
+            "length": 4,
+            "generated": 11,
+            "expansions": 5,
+            "stored": 11,
+            "ms": 0.0612
+          }
+        }
+      },
+      {
+        "label": "Ch 5-1 · Warp Gate",
+        "arrows": 2,
+        "n": 5,
+        "mechanics": [
+          "portals"
+        ],
+        "hStar": 2,
+        "proof": {
+          "universe": 4,
+          "checked": true,
+          "predMissing": 0,
+          "predExtra": 0,
+          "refSuccMismatch": 0,
+          "fwdReachable": 3,
+          "bwdReachable": 4,
+          "outDegInitial": 1,
+          "inDegGoal": 2
+        },
+        "solvers": {
+          "aStar": {
+            "status": "solved",
+            "length": 2,
+            "generated": 2,
+            "expansions": 2,
+            "stored": 3,
+            "ms": 0.018
+          },
+          "prodBFS": {
+            "status": "solved",
+            "length": 2,
+            "generated": 2,
+            "expansions": 2,
+            "stored": 2,
+            "ms": 0.0103
+          },
+          "fwdBFS": {
+            "status": "solved",
+            "length": 2,
+            "generated": 2,
+            "expansions": 2,
+            "stored": 3,
+            "ms": 0.011
+          },
+          "biBFS": {
+            "status": "solved",
+            "length": 2,
+            "generated": 2,
+            "expansions": 2,
+            "stored": 4,
+            "ms": 0.0179
+          }
+        }
+      },
+      {
+        "label": "Ch 5-2 · Shielded Exit",
+        "arrows": 2,
+        "n": 5,
+        "mechanics": [
+          "gates"
+        ],
+        "hStar": 2,
+        "proof": {
+          "universe": 4,
+          "checked": true,
+          "predMissing": 0,
+          "predExtra": 0,
+          "refSuccMismatch": 0,
+          "fwdReachable": 3,
+          "bwdReachable": 4,
+          "outDegInitial": 1,
+          "inDegGoal": 2
+        },
+        "solvers": {
+          "aStar": {
+            "status": "solved",
+            "length": 2,
+            "generated": 2,
+            "expansions": 2,
+            "stored": 3,
+            "ms": 0.0181
+          },
+          "prodBFS": {
+            "status": "solved",
+            "length": 2,
+            "generated": 2,
+            "expansions": 2,
+            "stored": 2,
+            "ms": 0.0096
+          },
+          "fwdBFS": {
+            "status": "solved",
+            "length": 2,
+            "generated": 2,
+            "expansions": 2,
+            "stored": 3,
+            "ms": 0.0119
+          },
+          "biBFS": {
+            "status": "solved",
+            "length": 2,
+            "generated": 2,
+            "expansions": 2,
+            "stored": 4,
+            "ms": 0.0199
+          }
+        }
+      },
+      {
+        "label": "Ch 6-1 · Clockwork Vault",
+        "arrows": 4,
+        "n": 6,
+        "mechanics": [
+          "locks",
+          "rotating",
+          "reversible",
+          "gates"
+        ],
+        "hStar": 5,
+        "proof": {
+          "universe": 60,
+          "checked": true,
+          "predMissing": 0,
+          "predExtra": 0,
+          "refSuccMismatch": 0,
+          "fwdReachable": 36,
+          "bwdReachable": 60,
+          "outDegInitial": 3,
+          "inDegGoal": 7
+        },
+        "solvers": {
+          "aStar": {
+            "status": "solved",
+            "length": 5,
+            "generated": 24,
+            "expansions": 9,
+            "stored": 18,
+            "ms": 0.1273
+          },
+          "prodBFS": {
+            "status": "solved",
+            "length": 5,
+            "generated": 68,
+            "expansions": 24,
+            "stored": 31,
+            "ms": 0.1954
+          },
+          "fwdBFS": {
+            "status": "solved",
+            "length": 5,
+            "generated": 68,
+            "expansions": 24,
+            "stored": 32,
+            "ms": 0.2095
+          },
+          "biBFS": {
+            "status": "solved",
+            "length": 5,
+            "generated": 51,
+            "expansions": 16,
+            "stored": 32,
+            "ms": 0.2156
+          }
+        }
+      }
+    ]
+  },
+  "random": {
+    "small": {
+      "summary": {
+        "instances": 360,
+        "solvable": 294,
+        "unsolvable": 66,
+        "budget": 0,
+        "maxArrows": 7,
+        "statusMismatch": 0,
+        "lengthMismatch": 0,
+        "hStarMismatch": 0,
+        "proof": {
+          "universeChecked": 360,
+          "universeSkipped": 0,
+          "statesChecked": 34701,
+          "edgesChecked": 122850,
+          "predMissing": 0,
+          "predExtra": 0,
+          "predActionWrong": 0,
+          "nonCanonicalSuccessor": 0,
+          "refSuccMismatch": 0,
+          "reachEdgesChecked": 45083,
+          "reachPredMissing": 0,
+          "reachPredWrong": 0,
+          "maxUniverse": 1800,
+          "instancesWithOrientation": 245,
+          "mutantStatesWrong": {
+            "orientZero": 9914,
+            "noClearCheck": 25308
+          },
+          "mutantInstancesCaught": {
+            "orientZero": 242,
+            "noClearCheck": 333
+          }
+        },
+        "space": {
+          "fwdReachableSum": 13288,
+          "bwdReachableSum": 32305,
+          "fwdReachableMax": 580,
+          "bwdReachableMax": 1800,
+          "maxIn": 20,
+          "maxOut": 8,
+          "bwdOverFwdGeoMean": 2.194,
+          "meanOutDegInitial": 3.114,
+          "meanInDegGoal": 5.983,
+          "meanInDegGoalDistinctGroups": 4.044,
+          "meanAvgOutDegreeOverReachable": 2.094,
+          "meanAvgInDegreeOverCoreachable": 2.355
+        },
+        "bi": {
+          "fwdGenerated": 13221,
+          "bwdGenerated": 6851,
+          "fwdExpansions": 3795,
+          "bwdExpansions": 1098,
+          "fwdStored": 6103,
+          "bwdStored": 4775,
+          "exhaustedForward": 66,
+          "exhaustedBackward": 0,
+          "fwdByType": {
+            "escape": 6886,
+            "rotate": 3693,
+            "reverse": 2642
+          },
+          "bwdByType": {
+            "escape": 6273,
+            "rotate": 346,
+            "reverse": 232
+          },
+          "bwdUnescapeGroupSlots": 4600,
+          "fwdBranching": 3.484,
+          "bwdBranching": 6.24,
+          "bwdUnescapePerExpansion": 5.713,
+          "bwdUnescapeGroupsPerExpansion": 4.189,
+          "bwdOrientationMultiplicity": 1.364,
+          "fwdEscapePerExpansion": 1.814
+        },
+        "wins": {
+          "biFewerExpansionsThanAStar": 176,
+          "biFewerGeneratedThanAStar": 120,
+          "biFasterThanAStar": 218,
+          "biFewerExpansionsThanFwdBFS": 218,
+          "biFewerGeneratedThanFwdBFS": 166,
+          "biFewerStoredThanFwdBFS": 54,
+          "biFasterThanFwdBFS": 144
+        },
+        "algs": {
+          "aStar": {
+            "generated": 12527,
+            "expansions": 4442,
+            "stored": 6837,
+            "ms": 70.07,
+            "storedMax": 420,
+            "msMax": 11.37,
+            "solvedOnly": {
+              "generated": 8823,
+              "expansions": 3314,
+              "stored": 5709,
+              "ms": 48.89
+            }
+          },
+          "prodBFS": {
+            "generated": 27648,
+            "expansions": 7736,
+            "stored": 9888,
+            "ms": 117.29,
+            "storedMax": 420,
+            "msMax": 8,
+            "solvedOnly": {
+              "generated": 23944,
+              "expansions": 6608,
+              "stored": 8760,
+              "ms": 102
+            }
+          },
+          "fwdBFS": {
+            "generated": 27274,
+            "expansions": 7736,
+            "stored": 10182,
+            "ms": 120.72,
+            "storedMax": 420,
+            "msMax": 9.95,
+            "solvedOnly": {
+              "generated": 23570,
+              "expansions": 6608,
+              "stored": 9054,
+              "ms": 103.72
+            }
+          },
+          "biBFS": {
+            "generated": 20072,
+            "expansions": 4893,
+            "stored": 10878,
+            "ms": 100.54,
+            "storedMax": 708,
+            "msMax": 18.84,
+            "solvedOnly": {
+              "generated": 15135,
+              "expansions": 3605,
+              "stored": 9014,
+              "ms": 71.1
+            }
+          }
+        },
+        "perInstanceRatioQuantiles": {
+          "expansions_biOverAStar": {
+            "n": 360,
+            "min": 0.429,
+            "p10": 0.6,
+            "median": 1,
+            "p90": 1.444,
+            "max": 6.846,
+            "countBelow1": 176
+          },
+          "generated_biOverAStar": {
+            "n": 351,
+            "min": 0.563,
+            "p10": 0.667,
+            "median": 1,
+            "p90": 2.167,
+            "max": 11.264,
+            "countBelow1": 120
+          },
+          "ms_biOverAStar": {
+            "n": 360,
+            "min": 0.51,
+            "p10": 0.709,
+            "median": 0.905,
+            "p90": 1.611,
+            "max": 7.476,
+            "countBelow1": 218
+          },
+          "expansions_biOverFwdBFS": {
+            "n": 360,
+            "min": 0.231,
+            "p10": 0.458,
+            "median": 0.75,
+            "p90": 1,
+            "max": 1.25,
+            "countBelow1": 218
+          },
+          "generated_biOverFwdBFS": {
+            "n": 351,
+            "min": 0.292,
+            "p10": 0.557,
+            "median": 1,
+            "p90": 1.286,
+            "max": 2.75,
+            "countBelow1": 166
+          },
+          "stored_biOverFwdBFS": {
+            "n": 360,
+            "min": 0.5,
+            "p10": 0.875,
+            "median": 1.2,
+            "p90": 1.686,
+            "max": 3.25,
+            "countBelow1": 54
+          },
+          "ms_biOverFwdBFS": {
+            "n": 360,
+            "min": 0.254,
+            "p10": 0.681,
+            "median": 1.089,
+            "p90": 1.593,
+            "max": 2.756,
+            "countBelow1": 144
+          }
+        },
+        "ratios": {
+          "biOverAStar": {
+            "generated": 1.602,
+            "expansions": 1.102,
+            "stored": 1.591,
+            "ms": 1.435
+          },
+          "biOverFwdBFS": {
+            "generated": 0.736,
+            "expansions": 0.632,
+            "stored": 1.068,
+            "ms": 0.833
+          },
+          "biOverProdBFS": {
+            "generated": 0.726,
+            "expansions": 0.632,
+            "stored": 1.1,
+            "ms": 0.857
+          },
+          "solvedOnly_biOverAStar": {
+            "generated": 1.715,
+            "expansions": 1.088,
+            "ms": 1.454
+          },
+          "solvedOnly_biOverFwdBFS": {
+            "generated": 0.642,
+            "expansions": 0.546,
+            "ms": 0.685
+          }
+        },
+        "wallMs": 46783.6
+      },
+      "largestInstances": [
+        {
+          "label": "small:0xa04c02:43",
+          "spec": {
+            "rules": 2,
+            "n": 5,
+            "paths": [
+              [
+                10,
+                5
+              ],
+              [
+                16,
+                15,
+                20,
+                21
+              ],
+              [
+                12,
+                13,
+                8
+              ],
+              [
+                23,
+                22,
+                17,
+                18
+              ],
+              [
+                6,
+                7
+              ],
+              [
+                2,
+                3,
+                4
+              ],
+              [
+                19,
+                24
+              ]
+            ],
+            "rotating": [
+              0,
+              3
+            ],
+            "reversible": [
+              6,
+              1
+            ],
+            "portals": [
+              [
+                9,
+                1
+              ]
+            ]
+          },
+          "arrows": 7,
+          "n": 5,
+          "groups": 7,
+          "mechanics": [
+            "rotating",
+            "reversible",
+            "portals"
+          ],
+          "hStar": 7,
+          "fwdReachable": 580,
+          "bwdReachable": 1800,
+          "universe": 1800,
+          "outDegInitial": 7,
+          "inDegGoal": 12,
+          "solvers": {
+            "aStar": {
+              "status": "solved",
+              "length": 7,
+              "generated": 128,
+              "expansions": 31,
+              "stored": 96,
+              "ms": 0.769,
+              "msMedian": 0.918,
+              "reps": 3
+            },
+            "prodBFS": {
+              "status": "solved",
+              "length": 7,
+              "generated": 1508,
+              "expansions": 285,
+              "stored": 383,
+              "ms": 5.896,
+              "msMedian": 6.777,
+              "reps": 3
+            },
+            "fwdBFS": {
+              "status": "solved",
+              "length": 7,
+              "generated": 1508,
+              "expansions": 285,
+              "stored": 384,
+              "ms": 7.616,
+              "msMedian": 83.824,
+              "reps": 3
+            },
+            "biBFS": {
+              "status": "solved",
+              "length": 7,
+              "generated": 595,
+              "expansions": 95,
+              "stored": 239,
+              "ms": 3.136,
+              "msMedian": 3.265,
+              "reps": 3
+            }
+          },
+          "biSplit": {
+            "fwdExpansions": 81,
+            "bwdExpansions": 14,
+            "fwdGenerated": 468,
+            "bwdGenerated": 127,
+            "fwdStored": 162,
+            "bwdStored": 77,
+            "fwdLayers": 4,
+            "bwdLayers": 3,
+            "exhaustedSide": null
+          },
+          "heapPeakKB_approx": {
+            "aStar": 235,
+            "prodBFS": 2404,
+            "fwdBFS": 2125,
+            "biBFS": 897
+          }
+        },
+        {
+          "label": "small:0xa04c02:110",
+          "spec": {
+            "rules": 2,
+            "n": 5,
+            "paths": [
+              [
+                9,
+                4,
+                3,
+                2
+              ],
+              [
+                0,
+                5
+              ],
+              [
+                13,
+                14,
+                19
+              ],
+              [
+                1,
+                6
+              ],
+              [
+                23,
+                24
+              ],
+              [
+                16,
+                17,
+                12,
+                11
+              ],
+              [
+                8,
+                7
+              ]
+            ],
+            "rotating": [
+              2,
+              0
+            ],
+            "reversible": [
+              2,
+              1
+            ],
+            "links": [
+              [
+                3,
+                0
+              ]
+            ],
+            "portals": [
+              [
+                18,
+                15
+              ]
+            ]
+          },
+          "arrows": 7,
+          "n": 5,
+          "groups": 6,
+          "mechanics": [
+            "links",
+            "rotating",
+            "reversible",
+            "portals"
+          ],
+          "hStar": 6,
+          "fwdReachable": 504,
+          "bwdReachable": 1080,
+          "universe": 1080,
+          "outDegInitial": 6,
+          "inDegGoal": 14,
+          "solvers": {
+            "aStar": {
+              "status": "solved",
+              "length": 6,
+              "generated": 53,
+              "expansions": 13,
+              "stored": 46,
+              "ms": 0.416,
+              "msMedian": 0.416,
+              "reps": 3
+            },
+            "prodBFS": {
+              "status": "solved",
+              "length": 6,
+              "generated": 1486,
+              "expansions": 258,
+              "stored": 362,
+              "ms": 7.997,
+              "msMedian": 61.487,
+              "reps": 3
+            },
+            "fwdBFS": {
+              "status": "solved",
+              "length": 6,
+              "generated": 1443,
+              "expansions": 258,
+              "stored": 363,
+              "ms": 9.955,
+              "msMedian": 15.171,
+              "reps": 3
+            },
+            "biBFS": {
+              "status": "solved",
+              "length": 6,
+              "generated": 597,
+              "expansions": 89,
+              "stored": 243,
+              "ms": 2.532,
+              "msMedian": 3.166,
+              "reps": 3
+            }
+          },
+          "biSplit": {
+            "fwdExpansions": 74,
+            "bwdExpansions": 15,
+            "fwdGenerated": 440,
+            "bwdGenerated": 157,
+            "fwdStored": 154,
+            "bwdStored": 89,
+            "fwdLayers": 4,
+            "bwdLayers": 2,
+            "exhaustedSide": null
+          },
+          "heapPeakKB_approx": {
+            "aStar": 105,
+            "prodBFS": 2302,
+            "fwdBFS": 1960,
+            "biBFS": 880
+          }
+        },
+        {
+          "label": "small:0xa04c03:21",
+          "spec": {
+            "rules": 2,
+            "n": 5,
+            "paths": [
+              [
+                16,
+                15
+              ],
+              [
+                3,
+                8,
+                13,
+                12
+              ],
+              [
+                21,
+                22,
+                17
+              ],
+              [
+                23,
+                18,
+                19
+              ],
+              [
+                5,
+                10,
+                11
+              ],
+              [
+                9,
+                4
+              ],
+              [
+                7,
+                2
+              ]
+            ],
+            "rotating": [
+              2,
+              5
+            ],
+            "reversible": [
+              3,
+              6
+            ]
+          },
+          "arrows": 7,
+          "n": 5,
+          "groups": 7,
+          "mechanics": [
+            "rotating",
+            "reversible"
+          ],
+          "hStar": -1,
+          "fwdReachable": 420,
+          "bwdReachable": 1350,
+          "universe": 1800,
+          "outDegInitial": 8,
+          "inDegGoal": 13,
+          "solvers": {
+            "aStar": {
+              "status": "deadlock",
+              "length": -1,
+              "generated": 2094,
+              "expansions": 420,
+              "stored": 420,
+              "ms": 11.373,
+              "msMedian": 13.47,
+              "reps": 3
+            },
+            "prodBFS": {
+              "status": "deadlock",
+              "length": -1,
+              "generated": 2094,
+              "expansions": 420,
+              "stored": 420,
+              "ms": 7.934,
+              "msMedian": 9.968,
+              "reps": 3
+            },
+            "fwdBFS": {
+              "status": "deadlock",
+              "length": -1,
+              "generated": 2094,
+              "expansions": 420,
+              "stored": 420,
+              "ms": 9.399,
+              "msMedian": 24.35,
+              "reps": 3
+            },
+            "biBFS": {
+              "status": "deadlock",
+              "length": -1,
+              "generated": 2832,
+              "expansions": 504,
+              "stored": 708,
+              "ms": 18.84,
+              "msMedian": 128.085,
+              "reps": 3
+            }
+          },
+          "biSplit": {
+            "fwdExpansions": 420,
+            "bwdExpansions": 84,
+            "fwdGenerated": 2094,
+            "bwdGenerated": 738,
+            "fwdStored": 420,
+            "bwdStored": 288,
+            "fwdLayers": 11,
+            "bwdLayers": 3,
+            "exhaustedSide": "forward"
+          },
+          "heapPeakKB_approx": {
+            "aStar": 3243,
+            "prodBFS": 3355,
+            "fwdBFS": 3049,
+            "biBFS": 4072
+          }
+        },
+        {
+          "label": "small:0xa04c02:106",
+          "spec": {
+            "rules": 2,
+            "n": 5,
+            "paths": [
+              [
+                16,
+                11,
+                10
+              ],
+              [
+                23,
+                18,
+                17,
+                12
+              ],
+              [
+                8,
+                13,
+                14,
+                9
+              ],
+              [
+                22,
+                21,
+                20,
+                15
+              ],
+              [
+                2,
+                3,
+                4
+              ],
+              [
+                19,
+                24
+              ],
+              [
+                6,
+                5,
+                0
+              ]
+            ],
+            "rotating": [
+              5
+            ],
+            "reversible": [
+              0,
+              3
+            ]
+          },
+          "arrows": 7,
+          "n": 5,
+          "groups": 7,
+          "mechanics": [
+            "rotating",
+            "reversible"
+          ],
+          "hStar": 7,
+          "fwdReachable": 335,
+          "bwdReachable": 720,
+          "universe": 720,
+          "outDegInitial": 7,
+          "inDegGoal": 11,
+          "solvers": {
+            "aStar": {
+              "status": "solved",
+              "length": 7,
+              "generated": 210,
+              "expansions": 49,
+              "stored": 135,
+              "ms": 1.089,
+              "msMedian": 2.013,
+              "reps": 3
+            },
+            "prodBFS": {
+              "status": "solved",
+              "length": 7,
+              "generated": 1112,
+              "expansions": 230,
+              "stored": 288,
+              "ms": 4.585,
+              "msMedian": 7.016,
+              "reps": 3
+            },
+            "fwdBFS": {
+              "status": "solved",
+              "length": 7,
+              "generated": 1112,
+              "expansions": 230,
+              "stored": 289,
+              "ms": 4.502,
+              "msMedian": 4.687,
+              "reps": 3
+            },
+            "biBFS": {
+              "status": "solved",
+              "length": 7,
+              "generated": 626,
+              "expansions": 104,
+              "stored": 255,
+              "ms": 2.545,
+              "msMedian": 3.555,
+              "reps": 3
+            }
+          },
+          "biSplit": {
+            "fwdExpansions": 75,
+            "bwdExpansions": 29,
+            "fwdGenerated": 411,
+            "bwdGenerated": 215,
+            "fwdStored": 142,
+            "bwdStored": 113,
+            "fwdLayers": 4,
+            "bwdLayers": 3,
+            "exhaustedSide": null
+          },
+          "heapPeakKB_approx": {
+            "aStar": 346,
+            "prodBFS": 1817,
+            "fwdBFS": 1554,
+            "biBFS": 898
+          }
+        },
+        {
+          "label": "small:0xa04c03:97",
+          "spec": {
+            "rules": 2,
+            "n": 5,
+            "paths": [
+              [
+                11,
+                10
+              ],
+              [
+                22,
+                21,
+                16
+              ],
+              [
+                7,
+                12
+              ],
+              [
+                13,
+                18,
+                23
+              ],
+              [
+                1,
+                2,
+                3
+              ],
+              [
+                9,
+                14,
+                19
+              ],
+              [
+                6,
+                5,
+                0
+              ]
+            ],
+            "rotating": [
+              1
+            ],
+            "reversible": [
+              2
+            ],
+            "locks": [
+              [
+                3,
+                5
+              ]
+            ]
+          },
+          "arrows": 7,
+          "n": 5,
+          "groups": 7,
+          "mechanics": [
+            "locks",
+            "rotating",
+            "reversible"
+          ],
+          "hStar": 7,
+          "fwdReachable": 312,
+          "bwdReachable": 480,
+          "universe": 480,
+          "outDegInitial": 6,
+          "inDegGoal": 10,
+          "solvers": {
+            "aStar": {
+              "status": "solved",
+              "length": 7,
+              "generated": 113,
+              "expansions": 29,
+              "stored": 81,
+              "ms": 0.605,
+              "msMedian": 0.607,
+              "reps": 3
+            },
+            "prodBFS": {
+              "status": "solved",
+              "length": 7,
+              "generated": 914,
+              "expansions": 202,
+              "stored": 266,
+              "ms": 3.669,
+              "msMedian": 3.837,
+              "reps": 3
+            },
+            "fwdBFS": {
+              "status": "solved",
+              "length": 7,
+              "generated": 914,
+              "expansions": 202,
+              "stored": 267,
+              "ms": 3.615,
+              "msMedian": 3.743,
+              "reps": 3
+            },
+            "biBFS": {
+              "status": "solved",
+              "length": 7,
+              "generated": 522,
+              "expansions": 93,
+              "stored": 225,
+              "ms": 2.017,
+              "msMedian": 2.223,
+              "reps": 3
+            }
+          },
+          "biSplit": {
+            "fwdExpansions": 56,
+            "bwdExpansions": 37,
+            "fwdGenerated": 282,
+            "bwdGenerated": 240,
+            "fwdStored": 104,
+            "bwdStored": 121,
+            "fwdLayers": 4,
+            "bwdLayers": 3,
+            "exhaustedSide": null
+          },
+          "heapPeakKB_approx": {
+            "aStar": 208,
+            "prodBFS": 1549,
+            "fwdBFS": 1303,
+            "biBFS": 751
+          }
+        },
+        {
+          "label": "small:0xa04c03:35",
+          "spec": {
+            "rules": 2,
+            "n": 5,
+            "paths": [
+              [
+                13,
+                18
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                11,
+                10,
+                15,
+                16
+              ],
+              [
+                17,
+                12
+              ]
+            ],
+            "rotating": [
+              1,
+              2
+            ],
+            "reversible": [
+              1,
+              2
+            ],
+            "locks": [
+              [
+                1,
+                3
+              ]
+            ],
+            "portals": [
+              [
+                5,
+                6
+              ]
+            ]
+          },
+          "arrows": 4,
+          "n": 5,
+          "groups": 4,
+          "mechanics": [
+            "locks",
+            "rotating",
+            "reversible",
+            "portals"
+          ],
+          "hStar": 4,
+          "fwdReachable": 306,
+          "bwdReachable": 324,
+          "universe": 324,
+          "outDegInitial": 6,
+          "inDegGoal": 12,
+          "solvers": {
+            "aStar": {
+              "status": "solved",
+              "length": 4,
+              "generated": 32,
+              "expansions": 7,
+              "stored": 30,
+              "ms": 0.135,
+              "msMedian": 0.141,
+              "reps": 4
+            },
+            "prodBFS": {
+              "status": "solved",
+              "length": 4,
+              "generated": 219,
+              "expansions": 40,
+              "stored": 92,
+              "ms": 0.538,
+              "msMedian": 0.562,
+              "reps": 4
+            },
+            "fwdBFS": {
+              "status": "solved",
+              "length": 4,
+              "generated": 219,
+              "expansions": 40,
+              "stored": 93,
+              "ms": 0.522,
+              "msMedian": 0.556,
+              "reps": 4
+            },
+            "biBFS": {
+              "status": "solved",
+              "length": 4,
+              "generated": 67,
+              "expansions": 10,
+              "stored": 49,
+              "ms": 0.217,
+              "msMedian": 0.25,
+              "reps": 4
+            }
+          },
+          "biSplit": {
+            "fwdExpansions": 7,
+            "bwdExpansions": 3,
+            "fwdGenerated": 42,
+            "bwdGenerated": 25,
+            "fwdStored": 26,
+            "bwdStored": 23,
+            "fwdLayers": 2,
+            "bwdLayers": 2,
+            "exhaustedSide": null
+          },
+          "heapPeakKB_approx": {
+            "aStar": 45,
+            "prodBFS": 250,
+            "fwdBFS": 218,
+            "biBFS": 87
+          }
+        },
+        {
+          "label": "small:0xa04c01:50",
+          "spec": {
+            "rules": 2,
+            "n": 5,
+            "paths": [
+              [
+                6,
+                11,
+                16,
+                15
+              ],
+              [
+                21,
+                22
+              ],
+              [
+                23,
+                18,
+                19
+              ],
+              [
+                7,
+                8,
+                9
+              ],
+              [
+                1,
+                2,
+                3,
+                4
+              ],
+              [
+                17,
+                12,
+                13,
+                14
+              ],
+              [
+                10,
+                5,
+                0
+              ]
+            ],
+            "rotating": [
+              1
+            ],
+            "reversible": [
+              3
+            ],
+            "locks": [
+              [
+                5,
+                1
+              ]
+            ],
+            "portals": [
+              [
+                24,
+                20
+              ]
+            ]
+          },
+          "arrows": 7,
+          "n": 5,
+          "groups": 7,
+          "mechanics": [
+            "locks",
+            "rotating",
+            "reversible",
+            "portals"
+          ],
+          "hStar": 8,
+          "fwdReachable": 288,
+          "bwdReachable": 480,
+          "universe": 480,
+          "outDegInitial": 7,
+          "inDegGoal": 9,
+          "solvers": {
+            "aStar": {
+              "status": "solved",
+              "length": 8,
+              "generated": 580,
+              "expansions": 143,
+              "stored": 224,
+              "ms": 3.178,
+              "msMedian": 10.459,
+              "reps": 3
+            },
+            "prodBFS": {
+              "status": "solved",
+              "length": 8,
+              "generated": 1122,
+              "expansions": 263,
+              "stored": 284,
+              "ms": 5.432,
+              "msMedian": 6.908,
+              "reps": 3
+            },
+            "fwdBFS": {
+              "status": "solved",
+              "length": 8,
+              "generated": 1122,
+              "expansions": 263,
+              "stored": 285,
+              "ms": 5.415,
+              "msMedian": 6.344,
+              "reps": 3
+            },
+            "biBFS": {
+              "status": "solved",
+              "length": 8,
+              "generated": 672,
+              "expansions": 120,
+              "stored": 262,
+              "ms": 3.423,
+              "msMedian": 3.818,
+              "reps": 3
+            }
+          },
+          "biSplit": {
+            "fwdExpansions": 75,
+            "bwdExpansions": 45,
+            "fwdGenerated": 394,
+            "bwdGenerated": 278,
+            "fwdStored": 140,
+            "bwdStored": 122,
+            "fwdLayers": 5,
+            "bwdLayers": 3,
+            "exhaustedSide": null
+          },
+          "heapPeakKB_approx": {
+            "aStar": 888,
+            "prodBFS": 1902,
+            "fwdBFS": 1604,
+            "biBFS": 963
+          }
+        },
+        {
+          "label": "small:0xa04c03:118",
+          "spec": {
+            "rules": 2,
+            "n": 5,
+            "paths": [
+              [
+                19,
+                18,
+                23,
+                22
+              ],
+              [
+                2,
+                3,
+                8,
+                7
+              ],
+              [
+                9,
+                4
+              ],
+              [
+                6,
+                5
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                21,
+                20
+              ],
+              [
+                14,
+                13
+              ]
+            ],
+            "rotating": [
+              0
+            ],
+            "reversible": [
+              5,
+              6
+            ],
+            "links": [
+              [
+                0,
+                4
+              ]
+            ]
+          },
+          "arrows": 7,
+          "n": 5,
+          "groups": 6,
+          "mechanics": [
+            "links",
+            "rotating",
+            "reversible"
+          ],
+          "hStar": 6,
+          "fwdReachable": 270,
+          "bwdReachable": 360,
+          "universe": 360,
+          "outDegInitial": 7,
+          "inDegGoal": 10,
+          "solvers": {
+            "aStar": {
+              "status": "solved",
+              "length": 6,
+              "generated": 138,
+              "expansions": 35,
+              "stored": 90,
+              "ms": 0.804,
+              "msMedian": 1.131,
+              "reps": 3
+            },
+            "prodBFS": {
+              "status": "solved",
+              "length": 6,
+              "generated": 962,
+              "expansions": 182,
+              "stored": 237,
+              "ms": 4.705,
+              "msMedian": 5.123,
+              "reps": 3
+            },
+            "fwdBFS": {
+              "status": "solved",
+              "length": 6,
+              "generated": 911,
+              "expansions": 182,
+              "stored": 238,
+              "ms": 4.875,
+              "msMedian": 5.171,
+              "reps": 3
+            },
+            "biBFS": {
+              "status": "solved",
+              "length": 6,
+              "generated": 266,
+              "expansions": 42,
+              "stored": 124,
+              "ms": 1.244,
+              "msMedian": 1.438,
+              "reps": 3
+            }
+          },
+          "biSplit": {
+            "fwdExpansions": 30,
+            "bwdExpansions": 12,
+            "fwdGenerated": 174,
+            "bwdGenerated": 92,
+            "fwdStored": 72,
+            "bwdStored": 52,
+            "fwdLayers": 3,
+            "bwdLayers": 3,
+            "exhaustedSide": null
+          },
+          "heapPeakKB_approx": {
+            "aStar": 241,
+            "prodBFS": 1527,
+            "fwdBFS": 1238,
+            "biBFS": 382
+          }
+        }
+      ],
+      "worstForBiVsAStar": {
+        "label": "small:0xa04c02:110",
+        "spec": {
+          "rules": 2,
+          "n": 5,
+          "paths": [
+            [
+              9,
+              4,
+              3,
+              2
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              13,
+              14,
+              19
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              23,
+              24
+            ],
+            [
+              16,
+              17,
+              12,
+              11
+            ],
+            [
+              8,
+              7
+            ]
+          ],
+          "rotating": [
+            2,
+            0
+          ],
+          "reversible": [
+            2,
+            1
+          ],
+          "links": [
+            [
+              3,
+              0
+            ]
+          ],
+          "portals": [
+            [
+              18,
+              15
+            ]
+          ]
+        },
+        "arrows": 7,
+        "n": 5,
+        "groups": 6,
+        "mechanics": [
+          "links",
+          "rotating",
+          "reversible",
+          "portals"
+        ],
+        "hStar": 6,
+        "fwdReachable": 504,
+        "bwdReachable": 1080,
+        "universe": 1080,
+        "outDegInitial": 6,
+        "inDegGoal": 14,
+        "solvers": {
+          "aStar": {
+            "status": "solved",
+            "length": 6,
+            "generated": 53,
+            "expansions": 13,
+            "stored": 46,
+            "ms": 0.416,
+            "msMedian": 0.416,
+            "reps": 3
+          },
+          "prodBFS": {
+            "status": "solved",
+            "length": 6,
+            "generated": 1486,
+            "expansions": 258,
+            "stored": 362,
+            "ms": 7.997,
+            "msMedian": 61.487,
+            "reps": 3
+          },
+          "fwdBFS": {
+            "status": "solved",
+            "length": 6,
+            "generated": 1443,
+            "expansions": 258,
+            "stored": 363,
+            "ms": 9.955,
+            "msMedian": 15.171,
+            "reps": 3
+          },
+          "biBFS": {
+            "status": "solved",
+            "length": 6,
+            "generated": 597,
+            "expansions": 89,
+            "stored": 243,
+            "ms": 2.532,
+            "msMedian": 3.166,
+            "reps": 3
+          }
+        },
+        "biSplit": {
+          "fwdExpansions": 74,
+          "bwdExpansions": 15,
+          "fwdGenerated": 440,
+          "bwdGenerated": 157,
+          "fwdStored": 154,
+          "bwdStored": 89,
+          "fwdLayers": 4,
+          "bwdLayers": 2,
+          "exhaustedSide": null
+        },
+        "heapPeakKB_approx": {
+          "aStar": 105,
+          "prodBFS": 2307,
+          "fwdBFS": 1960,
+          "biBFS": 841
+        }
+      },
+      "bestForBiVsAStar": {
+        "label": "small:0xa04c03:61",
+        "spec": {
+          "rules": 2,
+          "n": 5,
+          "paths": [
+            [
+              5,
+              0
+            ],
+            [
+              6,
+              7,
+              12
+            ],
+            [
+              10,
+              15,
+              16
+            ]
+          ]
+        },
+        "arrows": 3,
+        "n": 5,
+        "groups": 3,
+        "mechanics": [],
+        "hStar": 3,
+        "fwdReachable": 8,
+        "bwdReachable": 8,
+        "universe": 8,
+        "outDegInitial": 3,
+        "inDegGoal": 3,
+        "solvers": {
+          "aStar": {
+            "status": "solved",
+            "length": 3,
+            "generated": 12,
+            "expansions": 7,
+            "stored": 8,
+            "ms": 0.051,
+            "msMedian": 0.055,
+            "reps": 15
+          },
+          "prodBFS": {
+            "status": "solved",
+            "length": 3,
+            "generated": 10,
+            "expansions": 5,
+            "stored": 7,
+            "ms": 0.035,
+            "msMedian": 0.039,
+            "reps": 15
+          },
+          "fwdBFS": {
+            "status": "solved",
+            "length": 3,
+            "generated": 10,
+            "expansions": 5,
+            "stored": 8,
+            "ms": 0.033,
+            "msMedian": 0.035,
+            "reps": 15
+          },
+          "biBFS": {
+            "status": "solved",
+            "length": 3,
+            "generated": 7,
+            "expansions": 3,
+            "stored": 9,
+            "ms": 0.029,
+            "msMedian": 0.031,
+            "reps": 15
+          }
+        },
+        "biSplit": {
+          "fwdExpansions": 2,
+          "bwdExpansions": 1,
+          "fwdGenerated": 4,
+          "bwdGenerated": 3,
+          "fwdStored": 5,
+          "bwdStored": 4,
+          "fwdLayers": 2,
+          "bwdLayers": 1,
+          "exhaustedSide": null
+        },
+        "heapPeakKB_approx": {
+          "aStar": 23,
+          "prodBFS": 19,
+          "fwdBFS": 16,
+          "biBFS": 17
+        }
+      }
+    },
+    "medium": {
+      "summary": {
+        "instances": 180,
+        "solvable": 80,
+        "unsolvable": 100,
+        "budget": 0,
+        "maxArrows": 12,
+        "statusMismatch": 0,
+        "lengthMismatch": 0,
+        "hStarMismatch": 0,
+        "proof": {
+          "universeChecked": 180,
+          "universeSkipped": 0,
+          "statesChecked": 352216,
+          "edgesChecked": 1425347,
+          "predMissing": 0,
+          "predExtra": 0,
+          "predActionWrong": 0,
+          "nonCanonicalSuccessor": 0,
+          "refSuccMismatch": 0,
+          "reachEdgesChecked": 80788,
+          "reachPredMissing": 0,
+          "reachPredWrong": 0,
+          "maxUniverse": 57600,
+          "instancesWithOrientation": 108,
+          "mutantStatesWrong": {
+            "orientZero": 105354,
+            "noClearCheck": 339484
+          },
+          "mutantInstancesCaught": {
+            "orientZero": 108,
+            "noClearCheck": 180
+          }
+        },
+        "space": {
+          "fwdReachableSum": 20006,
+          "bwdReachableSum": 270042,
+          "fwdReachableMax": 3420,
+          "bwdReachableMax": 57600,
+          "maxIn": 18,
+          "maxOut": 9,
+          "bwdOverFwdGeoMean": 13.68,
+          "meanOutDegInitial": 3.683,
+          "meanInDegGoal": 9.944,
+          "meanInDegGoalDistinctGroups": 8.094,
+          "meanAvgOutDegreeOverReachable": 2.473,
+          "meanAvgInDegreeOverCoreachable": 3.275
+        },
+        "bi": {
+          "fwdGenerated": 48731,
+          "bwdGenerated": 16507,
+          "fwdExpansions": 11663,
+          "bwdExpansions": 1909,
+          "fwdStored": 14235,
+          "bwdStored": 8803,
+          "exhaustedForward": 100,
+          "exhaustedBackward": 0,
+          "fwdByType": {
+            "escape": 28328,
+            "rotate": 11733,
+            "reverse": 8670
+          },
+          "bwdByType": {
+            "escape": 15366,
+            "rotate": 677,
+            "reverse": 464
+          },
+          "bwdUnescapeGroupSlots": 12542,
+          "fwdBranching": 4.178,
+          "bwdBranching": 8.647,
+          "bwdUnescapePerExpansion": 8.049,
+          "bwdUnescapeGroupsPerExpansion": 6.57,
+          "bwdOrientationMultiplicity": 1.225,
+          "fwdEscapePerExpansion": 2.429
+        },
+        "wins": {
+          "biFewerExpansionsThanAStar": 34,
+          "biFewerGeneratedThanAStar": 17,
+          "biFasterThanAStar": 62,
+          "biFewerExpansionsThanFwdBFS": 76,
+          "biFewerGeneratedThanFwdBFS": 42,
+          "biFewerStoredThanFwdBFS": 15,
+          "biFasterThanFwdBFS": 30
+        },
+        "algs": {
+          "aStar": {
+            "generated": 31166,
+            "expansions": 9221,
+            "stored": 11660,
+            "ms": 311.67,
+            "storedMax": 1155,
+            "msMax": 102.2,
+            "solvedOnly": {
+              "generated": 15623,
+              "expansions": 4560,
+              "stored": 6999,
+              "ms": 99.25
+            }
+          },
+          "prodBFS": {
+            "generated": 73669,
+            "expansions": 17657,
+            "stored": 18928,
+            "ms": 1052.89,
+            "storedMax": 3391,
+            "msMax": 660.81,
+            "solvedOnly": {
+              "generated": 58041,
+              "expansions": 12996,
+              "stored": 14267,
+              "ms": 957.18
+            }
+          },
+          "fwdBFS": {
+            "generated": 73062,
+            "expansions": 17657,
+            "stored": 19008,
+            "ms": 702.63,
+            "storedMax": 3392,
+            "msMax": 396.86,
+            "solvedOnly": {
+              "generated": 57519,
+              "expansions": 12996,
+              "stored": 14347,
+              "ms": 608.19
+            }
+          },
+          "biBFS": {
+            "generated": 65238,
+            "expansions": 13572,
+            "stored": 23038,
+            "ms": 675.61,
+            "storedMax": 3597,
+            "msMax": 384.16,
+            "solvedOnly": {
+              "generated": 44774,
+              "expansions": 8379,
+              "stored": 15323,
+              "ms": 542.39
+            }
+          }
+        },
+        "perInstanceRatioQuantiles": {
+          "expansions_biOverAStar": {
+            "n": 180,
+            "min": 0.6,
+            "p10": 0.784,
+            "median": 1.111,
+            "p90": 2.054,
+            "max": 6.125,
+            "countBelow1": 34
+          },
+          "generated_biOverAStar": {
+            "n": 179,
+            "min": 0.833,
+            "p10": 1,
+            "median": 1.439,
+            "p90": 3.5,
+            "max": 10.458,
+            "countBelow1": 17
+          },
+          "ms_biOverAStar": {
+            "n": 180,
+            "min": 0.068,
+            "p10": 0.83,
+            "median": 1.099,
+            "p90": 2.634,
+            "max": 18.032,
+            "countBelow1": 62
+          },
+          "expansions_biOverFwdBFS": {
+            "n": 180,
+            "min": 0.341,
+            "p10": 0.579,
+            "median": 1.023,
+            "p90": 1.197,
+            "max": 1.25,
+            "countBelow1": 76
+          },
+          "generated_biOverFwdBFS": {
+            "n": 179,
+            "min": 0.419,
+            "p10": 0.779,
+            "median": 1.188,
+            "p90": 1.813,
+            "max": 4,
+            "countBelow1": 42
+          },
+          "stored_biOverFwdBFS": {
+            "n": 180,
+            "min": 0.596,
+            "p10": 1.106,
+            "median": 1.49,
+            "p90": 2.375,
+            "max": 4.25,
+            "countBelow1": 15
+          },
+          "ms_biOverFwdBFS": {
+            "n": 180,
+            "min": 0.335,
+            "p10": 0.88,
+            "median": 1.239,
+            "p90": 1.712,
+            "max": 2.132,
+            "countBelow1": 30
+          }
+        },
+        "ratios": {
+          "biOverAStar": {
+            "generated": 2.093,
+            "expansions": 1.472,
+            "stored": 1.976,
+            "ms": 2.168
+          },
+          "biOverFwdBFS": {
+            "generated": 0.893,
+            "expansions": 0.769,
+            "stored": 1.212,
+            "ms": 0.962
+          },
+          "biOverProdBFS": {
+            "generated": 0.886,
+            "expansions": 0.769,
+            "stored": 1.217,
+            "ms": 0.642
+          },
+          "solvedOnly_biOverAStar": {
+            "generated": 2.866,
+            "expansions": 1.837,
+            "ms": 5.465
+          },
+          "solvedOnly_biOverFwdBFS": {
+            "generated": 0.778,
+            "expansions": 0.645,
+            "ms": 0.892
+          }
+        },
+        "wallMs": 257187.1
+      },
+      "largestInstances": [
+        {
+          "label": "medium:0xa04c01:49",
+          "spec": {
+            "rules": 2,
+            "n": 6,
+            "paths": [
+              [
+                31,
+                32,
+                26
+              ],
+              [
+                0,
+                1,
+                7,
+                8
+              ],
+              [
+                22,
+                21,
+                15,
+                14
+              ],
+              [
+                35,
+                34,
+                28
+              ],
+              [
+                29,
+                23
+              ],
+              [
+                16,
+                10,
+                9
+              ],
+              [
+                27,
+                33
+              ],
+              [
+                4,
+                5
+              ],
+              [
+                25,
+                24,
+                18,
+                12
+              ],
+              [
+                19,
+                13
+              ],
+              [
+                17,
+                11
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "rotating": [
+              2,
+              9
+            ],
+            "reversible": [
+              3,
+              1
+            ],
+            "portals": [
+              [
+                6,
+                20
+              ]
+            ]
+          },
+          "arrows": 12,
+          "n": 6,
+          "groups": 12,
+          "mechanics": [
+            "rotating",
+            "reversible",
+            "portals"
+          ],
+          "hStar": 14,
+          "fwdReachable": 3420,
+          "bwdReachable": 57600,
+          "universe": 57600,
+          "outDegInitial": 6,
+          "inDegGoal": 18,
+          "solvers": {
+            "aStar": {
+              "status": "solved",
+              "length": 14,
+              "generated": 2987,
+              "expansions": 554,
+              "stored": 1155,
+              "ms": 21.305,
+              "msMedian": 161.058,
+              "reps": 3
+            },
+            "prodBFS": {
+              "status": "solved",
+              "length": 14,
+              "generated": 18365,
+              "expansions": 3307,
+              "stored": 3391,
+              "ms": 660.808,
+              "msMedian": 663.591,
+              "reps": 3
+            },
+            "fwdBFS": {
+              "status": "solved",
+              "length": 14,
+              "generated": 18365,
+              "expansions": 3307,
+              "stored": 3392,
+              "ms": 396.861,
+              "msMedian": 466.224,
+              "reps": 3
+            },
+            "biBFS": {
+              "status": "solved",
+              "length": 14,
+              "generated": 15659,
+              "expansions": 2474,
+              "stored": 3597,
+              "ms": 384.163,
+              "msMedian": 469.262,
+              "reps": 3
+            }
+          },
+          "biSplit": {
+            "fwdExpansions": 2313,
+            "bwdExpansions": 161,
+            "fwdGenerated": 13714,
+            "bwdGenerated": 1945,
+            "fwdStored": 2778,
+            "bwdStored": 819,
+            "fwdLayers": 11,
+            "bwdLayers": 3,
+            "exhaustedSide": null
+          },
+          "heapPeakKB_approx": {
+            "aStar": 6449,
+            "prodBFS": 32889,
+            "fwdBFS": 32908,
+            "biBFS": 32855
+          }
+        },
+        {
+          "label": "medium:0xa04c02:29",
+          "spec": {
+            "rules": 2,
+            "n": 6,
+            "paths": [
+              [
+                15,
+                9,
+                8
+              ],
+              [
+                27,
+                26
+              ],
+              [
+                7,
+                13,
+                19
+              ],
+              [
+                11,
+                17,
+                23
+              ],
+              [
+                6,
+                0
+              ],
+              [
+                16,
+                22,
+                21,
+                20
+              ],
+              [
+                12,
+                18
+              ],
+              [
+                24,
+                30,
+                31
+              ],
+              [
+                1,
+                2,
+                3
+              ]
+            ],
+            "rotating": [
+              6,
+              0
+            ],
+            "reversible": [
+              7
+            ],
+            "gates": [
+              [
+                10,
+                7
+              ]
+            ]
+          },
+          "arrows": 9,
+          "n": 6,
+          "groups": 9,
+          "mechanics": [
+            "rotating",
+            "reversible",
+            "gates"
+          ],
+          "hStar": 9,
+          "fwdReachable": 1178,
+          "bwdReachable": 4800,
+          "universe": 4800,
+          "outDegInitial": 7,
+          "inDegGoal": 14,
+          "solvers": {
+            "aStar": {
+              "status": "solved",
+              "length": 9,
+              "generated": 480,
+              "expansions": 111,
+              "stored": 256,
+              "ms": 2.871,
+              "msMedian": 4.186,
+              "reps": 3
+            },
+            "prodBFS": {
+              "status": "solved",
+              "length": 9,
+              "generated": 5118,
+              "expansions": 1038,
+              "stored": 1133,
+              "ms": 29.888,
+              "msMedian": 42.632,
+              "reps": 3
+            },
+            "fwdBFS": {
+              "status": "solved",
+              "length": 9,
+              "generated": 5118,
+              "expansions": 1038,
+              "stored": 1134,
+              "ms": 42.759,
+              "msMedian": 55.586,
+              "reps": 3
+            },
+            "biBFS": {
+              "status": "solved",
+              "length": 9,
+              "generated": 3056,
+              "expansions": 471,
+              "stored": 1006,
+              "ms": 19.132,
+              "msMedian": 21.77,
+              "reps": 3
+            }
+          },
+          "biSplit": {
+            "fwdExpansions": 372,
+            "bwdExpansions": 99,
+            "fwdGenerated": 2152,
+            "bwdGenerated": 904,
+            "fwdStored": 620,
+            "bwdStored": 386,
+            "fwdLayers": 6,
+            "bwdLayers": 3,
+            "exhaustedSide": null
+          },
+          "heapPeakKB_approx": {
+            "aStar": 867,
+            "prodBFS": 9747,
+            "fwdBFS": 8299,
+            "biBFS": 5407
+          }
+        },
+        {
+          "label": "medium:0xa04c02:7",
+          "spec": {
+            "rules": 2,
+            "n": 5,
+            "paths": [
+              [
+                15,
+                16,
+                17
+              ],
+              [
+                6,
+                5
+              ],
+              [
+                4,
+                3,
+                2,
+                7
+              ],
+              [
+                8,
+                9,
+                14
+              ],
+              [
+                12,
+                13
+              ],
+              [
+                11,
+                10
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                22,
+                23,
+                18,
+                19
+              ],
+              [
+                20,
+                21
+              ]
+            ],
+            "rotating": [
+              2
+            ],
+            "reversible": [
+              4,
+              8
+            ],
+            "locks": [
+              [
+                4,
+                0
+              ]
+            ],
+            "gates": [
+              [
+                24,
+                6
+              ]
+            ]
+          },
+          "arrows": 9,
+          "n": 5,
+          "groups": 9,
+          "mechanics": [
+            "locks",
+            "rotating",
+            "reversible",
+            "gates"
+          ],
+          "hStar": 9,
+          "fwdReachable": 1008,
+          "bwdReachable": 2880,
+          "universe": 2880,
+          "outDegInitial": 7,
+          "inDegGoal": 13,
+          "solvers": {
+            "aStar": {
+              "status": "solved",
+              "length": 9,
+              "generated": 304,
+              "expansions": 63,
+              "stored": 208,
+              "ms": 1.616,
+              "msMedian": 1.656,
+              "reps": 3
+            },
+            "prodBFS": {
+              "status": "solved",
+              "length": 9,
+              "generated": 4499,
+              "expansions": 811,
+              "stored": 928,
+              "ms": 19.208,
+              "msMedian": 77.021,
+              "reps": 3
+            },
+            "fwdBFS": {
+              "status": "solved",
+              "length": 9,
+              "generated": 4499,
+              "expansions": 811,
+              "stored": 929,
+              "ms": 20.463,
+              "msMedian": 77.204,
+              "reps": 3
+            },
+            "biBFS": {
+              "status": "solved",
+              "length": 9,
+              "generated": 2365,
+              "expansions": 344,
+              "stored": 771,
+              "ms": 10.34,
+              "msMedian": 15.109,
+              "reps": 3
+            }
+          },
+          "biSplit": {
+            "fwdExpansions": 256,
+            "bwdExpansions": 88,
+            "fwdGenerated": 1566,
+            "bwdGenerated": 799,
+            "fwdStored": 440,
+            "bwdStored": 331,
+            "fwdLayers": 6,
+            "bwdLayers": 3,
+            "exhaustedSide": null
+          },
+          "heapPeakKB_approx": {
+            "aStar": 542,
+            "prodBFS": 7920,
+            "fwdBFS": 6690,
+            "biBFS": 3942
+          }
+        },
+        {
+          "label": "medium:0xa04c01:22",
+          "spec": {
+            "rules": 2,
+            "n": 6,
+            "paths": [
+              [
+                1,
+                7,
+                13,
+                12
+              ],
+              [
+                34,
+                35
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                17,
+                11,
+                5
+              ],
+              [
+                19,
+                25,
+                31
+              ],
+              [
+                33,
+                32,
+                26,
+                20
+              ],
+              [
+                8,
+                2
+              ],
+              [
+                10,
+                16
+              ],
+              [
+                27,
+                21,
+                15
+              ]
+            ],
+            "rotating": [
+              7
+            ],
+            "reversible": [
+              5
+            ],
+            "gates": [
+              [
+                30,
+                0
+              ]
+            ]
+          },
+          "arrows": 9,
+          "n": 6,
+          "groups": 9,
+          "mechanics": [
+            "rotating",
+            "reversible",
+            "gates"
+          ],
+          "hStar": 9,
+          "fwdReachable": 860,
+          "bwdReachable": 1920,
+          "universe": 1920,
+          "outDegInitial": 7,
+          "inDegGoal": 12,
+          "solvers": {
+            "aStar": {
+              "status": "solved",
+              "length": 9,
+              "generated": 636,
+              "expansions": 143,
+              "stored": 336,
+              "ms": 3.477,
+              "msMedian": 4.039,
+              "reps": 3
+            },
+            "prodBFS": {
+              "status": "solved",
+              "length": 9,
+              "generated": 3428,
+              "expansions": 675,
+              "stored": 785,
+              "ms": 21.499,
+              "msMedian": 22.465,
+              "reps": 3
+            },
+            "fwdBFS": {
+              "status": "solved",
+              "length": 9,
+              "generated": 3428,
+              "expansions": 675,
+              "stored": 786,
+              "ms": 17.503,
+              "msMedian": 19.55,
+              "reps": 3
+            },
+            "biBFS": {
+              "status": "solved",
+              "length": 9,
+              "generated": 1825,
+              "expansions": 277,
+              "stored": 617,
+              "ms": 12.804,
+              "msMedian": 127.595,
+              "reps": 3
+            }
+          },
+          "biSplit": {
+            "fwdExpansions": 201,
+            "bwdExpansions": 76,
+            "fwdGenerated": 1158,
+            "bwdGenerated": 667,
+            "fwdStored": 350,
+            "bwdStored": 267,
+            "fwdLayers": 6,
+            "bwdLayers": 3,
+            "exhaustedSide": null
+          },
+          "heapPeakKB_approx": {
+            "aStar": 1115,
+            "prodBFS": 6380,
+            "fwdBFS": 5300,
+            "biBFS": 3075
+          }
+        },
+        {
+          "label": "medium:0xa04c03:49",
+          "spec": {
+            "rules": 2,
+            "n": 5,
+            "paths": [
+              [
+                6,
+                1
+              ],
+              [
+                23,
+                24
+              ],
+              [
+                8,
+                3
+              ],
+              [
+                10,
+                5,
+                0
+              ],
+              [
+                9,
+                14
+              ],
+              [
+                15,
+                16,
+                11,
+                12
+              ],
+              [
+                7,
+                2
+              ],
+              [
+                22,
+                21
+              ],
+              [
+                18,
+                19
+              ]
+            ],
+            "rotating": [
+              2,
+              3
+            ],
+            "links": [
+              [
+                7,
+                2
+              ]
+            ],
+            "portals": [
+              [
+                4,
+                17
+              ]
+            ]
+          },
+          "arrows": 9,
+          "n": 5,
+          "groups": 8,
+          "mechanics": [
+            "links",
+            "rotating",
+            "portals"
+          ],
+          "hStar": 8,
+          "fwdReachable": 600,
+          "bwdReachable": 1600,
+          "universe": 1600,
+          "outDegInitial": 8,
+          "inDegGoal": 12,
+          "solvers": {
+            "aStar": {
+              "status": "solved",
+              "length": 8,
+              "generated": 384,
+              "expansions": 95,
+              "stored": 192,
+              "ms": 2.296,
+              "msMedian": 2.781,
+              "reps": 3
+            },
+            "prodBFS": {
+              "status": "solved",
+              "length": 8,
+              "generated": 2004,
+              "expansions": 399,
+              "stored": 485,
+              "ms": 10.997,
+              "msMedian": 16.601,
+              "reps": 3
+            },
+            "fwdBFS": {
+              "status": "solved",
+              "length": 8,
+              "generated": 1846,
+              "expansions": 399,
+              "stored": 486,
+              "ms": 9.879,
+              "msMedian": 63.747,
+              "reps": 3
+            },
+            "biBFS": {
+              "status": "solved",
+              "length": 8,
+              "generated": 1103,
+              "expansions": 171,
+              "stored": 436,
+              "ms": 6.492,
+              "msMedian": 9.189,
+              "reps": 3
+            }
+          },
+          "biSplit": {
+            "fwdExpansions": 97,
+            "bwdExpansions": 74,
+            "fwdGenerated": 518,
+            "bwdGenerated": 585,
+            "fwdStored": 186,
+            "bwdStored": 250,
+            "fwdLayers": 5,
+            "bwdLayers": 3,
+            "exhaustedSide": null
+          },
+          "heapPeakKB_approx": {
+            "aStar": 703,
+            "prodBFS": 3921,
+            "fwdBFS": 3106,
+            "biBFS": 1880
+          }
+        },
+        {
+          "label": "medium:0xa04c03:50",
+          "spec": {
+            "rules": 2,
+            "n": 6,
+            "paths": [
+              [
+                17,
+                23,
+                29
+              ],
+              [
+                11,
+                5
+              ],
+              [
+                18,
+                12,
+                13,
+                7
+              ],
+              [
+                19,
+                20,
+                26
+              ],
+              [
+                25,
+                31,
+                30,
+                24
+              ],
+              [
+                9,
+                15
+              ],
+              [
+                34,
+                33
+              ]
+            ],
+            "rotating": [
+              5,
+              4
+            ],
+            "portals": [
+              [
+                16,
+                4
+              ]
+            ]
+          },
+          "arrows": 7,
+          "n": 6,
+          "groups": 7,
+          "mechanics": [
+            "rotating",
+            "portals"
+          ],
+          "hStar": 7,
+          "fwdReachable": 460,
+          "bwdReachable": 800,
+          "universe": 800,
+          "outDegInitial": 6,
+          "inDegGoal": 10,
+          "solvers": {
+            "aStar": {
+              "status": "solved",
+              "length": 7,
+              "generated": 140,
+              "expansions": 39,
+              "stored": 88,
+              "ms": 0.866,
+              "msMedian": 0.882,
+              "reps": 3
+            },
+            "prodBFS": {
+              "status": "solved",
+              "length": 7,
+              "generated": 973,
+              "expansions": 215,
+              "stored": 306,
+              "ms": 5.18,
+              "msMedian": 5.322,
+              "reps": 3
+            },
+            "fwdBFS": {
+              "status": "solved",
+              "length": 7,
+              "generated": 973,
+              "expansions": 215,
+              "stored": 307,
+              "ms": 6.557,
+              "msMedian": 8.807,
+              "reps": 3
+            },
+            "biBFS": {
+              "status": "solved",
+              "length": 7,
+              "generated": 408,
+              "expansions": 75,
+              "stored": 183,
+              "ms": 2.199,
+              "msMedian": 2.594,
+              "reps": 3
+            }
+          },
+          "biSplit": {
+            "fwdExpansions": 63,
+            "bwdExpansions": 12,
+            "fwdGenerated": 315,
+            "bwdGenerated": 93,
+            "fwdStored": 127,
+            "bwdStored": 56,
+            "fwdLayers": 4,
+            "bwdLayers": 3,
+            "exhaustedSide": null
+          },
+          "heapPeakKB_approx": {
+            "aStar": 241,
+            "prodBFS": 1694,
+            "fwdBFS": 1446,
+            "biBFS": 696
+          }
+        },
+        {
+          "label": "medium:0xa04c01:16",
+          "spec": {
+            "rules": 2,
+            "n": 6,
+            "paths": [
+              [
+                30,
+                24
+              ],
+              [
+                31,
+                32,
+                33,
+                34
+              ],
+              [
+                16,
+                15,
+                21,
+                27
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                10,
+                11
+              ],
+              [
+                22,
+                28,
+                29
+              ],
+              [
+                13,
+                14,
+                20,
+                19
+              ],
+              [
+                5,
+                4
+              ]
+            ],
+            "rotating": [
+              5,
+              7
+            ],
+            "reversible": [
+              2
+            ],
+            "links": [
+              [
+                0,
+                4
+              ]
+            ],
+            "gates": [
+              [
+                35,
+                5
+              ]
+            ]
+          },
+          "arrows": 8,
+          "n": 6,
+          "groups": 7,
+          "mechanics": [
+            "links",
+            "rotating",
+            "reversible",
+            "gates"
+          ],
+          "hStar": 8,
+          "fwdReachable": 432,
+          "bwdReachable": 1200,
+          "universe": 1200,
+          "outDegInitial": 6,
+          "inDegGoal": 11,
+          "solvers": {
+            "aStar": {
+              "status": "solved",
+              "length": 8,
+              "generated": 341,
+              "expansions": 86,
+              "stored": 171,
+              "ms": 2.051,
+              "msMedian": 2.099,
+              "reps": 3
+            },
+            "prodBFS": {
+              "status": "solved",
+              "length": 8,
+              "generated": 1715,
+              "expansions": 355,
+              "stored": 408,
+              "ms": 8.378,
+              "msMedian": 11.494,
+              "reps": 3
+            },
+            "fwdBFS": {
+              "status": "solved",
+              "length": 8,
+              "generated": 1532,
+              "expansions": 355,
+              "stored": 409,
+              "ms": 6.715,
+              "msMedian": 9.446,
+              "reps": 3
+            },
+            "biBFS": {
+              "status": "solved",
+              "length": 8,
+              "generated": 852,
+              "expansions": 145,
+              "stored": 354,
+              "ms": 4.691,
+              "msMedian": 8.597,
+              "reps": 3
+            }
+          },
+          "biSplit": {
+            "fwdExpansions": 83,
+            "bwdExpansions": 62,
+            "fwdGenerated": 423,
+            "bwdGenerated": 429,
+            "fwdStored": 165,
+            "bwdStored": 189,
+            "fwdLayers": 5,
+            "bwdLayers": 3,
+            "exhaustedSide": null
+          },
+          "heapPeakKB_approx": {
+            "aStar": 626,
+            "prodBFS": 3091,
+            "fwdBFS": 2439,
+            "biBFS": 1418
+          }
+        },
+        {
+          "label": "medium:0xa04c02:26",
+          "spec": {
+            "rules": 2,
+            "n": 6,
+            "paths": [
+              [
+                1,
+                7,
+                8,
+                9
+              ],
+              [
+                34,
+                28,
+                29,
+                35
+              ],
+              [
+                15,
+                14
+              ],
+              [
+                24,
+                25
+              ],
+              [
+                32,
+                26,
+                27,
+                33
+              ],
+              [
+                20,
+                19,
+                13,
+                12
+              ],
+              [
+                5,
+                4,
+                3,
+                2
+              ],
+              [
+                31,
+                30
+              ],
+              [
+                10,
+                11,
+                17,
+                23
+              ],
+              [
+                6,
+                0
+              ],
+              [
+                21,
+                22,
+                16
+              ]
+            ],
+            "reversible": [
+              9,
+              6
+            ],
+            "links": [
+              [
+                5,
+                1
+              ]
+            ],
+            "gates": [
+              [
+                18,
+                1
+              ]
+            ]
+          },
+          "arrows": 11,
+          "n": 6,
+          "groups": 10,
+          "mechanics": [
+            "links",
+            "reversible",
+            "gates"
+          ],
+          "hStar": 10,
+          "fwdReachable": 432,
+          "bwdReachable": 2304,
+          "universe": 2304,
+          "outDegInitial": 6,
+          "inDegGoal": 12,
+          "solvers": {
+            "aStar": {
+              "status": "solved",
+              "length": 10,
+              "generated": 408,
+              "expansions": 103,
+              "stored": 224,
+              "ms": 2.543,
+              "msMedian": 2.793,
+              "reps": 3
+            },
+            "prodBFS": {
+              "status": "solved",
+              "length": 10,
+              "generated": 1862,
+              "expansions": 408,
+              "stored": 428,
+              "ms": 96.231,
+              "msMedian": 104.583,
+              "reps": 3
+            },
+            "fwdBFS": {
+              "status": "solved",
+              "length": 10,
+              "generated": 1826,
+              "expansions": 408,
+              "stored": 429,
+              "ms": 8.126,
+              "msMedian": 10.782,
+              "reps": 3
+            },
+            "biBFS": {
+              "status": "solved",
+              "length": 10,
+              "generated": 1629,
+              "expansions": 270,
+              "stored": 558,
+              "ms": 8.696,
+              "msMedian": 9.334,
+              "reps": 3
+            }
+          },
+          "biSplit": {
+            "fwdExpansions": 193,
+            "bwdExpansions": 77,
+            "fwdGenerated": 981,
+            "bwdGenerated": 648,
+            "fwdStored": 281,
+            "bwdStored": 277,
+            "fwdLayers": 7,
+            "bwdLayers": 3,
+            "exhaustedSide": null
+          },
+          "heapPeakKB_approx": {
+            "aStar": 852,
+            "prodBFS": 4188,
+            "fwdBFS": 3208,
+            "biBFS": 3085
+          }
+        }
+      ],
+      "worstForBiVsAStar": {
+        "label": "medium:0xa04c01:53",
+        "spec": {
+          "rules": 2,
+          "n": 5,
+          "paths": [
+            [
+              21,
+              20,
+              15,
+              16
+            ],
+            [
+              2,
+              3,
+              4,
+              9
+            ],
+            [
+              11,
+              12
+            ],
+            [
+              22,
+              23,
+              24
+            ],
+            [
+              14,
+              13,
+              18,
+              19
+            ],
+            [
+              1,
+              0,
+              5,
+              6
+            ],
+            [
+              7,
+              8
+            ]
+          ],
+          "rotating": [
+            1,
+            6
+          ],
+          "reversible": [
+            2
+          ],
+          "locks": [
+            [
+              1,
+              3
+            ]
+          ],
+          "links": [
+            [
+              2,
+              6
+            ]
+          ],
+          "portals": [
+            [
+              10,
+              17
+            ]
+          ]
+        },
+        "arrows": 7,
+        "n": 5,
+        "groups": 6,
+        "mechanics": [
+          "locks",
+          "links",
+          "rotating",
+          "reversible",
+          "portals"
+        ],
+        "hStar": 6,
+        "fwdReachable": 156,
+        "bwdReachable": 720,
+        "universe": 720,
+        "outDegInitial": 5,
+        "inDegGoal": 13,
+        "solvers": {
+          "aStar": {
+            "status": "solved",
+            "length": 6,
+            "generated": 24,
+            "expansions": 8,
+            "stored": 23,
+            "ms": 0.25,
+            "msMedian": 0.263,
+            "reps": 3
+          },
+          "prodBFS": {
+            "status": "solved",
+            "length": 6,
+            "generated": 408,
+            "expansions": 98,
+            "stored": 127,
+            "ms": 2.289,
+            "msMedian": 2.393,
+            "reps": 3
+          },
+          "fwdBFS": {
+            "status": "solved",
+            "length": 6,
+            "generated": 403,
+            "expansions": 98,
+            "stored": 128,
+            "ms": 1.941,
+            "msMedian": 2.763,
+            "reps": 3
+          },
+          "biBFS": {
+            "status": "solved",
+            "length": 6,
+            "generated": 251,
+            "expansions": 49,
+            "stored": 133,
+            "ms": 1.627,
+            "msMedian": 1.81,
+            "reps": 3
+          }
+        },
+        "biSplit": {
+          "fwdExpansions": 35,
+          "bwdExpansions": 14,
+          "fwdGenerated": 151,
+          "bwdGenerated": 100,
+          "fwdStored": 64,
+          "bwdStored": 69,
+          "fwdLayers": 4,
+          "bwdLayers": 2,
+          "exhaustedSide": null
+        },
+        "heapPeakKB_approx": {
+          "aStar": 61,
+          "prodBFS": 756,
+          "fwdBFS": 647,
+          "biBFS": 461
+        }
+      },
+      "bestForBiVsAStar": {
+        "label": "medium:0xa04c02:58",
+        "spec": {
+          "rules": 2,
+          "n": 5,
+          "paths": [
+            [
+              18,
+              13,
+              14
+            ],
+            [
+              21,
+              20
+            ],
+            [
+              11,
+              6,
+              1
+            ],
+            [
+              2,
+              3,
+              4,
+              9
+            ],
+            [
+              15,
+              16,
+              17,
+              22
+            ],
+            [
+              8,
+              7,
+              12
+            ]
+          ]
+        },
+        "arrows": 6,
+        "n": 5,
+        "groups": 6,
+        "mechanics": [],
+        "hStar": 6,
+        "fwdReachable": 36,
+        "bwdReachable": 64,
+        "universe": 64,
+        "outDegInitial": 4,
+        "inDegGoal": 6,
+        "solvers": {
+          "aStar": {
+            "status": "solved",
+            "length": 6,
+            "generated": 84,
+            "expansions": 35,
+            "stored": 36,
+            "ms": 0.417,
+            "msMedian": 0.57,
+            "reps": 6
+          },
+          "prodBFS": {
+            "status": "solved",
+            "length": 6,
+            "generated": 81,
+            "expansions": 32,
+            "stored": 35,
+            "ms": 0.336,
+            "msMedian": 0.488,
+            "reps": 6
+          },
+          "fwdBFS": {
+            "status": "solved",
+            "length": 6,
+            "generated": 81,
+            "expansions": 32,
+            "stored": 36,
+            "ms": 0.351,
+            "msMedian": 0.576,
+            "reps": 6
+          },
+          "biBFS": {
+            "status": "solved",
+            "length": 6,
+            "generated": 77,
+            "expansions": 21,
+            "stored": 46,
+            "ms": 0.331,
+            "msMedian": 0.468,
+            "reps": 6
+          }
+        },
+        "biSplit": {
+          "fwdExpansions": 14,
+          "bwdExpansions": 7,
+          "fwdGenerated": 43,
+          "bwdGenerated": 34,
+          "fwdStored": 24,
+          "bwdStored": 22,
+          "fwdLayers": 4,
+          "bwdLayers": 2,
+          "exhaustedSide": null
+        },
+        "heapPeakKB_approx": {
+          "aStar": 154,
+          "prodBFS": 175,
+          "fwdBFS": 137,
+          "biBFS": 139
+        }
+      }
+    },
+    "large": {
+      "summary": {
+        "instances": 45,
+        "solvable": 22,
+        "unsolvable": 23,
+        "budget": 0,
+        "maxArrows": 14,
+        "statusMismatch": 0,
+        "lengthMismatch": 0,
+        "hStarMismatch": 0,
+        "proof": {
+          "universeChecked": 45,
+          "universeSkipped": 0,
+          "statesChecked": 409536,
+          "edgesChecked": 1883008,
+          "predMissing": 0,
+          "predExtra": 0,
+          "predActionWrong": 0,
+          "nonCanonicalSuccessor": 0,
+          "refSuccMismatch": 0,
+          "reachEdgesChecked": 29572,
+          "reachPredMissing": 0,
+          "reachPredWrong": 0,
+          "maxUniverse": 115200,
+          "instancesWithOrientation": 29,
+          "mutantStatesWrong": {
+            "orientZero": 102144,
+            "noClearCheck": 403530
+          },
+          "mutantInstancesCaught": {
+            "orientZero": 29,
+            "noClearCheck": 45
+          }
+        },
+        "space": {
+          "fwdReachableSum": 7714,
+          "bwdReachableSum": 305192,
+          "fwdReachableMax": 720,
+          "bwdReachableMax": 73800,
+          "maxIn": 19,
+          "maxOut": 9,
+          "bwdOverFwdGeoMean": 38.572,
+          "meanOutDegInitial": 3.956,
+          "meanInDegGoal": 12.133,
+          "meanInDegGoalDistinctGroups": 10.311,
+          "meanAvgOutDegreeOverReachable": 2.675,
+          "meanAvgInDegreeOverCoreachable": 3.686
+        },
+        "bi": {
+          "fwdGenerated": 24316,
+          "bwdGenerated": 5821,
+          "fwdExpansions": 5997,
+          "bwdExpansions": 573,
+          "fwdStored": 6724,
+          "bwdStored": 3190,
+          "exhaustedForward": 23,
+          "exhaustedBackward": 0,
+          "fwdByType": {
+            "escape": 14703,
+            "rotate": 6673,
+            "reverse": 2940
+          },
+          "bwdByType": {
+            "escape": 5553,
+            "rotate": 202,
+            "reverse": 66
+          },
+          "bwdUnescapeGroupSlots": 4617,
+          "fwdBranching": 4.055,
+          "bwdBranching": 10.159,
+          "bwdUnescapePerExpansion": 9.691,
+          "bwdUnescapeGroupsPerExpansion": 8.058,
+          "bwdOrientationMultiplicity": 1.203,
+          "fwdEscapePerExpansion": 2.452
+        },
+        "wins": {
+          "biFewerExpansionsThanAStar": 7,
+          "biFewerGeneratedThanAStar": 2,
+          "biFasterThanAStar": 19,
+          "biFewerExpansionsThanFwdBFS": 21,
+          "biFewerGeneratedThanFwdBFS": 9,
+          "biFewerStoredThanFwdBFS": 1,
+          "biFasterThanFwdBFS": 11
+        },
+        "algs": {
+          "aStar": {
+            "generated": 17329,
+            "expansions": 4550,
+            "stored": 5603,
+            "ms": 324.65,
+            "storedMax": 720,
+            "msMax": 116.33,
+            "solvedOnly": {
+              "generated": 6685,
+              "expansions": 1986,
+              "stored": 3039,
+              "ms": 74.37
+            }
+          },
+          "prodBFS": {
+            "generated": 28965,
+            "expansions": 7393,
+            "stored": 7608,
+            "ms": 437.96,
+            "storedMax": 720,
+            "msMax": 96.36,
+            "solvedOnly": {
+              "generated": 18293,
+              "expansions": 4829,
+              "stored": 5044,
+              "ms": 232.82
+            }
+          },
+          "fwdBFS": {
+            "generated": 28834,
+            "expansions": 7393,
+            "stored": 7630,
+            "ms": 398.77,
+            "storedMax": 720,
+            "msMax": 112.72,
+            "solvedOnly": {
+              "generated": 18190,
+              "expansions": 4829,
+              "stored": 5066,
+              "ms": 190.76
+            }
+          },
+          "biBFS": {
+            "generated": 30137,
+            "expansions": 6570,
+            "stored": 9914,
+            "ms": 491.98,
+            "storedMax": 985,
+            "msMax": 108.99,
+            "solvedOnly": {
+              "generated": 17998,
+              "expansions": 3890,
+              "stored": 6382,
+              "ms": 268.17
+            }
+          }
+        },
+        "perInstanceRatioQuantiles": {
+          "expansions_biOverAStar": {
+            "n": 45,
+            "min": 0.838,
+            "p10": 0.885,
+            "median": 1.083,
+            "p90": 2.822,
+            "max": 4.125,
+            "countBelow1": 7
+          },
+          "generated_biOverAStar": {
+            "n": 45,
+            "min": 0.975,
+            "p10": 1.016,
+            "median": 1.44,
+            "p90": 4.215,
+            "max": 5.507,
+            "countBelow1": 2
+          },
+          "ms_biOverAStar": {
+            "n": 45,
+            "min": 0.72,
+            "p10": 0.754,
+            "median": 1.069,
+            "p90": 4.364,
+            "max": 29.834,
+            "countBelow1": 19
+          },
+          "expansions_biOverFwdBFS": {
+            "n": 45,
+            "min": 0.574,
+            "p10": 0.766,
+            "median": 1,
+            "p90": 1.117,
+            "max": 1.25,
+            "countBelow1": 21
+          },
+          "generated_biOverFwdBFS": {
+            "n": 45,
+            "min": 0.677,
+            "p10": 0.899,
+            "median": 1.161,
+            "p90": 1.588,
+            "max": 3.25,
+            "countBelow1": 9
+          },
+          "stored_biOverFwdBFS": {
+            "n": 45,
+            "min": 0.952,
+            "p10": 1.156,
+            "median": 1.394,
+            "p90": 2.091,
+            "max": 4,
+            "countBelow1": 1
+          },
+          "ms_biOverFwdBFS": {
+            "n": 45,
+            "min": 0.243,
+            "p10": 0.905,
+            "median": 1.185,
+            "p90": 1.873,
+            "max": 11.139,
+            "countBelow1": 11
+          }
+        },
+        "ratios": {
+          "biOverAStar": {
+            "generated": 1.739,
+            "expansions": 1.444,
+            "stored": 1.769,
+            "ms": 1.515
+          },
+          "biOverFwdBFS": {
+            "generated": 1.045,
+            "expansions": 0.889,
+            "stored": 1.299,
+            "ms": 1.234
+          },
+          "biOverProdBFS": {
+            "generated": 1.04,
+            "expansions": 0.889,
+            "stored": 1.303,
+            "ms": 1.123
+          },
+          "solvedOnly_biOverAStar": {
+            "generated": 2.692,
+            "expansions": 1.959,
+            "ms": 3.606
+          },
+          "solvedOnly_biOverFwdBFS": {
+            "generated": 0.989,
+            "expansions": 0.806,
+            "ms": 1.406
+          }
+        },
+        "wallMs": 313732.4
+      },
+      "largestInstances": [
+        {
+          "label": "large:0xa04c03:13",
+          "spec": {
+            "rules": 2,
+            "n": 7,
+            "paths": [
+              [
+                13,
+                6,
+                5,
+                4
+              ],
+              [
+                27,
+                20,
+                19,
+                12
+              ],
+              [
+                7,
+                0
+              ],
+              [
+                29,
+                22,
+                15,
+                14
+              ],
+              [
+                17,
+                10
+              ],
+              [
+                28,
+                35,
+                36,
+                43
+              ],
+              [
+                11,
+                18,
+                25,
+                24
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                34,
+                41
+              ],
+              [
+                44,
+                37,
+                30
+              ],
+              [
+                23,
+                16,
+                9,
+                8
+              ],
+              [
+                26,
+                33,
+                32,
+                39
+              ]
+            ],
+            "rotating": [
+              6,
+              11
+            ],
+            "reversible": [
+              6
+            ],
+            "locks": [
+              [
+                8,
+                10
+              ]
+            ],
+            "portals": [
+              [
+                47,
+                1
+              ]
+            ]
+          },
+          "arrows": 12,
+          "n": 7,
+          "groups": 12,
+          "mechanics": [
+            "locks",
+            "rotating",
+            "reversible",
+            "portals"
+          ],
+          "hStar": -1,
+          "fwdReachable": 720,
+          "bwdReachable": 34560,
+          "universe": 46080,
+          "outDegInitial": 7,
+          "inDegGoal": 19,
+          "solvers": {
+            "aStar": {
+              "status": "deadlock",
+              "length": -1,
+              "generated": 3396,
+              "expansions": 720,
+              "stored": 720,
+              "ms": 116.333,
+              "msMedian": 166.39,
+              "reps": 3
+            },
+            "prodBFS": {
+              "status": "deadlock",
+              "length": -1,
+              "generated": 3396,
+              "expansions": 720,
+              "stored": 720,
+              "ms": 96.356,
+              "msMedian": 141.653,
+              "reps": 3
+            },
+            "fwdBFS": {
+              "status": "deadlock",
+              "length": -1,
+              "generated": 3396,
+              "expansions": 720,
+              "stored": 720,
+              "ms": 112.719,
+              "msMedian": 140.042,
+              "reps": 3
+            },
+            "biBFS": {
+              "status": "deadlock",
+              "length": -1,
+              "generated": 3712,
+              "expansions": 740,
+              "stored": 895,
+              "ms": 108.99,
+              "msMedian": 114.212,
+              "reps": 3
+            }
+          },
+          "biSplit": {
+            "fwdExpansions": 720,
+            "bwdExpansions": 20,
+            "fwdGenerated": 3396,
+            "bwdGenerated": 316,
+            "fwdStored": 720,
+            "bwdStored": 175,
+            "fwdLayers": 13,
+            "bwdLayers": 2,
+            "exhaustedSide": "forward"
+          },
+          "heapPeakKB_approx": {
+            "aStar": 7997,
+            "prodBFS": 8338,
+            "fwdBFS": 7395,
+            "biBFS": 9442
+          }
+        },
+        {
+          "label": "large:0xa04c03:1",
+          "spec": {
+            "rules": 2,
+            "n": 6,
+            "paths": [
+              [
+                24,
+                25
+              ],
+              [
+                28,
+                27
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                12,
+                6,
+                0
+              ],
+              [
+                18,
+                19,
+                20,
+                21
+              ],
+              [
+                9,
+                3,
+                2,
+                8
+              ],
+              [
+                32,
+                33,
+                34,
+                35
+              ],
+              [
+                23,
+                17,
+                16
+              ],
+              [
+                30,
+                31
+              ],
+              [
+                15,
+                14,
+                13
+              ],
+              [
+                11,
+                5,
+                4
+              ]
+            ],
+            "rotating": [
+              5,
+              0
+            ],
+            "gates": [
+              [
+                29,
+                1
+              ]
+            ]
+          },
+          "arrows": 11,
+          "n": 6,
+          "groups": 11,
+          "mechanics": [
+            "rotating",
+            "gates"
+          ],
+          "hStar": 12,
+          "fwdReachable": 706,
+          "bwdReachable": 12800,
+          "universe": 12800,
+          "outDegInitial": 5,
+          "inDegGoal": 14,
+          "solvers": {
+            "aStar": {
+              "status": "solved",
+              "length": 12,
+              "generated": 545,
+              "expansions": 147,
+              "stored": 284,
+              "ms": 6.004,
+              "msMedian": 9.423,
+              "reps": 3
+            },
+            "prodBFS": {
+              "status": "solved",
+              "length": 12,
+              "generated": 2594,
+              "expansions": 673,
+              "stored": 696,
+              "ms": 19.193,
+              "msMedian": 25.79,
+              "reps": 3
+            },
+            "fwdBFS": {
+              "status": "solved",
+              "length": 12,
+              "generated": 2594,
+              "expansions": 673,
+              "stored": 697,
+              "ms": 17.122,
+              "msMedian": 27.21,
+              "reps": 3
+            },
+            "biBFS": {
+              "status": "solved",
+              "length": 12,
+              "generated": 2832,
+              "expansions": 548,
+              "stored": 985,
+              "ms": 24.845,
+              "msMedian": 29.478,
+              "reps": 3
+            }
+          },
+          "biSplit": {
+            "fwdExpansions": 445,
+            "bwdExpansions": 103,
+            "fwdGenerated": 1866,
+            "bwdGenerated": 966,
+            "fwdStored": 549,
+            "bwdStored": 436,
+            "fwdLayers": 9,
+            "bwdLayers": 3,
+            "exhaustedSide": null
+          },
+          "heapPeakKB_approx": {
+            "aStar": 1324,
+            "prodBFS": 6627,
+            "fwdBFS": 5398,
+            "biBFS": 6288
+          }
+        },
+        {
+          "label": "large:0xa04c01:8",
+          "spec": {
+            "rules": 2,
+            "n": 7,
+            "paths": [
+              [
+                47,
+                40
+              ],
+              [
+                37,
+                38
+              ],
+              [
+                29,
+                30
+              ],
+              [
+                7,
+                14,
+                21,
+                28
+              ],
+              [
+                43,
+                36
+              ],
+              [
+                27,
+                26,
+                33,
+                32
+              ],
+              [
+                18,
+                17
+              ],
+              [
+                23,
+                16,
+                9
+              ],
+              [
+                45,
+                46
+              ],
+              [
+                20,
+                19
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                25,
+                24,
+                31
+              ],
+              [
+                6,
+                5,
+                4,
+                11
+              ],
+              [
+                41,
+                34
+              ]
+            ],
+            "rotating": [
+              4,
+              1
+            ],
+            "reversible": [
+              7,
+              13
+            ],
+            "locks": [
+              [
+                0,
+                7
+              ]
+            ],
+            "links": [
+              [
+                9,
+                4
+              ]
+            ],
+            "gates": [
+              [
+                44,
+                10
+              ]
+            ]
+          },
+          "arrows": 14,
+          "n": 7,
+          "groups": 13,
+          "mechanics": [
+            "locks",
+            "links",
+            "rotating",
+            "reversible",
+            "gates"
+          ],
+          "hStar": -1,
+          "fwdReachable": 696,
+          "bwdReachable": 73800,
+          "universe": 115200,
+          "outDegInitial": 7,
+          "inDegGoal": 19,
+          "solvers": {
+            "aStar": {
+              "status": "deadlock",
+              "length": -1,
+              "generated": 3396,
+              "expansions": 696,
+              "stored": 696,
+              "ms": 82.057,
+              "msMedian": 89.312,
+              "reps": 3
+            },
+            "prodBFS": {
+              "status": "deadlock",
+              "length": -1,
+              "generated": 3420,
+              "expansions": 696,
+              "stored": 696,
+              "ms": 62.157,
+              "msMedian": 86.746,
+              "reps": 3
+            },
+            "fwdBFS": {
+              "status": "deadlock",
+              "length": -1,
+              "generated": 3396,
+              "expansions": 696,
+              "stored": 696,
+              "ms": 43.357,
+              "msMedian": 54.229,
+              "reps": 3
+            },
+            "biBFS": {
+              "status": "deadlock",
+              "length": -1,
+              "generated": 3689,
+              "expansions": 716,
+              "stored": 877,
+              "ms": 67.803,
+              "msMedian": 96.031,
+              "reps": 3
+            }
+          },
+          "biSplit": {
+            "fwdExpansions": 696,
+            "bwdExpansions": 20,
+            "fwdGenerated": 3396,
+            "bwdGenerated": 293,
+            "fwdStored": 696,
+            "bwdStored": 181,
+            "fwdLayers": 14,
+            "bwdLayers": 2,
+            "exhaustedSide": "forward"
+          },
+          "heapPeakKB_approx": {
+            "aStar": 9327,
+            "prodBFS": 9532,
+            "fwdBFS": 8467,
+            "biBFS": 10894
+          }
+        },
+        {
+          "label": "large:0xa04c01:1",
+          "spec": {
+            "rules": 2,
+            "n": 7,
+            "paths": [
+              [
+                26,
+                27,
+                34,
+                41
+              ],
+              [
+                35,
+                42,
+                43,
+                44
+              ],
+              [
+                45,
+                46
+              ],
+              [
+                9,
+                16,
+                15
+              ],
+              [
+                20,
+                13,
+                6
+              ],
+              [
+                38,
+                31
+              ],
+              [
+                39,
+                40,
+                47,
+                48
+              ],
+              [
+                3,
+                2,
+                1
+              ],
+              [
+                33,
+                32,
+                25
+              ],
+              [
+                36,
+                37,
+                30,
+                23
+              ]
+            ],
+            "reversible": [
+              0,
+              3
+            ],
+            "portals": [
+              [
+                28,
+                24
+              ]
+            ]
+          },
+          "arrows": 10,
+          "n": 7,
+          "groups": 10,
+          "mechanics": [
+            "reversible",
+            "portals"
+          ],
+          "hStar": 10,
+          "fwdReachable": 644,
+          "bwdReachable": 2304,
+          "universe": 2304,
+          "outDegInitial": 8,
+          "inDegGoal": 12,
+          "solvers": {
+            "aStar": {
+              "status": "solved",
+              "length": 10,
+              "generated": 1292,
+              "expansions": 279,
+              "stored": 552,
+              "ms": 10.282,
+              "msMedian": 60.018,
+              "reps": 3
+            },
+            "prodBFS": {
+              "status": "solved",
+              "length": 10,
+              "generated": 3158,
+              "expansions": 636,
+              "stored": 643,
+              "ms": 21.83,
+              "msMedian": 23.966,
+              "reps": 3
+            },
+            "fwdBFS": {
+              "status": "solved",
+              "length": 10,
+              "generated": 3158,
+              "expansions": 636,
+              "stored": 644,
+              "ms": 63.472,
+              "msMedian": 65.504,
+              "reps": 3
+            },
+            "biBFS": {
+              "status": "solved",
+              "length": 10,
+              "generated": 3035,
+              "expansions": 495,
+              "stored": 812,
+              "ms": 15.392,
+              "msMedian": 22.365,
+              "reps": 3
+            }
+          },
+          "biSplit": {
+            "fwdExpansions": 418,
+            "bwdExpansions": 77,
+            "fwdGenerated": 2342,
+            "bwdGenerated": 693,
+            "fwdStored": 535,
+            "bwdStored": 277,
+            "fwdLayers": 7,
+            "bwdLayers": 3,
+            "exhaustedSide": null
+          },
+          "heapPeakKB_approx": {
+            "aStar": 2400,
+            "prodBFS": 6406,
+            "fwdBFS": 5224,
+            "biBFS": 5577
+          }
+        },
+        {
+          "label": "large:0xa04c01:11",
+          "spec": {
+            "rules": 2,
+            "n": 6,
+            "paths": [
+              [
+                18,
+                24
+              ],
+              [
+                13,
+                14,
+                15,
+                21
+              ],
+              [
+                32,
+                31,
+                25
+              ],
+              [
+                2,
+                3,
+                4
+              ],
+              [
+                1,
+                7,
+                6,
+                0
+              ],
+              [
+                5,
+                11
+              ],
+              [
+                10,
+                16,
+                22
+              ],
+              [
+                33,
+                27,
+                28
+              ],
+              [
+                9,
+                8
+              ]
+            ],
+            "rotating": [
+              7,
+              1
+            ],
+            "locks": [
+              [
+                5,
+                4
+              ]
+            ]
+          },
+          "arrows": 9,
+          "n": 6,
+          "groups": 9,
+          "mechanics": [
+            "locks",
+            "rotating"
+          ],
+          "hStar": 9,
+          "fwdReachable": 440,
+          "bwdReachable": 3200,
+          "universe": 3200,
+          "outDegInitial": 5,
+          "inDegGoal": 13,
+          "solvers": {
+            "aStar": {
+              "status": "solved",
+              "length": 9,
+              "generated": 317,
+              "expansions": 93,
+              "stored": 150,
+              "ms": 2.965,
+              "msMedian": 3.016,
+              "reps": 3
+            },
+            "prodBFS": {
+              "status": "solved",
+              "length": 9,
+              "generated": 1511,
+              "expansions": 383,
+              "stored": 422,
+              "ms": 9.158,
+              "msMedian": 11.781,
+              "reps": 3
+            },
+            "fwdBFS": {
+              "status": "solved",
+              "length": 9,
+              "generated": 1511,
+              "expansions": 383,
+              "stored": 423,
+              "ms": 7.942,
+              "msMedian": 8.452,
+              "reps": 3
+            },
+            "biBFS": {
+              "status": "solved",
+              "length": 9,
+              "generated": 1336,
+              "expansions": 220,
+              "stored": 543,
+              "ms": 88.463,
+              "msMedian": 102.972,
+              "reps": 3
+            }
+          },
+          "biSplit": {
+            "fwdExpansions": 133,
+            "bwdExpansions": 87,
+            "fwdGenerated": 598,
+            "bwdGenerated": 738,
+            "fwdStored": 221,
+            "bwdStored": 322,
+            "fwdLayers": 6,
+            "bwdLayers": 3,
+            "exhaustedSide": null
+          },
+          "heapPeakKB_approx": {
+            "aStar": 610,
+            "prodBFS": 3280,
+            "fwdBFS": 2692,
+            "biBFS": 2338
+          }
+        },
+        {
+          "label": "large:0xa04c02:0",
+          "spec": {
+            "rules": 2,
+            "n": 6,
+            "paths": [
+              [
+                22,
+                28
+              ],
+              [
+                5,
+                4
+              ],
+              [
+                14,
+                8,
+                7
+              ],
+              [
+                18,
+                12
+              ],
+              [
+                32,
+                31
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                27,
+                26
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                21,
+                15
+              ],
+              [
+                17,
+                11
+              ],
+              [
+                25,
+                19,
+                20
+              ]
+            ],
+            "rotating": [
+              3
+            ],
+            "gates": [
+              [
+                29,
+                9
+              ]
+            ]
+          },
+          "arrows": 11,
+          "n": 6,
+          "groups": 11,
+          "mechanics": [
+            "rotating",
+            "gates"
+          ],
+          "hStar": 11,
+          "fwdReachable": 440,
+          "bwdReachable": 5120,
+          "universe": 5120,
+          "outDegInitial": 5,
+          "inDegGoal": 13,
+          "solvers": {
+            "aStar": {
+              "status": "solved",
+              "length": 11,
+              "generated": 612,
+              "expansions": 167,
+              "stored": 256,
+              "ms": 4.764,
+              "msMedian": 7.541,
+              "reps": 3
+            },
+            "prodBFS": {
+              "status": "solved",
+              "length": 11,
+              "generated": 1591,
+              "expansions": 406,
+              "stored": 429,
+              "ms": 85.814,
+              "msMedian": 143.873,
+              "reps": 3
+            },
+            "fwdBFS": {
+              "status": "solved",
+              "length": 11,
+              "generated": 1591,
+              "expansions": 406,
+              "stored": 430,
+              "ms": 13.973,
+              "msMedian": 21.616,
+              "reps": 3
+            },
+            "biBFS": {
+              "status": "solved",
+              "length": 11,
+              "generated": 1370,
+              "expansions": 311,
+              "stored": 451,
+              "ms": 49.725,
+              "msMedian": 80.045,
+              "reps": 3
+            }
+          },
+          "biSplit": {
+            "fwdExpansions": 297,
+            "bwdExpansions": 14,
+            "fwdGenerated": 1216,
+            "bwdGenerated": 154,
+            "fwdStored": 361,
+            "bwdStored": 90,
+            "fwdLayers": 9,
+            "bwdLayers": 2,
+            "exhaustedSide": null
+          },
+          "heapPeakKB_approx": {
+            "aStar": 1272,
+            "prodBFS": 3964,
+            "fwdBFS": 3096,
+            "biBFS": 3165
+          }
+        },
+        {
+          "label": "large:0xa04c01:9",
+          "spec": {
+            "rules": 2,
+            "n": 6,
+            "paths": [
+              [
+                9,
+                3,
+                2,
+                8
+              ],
+              [
+                24,
+                18,
+                19,
+                25
+              ],
+              [
+                28,
+                22,
+                16
+              ],
+              [
+                23,
+                29,
+                35
+              ],
+              [
+                17,
+                11,
+                5,
+                4
+              ],
+              [
+                6,
+                12
+              ],
+              [
+                34,
+                33,
+                27
+              ],
+              [
+                32,
+                31,
+                30
+              ],
+              [
+                15,
+                14,
+                13
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                21,
+                20,
+                26
+              ]
+            ],
+            "rotating": [
+              9,
+              8
+            ]
+          },
+          "arrows": 11,
+          "n": 6,
+          "groups": 11,
+          "mechanics": [
+            "rotating"
+          ],
+          "hStar": 12,
+          "fwdReachable": 394,
+          "bwdReachable": 12800,
+          "universe": 12800,
+          "outDegInitial": 4,
+          "inDegGoal": 15,
+          "solvers": {
+            "aStar": {
+              "status": "solved",
+              "length": 12,
+              "generated": 229,
+              "expansions": 72,
+              "stored": 123,
+              "ms": 1.712,
+              "msMedian": 2.101,
+              "reps": 3
+            },
+            "prodBFS": {
+              "status": "solved",
+              "length": 12,
+              "generated": 1318,
+              "expansions": 356,
+              "stored": 376,
+              "ms": 8.666,
+              "msMedian": 33.149,
+              "reps": 3
+            },
+            "fwdBFS": {
+              "status": "solved",
+              "length": 12,
+              "generated": 1318,
+              "expansions": 356,
+              "stored": 377,
+              "ms": 7.514,
+              "msMedian": 9.283,
+              "reps": 3
+            },
+            "biBFS": {
+              "status": "solved",
+              "length": 12,
+              "generated": 1261,
+              "expansions": 297,
+              "stored": 439,
+              "ms": 8.158,
+              "msMedian": 9.788,
+              "reps": 3
+            }
+          },
+          "biSplit": {
+            "fwdExpansions": 281,
+            "bwdExpansions": 16,
+            "fwdGenerated": 1074,
+            "bwdGenerated": 187,
+            "fwdStored": 324,
+            "bwdStored": 115,
+            "fwdLayers": 10,
+            "bwdLayers": 2,
+            "exhaustedSide": null
+          },
+          "heapPeakKB_approx": {
+            "aStar": 629,
+            "prodBFS": 3530,
+            "fwdBFS": 2970,
+            "biBFS": 3277
+          }
+        },
+        {
+          "label": "large:0xa04c03:2",
+          "spec": {
+            "rules": 2,
+            "n": 7,
+            "paths": [
+              [
+                37,
+                36,
+                35
+              ],
+              [
+                18,
+                19,
+                12
+              ],
+              [
+                3,
+                2,
+                9
+              ],
+              [
+                13,
+                20,
+                27
+              ],
+              [
+                21,
+                22,
+                15
+              ],
+              [
+                32,
+                33
+              ],
+              [
+                17,
+                24,
+                23
+              ],
+              [
+                46,
+                47
+              ],
+              [
+                25,
+                26
+              ],
+              [
+                0,
+                7
+              ],
+              [
+                5,
+                4,
+                11
+              ]
+            ],
+            "rotating": [
+              0,
+              1
+            ],
+            "locks": [
+              [
+                3,
+                7
+              ]
+            ],
+            "links": [
+              [
+                10,
+                5
+              ]
+            ],
+            "gates": [
+              [
+                40,
+                7
+              ]
+            ]
+          },
+          "arrows": 11,
+          "n": 7,
+          "groups": 10,
+          "mechanics": [
+            "locks",
+            "links",
+            "rotating",
+            "gates"
+          ],
+          "hStar": 11,
+          "fwdReachable": 361,
+          "bwdReachable": 6400,
+          "universe": 6400,
+          "outDegInitial": 5,
+          "inDegGoal": 14,
+          "solvers": {
+            "aStar": {
+              "status": "solved",
+              "length": 11,
+              "generated": 395,
+              "expansions": 120,
+              "stored": 194,
+              "ms": 10.375,
+              "msMedian": 24.829,
+              "reps": 3
+            },
+            "prodBFS": {
+              "status": "solved",
+              "length": 11,
+              "generated": 1243,
+              "expansions": 348,
+              "stored": 358,
+              "ms": 38.055,
+              "msMedian": 49.159,
+              "reps": 3
+            },
+            "fwdBFS": {
+              "status": "solved",
+              "length": 11,
+              "generated": 1226,
+              "expansions": 348,
+              "stored": 359,
+              "ms": 27.738,
+              "msMedian": 34.698,
+              "reps": 3
+            },
+            "biBFS": {
+              "status": "solved",
+              "length": 11,
+              "generated": 1195,
+              "expansions": 293,
+              "stored": 421,
+              "ms": 19.589,
+              "msMedian": 36.383,
+              "reps": 3
+            }
+          },
+          "biSplit": {
+            "fwdExpansions": 278,
+            "bwdExpansions": 15,
+            "fwdGenerated": 1028,
+            "bwdGenerated": 167,
+            "fwdStored": 322,
+            "bwdStored": 99,
+            "fwdLayers": 9,
+            "bwdLayers": 2,
+            "exhaustedSide": null
+          },
+          "heapPeakKB_approx": {
+            "aStar": 1001,
+            "prodBFS": 3398,
+            "fwdBFS": 2718,
+            "biBFS": 3068
+          }
+        }
+      ],
+      "worstForBiVsAStar": {
+        "label": "large:0xa04c01:9",
+        "spec": {
+          "rules": 2,
+          "n": 6,
+          "paths": [
+            [
+              9,
+              3,
+              2,
+              8
+            ],
+            [
+              24,
+              18,
+              19,
+              25
+            ],
+            [
+              28,
+              22,
+              16
+            ],
+            [
+              23,
+              29,
+              35
+            ],
+            [
+              17,
+              11,
+              5,
+              4
+            ],
+            [
+              6,
+              12
+            ],
+            [
+              34,
+              33,
+              27
+            ],
+            [
+              32,
+              31,
+              30
+            ],
+            [
+              15,
+              14,
+              13
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              21,
+              20,
+              26
+            ]
+          ],
+          "rotating": [
+            9,
+            8
+          ]
+        },
+        "arrows": 11,
+        "n": 6,
+        "groups": 11,
+        "mechanics": [
+          "rotating"
+        ],
+        "hStar": 12,
+        "fwdReachable": 394,
+        "bwdReachable": 12800,
+        "universe": 12800,
+        "outDegInitial": 4,
+        "inDegGoal": 15,
+        "solvers": {
+          "aStar": {
+            "status": "solved",
+            "length": 12,
+            "generated": 229,
+            "expansions": 72,
+            "stored": 123,
+            "ms": 1.712,
+            "msMedian": 2.101,
+            "reps": 3
+          },
+          "prodBFS": {
+            "status": "solved",
+            "length": 12,
+            "generated": 1318,
+            "expansions": 356,
+            "stored": 376,
+            "ms": 8.666,
+            "msMedian": 33.149,
+            "reps": 3
+          },
+          "fwdBFS": {
+            "status": "solved",
+            "length": 12,
+            "generated": 1318,
+            "expansions": 356,
+            "stored": 377,
+            "ms": 7.514,
+            "msMedian": 9.283,
+            "reps": 3
+          },
+          "biBFS": {
+            "status": "solved",
+            "length": 12,
+            "generated": 1261,
+            "expansions": 297,
+            "stored": 439,
+            "ms": 8.158,
+            "msMedian": 9.788,
+            "reps": 3
+          }
+        },
+        "biSplit": {
+          "fwdExpansions": 281,
+          "bwdExpansions": 16,
+          "fwdGenerated": 1074,
+          "bwdGenerated": 187,
+          "fwdStored": 324,
+          "bwdStored": 115,
+          "fwdLayers": 10,
+          "bwdLayers": 2,
+          "exhaustedSide": null
+        },
+        "heapPeakKB_approx": {
+          "aStar": 621,
+          "prodBFS": 3545,
+          "fwdBFS": 2973,
+          "biBFS": 3277
+        }
+      },
+      "bestForBiVsAStar": {
+        "label": "large:0xa04c02:7",
+        "spec": {
+          "rules": 2,
+          "n": 7,
+          "paths": [
+            [
+              0,
+              1
+            ],
+            [
+              23,
+              24
+            ],
+            [
+              48,
+              41,
+              40,
+              33
+            ],
+            [
+              25,
+              26
+            ],
+            [
+              43,
+              44,
+              37
+            ],
+            [
+              29,
+              30,
+              31,
+              32
+            ],
+            [
+              5,
+              6,
+              13,
+              12
+            ],
+            [
+              17,
+              18
+            ]
+          ],
+          "portals": [
+            [
+              35,
+              39
+            ]
+          ]
+        },
+        "arrows": 8,
+        "n": 7,
+        "groups": 8,
+        "mechanics": [
+          "portals"
+        ],
+        "hStar": 8,
+        "fwdReachable": 38,
+        "bwdReachable": 256,
+        "universe": 256,
+        "outDegInitial": 3,
+        "inDegGoal": 8,
+        "solvers": {
+          "aStar": {
+            "status": "solved",
+            "length": 8,
+            "generated": 81,
+            "expansions": 37,
+            "stored": 38,
+            "ms": 0.582,
+            "msMedian": 0.606,
+            "reps": 7
+          },
+          "prodBFS": {
+            "status": "solved",
+            "length": 8,
+            "generated": 79,
+            "expansions": 35,
+            "stored": 37,
+            "ms": 0.433,
+            "msMedian": 0.509,
+            "reps": 7
+          },
+          "fwdBFS": {
+            "status": "solved",
+            "length": 8,
+            "generated": 79,
+            "expansions": 35,
+            "stored": 38,
+            "ms": 0.404,
+            "msMedian": 0.468,
+            "reps": 7
+          },
+          "biBFS": {
+            "status": "solved",
+            "length": 8,
+            "generated": 79,
+            "expansions": 31,
+            "stored": 44,
+            "ms": 0.428,
+            "msMedian": 0.498,
+            "reps": 7
+          }
+        },
+        "biSplit": {
+          "fwdExpansions": 30,
+          "bwdExpansions": 1,
+          "fwdGenerated": 71,
+          "bwdGenerated": 8,
+          "fwdStored": 35,
+          "bwdStored": 9,
+          "fwdLayers": 7,
+          "bwdLayers": 1,
+          "exhaustedSide": null
+        },
+        "heapPeakKB_approx": {
+          "aStar": 203,
+          "prodBFS": 233,
+          "fwdBFS": 177,
+          "biBFS": 211
+        }
+      }
+    }
+  },
+  "totalMs": 638376.9
+}

@@ -1,0 +1,2537 @@
+{
+ "generatedAt": "2026-11-28T11:40:10.736Z",
+ "method": "Crossref REST (works/{doi}, works?query.bibliographic&query.author), arXiv API, OpenAlex cites: filter",
+ "summary": {
+  "existingChecked": 46,
+  "existingResolved": 46,
+  "existingYearMismatch": [
+   {
+    "id": "LIT-30",
+    "registry": 2005,
+    "source": 2004
+   }
+  ],
+  "existingFirstAuthorMismatch": [],
+  "candidates": 38,
+  "candidatesVerified": 33,
+  "candidatesUnverified": [
+   "Greedoids",
+   "Partial-Order Methods for the Verification of Concurrent Systems",
+   "Alloy: a lightweight object modelling notation",
+   "Chaff: engineering an efficient SAT solver",
+   "Distance Transforms of Sampled Functions"
+  ],
+  "ms": 141665
+ },
+ "existing": [
+  {
+   "id": "LIT-01",
+   "source": "10.1145/368996.369025",
+   "ok": true,
+   "title": "Topological sorting of large networks",
+   "year": 1962,
+   "registryYear": 1962,
+   "yearMatches": true,
+   "firstAuthor": "A. B. Kahn",
+   "firstAuthorMatches": true,
+   "venue": "Communications of the ACM",
+   "type": "journal-article",
+   "refs": 2,
+   "citedBy": 670
+  },
+  {
+   "id": "LIT-02",
+   "source": "10.1137/0201010",
+   "ok": true,
+   "title": "Depth-First Search and Linear Graph Algorithms",
+   "year": 1972,
+   "registryYear": 1972,
+   "yearMatches": true,
+   "firstAuthor": "Robert Tarjan",
+   "firstAuthorMatches": true,
+   "venue": "SIAM Journal on Computing",
+   "type": "journal-article",
+   "refs": 15,
+   "citedBy": 4784
+  },
+  {
+   "id": "LIT-03",
+   "source": "10.2307/1969503",
+   "ok": true,
+   "title": "A Decomposition Theorem for Partially Ordered Sets",
+   "year": 1950,
+   "registryYear": 1950,
+   "yearMatches": true,
+   "firstAuthor": "R. P. Dilworth",
+   "firstAuthorMatches": true,
+   "venue": "The Annals of Mathematics",
+   "type": "journal-article",
+   "refs": 0,
+   "citedBy": 885
+  },
+  {
+   "id": "LIT-04",
+   "source": "10.1137/0202019",
+   "ok": true,
+   "title": "An $n^{5/2} $ Algorithm for Maximum Matchings in Bipartite Graphs",
+   "year": 1973,
+   "registryYear": 1973,
+   "yearMatches": true,
+   "firstAuthor": "John E. Hopcroft",
+   "firstAuthorMatches": true,
+   "venue": "SIAM Journal on Computing",
+   "type": "journal-article",
+   "refs": 5,
+   "citedBy": 1978
+  },
+  {
+   "id": "LIT-05",
+   "source": "10.1137/0201008",
+   "ok": true,
+   "title": "The Transitive Reduction of a Directed Graph",
+   "year": 1972,
+   "registryYear": 1972,
+   "yearMatches": true,
+   "firstAuthor": "A. V. Aho",
+   "firstAuthorMatches": true,
+   "venue": "SIAM Journal on Computing",
+   "type": "journal-article",
+   "refs": 12,
+   "citedBy": 515
+  },
+  {
+   "id": "LIT-06",
+   "source": "10.1109/tssc.1968.300136",
+   "ok": true,
+   "title": "A Formal Basis for the Heuristic Determination of Minimum Cost Paths",
+   "year": 1968,
+   "registryYear": 1968,
+   "yearMatches": true,
+   "firstAuthor": "Peter Hart",
+   "firstAuthorMatches": true,
+   "venue": "IEEE Transactions on Systems Science and Cybernetics",
+   "type": "journal-article",
+   "refs": 8,
+   "citedBy": 10274
+  },
+  {
+   "id": "LIT-07",
+   "source": "10.1016/0004-3702(85)90084-0",
+   "ok": true,
+   "title": "Depth-first iterative-deepening",
+   "year": 1985,
+   "registryYear": 1985,
+   "yearMatches": true,
+   "firstAuthor": "Richard E. Korf",
+   "firstAuthorMatches": true,
+   "venue": "Artificial Intelligence",
+   "type": "journal-article",
+   "refs": 18,
+   "citedBy": 997
+  },
+  {
+   "id": "LIT-08",
+   "source": "10.1007/bf00383444",
+   "ok": true,
+   "title": "Counting linear extensions",
+   "year": 1991,
+   "registryYear": 1991,
+   "yearMatches": true,
+   "firstAuthor": "Graham Brightwell",
+   "firstAuthorMatches": true,
+   "venue": "Order",
+   "type": "journal-article",
+   "refs": 30,
+   "citedBy": 176
+  },
+  {
+   "id": "LIT-09",
+   "source": "10.1016/j.tcs.2005.05.008",
+   "ok": true,
+   "title": "PSPACE-completeness of sliding-block puzzles and other problems through the nondeterministic constraint logic model of computation",
+   "year": 2005,
+   "registryYear": 2005,
+   "yearMatches": true,
+   "firstAuthor": "Robert A. Hearn",
+   "firstAuthorMatches": true,
+   "venue": "Theoretical Computer Science",
+   "type": "journal-article",
+   "refs": 13,
+   "citedBy": 201
+  },
+  {
+   "id": "LIT-10",
+   "source": "10.1016/b978-0-12-566780-7.50019-2",
+   "ok": true,
+   "title": "Greedoids - A Structural Framework for the Greedy Algorithm",
+   "year": 1984,
+   "registryYear": 1984,
+   "yearMatches": true,
+   "firstAuthor": "Bernhard Korte",
+   "firstAuthorMatches": true,
+   "venue": "Progress in Combinatorial Optimization",
+   "type": "book-chapter",
+   "refs": 15,
+   "citedBy": 23
+  },
+  {
+   "id": "LIT-11",
+   "source": "10.1007/bf00149365",
+   "ok": true,
+   "title": "The theory of convex geometries",
+   "year": 1985,
+   "registryYear": 1985,
+   "yearMatches": true,
+   "firstAuthor": "PaulH. Edelman",
+   "firstAuthorMatches": true,
+   "venue": "Geometriae Dedicata",
+   "type": "journal-article",
+   "refs": 0,
+   "citedBy": 260
+  },
+  {
+   "id": "LIT-12",
+   "source": "10.1215/s0012-7094-37-00334-x",
+   "ok": true,
+   "title": "Rings of sets",
+   "year": 1937,
+   "registryYear": 1937,
+   "yearMatches": true,
+   "firstAuthor": "Garrett Birkhoff",
+   "firstAuthorMatches": true,
+   "venue": "Duke Mathematical Journal",
+   "type": "journal-article",
+   "refs": 0,
+   "citedBy": 234
+  },
+  {
+   "id": "LIT-13",
+   "source": "10.1145/357062.357071",
+   "ok": true,
+   "title": "A fast algorithm for finding dominators in a flowgraph",
+   "year": 1979,
+   "registryYear": 1979,
+   "yearMatches": true,
+   "firstAuthor": "Thomas Lengauer",
+   "firstAuthorMatches": true,
+   "venue": "ACM Transactions on Programming Languages and Systems",
+   "type": "journal-article",
+   "refs": 10,
+   "citedBy": 456
+  },
+  {
+   "id": "LIT-14",
+   "source": "10.4153/cjm-1956-045-5",
+   "ok": true,
+   "title": "Maximal Flow Through a Network",
+   "year": 1956,
+   "registryYear": 1956,
+   "yearMatches": true,
+   "firstAuthor": "L. R. Ford",
+   "firstAuthorMatches": true,
+   "venue": "Canadian Journal of Mathematics",
+   "type": "journal-article",
+   "refs": 3,
+   "citedBy": 2198
+  },
+  {
+   "id": "LIT-15",
+   "source": "10.1007/bf01386390",
+   "ok": true,
+   "title": "A note on two problems in connexion with graphs",
+   "year": 1959,
+   "registryYear": 1959,
+   "yearMatches": true,
+   "firstAuthor": "E. W. Dijkstra",
+   "firstAuthorMatches": true,
+   "venue": "Numerische Mathematik",
+   "type": "journal-article",
+   "refs": 4,
+   "citedBy": 19468
+  },
+  {
+   "id": "LIT-16",
+   "source": "10.1145/800157.805047",
+   "ok": true,
+   "title": "The complexity of theorem-proving procedures",
+   "year": 1971,
+   "registryYear": 1971,
+   "yearMatches": true,
+   "firstAuthor": "Stephen A. Cook",
+   "firstAuthorMatches": true,
+   "venue": "Proceedings of the third annual ACM symposium on Theory of computing  - STOC '71",
+   "type": "proceedings-article",
+   "refs": 0,
+   "citedBy": 3320
+  },
+  {
+   "id": "LIT-17",
+   "source": "10.1007/978-1-4684-2001-2_9",
+   "ok": true,
+   "title": "Reducibility among Combinatorial Problems",
+   "year": 1972,
+   "registryYear": 1972,
+   "yearMatches": true,
+   "firstAuthor": "Richard M. Karp",
+   "firstAuthorMatches": true,
+   "venue": "Complexity of Computer Computations",
+   "type": "book-chapter",
+   "refs": 0,
+   "citedBy": 6767
+  },
+  {
+   "id": "LIT-18",
+   "source": "10.1145/368273.368557",
+   "ok": true,
+   "title": "A machine program for theorem-proving",
+   "year": 1962,
+   "registryYear": 1962,
+   "yearMatches": true,
+   "firstAuthor": "Martin Davis",
+   "firstAuthorMatches": true,
+   "venue": "Communications of the ACM",
+   "type": "journal-article",
+   "refs": 3,
+   "citedBy": 1969
+  },
+  {
+   "id": "LIT-19",
+   "source": "10.1016/0004-3702(77)90007-8",
+   "ok": true,
+   "title": "Consistency in networks of relations",
+   "year": 1977,
+   "registryYear": 1977,
+   "yearMatches": true,
+   "firstAuthor": "Alan K. Mackworth",
+   "firstAuthorMatches": true,
+   "venue": "Artificial Intelligence",
+   "type": "journal-article",
+   "refs": 0,
+   "citedBy": 1584
+  },
+  {
+   "id": "LIT-20",
+   "source": "10.1016/0004-3702(80)90051-x",
+   "ok": true,
+   "title": "Increasing tree search efficiency for constraint satisfaction problems",
+   "year": 1980,
+   "registryYear": 1980,
+   "yearMatches": true,
+   "firstAuthor": "Robert M. Haralick",
+   "firstAuthorMatches": true,
+   "venue": "Artificial Intelligence",
+   "type": "journal-article",
+   "refs": 17,
+   "citedBy": 750
+  },
+  {
+   "id": "LIT-21",
+   "source": "https://arxiv.org/abs/cs/0011047",
+   "ok": true,
+   "title": "Dancing links",
+   "year": 2000,
+   "registryYear": 2000,
+   "authors": [
+    "Donald E. Knuth"
+   ],
+   "firstAuthorMatches": true
+  },
+  {
+   "id": "LIT-22",
+   "source": "10.1007/bf02546665",
+   "ok": true,
+   "title": "Kombinatorische Anzahlbestimmungen für Gruppen, Graphen und chemische Verbindungen",
+   "year": 1937,
+   "registryYear": 1937,
+   "yearMatches": true,
+   "firstAuthor": "G. Pólya",
+   "firstAuthorMatches": true,
+   "venue": "Acta Mathematica",
+   "type": "journal-article",
+   "refs": 6,
+   "citedBy": 817
+  },
+  {
+   "id": "LIT-23",
+   "source": "10.1073/pnas.61.1.25",
+   "ok": true,
+   "title": "RANDOM NUMBERS FALL MAINLY IN THE PLANES",
+   "year": 1968,
+   "registryYear": 1968,
+   "yearMatches": true,
+   "firstAuthor": "George Marsaglia",
+   "firstAuthorMatches": true,
+   "venue": "Proceedings of the National Academy of Sciences",
+   "type": "journal-article",
+   "refs": 0,
+   "citedBy": 361
+  },
+  {
+   "id": "LIT-24",
+   "source": "10.1145/3460772",
+   "ok": true,
+   "title": "Scrambled Linear Pseudorandom Number Generators",
+   "year": 2021,
+   "registryYear": 2021,
+   "yearMatches": true,
+   "firstAuthor": "David Blackman",
+   "firstAuthorMatches": true,
+   "venue": "ACM Transactions on Mathematical Software",
+   "type": "journal-article",
+   "refs": 42,
+   "citedBy": 101
+  },
+  {
+   "id": "LIT-25",
+   "source": "10.1109/tciaig.2011.2148116",
+   "ok": true,
+   "title": "Search-Based Procedural Content Generation: A Taxonomy and Survey",
+   "year": 2011,
+   "registryYear": 2011,
+   "yearMatches": true,
+   "firstAuthor": "Julian Togelius",
+   "firstAuthorMatches": true,
+   "venue": "IEEE Transactions on Computational Intelligence and AI in Games",
+   "type": "journal-article",
+   "refs": 78,
+   "citedBy": 500
+  },
+  {
+   "id": "LIT-26",
+   "source": "https://arxiv.org/abs/1504.04909",
+   "ok": true,
+   "title": "Illuminating search spaces by mapping elites",
+   "year": 2015,
+   "registryYear": 2015,
+   "authors": [
+    "Jean-Baptiste Mouret",
+    "Jeff Clune"
+   ],
+   "firstAuthorMatches": true
+  },
+  {
+   "id": "LIT-27",
+   "source": "10.1109/tciaig.2011.2158545",
+   "ok": true,
+   "title": "Answer Set Programming for Procedural Content Generation: A Design Space Approach",
+   "year": 2011,
+   "registryYear": 2011,
+   "yearMatches": true,
+   "firstAuthor": "Adam M. Smith",
+   "firstAuthorMatches": true,
+   "venue": "IEEE Transactions on Computational Intelligence and AI in Games",
+   "type": "journal-article",
+   "refs": 38,
+   "citedBy": 110
+  },
+  {
+   "id": "LIT-28",
+   "source": "10.1523/jneurosci.05-07-01688.1985",
+   "ok": true,
+   "title": "The coordination of arm movements: an experimentally confirmed mathematical model",
+   "year": 1985,
+   "registryYear": 1985,
+   "yearMatches": true,
+   "firstAuthor": "T Flash",
+   "firstAuthorMatches": true,
+   "venue": "The Journal of Neuroscience",
+   "type": "journal-article",
+   "refs": 0,
+   "citedBy": 3564
+  },
+  {
+   "id": "LIT-29",
+   "source": "10.1103/physrev.159.98",
+   "ok": true,
+   "title": "Computer \"Experiments\" on Classical Fluids. I. Thermodynamical Properties of Lennard-Jones Molecules",
+   "year": 1967,
+   "registryYear": 1967,
+   "yearMatches": true,
+   "firstAuthor": "Loup Verlet",
+   "firstAuthorMatches": true,
+   "venue": "Physical Review",
+   "type": "journal-article",
+   "refs": 17,
+   "citedBy": 8885
+  },
+  {
+   "id": "LIT-30",
+   "source": "10.1002/col.20070",
+   "ok": true,
+   "title": "The CIEDE2000 color-difference formula: Implementation notes, supplementary test data, and mathematical observations",
+   "year": 2004,
+   "registryYear": 2005,
+   "yearMatches": false,
+   "firstAuthor": "Gaurav Sharma",
+   "firstAuthorMatches": true,
+   "venue": "Color Research &amp; Application",
+   "type": "journal-article",
+   "refs": 11,
+   "citedBy": 2010
+  },
+  {
+   "id": "LIT-31",
+   "source": "10.1109/tvcg.2009.113",
+   "ok": true,
+   "title": "A Physiologically-based Model for Simulation of Color Vision Deficiency",
+   "year": 2009,
+   "registryYear": 2009,
+   "yearMatches": true,
+   "firstAuthor": "G.M. Machado",
+   "firstAuthorMatches": true,
+   "venue": "IEEE Transactions on Visualization and Computer Graphics",
+   "type": "journal-article",
+   "refs": 33,
+   "citedBy": 196
+  },
+  {
+   "id": "LIT-32",
+   "source": "10.1037/h0055392",
+   "ok": true,
+   "title": "The information capacity of the human motor system in controlling the amplitude of movement.",
+   "year": 1954,
+   "registryYear": 1954,
+   "yearMatches": true,
+   "firstAuthor": "Paul M. Fitts",
+   "firstAuthorMatches": true,
+   "venue": "Journal of Experimental Psychology",
+   "type": "journal-article",
+   "refs": 0,
+   "citedBy": 6060
+  },
+  {
+   "id": "LIT-33",
+   "source": "10.1145/1753326.1753413",
+   "ok": true,
+   "title": "The generalized perceived input point model and how to double touch accuracy by extracting fingerprints",
+   "year": 2010,
+   "registryYear": 2010,
+   "yearMatches": true,
+   "firstAuthor": "Christian Holz",
+   "firstAuthorMatches": true,
+   "venue": "Proceedings of the SIGCHI Conference on Human Factors in Computing Systems",
+   "type": "proceedings-article",
+   "refs": 20,
+   "citedBy": 240
+  },
+  {
+   "id": "LIT-34",
+   "source": "10.1145/2470654.2466180",
+   "ok": true,
+   "title": "FFitts law",
+   "year": 2013,
+   "registryYear": 2013,
+   "yearMatches": true,
+   "firstAuthor": "Xiaojun Bi",
+   "firstAuthorMatches": true,
+   "venue": "Proceedings of the SIGCHI Conference on Human Factors in Computing Systems",
+   "type": "proceedings-article",
+   "refs": 26,
+   "citedBy": 220
+  },
+  {
+   "id": "LIT-35",
+   "source": "10.1145/2501988.2502058",
+   "ok": true,
+   "title": "Bayesian touch",
+   "year": 2013,
+   "registryYear": 2013,
+   "yearMatches": true,
+   "firstAuthor": "Xiaojun Bi",
+   "firstAuthorMatches": true,
+   "venue": "Proceedings of the 26th annual ACM symposium on User interface software and technology",
+   "type": "proceedings-article",
+   "refs": 14,
+   "citedBy": 89
+  },
+  {
+   "id": "LIT-36",
+   "source": "10.1016/j.tics.2011.02.005",
+   "ok": true,
+   "title": "Visual crowding: a fundamental limit on conscious perception and object recognition",
+   "year": 2011,
+   "registryYear": 2011,
+   "yearMatches": true,
+   "firstAuthor": "David Whitney",
+   "firstAuthorMatches": true,
+   "venue": "Trends in Cognitive Sciences",
+   "type": "journal-article",
+   "refs": 100,
+   "citedBy": 696
+  },
+  {
+   "id": "LIT-37",
+   "source": "10.1207/s15516709cog1202_4",
+   "ok": true,
+   "title": "Cognitive Load During Problem Solving: Effects on Learning",
+   "year": 1988,
+   "registryYear": 1988,
+   "yearMatches": true,
+   "firstAuthor": "John Sweller",
+   "firstAuthorMatches": true,
+   "venue": "Cognitive Science",
+   "type": "journal-article",
+   "refs": 33,
+   "citedBy": 9588
+  },
+  {
+   "id": "LIT-38",
+   "source": "10.1002/j.1538-7305.1948.tb01338.x",
+   "ok": true,
+   "title": "A Mathematical Theory of Communication",
+   "year": 1948,
+   "registryYear": 1948,
+   "yearMatches": true,
+   "firstAuthor": "C. E. Shannon",
+   "firstAuthorMatches": true,
+   "venue": "Bell System Technical Journal",
+   "type": "journal-article",
+   "refs": 0,
+   "citedBy": 56987
+  },
+  {
+   "id": "LIT-39",
+   "source": "10.1115/1.3662552",
+   "ok": true,
+   "title": "A New Approach to Linear Filtering and Prediction Problems",
+   "year": 1960,
+   "registryYear": 1960,
+   "yearMatches": true,
+   "firstAuthor": "R. E. Kalman",
+   "firstAuthorMatches": true,
+   "venue": "Journal of Basic Engineering",
+   "type": "journal-article",
+   "refs": 0,
+   "citedBy": 24527
+  },
+  {
+   "id": "LIT-40",
+   "source": "10.1111/1467-9876.00159",
+   "ok": true,
+   "title": "Parameter Estimation in Large Dynamic Paired Comparison Experiments",
+   "year": 1999,
+   "registryYear": 1999,
+   "yearMatches": true,
+   "firstAuthor": "Mark E. Glickman",
+   "firstAuthorMatches": true,
+   "venue": "Journal of the Royal Statistical Society Series C: Applied Statistics",
+   "type": "journal-article",
+   "refs": 0,
+   "citedBy": 199
+  },
+  {
+   "id": "LIT-41",
+   "source": "10.1145/1178477.1178573",
+   "ok": true,
+   "title": "The case for dynamic difficulty adjustment in games",
+   "year": 2005,
+   "registryYear": 2005,
+   "yearMatches": true,
+   "firstAuthor": "Robin Hunicke",
+   "firstAuthorMatches": true,
+   "venue": "Proceedings of the 2005 ACM SIGCHI International Conference on Advances in computer entertainment technology",
+   "type": "proceedings-article",
+   "refs": 18,
+   "citedBy": 360
+  },
+  {
+   "id": "LIT-42",
+   "source": "10.1007/978-3-642-24550-3_29",
+   "ok": true,
+   "title": "Conflict-Free Replicated Data Types",
+   "year": 2011,
+   "registryYear": 2011,
+   "yearMatches": true,
+   "firstAuthor": "Marc Shapiro",
+   "firstAuthorMatches": true,
+   "venue": "Lecture Notes in Computer Science",
+   "type": "book-chapter",
+   "refs": 23,
+   "citedBy": 505
+  },
+  {
+   "id": "LIT-43",
+   "source": "10.1145/351240.351266",
+   "ok": true,
+   "title": "QuickCheck",
+   "year": 2000,
+   "registryYear": 2000,
+   "yearMatches": true,
+   "firstAuthor": "Koen Claessen",
+   "firstAuthorMatches": true,
+   "venue": "Proceedings of the fifth ACM SIGPLAN international conference on Functional programming",
+   "type": "proceedings-article",
+   "refs": 19,
+   "citedBy": 756
+  },
+  {
+   "id": "LIT-44",
+   "source": "10.1287/opre.9.3.383",
+   "ok": true,
+   "title": "A Proof for the Queuing Formula:\n                    <i>L</i>\n                    = λ\n                    <i>W</i>",
+   "year": 1961,
+   "registryYear": 1961,
+   "yearMatches": true,
+   "firstAuthor": "John D. C. Little",
+   "firstAuthorMatches": true,
+   "venue": "Operations Research",
+   "type": "journal-article",
+   "refs": 0,
+   "citedBy": 2481
+  },
+  {
+   "id": "LIT-45",
+   "source": "10.1016/j.ijinfomgt.2015.01.007",
+   "ok": true,
+   "title": "Why do people buy virtual goods? Attitude toward virtual good purchases versus game enjoyment",
+   "year": 2015,
+   "registryYear": 2015,
+   "yearMatches": true,
+   "firstAuthor": "Juho Hamari",
+   "firstAuthorMatches": true,
+   "venue": "International Journal of Information Management",
+   "type": "journal-article",
+   "refs": 60,
+   "citedBy": 213
+  },
+  {
+   "id": "LIT-46",
+   "source": "10.1121/1.1915637",
+   "ok": true,
+   "title": "Loudness, Its Definition, Measurement and Calculation",
+   "year": 1933,
+   "registryYear": 1933,
+   "yearMatches": true,
+   "firstAuthor": "Harvey Fletcher",
+   "firstAuthorMatches": true,
+   "venue": "The Journal of the Acoustical Society of America",
+   "type": "journal-article",
+   "refs": 0,
+   "citedBy": 836
+  }
+ ],
+ "found": [
+  {
+   "area": "order theory / greedoids",
+   "title": "Greedoids",
+   "author": "Korte",
+   "year": 1991,
+   "status": "unverified",
+   "bestGuess": {
+    "doi": "10.1007/978-3-642-58191-5_10",
+    "title": "Transposition Greedoids",
+    "authors": [
+     "Bernhard Korte",
+     "Rainer Schrader",
+     "László Lovász"
+    ],
+    "year": 1991,
+    "venue": "Algorithms and Combinatorics",
+    "publisher": "Springer Berlin Heidelberg",
+    "type": "book-chapter",
+    "refs": 0,
+    "citedBy": 4,
+    "depositedReferences": 0,
+    "score": 0.5,
+    "authorOk": true,
+    "yearDelta": 0
+   }
+  },
+  {
+   "area": "counting order ideals (#P)",
+   "title": "The Complexity of Counting Cuts and of Computing the Probability that a Graph is Connected",
+   "author": "Provan",
+   "year": 1983,
+   "status": "bibliographic_verified",
+   "titleScore": 1,
+   "yearDelta": 0,
+   "meta": {
+    "doi": "10.1137/0212053",
+    "title": "The Complexity of Counting Cuts and of Computing the Probability that a Graph is Connected",
+    "authors": [
+     "J. Scott Provan",
+     "Michael O. Ball"
+    ],
+    "year": 1983,
+    "venue": "SIAM Journal on Computing",
+    "publisher": "Society for Industrial & Applied Mathematics (SIAM)",
+    "type": "journal-article",
+    "refs": 12,
+    "citedBy": 539,
+    "depositedReferences": 12
+   },
+   "backward": {
+    "deposited": 12,
+    "refsInRegistry": []
+   },
+   "forward": {
+    "openalex": "W1998076865",
+    "citedByOpenAlex": 850,
+    "topCiting": [
+     {
+      "title": "The computational complexity of probabilistic inference using bayesian belief networks",
+      "year": 1990,
+      "doi": "10.1016/0004-3702(90)90060-d",
+      "citedBy": 2351
+     },
+     {
+      "title": "Resource-constrained project scheduling: Notation, classification, models, and methods",
+      "year": 1999,
+      "doi": "10.1016/s0377-2217(98)00204-5",
+      "citedBy": 1769
+     },
+     {
+      "title": "On the hardness of approximate reasoning",
+      "year": 1996,
+      "doi": "10.1016/0004-3702(94)00092-1",
+      "citedBy": 758
+     }
+    ]
+   }
+  },
+  {
+   "area": "incremental dependency updates",
+   "title": "A dynamic topological sort algorithm for directed acyclic graphs",
+   "author": "Pearce",
+   "year": 2007,
+   "status": "bibliographic_verified",
+   "titleScore": 1,
+   "yearDelta": 0,
+   "meta": {
+    "doi": "10.1145/1187436.1210590",
+    "title": "A dynamic topological sort algorithm for directed acyclic graphs",
+    "authors": [
+     "David J. Pearce",
+     "Paul H. J. Kelly"
+    ],
+    "year": 2007,
+    "venue": "ACM Journal of Experimental Algorithmics",
+    "publisher": "Association for Computing Machinery (ACM)",
+    "type": "journal-article",
+    "refs": 34,
+    "citedBy": 44,
+    "depositedReferences": 34
+   },
+   "backward": {
+    "deposited": 34,
+    "refsInRegistry": []
+   },
+   "forward": {
+    "openalex": "W2084763084",
+    "citedByOpenAlex": 113,
+    "topCiting": [
+     {
+      "title": "Fast Statistical Alignment",
+      "year": 2009,
+      "doi": "10.1371/journal.pcbi.1000392",
+      "citedBy": 395
+     },
+     {
+      "title": "Efficient field-sensitive pointer analysis of C",
+      "year": 2007,
+      "doi": "10.1145/1290520.1290524",
+      "citedBy": 145
+     },
+     {
+      "title": "Incremental Cycle Detection, Topological Ordering, and Strong Component Maintenance",
+      "year": 2012,
+      "doi": "10.1145/2071379.2071382",
+      "citedBy": 108
+     }
+    ]
+   }
+  },
+  {
+   "area": "graph separators",
+   "title": "A Separator Theorem for Planar Graphs",
+   "author": "Lipton",
+   "year": 1979,
+   "status": "bibliographic_verified",
+   "titleScore": 1,
+   "yearDelta": 0,
+   "meta": {
+    "doi": "10.1137/0136016",
+    "title": "A Separator Theorem for Planar Graphs",
+    "authors": [
+     "Richard J. Lipton",
+     "Robert Endre Tarjan"
+    ],
+    "year": 1979,
+    "venue": "SIAM Journal on Applied Mathematics",
+    "publisher": "Society for Industrial & Applied Mathematics (SIAM)",
+    "type": "journal-article",
+    "refs": 17,
+    "citedBy": 901,
+    "depositedReferences": 17
+   },
+   "backward": {
+    "deposited": 17,
+    "refsInRegistry": []
+   },
+   "forward": {
+    "openalex": "W2038643780",
+    "citedByOpenAlex": 1608,
+    "topCiting": [
+     {
+      "title": "A Fast and High Quality Multilevel Scheme for Partitioning Irregular Graphs",
+      "year": 1998,
+      "doi": "10.1137/s1064827595287997",
+      "citedBy": 6730
+     },
+     {
+      "title": "Fat-trees: Universal networks for hardware-efficient supercomputing",
+      "year": 1985,
+      "doi": "10.1109/tc.1985.6312192",
+      "citedBy": 1488
+     },
+     {
+      "title": "A partial k-arboretum of graphs with bounded treewidth",
+      "year": 1998,
+      "doi": "10.1016/s0304-3975(97)00228-4",
+      "citedBy": 1379
+     }
+    ]
+   }
+  },
+  {
+   "area": "treewidth",
+   "title": "Graph minors. II. Algorithmic aspects of tree-width",
+   "author": "Robertson",
+   "year": 1986,
+   "status": "bibliographic_verified",
+   "titleScore": 1,
+   "yearDelta": 0,
+   "meta": {
+    "doi": "10.1016/0196-6774(86)90023-4",
+    "title": "Graph minors. II. Algorithmic aspects of tree-width",
+    "authors": [
+     "Neil Robertson",
+     "P.D Seymour"
+    ],
+    "year": 1986,
+    "venue": "Journal of Algorithms",
+    "publisher": "Elsevier BV",
+    "type": "journal-article",
+    "refs": 17,
+    "citedBy": 1065,
+    "depositedReferences": 17
+   },
+   "backward": {
+    "deposited": 17,
+    "refsInRegistry": []
+   },
+   "forward": {
+    "openalex": "W2029448190",
+    "citedByOpenAlex": 2046,
+    "topCiting": [
+     {
+      "title": "Matrix product states, projected entangled pair states, and variational renormalization group methods for quantum spin systems",
+      "year": 2008,
+      "doi": "10.1080/14789940801912366",
+      "citedBy": 2274
+     },
+     {
+      "title": "Invitation to Fixed-Parameter Algorithms",
+      "year": 2006,
+      "doi": "10.1093/acprof:oso/9780198566076.001.0001",
+      "citedBy": 1894
+     },
+     {
+      "title": "A Linear-Time Algorithm for Finding Tree-Decompositions of Small Treewidth",
+      "year": 1996,
+      "doi": "10.1137/s0097539793251219",
+      "citedBy": 1843
+     }
+    ]
+   }
+  },
+  {
+   "area": "treewidth",
+   "title": "A Linear-Time Algorithm for Finding Tree-Decompositions of Small Treewidth",
+   "author": "Bodlaender",
+   "year": 1996,
+   "status": "bibliographic_verified",
+   "titleScore": 1,
+   "yearDelta": 0,
+   "meta": {
+    "doi": "10.1137/s0097539793251219",
+    "title": "A Linear-Time Algorithm for Finding Tree-Decompositions of Small Treewidth",
+    "authors": [
+     "Hans L. Bodlaender"
+    ],
+    "year": 1996,
+    "venue": "SIAM Journal on Computing",
+    "publisher": "Society for Industrial & Applied Mathematics (SIAM)",
+    "type": "journal-article",
+    "refs": 35,
+    "citedBy": 984,
+    "depositedReferences": 35
+   },
+   "backward": {
+    "deposited": 35,
+    "refsInRegistry": []
+   },
+   "forward": {
+    "openalex": "W2059372025",
+    "citedByOpenAlex": 1843,
+    "topCiting": [
+     {
+      "title": "Invitation to Fixed-Parameter Algorithms",
+      "year": 2006,
+      "doi": "10.1093/acprof:oso/9780198566076.001.0001",
+      "citedBy": 1894
+     },
+     {
+      "title": "Linear Time Solvable Optimization Problems on Graphs of Bounded Clique-Width",
+      "year": 2000,
+      "doi": "10.1007/s002249910009",
+      "citedBy": 960
+     },
+     {
+      "title": "A survey of graph layout problems",
+      "year": 2002,
+      "doi": "10.1145/568522.568523",
+      "citedBy": 689
+     }
+    ]
+   }
+  },
+  {
+   "area": "pathwidth",
+   "title": "The vertex separation number of a graph equals its path-width",
+   "author": "Kinnersley",
+   "year": 1992,
+   "status": "bibliographic_verified",
+   "titleScore": 1,
+   "yearDelta": 0,
+   "meta": {
+    "doi": "10.1016/0020-0190(92)90234-m",
+    "title": "The vertex separation number of a graph equals its path-width",
+    "authors": [
+     "Nancy G. Kinnersley"
+    ],
+    "year": 1992,
+    "venue": "Information Processing Letters",
+    "publisher": "Elsevier BV",
+    "type": "journal-article",
+    "refs": 14,
+    "citedBy": 164,
+    "depositedReferences": 14
+   },
+   "backward": {
+    "deposited": 14,
+    "refsInRegistry": []
+   },
+   "forward": {
+    "openalex": "W2052867211",
+    "citedByOpenAlex": 269,
+    "topCiting": [
+     {
+      "title": "A partial k-arboretum of graphs with bounded treewidth",
+      "year": 1998,
+      "doi": "10.1016/s0304-3975(97)00228-4",
+      "citedBy": 1379
+     },
+     {
+      "title": "A survey of graph layout problems",
+      "year": 2002,
+      "doi": "10.1145/568522.568523",
+      "citedBy": 689
+     },
+     {
+      "title": "Centrality Measures Based on Current Flow",
+      "year": 2005,
+      "doi": "10.1007/978-3-540-31856-9_44",
+      "citedBy": 466
+     }
+    ]
+   }
+  },
+  {
+   "area": "graph canonicalization",
+   "title": "Practical graph isomorphism, II",
+   "author": "McKay",
+   "year": 2014,
+   "status": "bibliographic_verified",
+   "titleScore": 1,
+   "yearDelta": 0,
+   "meta": {
+    "doi": "10.1016/j.jsc.2013.09.003",
+    "title": "Practical graph isomorphism, II",
+    "authors": [
+     "Brendan D. McKay",
+     "Adolfo Piperno"
+    ],
+    "year": 2014,
+    "venue": "Journal of Symbolic Computation",
+    "publisher": "Elsevier BV",
+    "type": "journal-article",
+    "refs": 36,
+    "citedBy": 894,
+    "depositedReferences": 36
+   },
+   "backward": {
+    "deposited": 36,
+    "refsInRegistry": []
+   },
+   "forward": {
+    "openalex": "W1990600049",
+    "citedByOpenAlex": 1880,
+    "topCiting": [
+     {
+      "title": "Learning Convolutional Neural Networks for Graphs",
+      "year": 2016,
+      "doi": "10.48550/arxiv.1605.05273",
+      "citedBy": 2348
+     },
+     {
+      "title": "Deep Learning on Graphs: A Survey",
+      "year": 2020,
+      "doi": "10.1109/tkde.2020.2981333",
+      "citedBy": 2056
+     },
+     {
+      "title": "An End-to-End Deep Learning Architecture for Graph Classification",
+      "year": 2018,
+      "doi": "10.1609/aaai.v32i1.11782",
+      "citedBy": 1988
+     }
+    ]
+   }
+  },
+  {
+   "area": "graph coloring",
+   "title": "New methods to color the vertices of a graph",
+   "author": "Brélaz",
+   "year": 1979,
+   "status": "bibliographic_verified",
+   "titleScore": 1,
+   "yearDelta": 0,
+   "meta": {
+    "doi": "10.1145/359094.359101",
+    "title": "New methods to color the vertices of a graph",
+    "authors": [
+     "Daniel Brélaz"
+    ],
+    "year": 1979,
+    "venue": "Communications of the ACM",
+    "publisher": "Association for Computing Machinery (ACM)",
+    "type": "journal-article",
+    "refs": 8,
+    "citedBy": 1164,
+    "depositedReferences": 8
+   },
+   "backward": {
+    "deposited": 8,
+    "refsInRegistry": [
+     "10.1007/978-1-4684-2001-2_9"
+    ]
+   },
+   "forward": {
+    "openalex": "W2167036627",
+    "citedByOpenAlex": 1857,
+    "topCiting": [
+     {
+      "title": "Ant Algorithms for Discrete Optimization",
+      "year": 1999,
+      "doi": "10.1162/106454699568728",
+      "citedBy": 3093
+     },
+     {
+      "title": "Theoretical and numerical constraint-handling techniques used with evolutionary algorithms: a survey of the state of the art",
+      "year": 2002,
+      "doi": "10.1016/s0045-7825(01)00323-1",
+      "citedBy": 2642
+     },
+     {
+      "title": "The Variational Quantum Eigensolver: A review of methods and best practices",
+      "year": 2022,
+      "doi": "10.1016/j.physrep.2022.08.003",
+      "citedBy": 1792
+     }
+    ]
+   }
+  },
+  {
+   "area": "network flow",
+   "title": "Theoretical Improvements in Algorithmic Efficiency for Network Flow Problems",
+   "author": "Edmonds",
+   "year": 1972,
+   "status": "bibliographic_verified",
+   "titleScore": 1,
+   "yearDelta": 0,
+   "meta": {
+    "doi": "10.1145/321694.321699",
+    "title": "Theoretical Improvements in Algorithmic Efficiency for Network Flow Problems",
+    "authors": [
+     "Jack Edmonds",
+     "Richard M. Karp"
+    ],
+    "year": 1972,
+    "venue": "Journal of the ACM",
+    "publisher": "Association for Computing Machinery (ACM)",
+    "type": "journal-article",
+    "refs": 7,
+    "citedBy": 1840,
+    "depositedReferences": 7
+   },
+   "backward": {
+    "deposited": 7,
+    "refsInRegistry": []
+   },
+   "forward": {
+    "openalex": "W2149342630",
+    "citedByOpenAlex": 3142,
+    "topCiting": [
+     {
+      "title": "Fibonacci heaps and their uses in improved network optimization algorithms",
+      "year": 1987,
+      "doi": "10.1145/28869.28874",
+      "citedBy": 3119
+     },
+     {
+      "title": "AgentBench: Evaluating LLMs as Agents",
+      "year": 2024,
+      "doi": "10.48550/arxiv.2308.03688",
+      "citedBy": 3084
+     },
+     {
+      "title": "Simultaneous Truth and Performance Level Estimation (STAPLE): An Algorithm for the Validation of Image Segmentation",
+      "year": 2004,
+      "doi": "10.1109/tmi.2004.828354",
+      "citedBy": 2398
+     }
+    ]
+   }
+  },
+  {
+   "area": "pattern databases",
+   "title": "Pattern Databases",
+   "author": "Culberson",
+   "year": 1998,
+   "status": "bibliographic_verified",
+   "titleScore": 1,
+   "yearDelta": 0,
+   "meta": {
+    "doi": "10.1111/0824-7935.00065",
+    "title": "Pattern Databases",
+    "authors": [
+     "Joseph C. Culberson",
+     "Jonathan Schaeffer"
+    ],
+    "year": 1998,
+    "venue": "Computational Intelligence",
+    "publisher": "Wiley",
+    "type": "journal-article",
+    "refs": 0,
+    "citedBy": 119,
+    "depositedReferences": 0
+   },
+   "backward": {
+    "deposited": 0,
+    "refsInRegistry": []
+   },
+   "forward": {
+    "openalex": "W4249771336",
+    "citedByOpenAlex": 364,
+    "topCiting": [
+     {
+      "title": "Planning as heuristic search",
+      "year": 2001,
+      "doi": "10.1016/s0004-3702(01)00108-4",
+      "citedBy": 1218
+     },
+     {
+      "title": "Admissible heuristics for optimal planning",
+      "year": 2000,
+      "doi": "10.1609/aimag.v21i4.1536",
+      "citedBy": 353
+     },
+     {
+      "title": "Artificial Intelligence: Foundations of Computational Agents",
+      "year": 2017,
+      "doi": "10.1017/9781108164085",
+      "citedBy": 338
+     }
+    ]
+   }
+  },
+  {
+   "area": "bidirectional search",
+   "title": "Bidirectional Heuristic Search Reconsidered",
+   "author": "Kaindl",
+   "year": 1997,
+   "status": "bibliographic_verified",
+   "titleScore": 1,
+   "yearDelta": 0,
+   "meta": {
+    "doi": "10.1613/jair.460",
+    "title": "Bidirectional Heuristic Search Reconsidered",
+    "authors": [
+     "H. Kaindl",
+     "G. Kainz"
+    ],
+    "year": 1997,
+    "venue": "Journal of Artificial Intelligence Research",
+    "publisher": "AI Access Foundation",
+    "type": "journal-article",
+    "refs": 0,
+    "citedBy": 61,
+    "depositedReferences": 0
+   },
+   "backward": {
+    "deposited": 0,
+    "refsInRegistry": []
+   },
+   "forward": {
+    "openalex": "W1539048696",
+    "citedByOpenAlex": 171,
+    "topCiting": [
+     {
+      "title": "Feature dimensionality reduction: a review",
+      "year": 2022,
+      "doi": "10.1007/s40747-021-00637-x",
+      "citedBy": 1017
+     },
+     {
+      "title": "Route Planning in Transportation Networks",
+      "year": 2016,
+      "doi": "10.1007/978-3-319-49487-6_2",
+      "citedBy": 787
+     },
+     {
+      "title": "Heuristic shortest path algorithms for transportation applications: State of the art",
+      "year": 2005,
+      "doi": "10.1016/j.cor.2005.03.027",
+      "citedBy": 414
+     }
+    ]
+   }
+  },
+  {
+   "area": "bidirectional search",
+   "title": "MM: A bidirectional search algorithm that is guaranteed to meet in the middle",
+   "author": "Holte",
+   "year": 2017,
+   "status": "bibliographic_verified",
+   "titleScore": 1,
+   "yearDelta": 0,
+   "meta": {
+    "doi": "10.1016/j.artint.2017.05.004",
+    "title": "MM: A bidirectional search algorithm that is guaranteed to meet in the middle",
+    "authors": [
+     "Robert C. Holte",
+     "Ariel Felner",
+     "Guni Sharon",
+     "Nathan R. Sturtevant",
+     "Jingwei Chen"
+    ],
+    "year": 2017,
+    "venue": "Artificial Intelligence",
+    "publisher": "Elsevier BV",
+    "type": "journal-article",
+    "refs": 64,
+    "citedBy": 21,
+    "depositedReferences": 64
+   },
+   "backward": {
+    "deposited": 64,
+    "refsInRegistry": [
+     "10.1007/bf01386390",
+     "10.1109/tssc.1968.300136"
+    ]
+   },
+   "forward": {
+    "openalex": "W2747118187",
+    "citedByOpenAlex": 56,
+    "topCiting": [
+     {
+      "title": "Inverse kinematics of mobile manipulator using bidirectional particle swarm optimization by manipulator decoupling",
+      "year": 2018,
+      "doi": "10.1016/j.mechmachtheory.2018.09.022",
+      "citedBy": 82
+     },
+     {
+      "title": "Simple and efficient bi-objective search algorithms via fast dominance checks",
+      "year": 2022,
+      "doi": "10.1016/j.artint.2022.103807",
+      "citedBy": 45
+     },
+     {
+      "title": "An improved manta ray foraging optimization algorithm",
+      "year": 2024,
+      "doi": "10.1038/s41598-024-59960-1",
+      "citedBy": 30
+     }
+    ]
+   }
+  },
+  {
+   "area": "state hashing",
+   "title": "A New Hashing Method with Application for Game Playing",
+   "author": "Zobrist",
+   "year": 1990,
+   "status": "bibliographic_verified",
+   "titleScore": 0.8888888888888888,
+   "yearDelta": 0,
+   "meta": {
+    "doi": "10.3233/icg-1990-13203",
+    "title": "A New Hashing Method with Application for Game Playing1",
+    "authors": [
+     "Albert L. Zobrist"
+    ],
+    "year": 1990,
+    "venue": "ICGA Journal",
+    "publisher": "SAGE Publications",
+    "type": "journal-article",
+    "refs": 0,
+    "citedBy": 28,
+    "depositedReferences": 0
+   },
+   "backward": {
+    "deposited": 0,
+    "refsInRegistry": []
+   },
+   "forward": {
+    "openalex": "W190065572",
+    "citedByOpenAlex": 178,
+    "topCiting": [
+     {
+      "title": "INTRODUCTION TO THE KINETIC MONTE CARLO METHOD",
+      "year": 2007,
+      "doi": "10.1007/978-1-4020-5295-8_1",
+      "citedBy": 718
+     },
+     {
+      "title": "A Review of Game-Tree Pruning1",
+      "year": 1986,
+      "doi": "10.3233/icg-1986-9102",
+      "citedBy": 154
+     },
+     {
+      "title": "Reinforcement learning of local shape in the game of go",
+      "year": 2007,
+      "citedBy": 134
+     }
+    ]
+   }
+  },
+  {
+   "area": "branch and bound",
+   "title": "An Automatic Method of Solving Discrete Programming Problems",
+   "author": "Land",
+   "year": 1960,
+   "status": "bibliographic_verified",
+   "titleScore": 1,
+   "yearDelta": 0,
+   "meta": {
+    "doi": "10.2307/1910129",
+    "title": "An Automatic Method of Solving Discrete Programming Problems",
+    "authors": [
+     "A. H. Land",
+     "A. G. Doig"
+    ],
+    "year": 1960,
+    "venue": "Econometrica",
+    "publisher": "JSTOR",
+    "type": "journal-article",
+    "refs": 0,
+    "citedBy": 1830,
+    "depositedReferences": 0
+   },
+   "backward": {
+    "deposited": 0,
+    "refsInRegistry": []
+   },
+   "forward": {
+    "openalex": "W4240374930",
+    "citedByOpenAlex": 3170,
+    "topCiting": [
+     {
+      "title": "Primer3—new capabilities and interfaces",
+      "year": 2012,
+      "doi": "10.1093/nar/gks596",
+      "citedBy": 10979
+     },
+     {
+      "title": "Partitioning procedures for solving mixed-variables programming problems",
+      "year": 1962,
+      "doi": "10.1007/bf01386316",
+      "citedBy": 4934
+     },
+     {
+      "title": "Real-time loop closure in 2D LIDAR SLAM",
+      "year": 2016,
+      "doi": "10.1109/icra.2016.7487258",
+      "citedBy": 2404
+     }
+    ]
+   }
+  },
+  {
+   "area": "partial-order reduction",
+   "title": "Partial-Order Methods for the Verification of Concurrent Systems",
+   "author": "Godefroid",
+   "year": 1996,
+   "status": "unverified",
+   "bestGuess": {
+    "doi": "10.1090/dimacs/029/16",
+    "title": "On the costs and benefits of using partial-order methods for the verification of concurrent systems",
+    "authors": [
+     "P Godefroid"
+    ],
+    "year": 1997,
+    "venue": "DIMACS Series in Discrete Mathematics and Theoretical Computer Science",
+    "publisher": "American Mathematical Society",
+    "type": "book-chapter",
+    "refs": 0,
+    "citedBy": 6,
+    "depositedReferences": 0,
+    "score": 0.6428571428571429,
+    "authorOk": true,
+    "yearDelta": 1
+   }
+  },
+  {
+   "area": "symmetry reduction",
+   "title": "Symmetry and model checking",
+   "author": "Emerson",
+   "year": 1996,
+   "status": "bibliographic_verified",
+   "titleScore": 1,
+   "yearDelta": 0,
+   "meta": {
+    "doi": "10.1007/bf00625970",
+    "title": "Symmetry and model checking",
+    "authors": [
+     "E. Allen Emerson",
+     "A. Prasad Sistla"
+    ],
+    "year": 1996,
+    "venue": "Formal Methods in System Design",
+    "publisher": "Springer Science and Business Media LLC",
+    "type": "journal-article",
+    "refs": 25,
+    "citedBy": 230,
+    "depositedReferences": 25
+   },
+   "backward": {
+    "deposited": 25,
+    "refsInRegistry": []
+   },
+   "forward": {
+    "openalex": "W2006553351",
+    "citedByOpenAlex": 432,
+    "topCiting": [
+     {
+      "title": "Counterexample-guided abstraction refinement for symbolic model checking",
+      "year": 2003,
+      "doi": "10.1145/876638.876643",
+      "citedBy": 1231
+     },
+     {
+      "title": "The Theory and Practice of Concurrency",
+      "year": 1997,
+      "citedBy": 1169
+     },
+     {
+      "title": "Software model checking",
+      "year": 2009,
+      "doi": "10.1145/1592434.1592438",
+      "citedBy": 526
+     }
+    ]
+   }
+  },
+  {
+   "area": "model checking",
+   "title": "Automatic verification of finite-state concurrent systems using temporal logic specifications",
+   "author": "Clarke",
+   "year": 1986,
+   "status": "bibliographic_verified",
+   "titleScore": 1,
+   "yearDelta": 0,
+   "meta": {
+    "doi": "10.1145/5397.5399",
+    "title": "Automatic verification of finite-state concurrent systems using temporal logic specifications",
+    "authors": [
+     "E. M. Clarke",
+     "E. A. Emerson",
+     "A. P. Sistla"
+    ],
+    "year": 1986,
+    "venue": "ACM Transactions on Programming Languages and Systems",
+    "publisher": "Association for Computing Machinery (ACM)",
+    "type": "journal-article",
+    "refs": 19,
+    "citedBy": 2497,
+    "depositedReferences": 19
+   },
+   "backward": {
+    "deposited": 19,
+    "refsInRegistry": []
+   },
+   "forward": {
+    "openalex": "W2117189826",
+    "citedByOpenAlex": 4147,
+    "topCiting": [
+     {
+      "title": "Statecharts: a visual formalism for complex systems",
+      "year": 1987,
+      "doi": "10.1016/0167-6423(87)90035-9",
+      "citedBy": 7816
+     },
+     {
+      "title": "A theory of timed automata",
+      "year": 1994,
+      "doi": "10.1016/0304-3975(94)90010-8",
+      "citedBy": 7677
+     },
+     {
+      "title": "Model Checking",
+      "year": 1999,
+      "citedBy": 2398
+     }
+    ]
+   }
+  },
+  {
+   "area": "lightweight formal methods",
+   "title": "Alloy: a lightweight object modelling notation",
+   "author": "Jackson",
+   "year": 2002,
+   "status": "unverified",
+   "bestGuess": {
+    "doi": "10.1007/3-540-44880-2_1",
+    "title": "Alloy: A Logical Modelling Language",
+    "authors": [
+     "Daniel Jackson"
+    ],
+    "year": 2003,
+    "venue": "Lecture Notes in Computer Science",
+    "publisher": "Springer Berlin Heidelberg",
+    "type": "book-chapter",
+    "refs": 0,
+    "citedBy": 17,
+    "depositedReferences": 0,
+    "score": 0.5,
+    "authorOk": true,
+    "yearDelta": 1
+   }
+  },
+  {
+   "area": "distributed ordering",
+   "title": "Time, clocks, and the ordering of events in a distributed system",
+   "author": "Lamport",
+   "year": 1978,
+   "status": "bibliographic_verified",
+   "titleScore": 1,
+   "yearDelta": 0,
+   "meta": {
+    "doi": "10.1145/359545.359563",
+    "title": "Time, clocks, and the ordering of events in a distributed system",
+    "authors": [
+     "Leslie Lamport"
+    ],
+    "year": 1978,
+    "venue": "Communications of the ACM",
+    "publisher": "Association for Computing Machinery (ACM)",
+    "type": "journal-article",
+    "refs": 4,
+    "citedBy": 6308,
+    "depositedReferences": 4
+   },
+   "backward": {
+    "deposited": 4,
+    "refsInRegistry": []
+   },
+   "forward": {
+    "openalex": "W3137220996",
+    "citedByOpenAlex": 10212,
+    "topCiting": [
+     {
+      "title": "Temporal networks",
+      "year": 2012,
+      "doi": "10.1016/j.physrep.2012.03.001",
+      "citedBy": 3611
+     },
+     {
+      "title": "Dynamo: amazon's highly available key-value store",
+      "year": 2007,
+      "doi": "10.1145/1294261.1294281",
+      "citedBy": 3509
+     },
+     {
+      "title": "The part-time parliament",
+      "year": 1998,
+      "doi": "10.1145/279227.279229",
+      "citedBy": 3470
+     }
+    ]
+   }
+  },
+  {
+   "area": "SAT (CDCL)",
+   "title": "GRASP: a search algorithm for propositional satisfiability",
+   "author": "Marques-Silva",
+   "year": 1999,
+   "status": "bibliographic_verified",
+   "titleScore": 1,
+   "yearDelta": 0,
+   "meta": {
+    "doi": "10.1109/12.769433",
+    "title": "GRASP: a search algorithm for propositional satisfiability",
+    "authors": [
+     "J.P. Marques-Silva",
+     "K.A. Sakallah"
+    ],
+    "year": 1999,
+    "venue": "IEEE Transactions on Computers",
+    "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+    "type": "journal-article",
+    "refs": 39,
+    "citedBy": 952,
+    "depositedReferences": 39
+   },
+   "backward": {
+    "deposited": 39,
+    "refsInRegistry": []
+   },
+   "forward": {
+    "openalex": "W2044560939",
+    "citedByOpenAlex": 1731,
+    "topCiting": [
+     {
+      "title": "Chaff: engineering an efficient SAT solver",
+      "year": 2001,
+      "doi": "10.1145/378239.379017",
+      "citedBy": 3120
+     },
+     {
+      "title": "Reluplex: An Efficient SMT Solver for Verifying Deep Neural Networks",
+      "year": 2017,
+      "doi": "10.1007/978-3-319-63387-9_5",
+      "citedBy": 2532
+     },
+     {
+      "title": "Constraint Processing",
+      "year": 2003,
+      "citedBy": 2089
+     }
+    ]
+   }
+  },
+  {
+   "area": "SAT (CDCL)",
+   "title": "Chaff: engineering an efficient SAT solver",
+   "author": "Moskewicz",
+   "year": 2001,
+   "status": "unverified",
+   "bestGuess": {
+    "doi": "10.1109/dac.2001.935565",
+    "title": "Chaff: engineering an efficient SAT solver",
+    "authors": [
+     "M.W. Moskewicz",
+     "C.F. Madigan",
+     "Y. Zhao",
+     "L. Zhang",
+     "S. Malik"
+    ],
+    "year": null,
+    "venue": "Proceedings of the 38th Design Automation Conference (IEEE Cat. No.01CH37232)",
+    "publisher": "ACM",
+    "type": "proceedings-article",
+    "refs": 0,
+    "citedBy": 9,
+    "depositedReferences": 0,
+    "score": 1,
+    "authorOk": true,
+    "yearDelta": 99
+   }
+  },
+  {
+   "area": "SMT",
+   "title": "Z3: An Efficient SMT Solver",
+   "author": "de Moura",
+   "year": 2008,
+   "status": "bibliographic_verified",
+   "titleScore": 1,
+   "yearDelta": 0,
+   "meta": {
+    "doi": "10.1007/978-3-540-78800-3_24",
+    "title": "Z3: An Efficient SMT Solver",
+    "authors": [
+     "Leonardo de Moura",
+     "Nikolaj Bjørner"
+    ],
+    "year": 2008,
+    "venue": "Lecture Notes in Computer Science",
+    "publisher": "Springer Berlin Heidelberg",
+    "type": "book-chapter",
+    "refs": 13,
+    "citedBy": 4868,
+    "depositedReferences": 13
+   },
+   "backward": {
+    "deposited": 13,
+    "refsInRegistry": []
+   },
+   "forward": {
+    "openalex": "W1480909796",
+    "citedByOpenAlex": 10429,
+    "topCiting": [
+     {
+      "title": "DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence",
+      "year": 2026,
+      "doi": "10.48550/arxiv.2606.19348",
+      "citedBy": 1812
+     },
+     {
+      "title": "A Survey on Large Language Models for Code Generation",
+      "year": 2026,
+      "doi": "10.1145/3747588",
+      "citedBy": 1551
+     },
+     {
+      "title": "Dafny: An Automatic Program Verifier for Functional Correctness",
+      "year": 2010,
+      "doi": "10.1007/978-3-642-17511-4_20",
+      "citedBy": 1454
+     }
+    ]
+   }
+  },
+  {
+   "area": "distance transforms",
+   "title": "Distance Transforms of Sampled Functions",
+   "author": "Felzenszwalb",
+   "year": 2012,
+   "status": "unverified",
+   "bestGuess": null
+  },
+  {
+   "area": "robust predicates",
+   "title": "Adaptive Precision Floating-Point Arithmetic and Fast Robust Geometric Predicates",
+   "author": "Shewchuk",
+   "year": 1997,
+   "status": "bibliographic_verified",
+   "titleScore": 1,
+   "yearDelta": 0,
+   "meta": {
+    "doi": "10.1007/pl00009321",
+    "title": "Adaptive Precision Floating-Point Arithmetic and Fast Robust Geometric Predicates",
+    "authors": [
+     "Jonathan Richard Shewchuk"
+    ],
+    "year": 1997,
+    "venue": "Discrete &amp; Computational Geometry",
+    "publisher": "Springer Science and Business Media LLC",
+    "type": "journal-article",
+    "refs": 0,
+    "citedBy": 372,
+    "depositedReferences": 0
+   },
+   "backward": {
+    "deposited": 0,
+    "refsInRegistry": []
+   },
+   "forward": {
+    "openalex": "W2119352997",
+    "citedByOpenAlex": 673,
+    "topCiting": [
+     {
+      "title": "E pur si muove: Galilean-invariant cosmological hydrodynamical simulations on a moving mesh",
+      "year": 2009,
+      "doi": "10.1111/j.1365-2966.2009.15715.x",
+      "citedBy": 3043
+     },
+     {
+      "title": "Extended finite element method for three-dimensional crack modelling",
+      "year": 2000,
+      "doi": "10.1002/1097-0207(20000820)48:11<1549::aid-nme955>3.0.co;2-a",
+      "citedBy": 1460
+     },
+     {
+      "title": "Thingi10K: A Dataset of 10,000 3D-Printing Models",
+      "year": 2016,
+      "doi": "10.48550/arxiv.1605.04797",
+      "citedBy": 658
+     }
+    ]
+   }
+  },
+  {
+   "area": "medial axis",
+   "title": "Medial Axis Transformation of a Planar Shape",
+   "author": "Lee",
+   "year": 1982,
+   "status": "bibliographic_verified",
+   "titleScore": 1,
+   "yearDelta": 0,
+   "meta": {
+    "doi": "10.1109/tpami.1982.4767267",
+    "title": "Medial Axis Transformation of a Planar Shape",
+    "authors": [
+     "D. T. Lee"
+    ],
+    "year": 1982,
+    "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+    "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+    "type": "journal-article",
+    "refs": 15,
+    "citedBy": 360,
+    "depositedReferences": 15
+   },
+   "backward": {
+    "deposited": 15,
+    "refsInRegistry": []
+   },
+   "forward": {
+    "openalex": "W1993391455",
+    "citedByOpenAlex": 548,
+    "topCiting": [
+     {
+      "title": "Voronoi diagrams—a survey of a fundamental geometric data structure",
+      "year": 1991,
+      "doi": "10.1145/116873.116880",
+      "citedBy": 5156
+     },
+     {
+      "title": "A sweepline algorithm for Voronoi diagrams",
+      "year": 1987,
+      "doi": "10.1007/bf01840357",
+      "citedBy": 1350
+     },
+     {
+      "title": "The Algorithm Design Manual",
+      "year": 2008,
+      "doi": "10.1007/978-1-84800-070-4",
+      "citedBy": 744
+     }
+    ]
+   }
+  },
+  {
+   "area": "GF(2) puzzles",
+   "title": "Linear cellular automata and the garden-of-eden",
+   "author": "Sutner",
+   "year": 1989,
+   "status": "bibliographic_verified",
+   "titleScore": 1,
+   "yearDelta": 0,
+   "meta": {
+    "doi": "10.1007/bf03023823",
+    "title": "Linear cellular automata and the garden-of-eden",
+    "authors": [
+     "Klaus Sutner"
+    ],
+    "year": 1989,
+    "venue": "The Mathematical Intelligencer",
+    "publisher": "Springer Science and Business Media LLC",
+    "type": "journal-article",
+    "refs": 8,
+    "citedBy": 66,
+    "depositedReferences": 8
+   },
+   "backward": {
+    "deposited": 8,
+    "refsInRegistry": []
+   },
+   "forward": {
+    "openalex": "W1975858062",
+    "citedByOpenAlex": 130,
+    "topCiting": [
+     {
+      "title": "A brief history of cellular automata",
+      "year": 2000,
+      "doi": "10.1145/349194.349202",
+      "citedBy": 473
+     },
+     {
+      "title": "Load balancing and Poisson equation in a graph",
+      "year": 1990,
+      "doi": "10.1002/cpe.4330020403",
+      "citedBy": 225
+     },
+     {
+      "title": "A survey of Nordhaus–Gaddum type relations",
+      "year": 2012,
+      "doi": "10.1016/j.dam.2011.12.018",
+      "citedBy": 223
+     }
+    ]
+   }
+  },
+  {
+   "area": "deterministic PRNG",
+   "title": "Fast splittable pseudorandom number generators",
+   "author": "Steele",
+   "year": 2014,
+   "status": "bibliographic_verified",
+   "titleScore": 1,
+   "yearDelta": 0,
+   "meta": {
+    "doi": "10.1145/2660193.2660195",
+    "title": "Fast splittable pseudorandom number generators",
+    "authors": [
+     "Guy L. Steele",
+     "Doug Lea",
+     "Christine H. Flood"
+    ],
+    "year": 2014,
+    "venue": "Proceedings of the 2014 ACM International Conference on Object Oriented Programming Systems Languages &amp; Applications",
+    "publisher": "ACM",
+    "type": "proceedings-article",
+    "refs": 35,
+    "citedBy": 30,
+    "depositedReferences": 35
+   },
+   "backward": {
+    "deposited": 35,
+    "refsInRegistry": []
+   },
+   "forward": {
+    "openalex": "W2011998344",
+    "citedByOpenAlex": 66,
+    "topCiting": [
+     {
+      "title": "Scrambled Linear Pseudorandom Number Generators",
+      "year": 2021,
+      "doi": "10.1145/3460772",
+      "citedBy": 212
+     },
+     {
+      "title": "D-RaNGe: Using Commodity DRAM Devices to Generate True Random Numbers with Low Latency and High Throughput",
+      "year": 2019,
+      "doi": "10.1109/hpca.2019.00011",
+      "citedBy": 144
+     },
+     {
+      "title": "OpenCilk: A Modular and Extensible Software Infrastructure for Fast Task-Parallel Code",
+      "year": 2023,
+      "doi": "10.1145/3572848.3577509",
+      "citedBy": 51
+     }
+    ]
+   }
+  },
+  {
+   "area": "minimum jerk",
+   "title": "An organizing principle for a class of voluntary movements",
+   "author": "Hogan",
+   "year": 1984,
+   "status": "bibliographic_verified",
+   "titleScore": 1,
+   "yearDelta": 0,
+   "meta": {
+    "doi": "10.1523/jneurosci.04-11-02745.1984",
+    "title": "An organizing principle for a class of voluntary movements",
+    "authors": [
+     "N Hogan"
+    ],
+    "year": 1984,
+    "venue": "The Journal of Neuroscience",
+    "publisher": "Society for Neuroscience",
+    "type": "journal-article",
+    "refs": 0,
+    "citedBy": 1061,
+    "depositedReferences": 0
+   },
+   "backward": {
+    "deposited": 0,
+    "refsInRegistry": []
+   },
+   "forward": {
+    "openalex": "W1892385946",
+    "citedByOpenAlex": 1481,
+    "topCiting": [
+     {
+      "title": "Apprenticeship learning via inverse reinforcement learning",
+      "year": 2004,
+      "doi": "10.1145/1015330.1015430",
+      "citedBy": 3938
+     },
+     {
+      "title": "Internal models in the cerebellum",
+      "year": 1998,
+      "doi": "10.1016/s1364-6613(98)01221-2",
+      "citedBy": 2857
+     },
+     {
+      "title": "Signal-dependent noise determines motor planning",
+      "year": 1998,
+      "doi": "10.1038/29528",
+      "citedBy": 2854
+     }
+    ]
+   }
+  },
+  {
+   "area": "minimum snap",
+   "title": "Minimum snap trajectory generation and control for quadrotors",
+   "author": "Mellinger",
+   "year": 2011,
+   "status": "bibliographic_verified",
+   "titleScore": 1,
+   "yearDelta": 0,
+   "meta": {
+    "doi": "10.1109/icra.2011.5980409",
+    "title": "Minimum snap trajectory generation and control for quadrotors",
+    "authors": [
+     "Daniel Mellinger",
+     "Vijay Kumar"
+    ],
+    "year": 2011,
+    "venue": "2011 IEEE International Conference on Robotics and Automation",
+    "publisher": "IEEE",
+    "type": "proceedings-article",
+    "refs": 19,
+    "citedBy": 2160,
+    "depositedReferences": 19
+   },
+   "backward": {
+    "deposited": 19,
+    "refsInRegistry": [
+     "10.1523/jneurosci.05-07-01688.1985"
+    ]
+   },
+   "forward": {
+    "openalex": "W2162991084",
+    "citedByOpenAlex": 3005,
+    "topCiting": [
+     {
+      "title": "Multirotor Aerial Vehicles: Modeling, Estimation, and Control of Quadrotor",
+      "year": 2012,
+      "doi": "10.1109/mra.2012.2206474",
+      "citedBy": 1949
+     },
+     {
+      "title": "A compilation of UAV applications for precision agriculture",
+      "year": 2020,
+      "doi": "10.1016/j.comnet.2020.107148",
+      "citedBy": 1150
+     },
+     {
+      "title": "Trajectory generation and control for precise aggressive maneuvers with quadrotors",
+      "year": 2012,
+      "doi": "10.1177/0278364911434236",
+      "citedBy": 920
+     }
+    ]
+   }
+  },
+  {
+   "area": "arc length",
+   "title": "Computing the arc length of parametric curves",
+   "author": "Guenter",
+   "year": 1990,
+   "status": "bibliographic_verified",
+   "titleScore": 1,
+   "yearDelta": 0,
+   "meta": {
+    "doi": "10.1109/38.55155",
+    "title": "Computing the arc length of parametric curves",
+    "authors": [
+     "B. Guenter",
+     "R. Parent"
+    ],
+    "year": 1990,
+    "venue": "IEEE Computer Graphics and Applications",
+    "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+    "type": "journal-article",
+    "refs": 6,
+    "citedBy": 61,
+    "depositedReferences": 6
+   },
+   "backward": {
+    "deposited": 6,
+    "refsInRegistry": []
+   },
+   "forward": {
+    "openalex": "W2142264896",
+    "citedByOpenAlex": 94,
+    "topCiting": [
+     {
+      "title": "Local Path Planning for Off-Road Autonomous Driving With Avoidance of Static Obstacles",
+      "year": 2012,
+      "doi": "10.1109/tits.2012.2198214",
+      "citedBy": 382
+     },
+     {
+      "title": "INVERSE KINEMATICS AND GEOMETRIC CONSTRAINTS FOR ARTICULATED FIGURE MANIPULATION",
+      "year": 1993,
+      "citedBy": 255
+     },
+     {
+      "title": "Pythagorean-hodograph space curves",
+      "year": 1994,
+      "doi": "10.1007/bf02519035",
+      "citedBy": 154
+     }
+    ]
+   }
+  },
+  {
+   "area": "colour-vision deficiency",
+   "title": "Computerized simulation of color appearance for dichromats",
+   "author": "Brettel",
+   "year": 1997,
+   "status": "bibliographic_verified",
+   "titleScore": 1,
+   "yearDelta": 0,
+   "meta": {
+    "doi": "10.1364/josaa.14.002647",
+    "title": "Computerized simulation of color appearance for dichromats",
+    "authors": [
+     "Hans Brettel",
+     "Françoise Viénot",
+     "John D. Mollon"
+    ],
+    "year": 1997,
+    "venue": "Journal of the Optical Society of America A",
+    "publisher": "Optica Publishing Group",
+    "type": "journal-article",
+    "refs": 30,
+    "citedBy": 360,
+    "depositedReferences": 30
+   },
+   "backward": {
+    "deposited": 30,
+    "refsInRegistry": []
+   },
+   "forward": {
+    "openalex": "W2043870933",
+    "citedByOpenAlex": 520,
+    "topCiting": [
+     {
+      "title": "A summary-statistic representation in peripheral vision explains visual crowding",
+      "year": 2009,
+      "doi": "10.1167/9.12.13",
+      "citedBy": 393
+     },
+     {
+      "title": "colorspace: A Toolbox for Manipulating and Assessing Colors and Palettes",
+      "year": 2020,
+      "doi": "10.18637/jss.v096.i01",
+      "citedBy": 282
+     },
+     {
+      "title": "A Physiologically-based Model for Simulation of Color Vision Deficiency",
+      "year": 2009,
+      "doi": "10.1109/tvcg.2009.113",
+      "citedBy": 262
+     }
+    ]
+   }
+  },
+  {
+   "area": "psychoacoustics",
+   "title": "Subdivision of the Audible Frequency Range into Critical Bands (Frequenzgruppen)",
+   "author": "Zwicker",
+   "year": 1961,
+   "status": "bibliographic_verified",
+   "titleScore": 1,
+   "yearDelta": 0,
+   "meta": {
+    "doi": "10.1121/1.1908630",
+    "title": "Subdivision of the Audible Frequency Range into Critical Bands (Frequenzgruppen)",
+    "authors": [
+     "E. Zwicker"
+    ],
+    "year": 1961,
+    "venue": "The Journal of the Acoustical Society of America",
+    "publisher": "Acoustical Society of America (ASA)",
+    "type": "journal-article",
+    "refs": 0,
+    "citedBy": 605,
+    "depositedReferences": 0
+   },
+   "backward": {
+    "deposited": 0,
+    "refsInRegistry": []
+   },
+   "forward": {
+    "openalex": "W2059450962",
+    "citedByOpenAlex": 1102,
+    "topCiting": [
+     {
+      "title": "Derivation of auditory filter shapes from notched-noise data",
+      "year": 1990,
+      "doi": "10.1016/0378-5955(90)90170-t",
+      "citedBy": 2838
+     },
+     {
+      "title": "On the quantal nature of speech",
+      "year": 1989,
+      "doi": "10.1016/s0095-4470(19)31520-7",
+      "citedBy": 1213
+     },
+     {
+      "title": "Comparison of different implementations of MFCC",
+      "year": 2001,
+      "doi": "10.1007/bf02943243",
+      "citedBy": 735
+     }
+    ]
+   }
+  },
+  {
+   "area": "haptics",
+   "title": "Vibrotactile Display: Perception, Technology, and Applications",
+   "author": "Choi",
+   "year": 2013,
+   "status": "bibliographic_verified",
+   "titleScore": 1,
+   "yearDelta": 0,
+   "meta": {
+    "doi": "10.1109/jproc.2012.2221071",
+    "title": "Vibrotactile Display: Perception, Technology, and Applications",
+    "authors": [
+     "Seungmoon Choi",
+     "Katherine J. Kuchenbecker"
+    ],
+    "year": 2013,
+    "venue": "Proceedings of the IEEE",
+    "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+    "type": "journal-article",
+    "refs": 82,
+    "citedBy": 485,
+    "depositedReferences": 82
+   },
+   "backward": {
+    "deposited": 82,
+    "refsInRegistry": []
+   },
+   "forward": {
+    "openalex": "W2094938076",
+    "citedByOpenAlex": 599,
+    "topCiting": [
+     {
+      "title": "A wireless haptic interface for programmable patterns of touch across large areas of the skin",
+      "year": 2022,
+      "doi": "10.1038/s41928-022-00765-3",
+      "citedBy": 295
+     },
+     {
+      "title": "A Review of Surface Haptics: Enabling Tactile Effects on Touch Surfaces",
+      "year": 2020,
+      "doi": "10.1109/toh.2020.2990712",
+      "citedBy": 292
+     },
+     {
+      "title": "Safe Local Navigation for Visually Impaired Users With a Time-of-Flight and Haptic Feedback Device",
+      "year": 2018,
+      "doi": "10.1109/tnsre.2018.2800665",
+      "citedBy": 276
+     }
+    ]
+   }
+  },
+  {
+   "area": "audio-haptic-visual synchrony",
+   "title": "Perception of intersensory synchrony: A tutorial review",
+   "author": "Vroomen",
+   "year": 2010,
+   "status": "bibliographic_verified",
+   "titleScore": 1,
+   "yearDelta": 0,
+   "meta": {
+    "doi": "10.3758/app.72.4.871",
+    "title": "Perception of intersensory synchrony: A tutorial review",
+    "authors": [
+     "Jean Vroomen",
+     "Mirjam Keetels"
+    ],
+    "year": 2010,
+    "venue": "Attention, Perception, &amp; Psychophysics",
+    "publisher": "Springer Science and Business Media LLC",
+    "type": "journal-article",
+    "refs": 130,
+    "citedBy": 417,
+    "depositedReferences": 130
+   },
+   "backward": {
+    "deposited": 130,
+    "refsInRegistry": []
+   },
+   "forward": {
+    "openalex": "W2080165239",
+    "citedByOpenAlex": 570,
+    "topCiting": [
+     {
+      "title": "Individual differences in the multisensory temporal binding window predict susceptibility to audiovisual illusions.",
+      "year": 2012,
+      "doi": "10.1037/a0027339",
+      "citedBy": 333
+     },
+     {
+      "title": "Multisensory temporal integration: task and stimulus dependencies",
+      "year": 2013,
+      "doi": "10.1007/s00221-013-3507-3",
+      "citedBy": 293
+     },
+     {
+      "title": "Identifying and Quantifying Multisensory Integration: A Tutorial Review",
+      "year": 2014,
+      "doi": "10.1007/s10548-014-0365-7",
+      "citedBy": 271
+     }
+    ]
+   }
+  },
+  {
+   "area": "Monte Carlo",
+   "title": "The Monte Carlo Method",
+   "author": "Metropolis",
+   "year": 1949,
+   "status": "bibliographic_verified",
+   "titleScore": 1,
+   "yearDelta": 0,
+   "meta": {
+    "doi": "10.1080/01621459.1949.10483310",
+    "title": "The Monte Carlo Method",
+    "authors": [
+     "Nicholas Metropolis",
+     "S. Ulam"
+    ],
+    "year": 1949,
+    "venue": "Journal of the American Statistical Association",
+    "publisher": "Informa UK Limited",
+    "type": "journal-article",
+    "refs": 0,
+    "citedBy": 5996,
+    "depositedReferences": 0
+   },
+   "backward": {
+    "deposited": 0,
+    "refsInRegistry": []
+   },
+   "forward": {
+    "openalex": "W2051203581",
+    "citedByOpenAlex": 8891,
+    "topCiting": [
+     {
+      "title": "Inference from Iterative Simulation Using Multiple Sequences",
+      "year": 1992,
+      "doi": "10.1214/ss/1177011136",
+      "citedBy": 19845
+     },
+     {
+      "title": "The Kolmogorov-Smirnov Test for Goodness of Fit",
+      "year": 1951,
+      "doi": "10.1080/01621459.1951.10500769",
+      "citedBy": 8929
+     },
+     {
+      "title": "Finding Structure with Randomness: Probabilistic Algorithms for Constructing Approximate Matrix Decompositions",
+      "year": 2011,
+      "doi": "10.1137/090771806",
+      "citedBy": 5513
+     }
+    ]
+   }
+  },
+  {
+   "area": "sensitivity analysis",
+   "title": "Factorial Sampling Plans for Preliminary Computational Experiments",
+   "author": "Morris",
+   "year": 1991,
+   "status": "bibliographic_verified",
+   "titleScore": 1,
+   "yearDelta": 0,
+   "meta": {
+    "doi": "10.1080/00401706.1991.10484804",
+    "title": "Factorial Sampling Plans for Preliminary Computational Experiments",
+    "authors": [
+     "Max D. Morris"
+    ],
+    "year": 1991,
+    "venue": "Technometrics",
+    "publisher": "Informa UK Limited",
+    "type": "journal-article",
+    "refs": 15,
+    "citedBy": 5859,
+    "depositedReferences": 15
+   },
+   "backward": {
+    "deposited": 15,
+    "refsInRegistry": []
+   },
+   "forward": {
+    "openalex": "W999207820",
+    "citedByOpenAlex": 6063,
+    "topCiting": [
+     {
+      "title": "Bayesian Calibration of Computer Models",
+      "year": 2001,
+      "doi": "10.1111/1467-9868.00294",
+      "citedBy": 5289
+     },
+     {
+      "title": "Variance based sensitivity analysis of model output. Design and estimator for the total sensitivity index",
+      "year": 2009,
+      "doi": "10.1016/j.cpc.2009.09.018",
+      "citedBy": 4499
+     },
+     {
+      "title": "Explainable AI: A Review of Machine Learning Interpretability Methods",
+      "year": 2020,
+      "doi": "10.3390/e23010018",
+      "citedBy": 4077
+     }
+    ]
+   }
+  },
+  {
+   "area": "renewal theory",
+   "title": "Renewal Theory and its Ramifications",
+   "author": "Smith",
+   "year": 1958,
+   "status": "bibliographic_verified",
+   "titleScore": 1,
+   "yearDelta": 0,
+   "meta": {
+    "doi": "10.1111/j.2517-6161.1958.tb00294.x",
+    "title": "Renewal Theory and its Ramifications",
+    "authors": [
+     "Walter L. Smith"
+    ],
+    "year": 1958,
+    "venue": "Journal of the Royal Statistical Society Series B: Statistical Methodology",
+    "publisher": "Oxford University Press (OUP)",
+    "type": "journal-article",
+    "refs": 98,
+    "citedBy": 400,
+    "depositedReferences": 98
+   },
+   "backward": {
+    "deposited": 98,
+    "refsInRegistry": []
+   },
+   "forward": {
+    "openalex": "W2904350042",
+    "citedByOpenAlex": 606,
+    "topCiting": [
+     {
+      "title": "MONTE CARLO METHODS FOR SOLVING MULTIVARIABLE PROBLEMS",
+      "year": 1960,
+      "doi": "10.1111/j.1749-6632.1960.tb42846.x",
+      "citedBy": 629
+     },
+     {
+      "title": "Maintenance Policies for Stochastically Failing Equipment: A Survey",
+      "year": 1965,
+      "doi": "10.1287/mnsc.11.5.493",
+      "citedBy": 550
+     },
+     {
+      "title": "Random Walks: Theory and Selected Applications",
+      "year": 1982,
+      "doi": "10.1002/9780470142769.ch5",
+      "citedBy": 484
+     }
+    ]
+   }
+  }
+ ]
+}

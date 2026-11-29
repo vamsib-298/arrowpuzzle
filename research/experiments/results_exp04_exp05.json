@@ -1,0 +1,102 @@
+{
+  "exp04_prng_quality": [
+    {
+      "prng": "lcg_nr32_current",
+      "samples": 200000,
+      "nsPerDraw": 29.23,
+      "chiSquare1D_df15": 25.31,
+      "chiSquare2D_df63": 77.21,
+      "lag1Autocorrelation": 0.00073,
+      "lsbTransitionRate": 1,
+      "lsbPeriodDefect": true
+    },
+    {
+      "prng": "mulberry32",
+      "samples": 200000,
+      "nsPerDraw": 45.64,
+      "chiSquare1D_df15": 10.06,
+      "chiSquare2D_df63": 52.14,
+      "lag1Autocorrelation": 0.00011,
+      "lsbTransitionRate": 0.5012,
+      "lsbPeriodDefect": false
+    },
+    {
+      "prng": "splitmix32",
+      "samples": 200000,
+      "nsPerDraw": 34.3,
+      "chiSquare1D_df15": 12.93,
+      "chiSquare2D_df63": 46.61,
+      "lag1Autocorrelation": 0.00258,
+      "lsbTransitionRate": 0.5,
+      "lsbPeriodDefect": false
+    },
+    {
+      "prng": "xoshiro128pp",
+      "samples": 200000,
+      "nsPerDraw": 50.28,
+      "chiSquare1D_df15": 14.53,
+      "chiSquare2D_df63": 56.62,
+      "lag1Autocorrelation": -0.00378,
+      "lsbTransitionRate": 0.4988,
+      "lsbPeriodDefect": false
+    }
+  ],
+  "exp05_csp_vs_reverse": [
+    {
+      "case": "5x5_6arrows",
+      "trials": 10,
+      "cspForwardCheck": {
+        "solved": 10,
+        "budgetExhausted": 0,
+        "meanMs": 0.161,
+        "meanNodes": 7
+      },
+      "reverseConstruction": {
+        "solved": 10,
+        "meanMs": 0.19
+      }
+    },
+    {
+      "case": "7x7_12arrows",
+      "trials": 10,
+      "cspForwardCheck": {
+        "solved": 10,
+        "budgetExhausted": 0,
+        "meanMs": 0.252,
+        "meanNodes": 13
+      },
+      "reverseConstruction": {
+        "solved": 10,
+        "meanMs": 0.113
+      }
+    },
+    {
+      "case": "10x10_24arrows",
+      "trials": 10,
+      "cspForwardCheck": {
+        "solved": 10,
+        "budgetExhausted": 0,
+        "meanMs": 0.51,
+        "meanNodes": 25
+      },
+      "reverseConstruction": {
+        "solved": 10,
+        "meanMs": 0.359
+      }
+    },
+    {
+      "case": "12x12_40arrows",
+      "trials": 10,
+      "cspForwardCheck": {
+        "solved": 10,
+        "budgetExhausted": 0,
+        "meanMs": 1.656,
+        "meanNodes": 41
+      },
+      "reverseConstruction": {
+        "solved": 10,
+        "meanMs": 0.969
+      }
+    }
+  ]
+}

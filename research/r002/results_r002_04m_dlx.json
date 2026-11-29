@@ -1,0 +1,3892 @@
+{
+ "id": "R002-04M",
+ "method": "Algorithm X / Dancing Links with secondary items + incremental rules-1 acyclicity pruning",
+ "command": "node research\\r002\\r002_04m_dlx.cjs",
+ "quick": false,
+ "node": "v26.13.0",
+ "selfChecks": {
+  "dominoTilings4x4": {
+   "counted": 36,
+   "expected": 36,
+   "ok": true
+  },
+  "dominoTilings6x6": {
+   "counted": 6728,
+   "expected": 6728,
+   "ok": true
+  },
+  "secondaryToy": {
+   "solutions": [
+    "0,3",
+    "1,2",
+    "2,3",
+    "4"
+   ],
+   "expected": [
+    "0,3",
+    "1,2",
+    "2,3",
+    "4"
+   ],
+   "ok": true
+  },
+  "hookVsEngine_n4_L23": {
+   "orientedCovers": 135424,
+   "engineSolvable": 77508,
+   "mismatches": 0,
+   "ok": true
+  }
+ },
+ "exhaustive": [
+  {
+   "n": 4,
+   "lengths": [
+    2
+   ],
+   "unorientedRows": 24,
+   "complete": true,
+   "partitions": 36,
+   "orientedCovers": 9216,
+   "solvableOrientedCovers": 5288,
+   "solvableFraction": 0.5737847222222222,
+   "partitionsWithAtLeastOneSolvableOrientation": 36,
+   "noSolvableOrientationExample": null,
+   "perPartitionSolvableFraction": {
+    "min": 0.31640625,
+    "max": 0.68359375
+   },
+   "arrowsPerCover": {
+    "min": 8,
+    "max": 8
+   },
+   "byArrowCount": {
+    "8": {
+     "partitions": 36,
+     "oriented": 9216,
+     "solvable": 5288
+    }
+   },
+   "dlxNodes": 97,
+   "ms": 224
+  },
+  {
+   "n": 4,
+   "lengths": [
+    3
+   ],
+   "unorientedRows": 52,
+   "complete": true,
+   "partitions": 0,
+   "orientedCovers": 0,
+   "solvableOrientedCovers": 0,
+   "solvableFraction": null,
+   "partitionsWithAtLeastOneSolvableOrientation": 0,
+   "noSolvableOrientationExample": null,
+   "perPartitionSolvableFraction": {
+    "min": 1,
+    "max": 0
+   },
+   "arrowsPerCover": {
+    "min": null,
+    "max": 0
+   },
+   "byArrowCount": {},
+   "dlxNodes": 170,
+   "ms": 68
+  },
+  {
+   "n": 4,
+   "lengths": [
+    2,
+    3
+   ],
+   "unorientedRows": 76,
+   "complete": true,
+   "partitions": 1352,
+   "orientedCovers": 135424,
+   "solvableOrientedCovers": 77508,
+   "solvableFraction": 0.572335775047259,
+   "partitionsWithAtLeastOneSolvableOrientation": 1350,
+   "noSolvableOrientationExample": [
+    [
+     1,
+     0,
+     4
+    ],
+    [
+     2,
+     3,
+     7
+    ],
+    [
+     8,
+     12,
+     13
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     9,
+     10
+    ],
+    [
+     11,
+     15,
+     14
+    ]
+   ],
+   "perPartitionSolvableFraction": {
+    "min": 0,
+    "max": 0.9375
+   },
+   "arrowsPerCover": {
+    "min": 6,
+    "max": 8
+   },
+   "byArrowCount": {
+    "6": {
+     "partitions": 660,
+     "oriented": 42240,
+     "solvable": 23412
+    },
+    "7": {
+     "partitions": 656,
+     "oriented": 83968,
+     "solvable": 48808
+    },
+    "8": {
+     "partitions": 36,
+     "oriented": 9216,
+     "solvable": 5288
+    }
+   },
+   "dlxNodes": 3662,
+   "ms": 75
+  },
+  {
+   "n": 4,
+   "lengths": [
+    2,
+    3,
+    4
+   ],
+   "unorientedRows": 192,
+   "complete": true,
+   "partitions": 16288,
+   "orientedCovers": 866496,
+   "solvableOrientedCovers": 569998,
+   "solvableFraction": 0.6578195398478469,
+   "partitionsWithAtLeastOneSolvableOrientation": 15990,
+   "noSolvableOrientationExample": [
+    [
+     0,
+     1,
+     2,
+     3
+    ],
+    [
+     4,
+     5,
+     6,
+     7
+    ],
+    [
+     9,
+     8,
+     12,
+     13
+    ],
+    [
+     10,
+     11,
+     15,
+     14
+    ]
+   ],
+   "perPartitionSolvableFraction": {
+    "min": 0,
+    "max": 1
+   },
+   "arrowsPerCover": {
+    "min": 4,
+    "max": 8
+   },
+   "byArrowCount": {
+    "4": {
+     "partitions": 628,
+     "oriented": 10048,
+     "solvable": 7430
+    },
+    "5": {
+     "partitions": 7236,
+     "oriented": 231552,
+     "solvable": 162968
+    },
+    "6": {
+     "partitions": 7156,
+     "oriented": 457984,
+     "solvable": 297872
+    },
+    "7": {
+     "partitions": 1232,
+     "oriented": 157696,
+     "solvable": 96440
+    },
+    "8": {
+     "partitions": 36,
+     "oriented": 9216,
+     "solvable": 5288
+    }
+   },
+   "dlxNodes": 26821,
+   "ms": 814
+  },
+  {
+   "n": 5,
+   "lengths": [
+    2,
+    3
+   ],
+   "unorientedRows": 134,
+   "complete": true,
+   "partitions": 226922,
+   "orientedCovers": 283995136,
+   "solvableOrientedCovers": 83978640,
+   "solvableFraction": 0.2957045010799058,
+   "partitionsWithAtLeastOneSolvableOrientation": 226834,
+   "noSolvableOrientationExample": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3,
+     4
+    ],
+    [
+     6,
+     5,
+     10
+    ],
+    [
+     15,
+     20,
+     21
+    ],
+    [
+     8,
+     9,
+     14
+    ],
+    [
+     7,
+     12,
+     13
+    ],
+    [
+     11,
+     16
+    ],
+    [
+     18,
+     17,
+     22
+    ],
+    [
+     19,
+     24,
+     23
+    ]
+   ],
+   "perPartitionSolvableFraction": {
+    "min": 0,
+    "max": 0.71875
+   },
+   "arrowsPerCover": {
+    "min": 9,
+    "max": 12
+   },
+   "byArrowCount": {
+    "9": {
+     "partitions": 31414,
+     "oriented": 16083968,
+     "solvable": 4462784
+    },
+    "10": {
+     "partitions": 135800,
+     "oriented": 139059200,
+     "solvable": 40975832
+    },
+    "11": {
+     "partitions": 56500,
+     "oriented": 115712000,
+     "solvable": 34757344
+    },
+    "12": {
+     "partitions": 3208,
+     "oriented": 13139968,
+     "solvable": 3782680
+    }
+   },
+   "dlxNodes": 619400,
+   "ms": 57816
+  },
+  {
+   "n": 6,
+   "lengths": [
+    2
+   ],
+   "unorientedRows": 60,
+   "complete": true,
+   "partitions": 6728,
+   "orientedCovers": 1763704832,
+   "solvableOrientedCovers": 139328972,
+   "solvableFraction": 0.07899789662763707,
+   "partitionsWithAtLeastOneSolvableOrientation": 6728,
+   "noSolvableOrientationExample": null,
+   "perPartitionSolvableFraction": {
+    "min": 0.015625,
+    "max": 0.09613037109375
+   },
+   "arrowsPerCover": {
+    "min": 18,
+    "max": 18
+   },
+   "byArrowCount": {
+    "18": {
+     "partitions": 6728,
+     "oriented": 1763704832,
+     "solvable": 139328972
+    }
+   },
+   "dlxNodes": 18967,
+   "ms": 52813
+  },
+  {
+   "n": 6,
+   "lengths": [
+    3
+   ],
+   "unorientedRows": 148,
+   "complete": true,
+   "partitions": 80092,
+   "orientedCovers": 328056832,
+   "solvableOrientedCovers": 34806622,
+   "solvableFraction": 0.10609936634393885,
+   "partitionsWithAtLeastOneSolvableOrientation": 79812,
+   "noSolvableOrientationExample": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     3,
+     4,
+     5
+    ],
+    [
+     6,
+     7,
+     8
+    ],
+    [
+     9,
+     10,
+     11
+    ],
+    [
+     13,
+     12,
+     18
+    ],
+    [
+     24,
+     30,
+     31
+    ],
+    [
+     16,
+     17,
+     23
+    ],
+    [
+     29,
+     35,
+     34
+    ],
+    [
+     14,
+     15,
+     21
+    ],
+    [
+     22,
+     28,
+     27
+    ],
+    [
+     26,
+     32,
+     33
+    ],
+    [
+     20,
+     19,
+     25
+    ]
+   ],
+   "perPartitionSolvableFraction": {
+    "min": 0,
+    "max": 0.454833984375
+   },
+   "arrowsPerCover": {
+    "min": 12,
+    "max": 12
+   },
+   "byArrowCount": {
+    "12": {
+     "partitions": 80092,
+     "oriented": 328056832,
+     "solvable": 34806622
+    }
+   },
+   "dlxNodes": 179754,
+   "ms": 49596
+  }
+ ],
+ "bias": [
+  {
+   "n": 4,
+   "lengths": [
+    2
+   ],
+   "solvableCoversEnumerated": 5288,
+   "enumerateMs": 1317,
+   "samplerFailures": 0,
+   "randomizedDLX": {
+    "draws": 60000,
+    "chi2": 15248.7688,
+    "dof": 5287,
+    "tvDistance": 0.1983,
+    "maxHits": 40,
+    "minHits": 0,
+    "neverSampled": 7
+   },
+   "uniformBaseline": {
+    "draws": 60000,
+    "chi2": 5294.1088,
+    "dof": 5287,
+    "tvDistance": 0.1186,
+    "maxHits": 25,
+    "minHits": 2,
+    "neverSampled": 0
+   },
+   "marginals": {
+    "arrowCount": {
+     "exactUniform": {
+      "8": 1
+     },
+     "randomizedDLX": {
+      "8": 1
+     },
+     "uniformSample": {
+      "8": 1
+     },
+     "tvDLX": 0,
+     "tvUniformSample": 0
+    },
+    "depth": {
+     "exactUniform": {
+      "1": 0.003,
+      "2": 0.2443,
+      "3": 0.4062,
+      "4": 0.3056,
+      "5": 0.0363,
+      "6": 0.0045
+     },
+     "randomizedDLX": {
+      "1": 0.0015,
+      "2": 0.1883,
+      "3": 0.3492,
+      "4": 0.3901,
+      "5": 0.0595,
+      "6": 0.0114
+     },
+     "uniformSample": {
+      "1": 0.003,
+      "2": 0.2445,
+      "3": 0.4053,
+      "4": 0.3076,
+      "5": 0.0353,
+      "6": 0.0043
+     },
+     "tvDLX": 0.1145,
+     "tvUniformSample": 0.0022
+    }
+   }
+  },
+  {
+   "n": 4,
+   "lengths": [
+    2,
+    3
+   ],
+   "solvableCoversEnumerated": 77508,
+   "enumerateMs": 16399,
+   "samplerFailures": 0,
+   "randomizedDLX": {
+    "draws": 60000,
+    "chi2": 175443.468,
+    "dof": 77507,
+    "tvDistance": 0.6018,
+    "maxHits": 19,
+    "minHits": 0,
+    "neverSampled": 46642
+   },
+   "uniformBaseline": {
+    "draws": 60000,
+    "chi2": 77553.4476,
+    "dof": 77507,
+    "tvDistance": 0.4603,
+    "maxHits": 7,
+    "minHits": 0,
+    "neverSampled": 35675
+   },
+   "marginals": {
+    "arrowCount": {
+     "exactUniform": {
+      "6": 0.3021,
+      "7": 0.6297,
+      "8": 0.0682
+     },
+     "randomizedDLX": {
+      "6": 0.7255,
+      "7": 0.2715,
+      "8": 0.003
+     },
+     "uniformSample": {
+      "6": 0.3,
+      "7": 0.6315,
+      "8": 0.0685
+     },
+     "tvDLX": 0.4234,
+     "tvUniformSample": 0.0021
+    },
+    "depth": {
+     "exactUniform": {
+      "1": 0.0024,
+      "2": 0.1959,
+      "3": 0.4148,
+      "4": 0.2848,
+      "5": 0.0839,
+      "6": 0.0178,
+      "7": 0.0004
+     },
+     "randomizedDLX": {
+      "1": 0.0019,
+      "2": 0.1518,
+      "3": 0.3625,
+      "4": 0.3263,
+      "5": 0.1241,
+      "6": 0.0331,
+      "7": 0.0004
+     },
+     "uniformSample": {
+      "1": 0.0022,
+      "2": 0.199,
+      "3": 0.4142,
+      "4": 0.2849,
+      "5": 0.0821,
+      "6": 0.0172,
+      "7": 0.0004
+     },
+     "tvDLX": 0.097,
+     "tvUniformSample": 0.0032
+    }
+   }
+  }
+ ],
+ "compare": [
+  {
+   "n": 4,
+   "dlx": {
+    "n": 4,
+    "lengths": [
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "orientedRows": 1568,
+    "selfFacingDropped": 48,
+    "buildMs": 12.0514,
+    "requested": 100,
+    "failures": 0,
+    "attempts": 100,
+    "meanNodesPerAttempt": 5.35,
+    "meanPrunedPerAttempt": 0.9,
+    "distinct": 100,
+    "lengthHistogram": {
+     "2": 121,
+     "3": 80,
+     "4": 60,
+     "5": 52,
+     "6": 103
+    },
+    "summary": {
+     "boards": 100,
+     "arrows": {
+      "mean": 4.16,
+      "min": 3,
+      "p50": 4,
+      "max": 5
+     },
+     "coverage": {
+      "mean": 1,
+      "min": 1,
+      "p50": 1,
+      "max": 1
+     },
+     "depth": {
+      "mean": 2.78,
+      "min": 1,
+      "p50": 3,
+      "max": 5
+     },
+     "width": {
+      "mean": 2.23,
+      "min": 1,
+      "p50": 2,
+      "max": 4
+     },
+     "initialLegalRatio": {
+      "mean": 0.4808,
+      "min": 0.2,
+      "p50": 0.5,
+      "max": 1
+     },
+     "meanLength": {
+      "mean": 3.9413,
+      "min": 3.2,
+      "p50": 4,
+      "max": 5.3333
+     },
+     "ms": {
+      "mean": 1.1729,
+      "min": 0.2095,
+      "p50": 0.2573,
+      "max": 86.3901
+     },
+     "solvedRate": 1
+    }
+   },
+   "dlxDominoOnly": {
+    "n": 4,
+    "lengths": [
+     2
+    ],
+    "orientedRows": 48,
+    "selfFacingDropped": 0,
+    "buildMs": 0.4008,
+    "requested": 100,
+    "failures": 0,
+    "attempts": 100,
+    "meanNodesPerAttempt": 8,
+    "meanPrunedPerAttempt": 0.54,
+    "distinct": 100,
+    "lengthHistogram": {
+     "2": 800
+    },
+    "summary": {
+     "boards": 100,
+     "arrows": {
+      "mean": 8,
+      "min": 8,
+      "p50": 8,
+      "max": 8
+     },
+     "coverage": {
+      "mean": 1,
+      "min": 1,
+      "p50": 1,
+      "max": 1
+     },
+     "depth": {
+      "mean": 3.4,
+      "min": 2,
+      "p50": 3,
+      "max": 6
+     },
+     "width": {
+      "mean": 4.3,
+      "min": 2,
+      "p50": 4,
+      "max": 7
+     },
+     "initialLegalRatio": {
+      "mean": 0.475,
+      "min": 0.125,
+      "p50": 0.5,
+      "max": 0.875
+     },
+     "meanLength": {
+      "mean": 2,
+      "min": 2,
+      "p50": 2,
+      "max": 2
+     },
+     "ms": {
+      "mean": 0.0195,
+      "min": 0.0146,
+      "p50": 0.0182,
+      "max": 0.0667
+     },
+     "solvedRate": 1
+    }
+   },
+   "generator": [
+    {
+     "n": 4,
+     "count": "default",
+     "extra": {},
+     "requested": 100,
+     "nulls": 0,
+     "unsolved": 0,
+     "distinct": 2,
+     "strategies": {
+      "dense_serpentine": 100
+     },
+     "summary": {
+      "boards": 100,
+      "arrows": {
+       "mean": 8,
+       "min": 8,
+       "p50": 8,
+       "max": 8
+      },
+      "coverage": {
+       "mean": 1,
+       "min": 1,
+       "p50": 1,
+       "max": 1
+      },
+      "depth": {
+       "mean": 2,
+       "min": 2,
+       "p50": 2,
+       "max": 2
+      },
+      "width": {
+       "mean": 4,
+       "min": 4,
+       "p50": 4,
+       "max": 4
+      },
+      "initialLegalRatio": {
+       "mean": 0.5,
+       "min": 0.5,
+       "p50": 0.5,
+       "max": 0.5
+      },
+      "meanLength": {
+       "mean": 2,
+       "min": 2,
+       "p50": 2,
+       "max": 2
+      },
+      "ms": {
+       "mean": 0.1197,
+       "min": 0.0451,
+       "p50": 0.0639,
+       "max": 2.5263
+      },
+      "solvedRate": 1
+     }
+    },
+    {
+     "n": 4,
+     "count": 4,
+     "extra": {
+      "maxLength": 6
+     },
+     "requested": 100,
+     "nulls": 0,
+     "unsolved": 0,
+     "distinct": 100,
+     "strategies": {
+      "reverse_constructor": 100
+     },
+     "summary": {
+      "boards": 100,
+      "arrows": {
+       "mean": 4,
+       "min": 4,
+       "p50": 4,
+       "max": 4
+      },
+      "coverage": {
+       "mean": 0.6175,
+       "min": 0.5,
+       "p50": 0.625,
+       "max": 0.75
+      },
+      "depth": {
+       "mean": 2.22,
+       "min": 1,
+       "p50": 2,
+       "max": 4
+      },
+      "width": {
+       "mean": 2.67,
+       "min": 1,
+       "p50": 3,
+       "max": 4
+      },
+      "initialLegalRatio": {
+       "mean": 0.665,
+       "min": 0.25,
+       "p50": 0.75,
+       "max": 1
+      },
+      "meanLength": {
+       "mean": 2.47,
+       "min": 2,
+       "p50": 2.5,
+       "max": 3
+      },
+      "ms": {
+       "mean": 0.1038,
+       "min": 0.0446,
+       "p50": 0.0704,
+       "max": 1.5922
+      },
+      "solvedRate": 1
+     }
+    },
+    {
+     "n": 4,
+     "count": 6,
+     "extra": {
+      "maxLength": 6
+     },
+     "requested": 100,
+     "nulls": 24,
+     "unsolved": 0,
+     "distinct": 76,
+     "strategies": {
+      "reverse_constructor": 100
+     },
+     "summary": {
+      "boards": 76,
+      "arrows": {
+       "mean": 6,
+       "min": 6,
+       "p50": 6,
+       "max": 6
+      },
+      "coverage": {
+       "mean": 0.889,
+       "min": 0.75,
+       "p50": 0.875,
+       "max": 1
+      },
+      "depth": {
+       "mean": 2.5263,
+       "min": 1,
+       "p50": 2,
+       "max": 4
+      },
+      "width": {
+       "mean": 3.9079,
+       "min": 2,
+       "p50": 4,
+       "max": 6
+      },
+      "initialLegalRatio": {
+       "mean": 0.6491,
+       "min": 0.3333,
+       "p50": 0.6667,
+       "max": 1
+      },
+      "meanLength": {
+       "mean": 2.3706,
+       "min": 2,
+       "p50": 2.3333,
+       "max": 2.6667
+      },
+      "ms": {
+       "mean": 0.1003,
+       "min": 0.0381,
+       "p50": 0.088,
+       "max": 0.3521
+      },
+      "solvedRate": 1
+     }
+    },
+    {
+     "n": 4,
+     "count": 8,
+     "extra": {
+      "maxLength": 6
+     },
+     "requested": 100,
+     "nulls": 0,
+     "unsolved": 0,
+     "distinct": 2,
+     "strategies": {
+      "dense_serpentine": 100
+     },
+     "summary": {
+      "boards": 100,
+      "arrows": {
+       "mean": 8,
+       "min": 8,
+       "p50": 8,
+       "max": 8
+      },
+      "coverage": {
+       "mean": 1,
+       "min": 1,
+       "p50": 1,
+       "max": 1
+      },
+      "depth": {
+       "mean": 2,
+       "min": 2,
+       "p50": 2,
+       "max": 2
+      },
+      "width": {
+       "mean": 4,
+       "min": 4,
+       "p50": 4,
+       "max": 4
+      },
+      "initialLegalRatio": {
+       "mean": 0.5,
+       "min": 0.5,
+       "p50": 0.5,
+       "max": 0.5
+      },
+      "meanLength": {
+       "mean": 2,
+       "min": 2,
+       "p50": 2,
+       "max": 2
+      },
+      "ms": {
+       "mean": 0.0865,
+       "min": 0.0249,
+       "p50": 0.0376,
+       "max": 3.8986
+      },
+      "solvedRate": 1
+     }
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "dlx": {
+    "n": 5,
+    "lengths": [
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "orientedRows": 3712,
+    "selfFacingDropped": 96,
+    "buildMs": 23.254,
+    "requested": 100,
+    "failures": 0,
+    "attempts": 100,
+    "meanNodesPerAttempt": 7.98,
+    "meanPrunedPerAttempt": 2.22,
+    "distinct": 100,
+    "lengthHistogram": {
+     "2": 133,
+     "3": 83,
+     "4": 81,
+     "5": 121,
+     "6": 176
+    },
+    "summary": {
+     "boards": 100,
+     "arrows": {
+      "mean": 5.94,
+      "min": 5,
+      "p50": 6,
+      "max": 7
+     },
+     "coverage": {
+      "mean": 1,
+      "min": 1,
+      "p50": 1,
+      "max": 1
+     },
+     "depth": {
+      "mean": 3.6,
+      "min": 2,
+      "p50": 4,
+      "max": 6
+     },
+     "width": {
+      "mean": 2.88,
+      "min": 1,
+      "p50": 3,
+      "max": 5
+     },
+     "initialLegalRatio": {
+      "mean": 0.3996,
+      "min": 0.1429,
+      "p50": 0.4,
+      "max": 0.8
+     },
+     "meanLength": {
+      "mean": 4.2595,
+      "min": 3.5714,
+      "p50": 4.1667,
+      "max": 5
+     },
+     "ms": {
+      "mean": 7.3729,
+      "min": 0.4592,
+      "p50": 0.5973,
+      "max": 304.6735
+     },
+     "solvedRate": 1
+    }
+   },
+   "dlxDominoOnly": null,
+   "generator": [
+    {
+     "n": 5,
+     "count": "default",
+     "extra": {},
+     "requested": 100,
+     "nulls": 80,
+     "unsolved": 0,
+     "distinct": 20,
+     "strategies": {
+      "reverse_constructor": 100
+     },
+     "summary": {
+      "boards": 20,
+      "arrows": {
+       "mean": 10,
+       "min": 10,
+       "p50": 10,
+       "max": 10
+      },
+      "coverage": {
+       "mean": 0.908,
+       "min": 0.84,
+       "p50": 0.92,
+       "max": 1
+      },
+      "depth": {
+       "mean": 3.5,
+       "min": 1,
+       "p50": 3,
+       "max": 6
+      },
+      "width": {
+       "mean": 6.2,
+       "min": 3,
+       "p50": 6,
+       "max": 10
+      },
+      "initialLegalRatio": {
+       "mean": 0.605,
+       "min": 0.3,
+       "p50": 0.6,
+       "max": 1
+      },
+      "meanLength": {
+       "mean": 2.27,
+       "min": 2.1,
+       "p50": 2.3,
+       "max": 2.5
+      },
+      "ms": {
+       "mean": 0.4801,
+       "min": 0.0862,
+       "p50": 0.1496,
+       "max": 6.577
+      },
+      "solvedRate": 1
+     }
+    },
+    {
+     "n": 5,
+     "count": 6,
+     "extra": {
+      "maxLength": 6
+     },
+     "requested": 100,
+     "nulls": 0,
+     "unsolved": 0,
+     "distinct": 100,
+     "strategies": {
+      "reverse_constructor": 100
+     },
+     "summary": {
+      "boards": 100,
+      "arrows": {
+       "mean": 6,
+       "min": 6,
+       "p50": 6,
+       "max": 6
+      },
+      "coverage": {
+       "mean": 0.6028,
+       "min": 0.52,
+       "p50": 0.6,
+       "max": 0.72
+      },
+      "depth": {
+       "mean": 3.2,
+       "min": 1,
+       "p50": 3,
+       "max": 5
+      },
+      "width": {
+       "mean": 3.28,
+       "min": 2,
+       "p50": 3,
+       "max": 6
+      },
+      "initialLegalRatio": {
+       "mean": 0.5383,
+       "min": 0.1667,
+       "p50": 0.5,
+       "max": 1
+      },
+      "meanLength": {
+       "mean": 2.5117,
+       "min": 2.1667,
+       "p50": 2.5,
+       "max": 3
+      },
+      "ms": {
+       "mean": 3.475,
+       "min": 0.0464,
+       "p50": 0.0643,
+       "max": 339.605
+      },
+      "solvedRate": 1
+     }
+    },
+    {
+     "n": 5,
+     "count": 10,
+     "extra": {
+      "maxLength": 6
+     },
+     "requested": 100,
+     "nulls": 80,
+     "unsolved": 0,
+     "distinct": 20,
+     "strategies": {
+      "reverse_constructor": 100
+     },
+     "summary": {
+      "boards": 20,
+      "arrows": {
+       "mean": 10,
+       "min": 10,
+       "p50": 10,
+       "max": 10
+      },
+      "coverage": {
+       "mean": 0.908,
+       "min": 0.84,
+       "p50": 0.92,
+       "max": 1
+      },
+      "depth": {
+       "mean": 3.5,
+       "min": 1,
+       "p50": 3,
+       "max": 6
+      },
+      "width": {
+       "mean": 6.2,
+       "min": 3,
+       "p50": 6,
+       "max": 10
+      },
+      "initialLegalRatio": {
+       "mean": 0.605,
+       "min": 0.3,
+       "p50": 0.6,
+       "max": 1
+      },
+      "meanLength": {
+       "mean": 2.27,
+       "min": 2.1,
+       "p50": 2.3,
+       "max": 2.5
+      },
+      "ms": {
+       "mean": 0.1331,
+       "min": 0.0793,
+       "p50": 0.1146,
+       "max": 0.3165
+      },
+      "solvedRate": 1
+     }
+    },
+    {
+     "n": 5,
+     "count": 12,
+     "extra": {
+      "maxLength": 6
+     },
+     "requested": 100,
+     "nulls": 0,
+     "unsolved": 0,
+     "distinct": 24,
+     "strategies": {
+      "dense_serpentine": 100
+     },
+     "summary": {
+      "boards": 100,
+      "arrows": {
+       "mean": 12,
+       "min": 12,
+       "p50": 12,
+       "max": 12
+      },
+      "coverage": {
+       "mean": 0.9704,
+       "min": 0.96,
+       "p50": 0.96,
+       "max": 1
+      },
+      "depth": {
+       "mean": 4.1,
+       "min": 4,
+       "p50": 4,
+       "max": 6
+      },
+      "width": {
+       "mean": 4.95,
+       "min": 4,
+       "p50": 5,
+       "max": 5
+      },
+      "initialLegalRatio": {
+       "mean": 0.3292,
+       "min": 0.25,
+       "p50": 0.3333,
+       "max": 0.3333
+      },
+      "meanLength": {
+       "mean": 2.0217,
+       "min": 2,
+       "p50": 2,
+       "max": 2.0833
+      },
+      "ms": {
+       "mean": 0.1607,
+       "min": 0.0766,
+       "p50": 0.1452,
+       "max": 0.6997
+      },
+      "solvedRate": 1
+     }
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "dlx": {
+    "n": 6,
+    "lengths": [
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "orientedRows": 6728,
+    "selfFacingDropped": 160,
+    "buildMs": 158.403,
+    "requested": 100,
+    "failures": 0,
+    "attempts": 100,
+    "meanNodesPerAttempt": 11.04,
+    "meanPrunedPerAttempt": 3.93,
+    "distinct": 100,
+    "lengthHistogram": {
+     "2": 177,
+     "3": 114,
+     "4": 102,
+     "5": 174,
+     "6": 271
+    },
+    "summary": {
+     "boards": 100,
+     "arrows": {
+      "mean": 8.38,
+      "min": 7,
+      "p50": 8,
+      "max": 10
+     },
+     "coverage": {
+      "mean": 1,
+      "min": 1,
+      "p50": 1,
+      "max": 1
+     },
+     "depth": {
+      "mean": 4.66,
+      "min": 2,
+      "p50": 5,
+      "max": 8
+     },
+     "width": {
+      "mean": 3.52,
+      "min": 2,
+      "p50": 4,
+      "max": 6
+     },
+     "initialLegalRatio": {
+      "mean": 0.3375,
+      "min": 0.1111,
+      "p50": 0.3333,
+      "max": 0.6667
+     },
+     "meanLength": {
+      "mean": 4.3249,
+      "min": 3.6,
+      "p50": 4.5,
+      "max": 5.1429
+     },
+     "ms": {
+      "mean": 3.8578,
+      "min": 0.9068,
+      "p50": 1.3057,
+      "max": 106.9125
+     },
+     "solvedRate": 1
+    }
+   },
+   "dlxDominoOnly": {
+    "n": 6,
+    "lengths": [
+     2
+    ],
+    "orientedRows": 120,
+    "selfFacingDropped": 0,
+    "buildMs": 0.282,
+    "requested": 100,
+    "failures": 0,
+    "attempts": 100,
+    "meanNodesPerAttempt": 18.04,
+    "meanPrunedPerAttempt": 2.92,
+    "distinct": 100,
+    "lengthHistogram": {
+     "2": 1800
+    },
+    "summary": {
+     "boards": 100,
+     "arrows": {
+      "mean": 18,
+      "min": 18,
+      "p50": 18,
+      "max": 18
+     },
+     "coverage": {
+      "mean": 1,
+      "min": 1,
+      "p50": 1,
+      "max": 1
+     },
+     "depth": {
+      "mean": 6.6,
+      "min": 3,
+      "p50": 6,
+      "max": 10
+     },
+     "width": {
+      "mean": 6.9,
+      "min": 4,
+      "p50": 7,
+      "max": 11
+     },
+     "initialLegalRatio": {
+      "mean": 0.32,
+      "min": 0.1111,
+      "p50": 0.3333,
+      "max": 0.5556
+     },
+     "meanLength": {
+      "mean": 2,
+      "min": 2,
+      "p50": 2,
+      "max": 2
+     },
+     "ms": {
+      "mean": 0.0925,
+      "min": 0.0412,
+      "p50": 0.0561,
+      "max": 3.3968
+     },
+     "solvedRate": 1
+    }
+   },
+   "generator": [
+    {
+     "n": 6,
+     "count": "default",
+     "extra": {},
+     "requested": 100,
+     "nulls": 2,
+     "unsolved": 0,
+     "distinct": 98,
+     "strategies": {
+      "reverse_constructor": 100
+     },
+     "summary": {
+      "boards": 98,
+      "arrows": {
+       "mean": 10,
+       "min": 10,
+       "p50": 10,
+       "max": 10
+      },
+      "coverage": {
+       "mean": 0.6925,
+       "min": 0.6111,
+       "p50": 0.6944,
+       "max": 0.8056
+      },
+      "depth": {
+       "mean": 4.2449,
+       "min": 2,
+       "p50": 4,
+       "max": 7
+      },
+      "width": {
+       "mean": 5.3571,
+       "min": 2,
+       "p50": 5,
+       "max": 8
+      },
+      "initialLegalRatio": {
+       "mean": 0.5163,
+       "min": 0.2,
+       "p50": 0.5,
+       "max": 0.8
+      },
+      "meanLength": {
+       "mean": 2.4929,
+       "min": 2.2,
+       "p50": 2.5,
+       "max": 2.9
+      },
+      "ms": {
+       "mean": 0.2795,
+       "min": 0.0685,
+       "p50": 0.1666,
+       "max": 4.2853
+      },
+      "solvedRate": 1
+     }
+    },
+    {
+     "n": 6,
+     "count": 8,
+     "extra": {
+      "maxLength": 6
+     },
+     "requested": 100,
+     "nulls": 0,
+     "unsolved": 0,
+     "distinct": 100,
+     "strategies": {
+      "reverse_constructor": 100
+     },
+     "summary": {
+      "boards": 100,
+      "arrows": {
+       "mean": 8,
+       "min": 8,
+       "p50": 8,
+       "max": 8
+      },
+      "coverage": {
+       "mean": 0.5575,
+       "min": 0.4722,
+       "p50": 0.5556,
+       "max": 0.6389
+      },
+      "depth": {
+       "mean": 4,
+       "min": 2,
+       "p50": 4,
+       "max": 7
+      },
+      "width": {
+       "mean": 4.16,
+       "min": 2,
+       "p50": 4,
+       "max": 6
+      },
+      "initialLegalRatio": {
+       "mean": 0.495,
+       "min": 0.125,
+       "p50": 0.5,
+       "max": 0.75
+      },
+      "meanLength": {
+       "mean": 2.5088,
+       "min": 2.125,
+       "p50": 2.5,
+       "max": 2.875
+      },
+      "ms": {
+       "mean": 0.0836,
+       "min": 0.0575,
+       "p50": 0.0711,
+       "max": 0.2596
+      },
+      "solvedRate": 1
+     }
+    },
+    {
+     "n": 6,
+     "count": 14,
+     "extra": {
+      "maxLength": 6
+     },
+     "requested": 100,
+     "nulls": 88,
+     "unsolved": 0,
+     "distinct": 12,
+     "strategies": {
+      "reverse_constructor": 100
+     },
+     "summary": {
+      "boards": 12,
+      "arrows": {
+       "mean": 14,
+       "min": 14,
+       "p50": 14,
+       "max": 14
+      },
+      "coverage": {
+       "mean": 0.8935,
+       "min": 0.8333,
+       "p50": 0.8889,
+       "max": 1
+      },
+      "depth": {
+       "mean": 4.1667,
+       "min": 3,
+       "p50": 5,
+       "max": 5
+      },
+      "width": {
+       "mean": 8.4167,
+       "min": 7,
+       "p50": 8,
+       "max": 11
+      },
+      "initialLegalRatio": {
+       "mean": 0.5833,
+       "min": 0.4286,
+       "p50": 0.5714,
+       "max": 0.7857
+      },
+      "meanLength": {
+       "mean": 2.2976,
+       "min": 2.1429,
+       "p50": 2.2857,
+       "max": 2.5714
+      },
+      "ms": {
+       "mean": 0.1504,
+       "min": 0.0963,
+       "p50": 0.1335,
+       "max": 0.2841
+      },
+      "solvedRate": 1
+     }
+    },
+    {
+     "n": 6,
+     "count": 18,
+     "extra": {
+      "maxLength": 6
+     },
+     "requested": 100,
+     "nulls": 0,
+     "unsolved": 0,
+     "distinct": 2,
+     "strategies": {
+      "dense_serpentine": 100
+     },
+     "summary": {
+      "boards": 100,
+      "arrows": {
+       "mean": 18,
+       "min": 18,
+       "p50": 18,
+       "max": 18
+      },
+      "coverage": {
+       "mean": 1,
+       "min": 1,
+       "p50": 1,
+       "max": 1
+      },
+      "depth": {
+       "mean": 3,
+       "min": 3,
+       "p50": 3,
+       "max": 3
+      },
+      "width": {
+       "mean": 6,
+       "min": 6,
+       "p50": 6,
+       "max": 6
+      },
+      "initialLegalRatio": {
+       "mean": 0.3333,
+       "min": 0.3333,
+       "p50": 0.3333,
+       "max": 0.3333
+      },
+      "meanLength": {
+       "mean": 2,
+       "min": 2,
+       "p50": 2,
+       "max": 2
+      },
+      "ms": {
+       "mean": 1.1451,
+       "min": 0.0742,
+       "p50": 0.1019,
+       "max": 101.4454
+      },
+      "solvedRate": 1
+     }
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "dlx": {
+    "n": 7,
+    "lengths": [
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "orientedRows": 10600,
+    "selfFacingDropped": 240,
+    "buildMs": 145.3361,
+    "requested": 100,
+    "failures": 0,
+    "attempts": 100,
+    "meanNodesPerAttempt": 15.32,
+    "meanPrunedPerAttempt": 5.68,
+    "distinct": 100,
+    "lengthHistogram": {
+     "2": 220,
+     "3": 145,
+     "4": 134,
+     "5": 213,
+     "6": 404
+    },
+    "summary": {
+     "boards": 100,
+     "arrows": {
+      "mean": 11.16,
+      "min": 9,
+      "p50": 11,
+      "max": 14
+     },
+     "coverage": {
+      "mean": 1,
+      "min": 1,
+      "p50": 1,
+      "max": 1
+     },
+     "depth": {
+      "mean": 5.77,
+      "min": 3,
+      "p50": 6,
+      "max": 11
+     },
+     "width": {
+      "mean": 4.31,
+      "min": 2,
+      "p50": 4,
+      "max": 7
+     },
+     "initialLegalRatio": {
+      "mean": 0.2809,
+      "min": 0.0714,
+      "p50": 0.2727,
+      "max": 0.6
+     },
+     "meanLength": {
+      "mean": 4.4265,
+      "min": 3.5,
+      "p50": 4.4545,
+      "max": 5.4444
+     },
+     "ms": {
+      "mean": 13.1467,
+      "min": 1.4428,
+      "p50": 2.1254,
+      "max": 196.2908
+     },
+     "solvedRate": 1
+    }
+   },
+   "dlxDominoOnly": null,
+   "generator": [
+    {
+     "n": 7,
+     "count": "default",
+     "extra": {},
+     "requested": 100,
+     "nulls": 0,
+     "unsolved": 0,
+     "distinct": 100,
+     "strategies": {
+      "reverse_constructor": 100
+     },
+     "summary": {
+      "boards": 100,
+      "arrows": {
+       "mean": 10,
+       "min": 10,
+       "p50": 10,
+       "max": 10
+      },
+      "coverage": {
+       "mean": 0.5073,
+       "min": 0.449,
+       "p50": 0.5102,
+       "max": 0.5714
+      },
+      "depth": {
+       "mean": 4.35,
+       "min": 2,
+       "p50": 4,
+       "max": 9
+      },
+      "width": {
+       "mean": 5.01,
+       "min": 2,
+       "p50": 5,
+       "max": 8
+      },
+      "initialLegalRatio": {
+       "mean": 0.481,
+       "min": 0.2,
+       "p50": 0.5,
+       "max": 0.8
+      },
+      "meanLength": {
+       "mean": 2.486,
+       "min": 2.2,
+       "p50": 2.5,
+       "max": 2.8
+      },
+      "ms": {
+       "mean": 0.1619,
+       "min": 0.0641,
+       "p50": 0.0832,
+       "max": 5.4371
+      },
+      "solvedRate": 1
+     }
+    },
+    {
+     "n": 7,
+     "count": 11,
+     "extra": {
+      "maxLength": 6
+     },
+     "requested": 100,
+     "nulls": 0,
+     "unsolved": 0,
+     "distinct": 100,
+     "strategies": {
+      "reverse_constructor": 100
+     },
+     "summary": {
+      "boards": 100,
+      "arrows": {
+       "mean": 11,
+       "min": 11,
+       "p50": 11,
+       "max": 11
+      },
+      "coverage": {
+       "mean": 0.5565,
+       "min": 0.4898,
+       "p50": 0.551,
+       "max": 0.6122
+      },
+      "depth": {
+       "mean": 4.51,
+       "min": 2,
+       "p50": 4,
+       "max": 10
+      },
+      "width": {
+       "mean": 5.54,
+       "min": 2,
+       "p50": 6,
+       "max": 9
+      },
+      "initialLegalRatio": {
+       "mean": 0.4809,
+       "min": 0.1818,
+       "p50": 0.4545,
+       "max": 0.8182
+      },
+      "meanLength": {
+       "mean": 2.4791,
+       "min": 2.1818,
+       "p50": 2.4545,
+       "max": 2.7273
+      },
+      "ms": {
+       "mean": 0.1044,
+       "min": 0.0681,
+       "p50": 0.0871,
+       "max": 0.9778
+      },
+      "solvedRate": 1
+     }
+    },
+    {
+     "n": 7,
+     "count": 19,
+     "extra": {
+      "maxLength": 6
+     },
+     "requested": 100,
+     "nulls": 98,
+     "unsolved": 0,
+     "distinct": 2,
+     "strategies": {
+      "reverse_constructor": 100
+     },
+     "summary": {
+      "boards": 2,
+      "arrows": {
+       "mean": 19,
+       "min": 19,
+       "p50": 19,
+       "max": 19
+      },
+      "coverage": {
+       "mean": 0.9082,
+       "min": 0.898,
+       "p50": 0.9184,
+       "max": 0.9184
+      },
+      "depth": {
+       "mean": 4.5,
+       "min": 3,
+       "p50": 6,
+       "max": 6
+      },
+      "width": {
+       "mean": 10.5,
+       "min": 9,
+       "p50": 12,
+       "max": 12
+      },
+      "initialLegalRatio": {
+       "mean": 0.5263,
+       "min": 0.4737,
+       "p50": 0.5789,
+       "max": 0.5789
+      },
+      "meanLength": {
+       "mean": 2.3421,
+       "min": 2.3158,
+       "p50": 2.3684,
+       "max": 2.3684
+      },
+      "ms": {
+       "mean": 0.2129,
+       "min": 0.1697,
+       "p50": 0.2562,
+       "max": 0.2562
+      },
+      "solvedRate": 1
+     }
+    },
+    {
+     "n": 7,
+     "count": 24,
+     "extra": {
+      "maxLength": 6
+     },
+     "requested": 100,
+     "nulls": 0,
+     "unsolved": 0,
+     "distinct": 24,
+     "strategies": {
+      "dense_serpentine": 100
+     },
+     "summary": {
+      "boards": 100,
+      "arrows": {
+       "mean": 24,
+       "min": 24,
+       "p50": 24,
+       "max": 24
+      },
+      "coverage": {
+       "mean": 0.9849,
+       "min": 0.9796,
+       "p50": 0.9796,
+       "max": 1
+      },
+      "depth": {
+       "mean": 6,
+       "min": 6,
+       "p50": 6,
+       "max": 6
+      },
+      "width": {
+       "mean": 7,
+       "min": 7,
+       "p50": 7,
+       "max": 7
+      },
+      "initialLegalRatio": {
+       "mean": 0.2083,
+       "min": 0.2083,
+       "p50": 0.2083,
+       "max": 0.2083
+      },
+      "meanLength": {
+       "mean": 2.0108,
+       "min": 2,
+       "p50": 2,
+       "max": 2.0417
+      },
+      "ms": {
+       "mean": 0.1686,
+       "min": 0.101,
+       "p50": 0.1259,
+       "max": 2.8547
+      },
+      "solvedRate": 1
+     }
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "dlx": {
+    "n": 8,
+    "lengths": [
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "orientedRows": 15328,
+    "selfFacingDropped": 336,
+    "buildMs": 370.0748,
+    "requested": 100,
+    "failures": 0,
+    "attempts": 100,
+    "meanNodesPerAttempt": 21.96,
+    "meanPrunedPerAttempt": 19.33,
+    "distinct": 100,
+    "lengthHistogram": {
+     "2": 262,
+     "3": 177,
+     "4": 168,
+     "5": 253,
+     "6": 568
+    },
+    "summary": {
+     "boards": 100,
+     "arrows": {
+      "mean": 14.28,
+      "min": 12,
+      "p50": 14,
+      "max": 16
+     },
+     "coverage": {
+      "mean": 1,
+      "min": 1,
+      "p50": 1,
+      "max": 1
+     },
+     "depth": {
+      "mean": 7.21,
+      "min": 3,
+      "p50": 7,
+      "max": 11
+     },
+     "width": {
+      "mean": 4.73,
+      "min": 2,
+      "p50": 5,
+      "max": 8
+     },
+     "initialLegalRatio": {
+      "mean": 0.2426,
+      "min": 0.0625,
+      "p50": 0.25,
+      "max": 0.5385
+     },
+     "meanLength": {
+      "mean": 4.509,
+      "min": 4,
+      "p50": 4.5714,
+      "max": 5.3333
+     },
+     "ms": {
+      "mean": 14.4726,
+      "min": 2.1232,
+      "p50": 3.5923,
+      "max": 274.952
+     },
+     "solvedRate": 1
+    }
+   },
+   "dlxDominoOnly": {
+    "n": 8,
+    "lengths": [
+     2
+    ],
+    "orientedRows": 224,
+    "selfFacingDropped": 0,
+    "buildMs": 1.1941,
+    "requested": 100,
+    "failures": 0,
+    "attempts": 100,
+    "meanNodesPerAttempt": 35.82,
+    "meanPrunedPerAttempt": 13.68,
+    "distinct": 100,
+    "lengthHistogram": {
+     "2": 3200
+    },
+    "summary": {
+     "boards": 100,
+     "arrows": {
+      "mean": 32,
+      "min": 32,
+      "p50": 32,
+      "max": 32
+     },
+     "coverage": {
+      "mean": 1,
+      "min": 1,
+      "p50": 1,
+      "max": 1
+     },
+     "depth": {
+      "mean": 10.52,
+      "min": 6,
+      "p50": 10,
+      "max": 19
+     },
+     "width": {
+      "mean": 9.83,
+      "min": 7,
+      "p50": 10,
+      "max": 14
+     },
+     "initialLegalRatio": {
+      "mean": 0.2484,
+      "min": 0.125,
+      "p50": 0.25,
+      "max": 0.4063
+     },
+     "meanLength": {
+      "mean": 2,
+      "min": 2,
+      "p50": 2,
+      "max": 2
+     },
+     "ms": {
+      "mean": 2.2531,
+      "min": 0.1211,
+      "p50": 0.1665,
+      "max": 142.1604
+     },
+     "solvedRate": 1
+    }
+   },
+   "generator": [
+    {
+     "n": 8,
+     "count": "default",
+     "extra": {},
+     "requested": 100,
+     "nulls": 0,
+     "unsolved": 0,
+     "distinct": 100,
+     "strategies": {
+      "reverse_constructor": 100
+     },
+     "summary": {
+      "boards": 100,
+      "arrows": {
+       "mean": 10,
+       "min": 10,
+       "p50": 10,
+       "max": 10
+      },
+      "coverage": {
+       "mean": 0.5964,
+       "min": 0.4531,
+       "p50": 0.5938,
+       "max": 0.7813
+      },
+      "depth": {
+       "mean": 4.21,
+       "min": 2,
+       "p50": 4,
+       "max": 7
+      },
+      "width": {
+       "mean": 5.06,
+       "min": 3,
+       "p50": 5,
+       "max": 8
+      },
+      "initialLegalRatio": {
+       "mean": 0.486,
+       "min": 0.3,
+       "p50": 0.5,
+       "max": 0.8
+      },
+      "meanLength": {
+       "mean": 3.817,
+       "min": 2.9,
+       "p50": 3.8,
+       "max": 5
+      },
+      "ms": {
+       "mean": 1.0517,
+       "min": 0.1056,
+       "p50": 0.1611,
+       "max": 81.74
+      },
+      "solvedRate": 1
+     }
+    },
+    {
+     "n": 8,
+     "count": 14,
+     "extra": {
+      "maxLength": 6
+     },
+     "requested": 100,
+     "nulls": 0,
+     "unsolved": 0,
+     "distinct": 100,
+     "strategies": {
+      "reverse_constructor": 100
+     },
+     "summary": {
+      "boards": 100,
+      "arrows": {
+       "mean": 14,
+       "min": 14,
+       "p50": 14,
+       "max": 14
+      },
+      "coverage": {
+       "mean": 0.5455,
+       "min": 0.4688,
+       "p50": 0.5469,
+       "max": 0.6094
+      },
+      "depth": {
+       "mean": 4.89,
+       "min": 2,
+       "p50": 5,
+       "max": 8
+      },
+      "width": {
+       "mean": 6.98,
+       "min": 4,
+       "p50": 7,
+       "max": 9
+      },
+      "initialLegalRatio": {
+       "mean": 0.4671,
+       "min": 0.2143,
+       "p50": 0.5,
+       "max": 0.6429
+      },
+      "meanLength": {
+       "mean": 2.4936,
+       "min": 2.1429,
+       "p50": 2.5,
+       "max": 2.7857
+      },
+      "ms": {
+       "mean": 1.285,
+       "min": 0.102,
+       "p50": 0.1717,
+       "max": 108.9018
+      },
+      "solvedRate": 1
+     }
+    },
+    {
+     "n": 8,
+     "count": 25,
+     "extra": {
+      "maxLength": 6
+     },
+     "requested": 100,
+     "nulls": 99,
+     "unsolved": 0,
+     "distinct": 1,
+     "strategies": {
+      "reverse_constructor": 100
+     },
+     "summary": {
+      "boards": 1,
+      "arrows": {
+       "mean": 25,
+       "min": 25,
+       "p50": 25,
+       "max": 25
+      },
+      "coverage": {
+       "mean": 0.8594,
+       "min": 0.8594,
+       "p50": 0.8594,
+       "max": 0.8594
+      },
+      "depth": {
+       "mean": 6,
+       "min": 6,
+       "p50": 6,
+       "max": 6
+      },
+      "width": {
+       "mean": 13,
+       "min": 13,
+       "p50": 13,
+       "max": 13
+      },
+      "initialLegalRatio": {
+       "mean": 0.52,
+       "min": 0.52,
+       "p50": 0.52,
+       "max": 0.52
+      },
+      "meanLength": {
+       "mean": 2.2,
+       "min": 2.2,
+       "p50": 2.2,
+       "max": 2.2
+      },
+      "ms": {
+       "mean": 0.287,
+       "min": 0.287,
+       "p50": 0.287,
+       "max": 0.287
+      },
+      "solvedRate": 1
+     }
+    },
+    {
+     "n": 8,
+     "count": 32,
+     "extra": {
+      "maxLength": 6
+     },
+     "requested": 100,
+     "nulls": 0,
+     "unsolved": 0,
+     "distinct": 2,
+     "strategies": {
+      "dense_serpentine": 100
+     },
+     "summary": {
+      "boards": 100,
+      "arrows": {
+       "mean": 32,
+       "min": 32,
+       "p50": 32,
+       "max": 32
+      },
+      "coverage": {
+       "mean": 1,
+       "min": 1,
+       "p50": 1,
+       "max": 1
+      },
+      "depth": {
+       "mean": 4,
+       "min": 4,
+       "p50": 4,
+       "max": 4
+      },
+      "width": {
+       "mean": 8,
+       "min": 8,
+       "p50": 8,
+       "max": 8
+      },
+      "initialLegalRatio": {
+       "mean": 0.25,
+       "min": 0.25,
+       "p50": 0.25,
+       "max": 0.25
+      },
+      "meanLength": {
+       "mean": 2,
+       "min": 2,
+       "p50": 2,
+       "max": 2
+      },
+      "ms": {
+       "mean": 1.0425,
+       "min": 0.1166,
+       "p50": 0.1564,
+       "max": 78.5818
+      },
+      "solvedRate": 1
+     }
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "dlx": {
+    "n": 10,
+    "lengths": [
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "orientedRows": 27352,
+    "selfFacingDropped": 576,
+    "buildMs": 437.7829,
+    "requested": 100,
+    "failures": 0,
+    "attempts": 100,
+    "meanNodesPerAttempt": 28.81,
+    "meanPrunedPerAttempt": 18.77,
+    "distinct": 100,
+    "lengthHistogram": {
+     "2": 343,
+     "3": 249,
+     "4": 304,
+     "5": 431,
+     "6": 866
+    },
+    "summary": {
+     "boards": 100,
+     "arrows": {
+      "mean": 21.93,
+      "min": 18,
+      "p50": 22,
+      "max": 24
+     },
+     "coverage": {
+      "mean": 1,
+      "min": 1,
+      "p50": 1,
+      "max": 1
+     },
+     "depth": {
+      "mean": 10.23,
+      "min": 6,
+      "p50": 10,
+      "max": 14
+     },
+     "width": {
+      "mean": 6.12,
+      "min": 3,
+      "p50": 6,
+      "max": 10
+     },
+     "initialLegalRatio": {
+      "mean": 0.1947,
+      "min": 0.0435,
+      "p50": 0.1818,
+      "max": 0.381
+     },
+     "meanLength": {
+      "mean": 4.5732,
+      "min": 4.1667,
+      "p50": 4.5455,
+      "max": 5.5556
+     },
+     "ms": {
+      "mean": 21.5159,
+      "min": 4.5484,
+      "p50": 6.6113,
+      "max": 166.3909
+     },
+     "solvedRate": 1
+    }
+   },
+   "dlxDominoOnly": {
+    "n": 10,
+    "lengths": [
+     2
+    ],
+    "orientedRows": 360,
+    "selfFacingDropped": 0,
+    "buildMs": 0.763,
+    "requested": 100,
+    "failures": 0,
+    "attempts": 101,
+    "meanNodesPerAttempt": 250.3861,
+    "meanPrunedPerAttempt": 329.8911,
+    "distinct": 100,
+    "lengthHistogram": {
+     "2": 5000
+    },
+    "summary": {
+     "boards": 100,
+     "arrows": {
+      "mean": 50,
+      "min": 50,
+      "p50": 50,
+      "max": 50
+     },
+     "coverage": {
+      "mean": 1,
+      "min": 1,
+      "p50": 1,
+      "max": 1
+     },
+     "depth": {
+      "mean": 16.06,
+      "min": 10,
+      "p50": 16,
+      "max": 27
+     },
+     "width": {
+      "mean": 12.59,
+      "min": 8,
+      "p50": 13,
+      "max": 18
+     },
+     "initialLegalRatio": {
+      "mean": 0.2062,
+      "min": 0.08,
+      "p50": 0.2,
+      "max": 0.3
+     },
+     "meanLength": {
+      "mean": 2,
+      "min": 2,
+      "p50": 2,
+      "max": 2
+     },
+     "ms": {
+      "mean": 4.4645,
+      "min": 0.1876,
+      "p50": 0.2326,
+      "max": 418.0247
+     },
+     "solvedRate": 1
+    }
+   },
+   "generator": [
+    {
+     "n": 10,
+     "count": "default",
+     "extra": {},
+     "requested": 100,
+     "nulls": 0,
+     "unsolved": 0,
+     "distinct": 100,
+     "strategies": {
+      "reverse_constructor": 100
+     },
+     "summary": {
+      "boards": 100,
+      "arrows": {
+       "mean": 10,
+       "min": 10,
+       "p50": 10,
+       "max": 10
+      },
+      "coverage": {
+       "mean": 0.3866,
+       "min": 0.29,
+       "p50": 0.38,
+       "max": 0.53
+      },
+      "depth": {
+       "mean": 4.59,
+       "min": 2,
+       "p50": 4,
+       "max": 8
+      },
+      "width": {
+       "mean": 4.91,
+       "min": 3,
+       "p50": 5,
+       "max": 7
+      },
+      "initialLegalRatio": {
+       "mean": 0.46,
+       "min": 0.2,
+       "p50": 0.5,
+       "max": 0.7
+      },
+      "meanLength": {
+       "mean": 3.866,
+       "min": 2.9,
+       "p50": 3.8,
+       "max": 5.3
+      },
+      "ms": {
+       "mean": 0.3362,
+       "min": 0.0639,
+       "p50": 0.0828,
+       "max": 19.0284
+      },
+      "solvedRate": 1
+     }
+    },
+    {
+     "n": 10,
+     "count": 22,
+     "extra": {
+      "maxLength": 6
+     },
+     "requested": 100,
+     "nulls": 0,
+     "unsolved": 0,
+     "distinct": 100,
+     "strategies": {
+      "reverse_constructor": 100
+     },
+     "summary": {
+      "boards": 100,
+      "arrows": {
+       "mean": 22,
+       "min": 22,
+       "p50": 22,
+       "max": 22
+      },
+      "coverage": {
+       "mean": 0.5429,
+       "min": 0.47,
+       "p50": 0.54,
+       "max": 0.61
+      },
+      "depth": {
+       "mean": 5.87,
+       "min": 3,
+       "p50": 6,
+       "max": 10
+      },
+      "width": {
+       "mean": 10.66,
+       "min": 7,
+       "p50": 11,
+       "max": 15
+      },
+      "initialLegalRatio": {
+       "mean": 0.455,
+       "min": 0.1818,
+       "p50": 0.4545,
+       "max": 0.6364
+      },
+      "meanLength": {
+       "mean": 2.4677,
+       "min": 2.1364,
+       "p50": 2.4545,
+       "max": 2.7727
+      },
+      "ms": {
+       "mean": 0.1929,
+       "min": 0.1221,
+       "p50": 0.1697,
+       "max": 0.8063
+      },
+      "solvedRate": 1
+     }
+    },
+    {
+     "n": 10,
+     "count": 40,
+     "extra": {
+      "maxLength": 6
+     },
+     "requested": 100,
+     "nulls": 92,
+     "unsolved": 0,
+     "distinct": 8,
+     "strategies": {
+      "reverse_constructor": 100
+     },
+     "summary": {
+      "boards": 8,
+      "arrows": {
+       "mean": 40,
+       "min": 40,
+       "p50": 40,
+       "max": 40
+      },
+      "coverage": {
+       "mean": 0.8,
+       "min": 0.8,
+       "p50": 0.8,
+       "max": 0.8
+      },
+      "depth": {
+       "mean": 6.25,
+       "min": 5,
+       "p50": 6,
+       "max": 8
+      },
+      "width": {
+       "mean": 22,
+       "min": 20,
+       "p50": 22,
+       "max": 24
+      },
+      "initialLegalRatio": {
+       "mean": 0.5281,
+       "min": 0.475,
+       "p50": 0.525,
+       "max": 0.6
+      },
+      "meanLength": {
+       "mean": 2,
+       "min": 2,
+       "p50": 2,
+       "max": 2
+      },
+      "ms": {
+       "mean": 1.8386,
+       "min": 1.1845,
+       "p50": 1.4502,
+       "max": 4.0583
+      },
+      "solvedRate": 1
+     }
+    },
+    {
+     "n": 10,
+     "count": 50,
+     "extra": {
+      "maxLength": 6
+     },
+     "requested": 100,
+     "nulls": 0,
+     "unsolved": 0,
+     "distinct": 2,
+     "strategies": {
+      "dense_serpentine": 100
+     },
+     "summary": {
+      "boards": 100,
+      "arrows": {
+       "mean": 50,
+       "min": 50,
+       "p50": 50,
+       "max": 50
+      },
+      "coverage": {
+       "mean": 1,
+       "min": 1,
+       "p50": 1,
+       "max": 1
+      },
+      "depth": {
+       "mean": 5,
+       "min": 5,
+       "p50": 5,
+       "max": 5
+      },
+      "width": {
+       "mean": 10,
+       "min": 10,
+       "p50": 10,
+       "max": 10
+      },
+      "initialLegalRatio": {
+       "mean": 0.2,
+       "min": 0.2,
+       "p50": 0.2,
+       "max": 0.2
+      },
+      "meanLength": {
+       "mean": 2,
+       "min": 2,
+       "p50": 2,
+       "max": 2
+      },
+      "ms": {
+       "mean": 1.5108,
+       "min": 0.1526,
+       "p50": 0.2096,
+       "max": 126.3077
+      },
+      "solvedRate": 1
+     }
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "dlx": {
+    "n": 12,
+    "lengths": [
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "orientedRows": 42800,
+    "selfFacingDropped": 880,
+    "buildMs": 407.636,
+    "requested": 100,
+    "failures": 0,
+    "attempts": 100,
+    "meanNodesPerAttempt": 42.93,
+    "meanPrunedPerAttempt": 36.73,
+    "distinct": 100,
+    "lengthHistogram": {
+     "2": 448,
+     "3": 356,
+     "4": 395,
+     "5": 682,
+     "6": 1241
+    },
+    "summary": {
+     "boards": 100,
+     "arrows": {
+      "mean": 31.22,
+      "min": 28,
+      "p50": 31,
+      "max": 34
+     },
+     "coverage": {
+      "mean": 1,
+      "min": 1,
+      "p50": 1,
+      "max": 1
+     },
+     "depth": {
+      "mean": 13.98,
+      "min": 8,
+      "p50": 14,
+      "max": 22
+     },
+     "width": {
+      "mean": 7.56,
+      "min": 5,
+      "p50": 7,
+      "max": 13
+     },
+     "initialLegalRatio": {
+      "mean": 0.1499,
+      "min": 0.0313,
+      "p50": 0.1515,
+      "max": 0.3548
+     },
+     "meanLength": {
+      "mean": 4.6208,
+      "min": 4.2353,
+      "p50": 4.6452,
+      "max": 5.1429
+     },
+     "ms": {
+      "mean": 29.3885,
+      "min": 7.0804,
+      "p50": 13.441,
+      "max": 115.8024
+     },
+     "solvedRate": 1
+    }
+   },
+   "dlxDominoOnly": {
+    "n": 12,
+    "lengths": [
+     2
+    ],
+    "orientedRows": 528,
+    "selfFacingDropped": 0,
+    "buildMs": 0.9278,
+    "requested": 100,
+    "failures": 0,
+    "attempts": 103,
+    "meanNodesPerAttempt": 697.6214,
+    "meanPrunedPerAttempt": 1068.1845,
+    "distinct": 100,
+    "lengthHistogram": {
+     "2": 7200
+    },
+    "summary": {
+     "boards": 100,
+     "arrows": {
+      "mean": 72,
+      "min": 72,
+      "p50": 72,
+      "max": 72
+     },
+     "coverage": {
+      "mean": 1,
+      "min": 1,
+      "p50": 1,
+      "max": 1
+     },
+     "depth": {
+      "mean": 21.58,
+      "min": 13,
+      "p50": 21,
+      "max": 31
+     },
+     "width": {
+      "mean": 15.9,
+      "min": 10,
+      "p50": 16,
+      "max": 21
+     },
+     "initialLegalRatio": {
+      "mean": 0.1772,
+      "min": 0.0833,
+      "p50": 0.1806,
+      "max": 0.25
+     },
+     "meanLength": {
+      "mean": 2,
+      "min": 2,
+      "p50": 2,
+      "max": 2
+     },
+     "ms": {
+      "mean": 12.7803,
+      "min": 0.3129,
+      "p50": 0.4576,
+      "max": 368.3241
+     },
+     "solvedRate": 1
+    }
+   },
+   "generator": [
+    {
+     "n": 12,
+     "count": "default",
+     "extra": {},
+     "requested": 100,
+     "nulls": 0,
+     "unsolved": 0,
+     "distinct": 100,
+     "strategies": {
+      "reverse_constructor": 100
+     },
+     "summary": {
+      "boards": 100,
+      "arrows": {
+       "mean": 10,
+       "min": 10,
+       "p50": 10,
+       "max": 10
+      },
+      "coverage": {
+       "mean": 0.2732,
+       "min": 0.2014,
+       "p50": 0.2708,
+       "max": 0.3681
+      },
+      "depth": {
+       "mean": 4.61,
+       "min": 3,
+       "p50": 4,
+       "max": 8
+      },
+      "width": {
+       "mean": 4.79,
+       "min": 3,
+       "p50": 5,
+       "max": 7
+      },
+      "initialLegalRatio": {
+       "mean": 0.451,
+       "min": 0.2,
+       "p50": 0.4,
+       "max": 0.7
+      },
+      "meanLength": {
+       "mean": 3.934,
+       "min": 2.9,
+       "p50": 3.9,
+       "max": 5.3
+      },
+      "ms": {
+       "mean": 0.1901,
+       "min": 0.0575,
+       "p50": 0.0829,
+       "max": 9.6578
+      },
+      "solvedRate": 1
+     }
+    },
+    {
+     "n": 12,
+     "count": 31,
+     "extra": {
+      "maxLength": 6
+     },
+     "requested": 100,
+     "nulls": 0,
+     "unsolved": 0,
+     "distinct": 100,
+     "strategies": {
+      "reverse_constructor": 100
+     },
+     "summary": {
+      "boards": 100,
+      "arrows": {
+       "mean": 31,
+       "min": 31,
+       "p50": 31,
+       "max": 31
+      },
+      "coverage": {
+       "mean": 0.532,
+       "min": 0.4861,
+       "p50": 0.5278,
+       "max": 0.5764
+      },
+      "depth": {
+       "mean": 6.89,
+       "min": 4,
+       "p50": 7,
+       "max": 13
+      },
+      "width": {
+       "mean": 14.76,
+       "min": 10,
+       "p50": 15,
+       "max": 20
+      },
+      "initialLegalRatio": {
+       "mean": 0.4394,
+       "min": 0.2903,
+       "p50": 0.4516,
+       "max": 0.6452
+      },
+      "meanLength": {
+       "mean": 2.4713,
+       "min": 2.2581,
+       "p50": 2.4516,
+       "max": 2.6774
+      },
+      "ms": {
+       "mean": 0.3698,
+       "min": 0.1896,
+       "p50": 0.2454,
+       "max": 5.3326
+      },
+      "solvedRate": 1
+     }
+    },
+    {
+     "n": 12,
+     "count": 57,
+     "extra": {
+      "maxLength": 6
+     },
+     "requested": 100,
+     "nulls": 98,
+     "unsolved": 0,
+     "distinct": 2,
+     "strategies": {
+      "reverse_constructor": 100
+     },
+     "summary": {
+      "boards": 2,
+      "arrows": {
+       "mean": 57,
+       "min": 57,
+       "p50": 57,
+       "max": 57
+      },
+      "coverage": {
+       "mean": 0.7917,
+       "min": 0.7917,
+       "p50": 0.7917,
+       "max": 0.7917
+      },
+      "depth": {
+       "mean": 7.5,
+       "min": 7,
+       "p50": 8,
+       "max": 8
+      },
+      "width": {
+       "mean": 30.5,
+       "min": 30,
+       "p50": 31,
+       "max": 31
+      },
+      "initialLegalRatio": {
+       "mean": 0.5351,
+       "min": 0.5263,
+       "p50": 0.5439,
+       "max": 0.5439
+      },
+      "meanLength": {
+       "mean": 2,
+       "min": 2,
+       "p50": 2,
+       "max": 2
+      },
+      "ms": {
+       "mean": 2.5353,
+       "min": 2.3561,
+       "p50": 2.7146,
+       "max": 2.7146
+      },
+      "solvedRate": 1
+     }
+    },
+    {
+     "n": 12,
+     "count": 72,
+     "extra": {
+      "maxLength": 6
+     },
+     "requested": 100,
+     "nulls": 0,
+     "unsolved": 0,
+     "distinct": 2,
+     "strategies": {
+      "dense_serpentine": 100
+     },
+     "summary": {
+      "boards": 100,
+      "arrows": {
+       "mean": 72,
+       "min": 72,
+       "p50": 72,
+       "max": 72
+      },
+      "coverage": {
+       "mean": 1,
+       "min": 1,
+       "p50": 1,
+       "max": 1
+      },
+      "depth": {
+       "mean": 6,
+       "min": 6,
+       "p50": 6,
+       "max": 6
+      },
+      "width": {
+       "mean": 12,
+       "min": 12,
+       "p50": 12,
+       "max": 12
+      },
+      "initialLegalRatio": {
+       "mean": 0.1667,
+       "min": 0.1667,
+       "p50": 0.1667,
+       "max": 0.1667
+      },
+      "meanLength": {
+       "mean": 2,
+       "min": 2,
+       "p50": 2,
+       "max": 2
+      },
+      "ms": {
+       "mean": 0.4296,
+       "min": 0.2304,
+       "p50": 0.2914,
+       "max": 10.8211
+      },
+      "solvedRate": 1
+     }
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "dlx": {
+    "n": 15,
+    "lengths": [
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "orientedRows": 72392,
+    "selfFacingDropped": 1456,
+    "buildMs": 573.2194,
+    "requested": 100,
+    "failures": 0,
+    "attempts": 100,
+    "meanNodesPerAttempt": 235.77,
+    "meanPrunedPerAttempt": 327.03,
+    "distinct": 100,
+    "lengthHistogram": {
+     "2": 707,
+     "3": 468,
+     "4": 589,
+     "5": 1010,
+     "6": 2046
+    },
+    "summary": {
+     "boards": 100,
+     "arrows": {
+      "mean": 48.2,
+      "min": 43,
+      "p50": 48,
+      "max": 53
+     },
+     "coverage": {
+      "mean": 1,
+      "min": 1,
+      "p50": 1,
+      "max": 1
+     },
+     "depth": {
+      "mean": 19.38,
+      "min": 13,
+      "p50": 19,
+      "max": 29
+     },
+     "width": {
+      "mean": 9.97,
+      "min": 6,
+      "p50": 10,
+      "max": 16
+     },
+     "initialLegalRatio": {
+      "mean": 0.1337,
+      "min": 0.06,
+      "p50": 0.1304,
+      "max": 0.24
+     },
+     "meanLength": {
+      "mean": 4.6747,
+      "min": 4.2453,
+      "p50": 4.6875,
+      "max": 5.2326
+     },
+     "ms": {
+      "mean": 97.9732,
+      "min": 13.6166,
+      "p50": 73.5868,
+      "max": 3439.5167
+     },
+     "solvedRate": 1
+    }
+   },
+   "dlxDominoOnly": null,
+   "generator": [
+    {
+     "n": 15,
+     "count": "default",
+     "extra": {},
+     "requested": 100,
+     "nulls": 0,
+     "unsolved": 0,
+     "distinct": 100,
+     "strategies": {
+      "reverse_constructor": 100
+     },
+     "summary": {
+      "boards": 100,
+      "arrows": {
+       "mean": 10,
+       "min": 10,
+       "p50": 10,
+       "max": 10
+      },
+      "coverage": {
+       "mean": 0.1749,
+       "min": 0.1289,
+       "p50": 0.1689,
+       "max": 0.2267
+      },
+      "depth": {
+       "mean": 4.47,
+       "min": 3,
+       "p50": 4,
+       "max": 7
+      },
+      "width": {
+       "mean": 4.98,
+       "min": 3,
+       "p50": 5,
+       "max": 7
+      },
+      "initialLegalRatio": {
+       "mean": 0.472,
+       "min": 0.2,
+       "p50": 0.5,
+       "max": 0.7
+      },
+      "meanLength": {
+       "mean": 3.935,
+       "min": 2.9,
+       "p50": 3.8,
+       "max": 5.1
+      },
+      "ms": {
+       "mean": 0.186,
+       "min": 0.0688,
+       "p50": 0.0907,
+       "max": 6.9802
+      },
+      "solvedRate": 1
+     }
+    },
+    {
+     "n": 15,
+     "count": 48,
+     "extra": {
+      "maxLength": 6
+     },
+     "requested": 100,
+     "nulls": 0,
+     "unsolved": 0,
+     "distinct": 100,
+     "strategies": {
+      "reverse_constructor": 100
+     },
+     "summary": {
+      "boards": 100,
+      "arrows": {
+       "mean": 48,
+       "min": 48,
+       "p50": 48,
+       "max": 48
+      },
+      "coverage": {
+       "mean": 0.4858,
+       "min": 0.4578,
+       "p50": 0.4844,
+       "max": 0.5156
+      },
+      "depth": {
+       "mean": 7.46,
+       "min": 5,
+       "p50": 7,
+       "max": 12
+      },
+      "width": {
+       "mean": 23.18,
+       "min": 17,
+       "p50": 23,
+       "max": 28
+      },
+      "initialLegalRatio": {
+       "mean": 0.4571,
+       "min": 0.3333,
+       "p50": 0.4583,
+       "max": 0.5625
+      },
+      "meanLength": {
+       "mean": 2.2771,
+       "min": 2.1458,
+       "p50": 2.2708,
+       "max": 2.4167
+      },
+      "ms": {
+       "mean": 1.6126,
+       "min": 0.2828,
+       "p50": 0.3822,
+       "max": 118.776
+      },
+      "solvedRate": 1
+     }
+    },
+    {
+     "n": 15,
+     "count": 90,
+     "extra": {
+      "maxLength": 6
+     },
+     "requested": 100,
+     "nulls": 100,
+     "unsolved": 0,
+     "distinct": 0,
+     "strategies": {
+      "reverse_constructor": 100
+     },
+     "summary": {
+      "boards": 0,
+      "solvedRate": null
+     }
+    },
+    {
+     "n": 15,
+     "count": 112,
+     "extra": {
+      "maxLength": 6
+     },
+     "requested": 100,
+     "nulls": 0,
+     "unsolved": 0,
+     "distinct": 24,
+     "strategies": {
+      "dense_serpentine": 100
+     },
+     "summary": {
+      "boards": 100,
+      "arrows": {
+       "mean": 112,
+       "min": 112,
+       "p50": 112,
+       "max": 112
+      },
+      "coverage": {
+       "mean": 0.9967,
+       "min": 0.9956,
+       "p50": 0.9956,
+       "max": 1
+      },
+      "depth": {
+       "mean": 14,
+       "min": 14,
+       "p50": 14,
+       "max": 14
+      },
+      "width": {
+       "mean": 15,
+       "min": 15,
+       "p50": 15,
+       "max": 15
+      },
+      "initialLegalRatio": {
+       "mean": 0.0804,
+       "min": 0.0804,
+       "p50": 0.0804,
+       "max": 0.0804
+      },
+      "meanLength": {
+       "mean": 2.0023,
+       "min": 2,
+       "p50": 2,
+       "max": 2.0089
+      },
+      "ms": {
+       "mean": 0.5449,
+       "min": 0.3768,
+       "p50": 0.4649,
+       "max": 3.0876
+      },
+      "solvedRate": 1
+     }
+    }
+   ]
+  }
+ ],
+ "partial": [
+  {
+   "n": 8,
+   "lengths": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "primaryFraction": 0.5,
+   "requested": 40,
+   "failures": 0,
+   "summary": {
+    "boards": 40,
+    "arrows": {
+     "mean": 11.825,
+     "min": 10,
+     "p50": 12,
+     "max": 14
+    },
+    "coverage": {
+     "mean": 0.8824,
+     "min": 0.75,
+     "p50": 0.8906,
+     "max": 0.9844
+    },
+    "depth": {
+     "mean": 5.8,
+     "min": 3,
+     "p50": 6,
+     "max": 9
+    },
+    "width": {
+     "mean": 4.675,
+     "min": 3,
+     "p50": 5,
+     "max": 7
+    },
+    "initialLegalRatio": {
+     "mean": 0.3244,
+     "min": 0.0833,
+     "p50": 0.3333,
+     "max": 0.6
+    },
+    "meanLength": {
+     "mean": 4.7968,
+     "min": 4.2143,
+     "p50": 4.75,
+     "max": 5.5
+    },
+    "ms": {
+     "mean": 15.5283,
+     "min": 2.5917,
+     "p50": 3.684,
+     "max": 133.1185
+    },
+    "solvedRate": 1
+   }
+  },
+  {
+   "n": 8,
+   "lengths": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "primaryFraction": 0.75,
+   "requested": 40,
+   "failures": 0,
+   "summary": {
+    "boards": 40,
+    "arrows": {
+     "mean": 13.5,
+     "min": 11,
+     "p50": 14,
+     "max": 17
+    },
+    "coverage": {
+     "mean": 0.9574,
+     "min": 0.8906,
+     "p50": 0.9688,
+     "max": 1
+    },
+    "depth": {
+     "mean": 7.05,
+     "min": 4,
+     "p50": 7,
+     "max": 11
+    },
+    "width": {
+     "mean": 4.65,
+     "min": 2,
+     "p50": 5,
+     "max": 7
+    },
+    "initialLegalRatio": {
+     "mean": 0.2605,
+     "min": 0.0714,
+     "p50": 0.2667,
+     "max": 0.4286
+    },
+    "meanLength": {
+     "mean": 4.5691,
+     "min": 3.7059,
+     "p50": 4.5,
+     "max": 5.4545
+    },
+    "ms": {
+     "mean": 8.2318,
+     "min": 2.6503,
+     "p50": 3.3155,
+     "max": 102.7365
+    },
+    "solvedRate": 1
+   }
+  },
+  {
+   "n": 10,
+   "lengths": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "primaryFraction": 0.6,
+   "requested": 40,
+   "failures": 0,
+   "summary": {
+    "boards": 40,
+    "arrows": {
+     "mean": 19.6,
+     "min": 17,
+     "p50": 19,
+     "max": 24
+    },
+    "coverage": {
+     "mean": 0.932,
+     "min": 0.85,
+     "p50": 0.94,
+     "max": 0.99
+    },
+    "depth": {
+     "mean": 9.15,
+     "min": 5,
+     "p50": 9,
+     "max": 14
+    },
+    "width": {
+     "mean": 5.95,
+     "min": 3,
+     "p50": 6,
+     "max": 9
+    },
+    "initialLegalRatio": {
+     "mean": 0.2206,
+     "min": 0.0526,
+     "p50": 0.2222,
+     "max": 0.3333
+    },
+    "meanLength": {
+     "mean": 4.7704,
+     "min": 4.125,
+     "p50": 4.7895,
+     "max": 5.2222
+    },
+    "ms": {
+     "mean": 38.9351,
+     "min": 4.6232,
+     "p50": 6.6531,
+     "max": 343.5957
+    },
+    "solvedRate": 1
+   }
+  }
+ ],
+ "shippedLevels": {
+  "levels": 1000,
+  "coverage": {
+   "min": 0.2,
+   "p50": 0.5051,
+   "mean": 0.4939,
+   "max": 0.7407
+  },
+  "fullCoverageLevels": 0,
+  "byN": {
+   "5": {
+    "levels": 3,
+    "meanCoverage": 0.4
+   },
+   "6": {
+    "levels": 3,
+    "meanCoverage": 0.3981
+   },
+   "7": {
+    "levels": 8,
+    "meanCoverage": 0.4056
+   },
+   "8": {
+    "levels": 27,
+    "meanCoverage": 0.511
+   },
+   "9": {
+    "levels": 143,
+    "meanCoverage": 0.4861
+   },
+   "10": {
+    "levels": 191,
+    "meanCoverage": 0.449
+   },
+   "11": {
+    "levels": 93,
+    "meanCoverage": 0.4921
+   },
+   "12": {
+    "levels": 282,
+    "meanCoverage": 0.5077
+   },
+   "13": {
+    "levels": 150,
+    "meanCoverage": 0.5252
+   },
+   "14": {
+    "levels": 60,
+    "meanCoverage": 0.5213
+   },
+   "15": {
+    "levels": 40,
+    "meanCoverage": 0.5048
+   }
+  }
+ },
+ "totalMs": 314633,
+ "usability": [
+  {
+   "n": 6,
+   "dlxFullCoverage": {
+    "boards": 50,
+    "legacyRisk": {
+     "low": 0,
+     "medium": 50,
+     "high": 0
+    },
+    "deviceRisk": {
+     "low": 0,
+     "medium": 50,
+     "high": 0
+    },
+    "requiresZoomAt390px": 0,
+    "meanClutter": 0.5447,
+    "minTipGe1_41": 3,
+    "passEarlyGate": 0,
+    "passMidGate": 50
+   },
+   "generatorMatchedCount": {
+    "count": 8,
+    "boards": 50,
+    "legacyRisk": {
+     "low": 0,
+     "medium": 50,
+     "high": 0
+    },
+    "deviceRisk": {
+     "low": 15,
+     "medium": 35,
+     "high": 0
+    },
+    "requiresZoomAt390px": 0,
+    "meanClutter": 0.524,
+    "minTipGe1_41": 8,
+    "passEarlyGate": 0,
+    "passMidGate": 50
+   },
+   "generatorDefault": {
+    "boards": 50,
+    "legacyRisk": {
+     "low": 0,
+     "medium": 50,
+     "high": 0
+    },
+    "deviceRisk": {
+     "low": 0,
+     "medium": 50,
+     "high": 0
+    },
+    "requiresZoomAt390px": 0,
+    "meanClutter": 0.655,
+    "minTipGe1_41": 3,
+    "passEarlyGate": 0,
+    "passMidGate": 50
+   }
+  },
+  {
+   "n": 8,
+   "dlxFullCoverage": {
+    "boards": 50,
+    "legacyRisk": {
+     "low": 0,
+     "medium": 27,
+     "high": 23
+    },
+    "deviceRisk": {
+     "low": 0,
+     "medium": 50,
+     "high": 0
+    },
+    "requiresZoomAt390px": 0,
+    "meanClutter": 0.7143,
+    "minTipGe1_41": 0,
+    "passEarlyGate": 0,
+    "passMidGate": 27
+   },
+   "generatorMatchedCount": {
+    "count": 15,
+    "boards": 50,
+    "legacyRisk": {
+     "low": 0,
+     "medium": 0,
+     "high": 50
+    },
+    "deviceRisk": {
+     "low": 3,
+     "medium": 47,
+     "high": 0
+    },
+    "requiresZoomAt390px": 0,
+    "meanClutter": 0.737,
+    "minTipGe1_41": 2,
+    "passEarlyGate": 0,
+    "passMidGate": 0
+   },
+   "generatorDefault": {
+    "boards": 50,
+    "legacyRisk": {
+     "low": 0,
+     "medium": 50,
+     "high": 0
+    },
+    "deviceRisk": {
+     "low": 10,
+     "medium": 40,
+     "high": 0
+    },
+    "requiresZoomAt390px": 0,
+    "meanClutter": 0.491,
+    "minTipGe1_41": 4,
+    "passEarlyGate": 0,
+    "passMidGate": 50
+   }
+  },
+  {
+   "n": 10,
+   "dlxFullCoverage": {
+    "boards": 50,
+    "legacyRisk": {
+     "low": 0,
+     "medium": 0,
+     "high": 50
+    },
+    "deviceRisk": {
+     "low": 0,
+     "medium": 50,
+     "high": 0
+    },
+    "requiresZoomAt390px": 0,
+    "meanClutter": 0.8846,
+    "minTipGe1_41": 0,
+    "passEarlyGate": 0,
+    "passMidGate": 0
+   },
+   "generatorMatchedCount": {
+    "count": 22,
+    "boards": 50,
+    "legacyRisk": {
+     "low": 0,
+     "medium": 0,
+     "high": 50
+    },
+    "deviceRisk": {
+     "low": 2,
+     "medium": 48,
+     "high": 0
+    },
+    "requiresZoomAt390px": 0,
+    "meanClutter": 0.887,
+    "minTipGe1_41": 0,
+    "passEarlyGate": 0,
+    "passMidGate": 0
+   },
+   "generatorDefault": {
+    "boards": 50,
+    "legacyRisk": {
+     "low": 50,
+     "medium": 0,
+     "high": 0
+    },
+    "deviceRisk": {
+     "low": 50,
+     "medium": 0,
+     "high": 0
+    },
+    "requiresZoomAt390px": 0,
+    "meanClutter": 0.415,
+    "minTipGe1_41": 17,
+    "passEarlyGate": 50,
+    "passMidGate": 50
+   }
+  },
+  {
+   "n": 12,
+   "dlxFullCoverage": {
+    "boards": 50,
+    "legacyRisk": {
+     "low": 0,
+     "medium": 0,
+     "high": 50
+    },
+    "deviceRisk": {
+     "low": 0,
+     "medium": 50,
+     "high": 0
+    },
+    "requiresZoomAt390px": 0,
+    "meanClutter": 1,
+    "minTipGe1_41": 0,
+    "passEarlyGate": 0,
+    "passMidGate": 0
+   },
+   "generatorMatchedCount": {
+    "count": 31,
+    "boards": 50,
+    "legacyRisk": {
+     "low": 0,
+     "medium": 0,
+     "high": 50
+    },
+    "deviceRisk": {
+     "low": 0,
+     "medium": 50,
+     "high": 0
+    },
+    "requiresZoomAt390px": 0,
+    "meanClutter": 1,
+    "minTipGe1_41": 0,
+    "passEarlyGate": 0,
+    "passMidGate": 0
+   },
+   "generatorDefault": {
+    "boards": 50,
+    "legacyRisk": {
+     "low": 50,
+     "medium": 0,
+     "high": 0
+    },
+    "deviceRisk": {
+     "low": 50,
+     "medium": 0,
+     "high": 0
+    },
+    "requiresZoomAt390px": 0,
+    "meanClutter": 0.421,
+    "minTipGe1_41": 25,
+    "passEarlyGate": 50,
+    "passMidGate": 50
+   }
+  }
+ ],
+ "mergedRuns": [
+  {
+   "command": "node research\\r002\\r002_04m_dlx.cjs --only=usability",
+   "ms": 8007
+  }
+ ]
+}

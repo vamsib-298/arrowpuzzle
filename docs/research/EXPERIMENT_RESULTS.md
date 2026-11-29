@@ -1,0 +1,45 @@
+# ARROW ATLAS — ISOLATED EXPERIMENT RESULTS LOG
+
+All experiments were executed in isolated harnesses under [`research/experiments/`](../../research/experiments/) outside production code prior to any adoption decision. Raw machine-readable outputs are preserved alongside each script.
+
+---
+
+## Summary of Executed Experiments (`EXP-01` through `EXP-11`)
+
+| Exp ID | Script & Raw Output | Domain | Key Quantitative Finding | Outcome |
+|---|---|---|---|---|
+| `EXP-01A` | `exp01_posets_and_hints.cjs` (`results_exp01_exp02.json`) | Poset Theory (1,000 levels) | `120 ms` total (`0.12 ms/board`); `25.14%` edges transitively redundant (`5,536 / 22,020`); mean Dilworth width `6.915` (`3.50 -> 8.04` Tiers 0–4); mean height `7.327`; mean critical fraction `51.9%`; exact `#LE` ($A \le 14$, `150` boards) spanned $10^{0.30}..10^{5.85}$ | **ACCEPTED** for `dna.js` (`poset` analytics) |
+| `EXP-01B` | `exp01_posets_and_hints.cjs` (`results_exp01_exp02.json`) | Hasse Reduction Runtime Cost | On `20x20` (`90` arrows, `35%` redundant edges): reduction takes `0.1092 ms` vs `0.01224 ms` raw full play vs `0.02116 ms` reduced play (`breakEven = ∞`) | **REJECTED** for runtime `IncrementalGraph` |
+| `EXP-02` | `exp01_posets_and_hints.cjs` (`results_exp01_exp02.json`) | Hint Policy (16,930 calls / 1,000 levels) | `critical_path_tiebreak`: `8.79 µs/call`, cuts wasted leaf hints **`789 -> 0` (`-100%`)**, cuts mid-game remaining depth **`4.860 -> 3.844` (`-20.9%`)** | **ACCEPTED** for `Board.kt` & `engine.js` |
+| `EXP-03A` | `exp03_rules2_search.cjs` (`results_exp03.json`) | `rules=2` A* Admissibility | Proved legacy `popCount(live)` violates $h \le h^*$ on linked group `pLinked` (`h_old = 6 > h* = 4`); new `liveGroups + noImmediateEscape` gives `h_new = 3 <= 4` | **ACCEPTED** (bug fix in `mechanics.js` & `Mechanics.kt`) |
+| `EXP-03B` | `exp03_rules2_search.cjs` (`results_exp03.json`) | `rules=2` Solver Speed (`14` puzzles) | On `Synth-4` (9 arrows): BFS `517.3 ms` (`49,045` states) -> old unsorted A* `52.4 ms` (`4,439`) -> **Binary-Heap Admissible A* `32.9 ms` (`4,128`, `15.7x` vs BFS, `1.59x` vs old A*)**. `IDA*` hit `60,000`-node budget on `Synth-2/4/5` (`108–139 ms`) | **ACCEPTED** Heap A*; **REJECTED** `IDA*` |
+| `EXP-04` | `exp04_prng_and_csp.cjs` (`results_exp04_exp05.json`); follow-up `A04I` | PRNG Quality (`200k` draws) | Original sample: LCG `29.2 ns`, `chi1D = 25.31`, raw-state `lsbTransitionRate = 1.0000`; SplitMix32 `34.3 ns`, `chi1D = 12.93`, `chi2D = 46.61`. Follow-up found the raw LSB is not directly consumed by `rand(max)` and the single-seed chi-square result was not reproduced as an output defect across 100 seeds (`KS p = 0.218`). | **RETAINED** current v2 LCG; no replacement justified. Any future algorithm version requires a separate measured case and explicit runtime selection. |
+| `EXP-05` | `exp04_prng_and_csp.cjs` (`results_exp04_exp05.json`) | CSP Forward Checking vs Reverse Gen | Straight length-2 CSP solved `10/10` at `12x12` in `1.656 ms` (`41` nodes) vs reverse construction `0.969 ms`; general bent-arrow domain explodes combinatorially | **REJECTED** for general runtime generation |
+| `EXP-06A` | `research/r002/r002_06_motion.cjs` (`results_r002_06_motion.json`) | Escape Kinematics & jerk metric audit | Quartic $2u^3-u^4$: exact endpoint derivatives $(s'(0),s''(0),s'(1),s''(1))=(0,0,2,0)$ and analytic normalized jerk energy `48`. The earlier finite-difference `-92.4%` vs $u^2$ is grid-dependent: `27.5%` (`N=100`), `92.4%` (`N=1000`), `99.2%` (`N=10000`). Joined quadratic motion has endpoint acceleration jumps and no finite distributional $L^2$ jerk energy. Frame-sampled third-difference energy for the explicit rest-to-constant-speed extension: `15,523.5 -> 7,313.8` at `60 Hz` (`52.9%`) and `29,675.4 -> 7,629.3` at `120 Hz` (`74.3%`); these are sample-rate-specific, not universal constants. | **ACCEPTED** quartic for the declared endpoint smoothness/exit speed; **WITHDRAW** the `-92.4%` continuous-energy claim. Rest-to-rest quintic remains unsuitable when a nonzero exit speed is required. |
+| `EXP-06B` | `exp06_physics_and_color.cjs` (`results_exp06_exp07.json`) | Spring-Damper ODE Integrators | At 15 FPS lag spike: Explicit Euler `74.08 px` err, Symplectic Euler `6,224.22 px` blowup, RK4 `4.50 px` err, **Exact Analytical `0.0000 px`** | **ACCEPTED** Analytical; **REJECTED** Euler/RK4 |
+| `EXP-06C` | `exp06_physics_and_color.cjs` (`results_exp06_exp07.json`) | Quadratic Bézier Corner Arc-Length | Closed form `12.174189` vs 8-pt Gauss-Legendre `12.174190` (`err = 2.2e-7`); `2.8258`-unit deficit (`5.05%` on 2-cell bend) | **DOCUMENTED** (fast polyline travel retained) |
+| `EXP-07` & `EXP-11B` | `exp06_physics_and_color.cjs`, `exp11_deep_checks.cjs` | Color Science / WCAG / CVD (6 themes) | Found severe CVD confusion in `pastel` (`dE00 = 3.79` deutan) & `nature` (`dE00 = 4.80` protan). OKLCH-tuned palettes raised ALL 6 themes to `WCAG >= 4.75:1` and `CVD dE00 >= 16.03` (`38.76` pastel, `37.24` nature) | **ACCEPTED** in `style.css` |
+| `EXP-08` & `EXP-11C` | `exp08_touch_control_economy.cjs`, `exp11_deep_checks.cjs` | Bayesian vs Linear Touch (`13,416` taps/vw) | At `390w`: linear `97.38%` hit / `0.67%` wrong; Bayesian `p=0.70` `97.42%` / `0.62%`; `p=0.78` `96.92%` / `0.45%` (`+0.68%` extra ambiguity prompts) | **DEFERRED** pending empirical human finger $\sigma$ |
+| `EXP-09` | `exp08_touch_control_economy.cjs` (`results_exp08_exp10.json`) | Adaptive Control (5 cohorts, 30 steps) | EMA & NIS-Kalman match closely; Glicko-2 too sluggish (`improving` final `2`, `playstyle_shift` `4`); PID over-punishes (`inconsistent` mean `0.20`, final `0`) | **RETAINED** EMA; **REJECTED** Glicko-2 & PID |
+| `EXP-10` & `EXP-11A` | `exp08_touch_control_economy.cjs`, `exp11_deep_checks.cjs` | CRDT & 365-Day Economy | Legacy `mergeEntitlements`: **`574/1,000` commutativity failures, `352` stale overwrites**. Fixed LWW-Register CRDT: **`0/1,000` failures**. 365-day simulation verified non-coercive fairness & identified unbounded XP inflation (`17.8k–69.4k` XP) | **ACCEPTED** CRDT fix in `services.js` |
+
+---
+
+## Reproducible Post-Adoption Verification Commands & Exact Outputs
+
+**V5-03 follow-up, separate from the historical runs below:** [Independent generation results](./PUZZLE_GENERATION_CERTIFICATION.md) cover 1,000 packaged and 2,067 continuation boards. All 3,067 witnesses cleared; 2,067 cold regenerations matched. [Browser evidence](../testing/evidence/v5/campaign-browser.json) records 1,000 → 1,001 → 1,002 with and without prefetch and after cancellation. A [physical Galaxy A54](../reports/ANDROID_RUNTIME_EVIDENCE.md) independently crossed the packaged boundary and restored partial boards after activity recreation. See [the architecture report](./INFINITE_PROGRESSION_ARCHITECTURE.md) for commands, source hashes and limits.
+
+1. **Kotlin Engine & Cross-Engine Parity Suite** (`.\gradlew.bat :engine:test --offline`):
+   - **Result**: `BUILD SUCCESSFUL in 29s` (includes `EngineTest`, `CrossEngineParityTest`, `1,000` packaged witnesses, `criticalPathHintPrefersChainOverSingleton`, `admissibleAStarMatchesBfsOnLinkedGroups`).
+2. **Research Adoptions & Core Node Suites** (`$env:CHROME_BIN="...\msedge.exe"; node --test tools\test-research-adoptions.cjs tools\test-engine.cjs tools\test-lab.cjs tools\test-mechanics.cjs tools\test-mechanics-exhaustive.cjs tools\test-stage02.cjs tools\test-stage03.cjs tools\test-stage06.cjs tools\test-stage07.cjs tools\test-touch.cjs`):
+   - **Result**: `17 / 17` passing (including `5 / 5` new research adoption tests, `100,000` touch cases, Stage 02/03/06/07 Chromium E2E). *(Note: pre-existing `test-stage05-persistence.cjs` line 81 fixture issue from commit `c7cf9c8` documented honestly in `REJECTED_METHODS_AND_FAILURES.md`.)*
+3. **Full Chromium UI E2E** (`node tools\browser-test.cjs`):
+   - **Result**: `PASS Chromium UI: hint, double tap, undo, zoom, loss, retry, paused reload, progression, themes, Zen, Daily, adaptive Endless, silhouette, editor rejection and play, three viewport widths, gesture cancellation, pinch and previous-save recovery`.
+4. **Render Culling & 60 FPS Animation Benchmark** (`node tools\bench-render.cjs`):
+   - **Result**: `PASS Stage 04` — `drawBoardMs` p50 `0.2–0.3 ms` (`48x48` p95 `0.5 ms`), `rafFrameMs` p50 `16.7 ms` / p99 `16.8 ms`, `5` WAVs loaded.
+5. **1,000,000-Transition Invariant & Mutation Audit** (`node tools\audit-suite.cjs 25`):
+   - **Result**: `1,000,000` transitions (`0` invariant errors), `350` metamorphic checks PASS, **`7 / 7` mutation kills** (`0` surviving mutants), peak RSS `110.7 MiB`.
+6. **Touch Heatmap (`node tools\audit-touch-heatmap.cjs`) & Difficulty Evaluation (`node tools\evaluate-difficulty.cjs`)**:
+   - **Result**: `390w` intended hit `99.04%`, wrong arrow `0.06%`; all 5 adaptive cohorts verified cleanly.
+7. **Android Debug APK Build** (`$env:ANDROID_HOME="$env:LOCALAPPDATA\Android\Sdk"; .\gradlew.bat :app:assembleDebug --offline`):
+   - **Result**: `:app:packageDebug` succeeded — `app/build/outputs/apk/debug/app-debug.apk` (`1,289,635` bytes).

@@ -6,7 +6,7 @@ const E = require('../app/src/main/assets/engine.js');
 const D = require('../app/src/main/assets/dna.js');
 const W = require('../app/src/main/assets/workshop.js');
 const output = path.join(__dirname, '../app/src/main/assets/levels.js');
-const { random, generate, generateBoard } = require('../app/src/main/assets/generator.js');
+const { random, generate, generateBoard, version: generatorVersion } = require('../app/src/main/assets/generator.js');
 
 function certify(b) {
   const solution = E.solve(b), reverse = Array.from(b.arrows.keys()).reverse();
@@ -121,7 +121,7 @@ function build() {
     records.push({
       id: 'atlas-' + String(slot + 1).padStart(4, '0'),
       boardHash: boardHash(key),
-      generatorVersion: 2,
+      generatorVersion,
       rules: 1,
       seed: s,
       n: b.n,

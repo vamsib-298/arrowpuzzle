@@ -1,0 +1,316 @@
+{
+  "label": "after_fix",
+  "servicesPath": "app\\src\\main\\assets\\services.js",
+  "node": "v26.13.0",
+  "scenarios": {
+    "S1_lateCommitAfterRefund": {
+      "pass": true,
+      "status": "terminal_ignored",
+      "state": "refunded"
+    },
+    "S1b_restoreStaleOwnedAfterRefund": {
+      "pass": true,
+      "state": "refunded"
+    },
+    "S2a_refundKeepsPurchaseTxnId": {
+      "pass": true,
+      "txnId": "t1"
+    },
+    "S2a_shopCallKeepsPurchaseTxnId": {
+      "pass": true,
+      "txnId": "t1",
+      "shopCall": "fixed"
+    },
+    "S2b_staleRefundAfterRepurchase": {
+      "pass": true,
+      "status": "duplicate_ignored",
+      "current": {
+        "sku": "remove_ads",
+        "txnId": "t2",
+        "state": "owned",
+        "token": "tok2",
+        "updatedAt": 3000
+      }
+    },
+    "S3_clockSkewSameTxnRefund": {
+      "pass": true,
+      "state": "refunded"
+    },
+    "S3b_causalRepurchaseAfterSeenRefund": {
+      "pass": true,
+      "current": {
+        "sku": "remove_ads",
+        "txnId": "t2",
+        "state": "owned",
+        "token": "tok2",
+        "updatedAt": 1700001
+      }
+    },
+    "S4_pendingResurrectedAfterCommit": {
+      "pass": true,
+      "pending": []
+    },
+    "S4b_pendingResurrectedAfterCancel": {
+      "pass": true,
+      "pending": []
+    },
+    "S4c_lateCommitAfterCancelHonoursStore": {
+      "pass": true
+    },
+    "S6_equalKeyDifferentTokenCommutes": {
+      "pass": true
+    },
+    "S5_ledgerTimestampCommutes": {
+      "pass": true
+    },
+    "S5b_masteryKeptWhenServerHasNone": {
+      "pass": true,
+      "mastery": {
+        "mistakes": 1,
+        "solved": 3
+      }
+    },
+    "S5c_achievementTimestampCommutes": {
+      "pass": true
+    }
+  },
+  "entitlementLaws": {
+    "trials": 3000,
+    "commutativity": 0,
+    "associativity": 0,
+    "idempotence": 0,
+    "firstCommExample": null
+  },
+  "profileLaws": {
+    "trials": 3000,
+    "commutativity": 0,
+    "associativity": 0,
+    "idempotence": 0,
+    "xpLedgerMismatch": 0,
+    "ledgerXpLost": 0
+  },
+  "simulation": {
+    "noSkew_noRedelivery": {
+      "runs": 400,
+      "notConverged": 0,
+      "runsWithFalsePositive": 0,
+      "runsWithFalseNegative": 0,
+      "runsWithAdFreeWrong": 0,
+      "runsWithStalePending": 0,
+      "errors": 0
+    },
+    "noSkew_redelivery10pct": {
+      "runs": 400,
+      "notConverged": 0,
+      "runsWithFalsePositive": 0,
+      "runsWithFalseNegative": 0,
+      "runsWithAdFreeWrong": 0,
+      "runsWithStalePending": 0,
+      "errors": 0
+    },
+    "skew10min_noRedelivery": {
+      "runs": 400,
+      "notConverged": 0,
+      "runsWithFalsePositive": 0,
+      "runsWithFalseNegative": 0,
+      "runsWithAdFreeWrong": 0,
+      "runsWithStalePending": 0,
+      "errors": 0
+    },
+    "skew10min_redelivery10pct": {
+      "runs": 400,
+      "notConverged": 0,
+      "runsWithFalsePositive": 0,
+      "runsWithFalseNegative": 0,
+      "runsWithAdFreeWrong": 0,
+      "runsWithStalePending": 0,
+      "errors": 0
+    }
+  },
+  "adInvariants": {
+    "trials": 400,
+    "impressions": 8281,
+    "cooldownViolations": 0,
+    "hourlyViolations": 0,
+    "boundaryChecks": {
+      "atCooldownMinus1": "cooldown",
+      "atCooldownExact": "allowed",
+      "fifthAt3600000": "hourly_cap",
+      "fifthAt3600001": "allowed",
+      "rewardedDedupAcrossAdapterRestart": "rewarded"
+    }
+  },
+  "adCadence": {
+    "median30s": {
+      "levelsPerHour": 99.95,
+      "adsPerHour": 4,
+      "adsFirstHour": 4,
+      "shareOfCompletionsWithAd": 0.04,
+      "meanMaxAdsIn15min": 4,
+      "worstMaxAdsIn15min": 4
+    },
+    "median60s": {
+      "levelsPerHour": 49.8,
+      "adsPerHour": 4,
+      "adsFirstHour": 4,
+      "shareOfCompletionsWithAd": 0.0803,
+      "meanMaxAdsIn15min": 3.982,
+      "worstMaxAdsIn15min": 4
+    },
+    "median120s": {
+      "levelsPerHour": 25.08,
+      "adsPerHour": 4,
+      "adsFirstHour": 4,
+      "shareOfCompletionsWithAd": 0.1595,
+      "meanMaxAdsIn15min": 3.79,
+      "worstMaxAdsIn15min": 4
+    },
+    "median240s": {
+      "levelsPerHour": 12.49,
+      "adsPerHour": 3.995,
+      "adsFirstHour": 4,
+      "shareOfCompletionsWithAd": 0.3199,
+      "meanMaxAdsIn15min": 3.197,
+      "worstMaxAdsIn15min": 4
+    },
+    "median480s": {
+      "levelsPerHour": 6.25,
+      "adsPerHour": 3.692,
+      "adsFirstHour": 3.922,
+      "shareOfCompletionsWithAd": 0.5907,
+      "meanMaxAdsIn15min": 2.63,
+      "worstMaxAdsIn15min": 4
+    },
+    "analyticUpperBoundPerHour": 4
+  },
+  "adCadenceSensitivity": {
+    "cooldown180s_session10min_median60s": {
+      "adsPerSession": 2.833,
+      "shareOfCompletionsWithAd": 0.3489,
+      "meanMaxAdsIn15min": 2.833,
+      "worstMaxAdsIn15min": 4,
+      "meanMinGapSec": 212.6
+    },
+    "cooldown180s_session10min_median240s": {
+      "adsPerSession": 1.443,
+      "shareOfCompletionsWithAd": 0.8093,
+      "meanMaxAdsIn15min": 1.443,
+      "worstMaxAdsIn15min": 3,
+      "meanMinGapSec": 275.4
+    },
+    "cooldown180s_session30min_median60s": {
+      "adsPerSession": 4,
+      "shareOfCompletionsWithAd": 0.1632,
+      "meanMaxAdsIn15min": 3.97,
+      "worstMaxAdsIn15min": 4,
+      "meanMinGapSec": 200.6
+    },
+    "cooldown180s_session30min_median240s": {
+      "adsPerSession": 3.853,
+      "shareOfCompletionsWithAd": 0.6458,
+      "meanMaxAdsIn15min": 3.113,
+      "worstMaxAdsIn15min": 4,
+      "meanMinGapSec": 259.2
+    },
+    "cooldown180s_session180min_median60s": {
+      "adsPerSession": 12,
+      "shareOfCompletionsWithAd": 0.0795,
+      "meanMaxAdsIn15min": 3.987,
+      "worstMaxAdsIn15min": 4,
+      "meanMinGapSec": 190.5
+    },
+    "cooldown180s_session180min_median240s": {
+      "adsPerSession": 11.987,
+      "shareOfCompletionsWithAd": 0.3197,
+      "meanMaxAdsIn15min": 3.233,
+      "worstMaxAdsIn15min": 4,
+      "meanMinGapSec": 222.7
+    },
+    "cooldown600s_session10min_median60s": {
+      "adsPerSession": 1,
+      "shareOfCompletionsWithAd": 0.1222,
+      "meanMaxAdsIn15min": 1,
+      "worstMaxAdsIn15min": 1,
+      "meanMinGapSec": null
+    },
+    "cooldown600s_session10min_median240s": {
+      "adsPerSession": 0.933,
+      "shareOfCompletionsWithAd": 0.5344,
+      "meanMaxAdsIn15min": 0.933,
+      "worstMaxAdsIn15min": 1,
+      "meanMinGapSec": null
+    },
+    "cooldown600s_session30min_median60s": {
+      "adsPerSession": 2.997,
+      "shareOfCompletionsWithAd": 0.1226,
+      "meanMaxAdsIn15min": 1.997,
+      "worstMaxAdsIn15min": 2,
+      "meanMinGapSec": 627
+    },
+    "cooldown600s_session30min_median240s": {
+      "adsPerSession": 2.437,
+      "shareOfCompletionsWithAd": 0.4107,
+      "meanMaxAdsIn15min": 1.78,
+      "worstMaxAdsIn15min": 2,
+      "meanMinGapSec": 774.7
+    },
+    "cooldown600s_session180min_median60s": {
+      "adsPerSession": 12,
+      "shareOfCompletionsWithAd": 0.0796,
+      "meanMaxAdsIn15min": 2,
+      "worstMaxAdsIn15min": 2,
+      "meanMinGapSec": 611.9
+    },
+    "cooldown600s_session180min_median240s": {
+      "adsPerSession": 11.653,
+      "shareOfCompletionsWithAd": 0.3121,
+      "meanMaxAdsIn15min": 2,
+      "worstMaxAdsIn15min": 2,
+      "meanMinGapSec": 638.6
+    },
+    "cooldown900s_session10min_median60s": {
+      "adsPerSession": 1,
+      "shareOfCompletionsWithAd": 0.1215,
+      "meanMaxAdsIn15min": 1,
+      "worstMaxAdsIn15min": 1,
+      "meanMinGapSec": null
+    },
+    "cooldown900s_session10min_median240s": {
+      "adsPerSession": 0.95,
+      "shareOfCompletionsWithAd": 0.5357,
+      "meanMaxAdsIn15min": 0.95,
+      "worstMaxAdsIn15min": 1,
+      "meanMinGapSec": null
+    },
+    "cooldown900s_session30min_median60s": {
+      "adsPerSession": 2,
+      "shareOfCompletionsWithAd": 0.0812,
+      "meanMaxAdsIn15min": 1,
+      "worstMaxAdsIn15min": 1,
+      "meanMinGapSec": 953.9
+    },
+    "cooldown900s_session30min_median240s": {
+      "adsPerSession": 1.913,
+      "shareOfCompletionsWithAd": 0.3207,
+      "meanMaxAdsIn15min": 1,
+      "worstMaxAdsIn15min": 1,
+      "meanMinGapSec": 1078
+    },
+    "cooldown900s_session180min_median60s": {
+      "adsPerSession": 11.933,
+      "shareOfCompletionsWithAd": 0.0798,
+      "meanMaxAdsIn15min": 1,
+      "worstMaxAdsIn15min": 1,
+      "meanMinGapSec": 905.8
+    },
+    "cooldown900s_session180min_median240s": {
+      "adsPerSession": 9.983,
+      "shareOfCompletionsWithAd": 0.2686,
+      "meanMaxAdsIn15min": 1,
+      "worstMaxAdsIn15min": 1,
+      "meanMinGapSec": 932.7
+    }
+  },
+  "scenarioPassCount": "14/14",
+  "ms": 44825
+}

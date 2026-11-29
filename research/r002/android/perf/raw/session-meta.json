@@ -1,0 +1,870 @@
+{
+  "started": "2026-11-28T13:17:07.093Z",
+  "serial": "RZCW41A3NVZ",
+  "pkg": "studio.arrowpuzzle.game",
+  "act": "studio.arrowpuzzle.game/.MainActivity",
+  "sustainMin": 9,
+  "playSec": 60,
+  "changes": [
+    "svc power stayon usb (was stay_on_while_plugged_in=15)",
+    "restored stay_on_while_plugged_in=15"
+  ],
+  "stayOnBefore": "15",
+  "screenOffTimeout": "600000",
+  "batteryStart": "Current Battery Service state:\r\n  AC powered: false\r\n  USB powered: true\r\n  Wireless powered: false\r\n  Dock powered: false\r\n  Max charging current: 0\r\n Time when the latest updated value of the Max charging current was sent via battery changed broadcast: 0\r\n  Max charging voltage: 0\r\n  Charge counter: 4245000\r\n  status: 4\r\n  health: 2\r\n  present: true\r\n  level: 84\r\n  scale: 100\r\n  voltage: 4188\r\n Time when the latest updated value of the voltage was sent via battery changed broadcast: 0\r\n The last voltage value sent via the battery changed broadcast: 4188\r\n  temperature: 342\r\n  technology: Li-ion\r\n  Charging state: 0\r\n  Charging policy: 0\r\n  Capacity level: -1\r\n  batteryMiscEvent: 285278208\r\n  batteryCurrentEvent: 32768\r\n  mSecPlugTypeSummary: 2\r\n  LED Charging: true\r\n  LED Low Battery: true\r\n  current now: -5\r\n  charge counter: 4245000\r\n  Adaptive Fast Charging Settings: true\r\n  Super Fast Charging Settings: false\r\nFEATURE_WIRELESS_FAST_CHARGER_CONTROL: true\r\n  mWasUsedWirelessFastChargerPreviously: false\r\n  mWirelessFastChargingSettingsEnable: true\r\nLLB CAL: 20230419\r\nLLB MAN: \r\nLLB CURRENT: YEAR2026M11D28\r\nLLB DIFF: 188\r\nSEC_FEATURE_BATTERY_FULL_CAPACITY: true\r\n  mFullCapacityEnable: false\r\nFEATURE_HICCUP_CONTROL: true\r\nFEATURE_SUPPORTED_DAILY_BOARD: false\r\nSEC_FEATURE_BATTERY_LIFE_EXTENDER: false\r\nSEC_FEATURE_USE_WIRELESS_POWER_SHARING: false\r\n mProtectBatteryMode: 1\r\n mProtectionThreshold: 80\r\n mMaximumProtectionThreshold: 85\r\n mLtcHighThreshold: 95\r\n mLtcHighSocDuration: 10080\r\n mLtcReleaseThreshold: 75\r\n[Not Battery Adaptive Protect Mode]\r\n  FEATURE_SAVE_BATTERY_CYCLE: true\r\n  FEATURE_FULL_BATTERY_CYCLE: false\r\n  battery IcAuthenticationResults: [false]\r\n  battery FirstUseDate: [20241028]\r\n  mSavedBatteryAsoc: [83]\r\n  mSavedBatteryUsage: [71888]\r\n  mSavedFullStatusDuration: unsupported\r\n\r\n[EventLogBuffer]\r\n11-28 03:12:35.541  android.intent.action.ACTION_POWER_CONNECTED\r\n11-28 03:12:51.859  Sending ACTION_POPUP_BATTERY_DETERIORATION : 1\r\n11-28 03:54:59.089  android.intent.action.ACTION_POWER_DISCONNECTED\r\n11-28 07:01:12.626  android.intent.action.ACTION_POWER_CONNECTED\r\n11-28 07:01:27.489  android.intent.action.ACTION_POWER_DISCONNECTED\r\n11-28 07:03:57.252  android.intent.action.ACTION_POWER_CONNECTED\r\n11-28 07:16:20.835  android.intent.action.ACTION_POWER_DISCONNECTED\r\n11-28 07:24:13.369  android.intent.action.ACTION_POWER_CONNECTED\r\n11-28 08:17:49.973  android.intent.action.ACTION_POWER_DISCONNECTED\r\n11-28 08:19:19.595  android.intent.action.ACTION_POWER_CONNECTED\r\n11-28 14:33:43.129  android.intent.action.ACTION_POWER_DISCONNECTED\r\n11-28 15:03:04.682  android.intent.action.ACTION_POWER_CONNECTED\r\n\r\n[SleepChargingLogBuffer]\r\n\r\n[BattInfoLogBuffer]\r\n11-28 03:12:30.033  mBatteryType:0 ,mBatteryCount:1\r\n11-28 03:12:33.037  Final IcAuthenticationResults:[false]\r\n11-28 03:12:33.040  [SS][BattInfo]QrData efsValue:GH43-05148A+AA1W405AS+01524C    \r\n11-28 03:12:33.043  [SS][BattInfo]FirstUseDateData efsValue:20241028    \r\n11-28 03:12:33.045  [SS][BattInfo]AsocData efsValue:83    \r\n11-28 03:12:33.057  [SS][BattInfo]AsocData efsValue:83    \r\n11-28 03:12:33.063  [SS][BattInfo]DischargeLevelData efsValue:71878    \r\n\r\n[BattActionChangedLogBuffer]\r\n11-28 14:57:56.237  Sending ACTION_BATTERY_CHANGED: level:80, status:3, health:2, remain:0, ac:false, usb:false, wireless:false, pogo:false, misc:0x10000, charge_type:0, charger_type:0, voltage:4109, temperature:362, online:1, charging_status:0, cycle_count:0, current_avg:-572, ps:false, hvc:false, current_event:0x40000000, mcc:0, mcv:0, cc:4050000, present:true, scale:100, technology:Li-ion, protection:0\r\n11-28 15:03:04.932  Sending ACTION_BATTERY_CHANGED: level:80, status:2, health:2, remain:330, ac:false, usb:true, wireless:false, pogo:false, misc:0x10000, charge_type:1, charger_type:1, voltage:4082, temperature:354, online:19, charging_status:0, cycle_count:0, current_avg:-143, ps:false, hvc:true, current_event:0x40000004, mcc:0, mcv:0, cc:4020000, present:true, scale:100, technology:Li-ion, protection:0\r\n11-28 15:03:05.035  Sending ACTION_BATTERY_CHANGED: level:80, status:2, health:2, remain:330, ac:false, usb:true, wireless:false, pogo:false, misc:0x10000, charge_type:1, charger_type:1, voltage:4082, temperature:354, online:19, charging_status:0, cycle_count:0, current_avg:33, ps:false, hvc:true, current_event:0x4, mcc:0, mcv:0, cc:4020000, present:true, scale:100, technology:Li-ion, protection:0\r\n11-28 15:03:06.559  Sending ACTION_BATTERY_CHANGED: level:80, status:2, health:2, remain:330, ac:false, usb:true, wireless:false, pogo:false, misc:0x10000, charge_type:1, charger_type:1, voltage:4082, temperature:354, online:19, charging_status:0, cycle_count:0, current_avg:-38, ps:false, hvc:true, current_event:0x40000004, mcc:0, mcv:0, cc:4020000, present:true, scale:100, technology:Li-ion, protection:0\r\n11-28 15:03:06.686  Sending ACTION_BATTERY_CHANGED: level:80, status:2, health:2, remain:330, ac:false, usb:true, wireless:false, pogo:false, misc:0x10000, charge_type:1, charger_type:1, voltage:4082, temperature:354, online:19, charging_status:0, cycle_count:0, current_avg:793, ps:false, hvc:true, current_event:0x4, mcc:0, mcv:0, cc:4020000, present:true, scale:100, technology:Li-ion, protection:0\r\n11-28 15:03:07.328  Sending ACTION_BATTERY_CHANGED: level:80, status:2, health:2, remain:445, ac:false, usb:true, wireless:false, pogo:false, misc:0x10010000, charge_type:1, charger_type:1, voltage:4151, temperature:356, online:19, charging_status:0, cycle_count:0, current_avg:1128, ps:false, hvc:true, current_event:0x8004, mcc:0, mcv:0, cc:4020000, present:true, scale:100, technology:Li-ion, protection:0\r\n11-28 15:03:08.023  Sending ACTION_BATTERY_CHANGED: level:80, status:2, health:2, remain:445, ac:false, usb:true, wireless:false, pogo:false, misc:0x10010000, charge_type:1, charger_type:1, voltage:4151, temperature:356, online:19, charging_status:0, cycle_count:0, current_avg:-49, ps:false, hvc:true, current_event:0x40000004, mcc:0, mcv:0, cc:4020000, present:true, scale:100, technology:Li-ion, protection:0\r\n11-28 15:03:08.571  Sending ACTION_BATTERY_CHANGED: level:80, status:2, health:2, remain:445, ac:false, usb:true, wireless:false, pogo:false, misc:0x10010000, charge_type:1, charger_type:1, voltage:4151, temperature:356, online:19, charging_status:0, cycle_count:0, current_avg:-1476, ps:false, hvc:true, current_event:0x4, mcc:0, mcv:0, cc:4020000, present:true, scale:100, technology:Li-ion, protection:0\r\n11-28 15:03:17.371  Sending ACTION_BATTERY_CHANGED: level:80, status:2, health:2, remain:463, ac:false, usb:true, wireless:false, pogo:false, misc:0x10010000, charge_type:1, charger_type:1, voltage:4183, temperature:357, online:19, charging_status:0, cycle_count:0, current_avg:1204, ps:false, hvc:true, current_event:0x8000, mcc:0, mcv:0, cc:4020000, present:true, scale:100, technology:Li-ion, protection:0\r\n11-28 15:04:17.795  Sending ACTION_BATTERY_CHANGED: level:81, status:2, health:2, remain:413, ac:false, usb:true, wireless:false, pogo:false, misc:0x10010000, charge_type:1, charger_type:1, voltage:4226, temperature:360, online:19, charging_status:0, cycle_count:0, current_avg:1668, ps:false, hvc:true, current_event:0x8000, mcc:0, mcv:0, cc:4045000, present:true, scale:100, technology:Li-ion, protection:0\r\n11-28 15:05:58.607  Sending ACTION_BATTERY_CHANGED: level:82, status:2, health:2, remain:323, ac:false, usb:true, wireless:false, pogo:false, misc:0x10010000, charge_type:1, charger_type:1, voltage:4248, temperature:364, online:19, charging_status:0, cycle_count:0, current_avg:1750, ps:false, hvc:true, current_event:0x8000, mcc:0, mcv:0, cc:4095000, present:true, scale:100, technology:Li-ion, protection:0\r\n11-28 15:07:59.485  Sending ACTION_BATTERY_CHANGED: level:83, status:2, health:2, remain:236, ac:false, usb:true, wireless:false, pogo:false, misc:0x10010000, charge_type:1, charger_type:1, voltage:4264, temperature:368, online:19, charging_status:0, cycle_count:0, current_avg:1716, ps:false, hvc:true, current_event:0x8000, mcc:0, mcv:0, cc:4145000, present:true, scale:100, technology:Li-ion, protection:0\r\n11-28 15:09:50.393  Sending ACTION_BATTERY_CHANGED: level:84, status:2, health:2, remain:146, ac:false, usb:true, wireless:false, pogo:false, misc:0x10010000, charge_type:1, charger_type:1, voltage:4278, temperature:371, online:19, charging_status:0, cycle_count:0, current_avg:1698, ps:false, hvc:true, current_event:0x8000, mcc:0, mcv:0, cc:4195000, present:true, scale:100, technology:Li-ion, protection:0\r\n11-28 15:12:01.220  Sending ACTION_BATTERY_CHANGED: level:85, status:4, health:2, remain:0, ac:false, usb:true, wireless:false, pogo:false, misc:0x11010000, charge_type:1, charger_type:1, voltage:4278, temperature:375, online:19, charging_status:0, cycle_count:0, current_avg:1298, ps:false, hvc:true, current_event:0x8000, mcc:0, mcv:0, cc:4250000, present:true, scale:100, technology:Li-ion, protection:0\r\n11-28 15:12:51.412  Sending ACTION_BATTERY_CHANGED: level:85, status:4, health:2, remain:0, ac:false, usb:true, wireless:false, pogo:false, misc:0x11010000, charge_type:1, charger_type:1, voltage:4207, temperature:370, online:19, charging_status:0, cycle_count:0, current_avg:-4, ps:false, hvc:true, current_event:0x8000, mcc:0, mcv:0, cc:4250000, present:true, scale:100, technology:Li-ion, protection:0\r\n11-28 16:28:01.084  Sending ACTION_BATTERY_CHANGED: level:85, status:4, health:2, remain:0, ac:false, usb:true, wireless:false, pogo:false, misc:0x11010000, charge_type:1, charger_type:1, voltage:4192, temperature:382, online:19, charging_status:0, cycle_count:0, current_avg:-15, ps:false, hvc:true, current_event:0x8000, mcc:0, mcv:0, cc:4250000, present:true, scale:100, technology:Li-ion, protection:0\r\n11-28 17:05:41.115  Sending ACTION_BATTERY_CHANGED: level:84, status:4, health:2, remain:0, ac:false, usb:true, wireless:false, pogo:false, misc:0x11010000, charge_type:1, charger_type:1, voltage:4187, temperature:373, online:19, charging_status:0, cycle_count:0, current_avg:-1, ps:false, hvc:true, current_event:0x8000, mcc:0, mcv:0, cc:4250000, present:true, scale:100, technology:Li-ion, protection:0\r\n11-28 17:55:13.382  Sending ACTION_BATTERY_CHANGED: level:84, status:4, health:2, remain:0, ac:false, usb:true, wireless:false, pogo:false, misc:0x11010000, charge_type:1, charger_type:1, voltage:4188, temperature:361, online:19, charging_status:0, cycle_count:0, current_avg:-5, ps:false, hvc:true, current_event:0x8000, mcc:0, mcv:0, cc:4245000, present:true, scale:100, technology:Li-ion, protection:0\r\n11-28 18:08:37.347  Sending ACTION_BATTERY_CHANGED: level:84, status:4, health:2, remain:0, ac:false, usb:true, wireless:false, pogo:false, misc:0x11010000, charge_type:1, charger_type:1, voltage:4188, temperature:349, online:19, charging_status:0, cycle_count:0, current_avg:-5, ps:false, hvc:true, current_event:0x8000, mcc:0, mcv:0, cc:4245000, present:true, scale:100, technology:Li-ion, protection:0\r\n11-28 18:27:02.821  Sending ACTION_BATTERY_CHANGED: level:84, status:4, health:2, remain:0, ac:false, usb:true, wireless:false, pogo:false, misc:0x11010000, charge_type:1, charger_type:1, voltage:4188, temperature:337, online:19, charging_status:0, cycle_count:0, current_avg:-5, ps:false, hvc:true, current_event:0x8000, mcc:0, mcv:0, cc:4245000, present:true, scale:100, technology:Li-ion, protection:0\r\n\r\n[HiccupLogBuffer]\r\n\r\nHiccup history file (/data/log/battery_service/hiccup_history):\r\n(file not found)\r\n\r\nmBatteryChangedConditionCounts:[14, 1, 1, 20, 13, 8, 27, 0, 0, 13, 11, 0, 11, 0, 0, 14, 56, 15, 0, 0, 0, 1]\r\n\r\nEFS Factory Battery Test:\r\n  batttest_init     (AT+BATTTEST=2,1): Not found or empty\r\n  batttest_init_2nd (AT+BATTTEST=2,5): Not found or empty\r\n  batttest_init_3rd (AT+BATTTEST=2,7): Not found or empty\r\n\r\nBatteryInfoBackUp\r\n  mSavedBatteryMaxTemp: 900\r\n  mSavedBatteryMaxCurrent: 5581\r\n  mSavedBatteryBsoh: 96\r\n",
+  "displayMode": "  DisplayDeviceInfo{\"Built-in Screen\": uniqueId=\"local:4633128672291735932\", 1080 x 2340, modeId 1, renderFrameRate 120.00001, hasArrSupport false, frameRateCategoryRate FrameRateCategoryRate {normal=60.0, high=90.0}, supportedRefreshRates [120.00001, 60.000004, 40.0, 30.000002, 24.000002, 20.0], defaultModeId 1, userPreferredModeId -1, supportedModes [{id=1, parentModeId=-1, sfModeId=0, flags=, width=1080, height=2340, fps=120.00001, vsync=120.00001, alternativeRefreshRates=[60.0], supportedHdrTypes=[2, 3, 4]}, {id=2, parentModeId=-1, sfModeId=1, flags=, width=1080, height=2340, fps=60.0, vsync=60.0, alternativeRefreshRates=[120.00001], supportedHdrTypes=[2, 3, 4]}], colorMode 0, supportedColorModes [0, 7, 9], hdrCapabilities HdrCapabilities{mSupportedHdrTypes=[2, 3, 4], mMaxLuminance=450.0, mMaxAverageLuminance=120.0, mMinLuminance=5.0E-4}, isForceSdr false, allmSupported false, gameContentTypeSupported false, density 450, 403.411 x 401.594 dpi, appVsyncOff 0, presDeadline 9333333, cutout DisplayCutout{insets=Rect(0, 80 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(511, 22 - 569, 80), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=1080 displayHeight=2340 physicalDisplayWidth=1080 physicalDisplayHeight=2340 density={2.8125} cutoutSpec={M 0,0 M 0,7.822222222222222‬‬ a 10.31111111111111‬,10.31111111111111‬ 0 1,0 0,20.62222222222222‬ a 10.31111111111111‬,10.31111111111111‬ 0 1,0 0,-20.62222222222222‬ Z @dp} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={1.0}}} sideOverrides={}}, touch INTERNAL, rotation 0, type INTERNAL, address StablePhysical{id=4633128672291735932, port=124}, deviceProductInfo DeviceProductInfo{name=samsung lcd  , manufacturerPnpId=SAM, productId=0, modelYear=null, manufactureDate=ManufactureDate{week=16, year=2020}, connectionToSinkType=1, edidStructureMetadata=EdidStructureMetadata{version=0, revision=0}, videoInputType=0}, state ON, committedState ON, frameRateOverride , brightnessMinimum 0.0, brightnessMaximum 2.0, brightnessDefault 0.5019608, brightnessDim 0.043137256, hdrSdrRatio NaN, roundedCorners RoundedCorners{[RoundedCorner{position=TopLeft, radius=113, center=Point(113, 113)}, RoundedCorner{position=TopRight, radius=113, center=Point(967, 113)}, RoundedCorner{position=BottomRight, radius=113, center=Point(967, 2227)}, RoundedCorner{position=BottomLeft, radius=113, center=Point(113, 2227)}]}, FLAG_ALLOWED_TO_BE_DEFAULT_DISPLAY, FLAG_ROTATES_WITH_CONTENT, FLAG_SECURE, FLAG_SUPPORTS_PROTECTED_BUFFERS, FLAG_TRUSTED, installOrientation 0, displayShape DisplayShape{type=2, displayWidth=1080, displayHeight=2340, physicalPixelDisplaySizeRatio=1.0, rotation=0, offsetX=0, offsetY=0, scale=1.0}}\r\n    mActiveModeId=1\r\n    mActiveRenderFrameRate=120.00001\r\n    mBaseDisplayInfo=DisplayInfo{\"Built-in Screen\", displayId 0, displayGroupId 0, FLAG_SECURE, FLAG_SUPPORTS_PROTECTED_BUFFERS, FLAG_TRUSTED, FLAG_ALLOWS_CONTENT_MODE_SWITCH, real 1080 x 2340, largest app 1080 x 2340, smallest app 1080 x 2340, appVsyncOff 0, presDeadline 9333333, mode 1, renderFrameRate 120.00001, hasArrSupport false, frameRateCategoryRate FrameRateCategoryRate {normal=60.0, high=90.0}, supportedRefreshRates [120.00001, 60.000004, 40.0, 30.000002, 24.000002, 20.0], frameRateVelocityMapping [], defaultMode 1, REFRESH_RATE_MODE_SEAMLESS, userPreferredModeId -1, supportedModes [{id=1, parentModeId=-1, sfModeId=0, flags=, width=1080, height=2340, fps=120.00001, vsync=120.00001, alternativeRefreshRates=[60.0], supportedHdrTypes=[2, 3, 4]}, {id=2, parentModeId=-1, sfModeId=1, flags=, width=1080, height=2340, fps=60.0, vsync=60.0, alternativeRefreshRates=[120.00001], supportedHdrTypes=[2, 3, 4]}], hdrCapabilities HdrCapabilities{mSupportedHdrTypes=[2, 3, 4], mMaxLuminance=450.0, mMaxAverageLuminance=120.0, mMinLuminance=5.0E-4}, isForceSdr false, userDisabledHdrTypes [], minimalPostProcessingSupported false, rotation 0, state ON, committedState ON, type INTERNAL, uniqueId \"local:4633128672291735932\", app 1080 x 2340, density 450 (403.411 x 401.594) dpi, layerStack 0, colorMode 0, supportedColorModes [0, 7, 9], address StablePhysical{id=4633128672291735932, port=124}, deviceProductInfo DeviceProductInfo{name=samsung lcd  , manufacturerPnpId=SAM, productId=0, modelYear=null, manufactureDate=ManufactureDate{week=16, year=2020}, connectionToSinkType=1, edidStructureMetadata=EdidStructureMetadata{version=0, revision=0}, videoInputType=0}, removeMode 0, refreshRateOverride 0.0, brightnessMinimum 0.0, brightnessMaximum 2.0, brightnessDefault 0.5019608, brightnessDim 0.043137256, installOrientation ROTATION_0, layoutLimitedRefreshRate null, hdrSdrRatio not_available, thermalRefreshRateThrottling {}, thermalBrightnessThrottlingDataId default, canHostTasks true}\r\n    mOverrideDisplayInfo=DisplayInfo{\"Built-in Screen\", displayId 0, displayGroupId 0, FLAG_SECURE, FLAG_SUPPORTS_PROTECTED_BUFFERS, FLAG_TRUSTED, FLAG_ALLOWS_CONTENT_MODE_SWITCH, real 1080 x 2340, largest app 2340 x 2340, smallest app 1080 x 1080, appVsyncOff 0, presDeadline 9333333, mode 1, renderFrameRate 120.00001, hasArrSupport false, frameRateCategoryRate FrameRateCategoryRate {normal=60.0, high=90.0}, supportedRefreshRates [120.00001, 60.000004, 40.0, 30.000002, 24.000002, 20.0], frameRateVelocityMapping [], defaultMode 1, REFRESH_RATE_MODE_SEAMLESS, userPreferredModeId -1, supportedModes [{id=1, parentModeId=-1, sfModeId=0, flags=, width=1080, height=2340, fps=120.00001, vsync=120.00001, alternativeRefreshRates=[60.0], supportedHdrTypes=[2, 3, 4]}, {id=2, parentModeId=-1, sfModeId=1, flags=, width=1080, height=2340, fps=60.0, vsync=60.0, alternativeRefreshRates=[120.00001], supportedHdrTypes=[2, 3, 4]}], hdrCapabilities HdrCapabilities{mSupportedHdrTypes=[2, 3, 4], mMaxLuminance=450.0, mMaxAverageLuminance=120.0, mMinLuminance=5.0E-4}, isForceSdr false, userDisabledHdrTypes [], minimalPostProcessingSupported false, rotation 0, state ON, committedState ON, type INTERNAL, uniqueId \"local:4633128672291735932\", app 1080 x 2340, density 450 (403.411 x 401.594) dpi, layerStack 0, colorMode 0, supportedColorModes [0, 7, 9], address StablePhysical{id=4633128672291735932, port=124}, deviceProductInfo DeviceProductInfo{name=samsung lcd  , manufacturerPnpId=SAM, productId=0, modelYear=null, manufactureDate=ManufactureDate{week=16, year=2020}, connectionToSinkType=1, edidStructureMetadata=EdidStructureMetadata{version=0, revision=0}, videoInputType=0}, removeMode 0, refreshRateOverride 0.0, brightnessMinimum 0.0, brightnessMaximum 2.0, brightnessDefault 0.5019608, brightnessDim 0.043137256, installOrientation ROTATION_0, layoutLimitedRefreshRate null, hdrSdrRatio not_available, thermalRefreshRateThrottling {}, thermalBrightnessThrottlingDataId default, canHostTasks true}\r\n",
+  "pkgInfo": "    versionCode=1 minSdk=26 targetSdk=36\r\n    versionName=0.1.0\r\n    flags=[ DEBUGGABLE HAS_CODE ALLOW_CLEAR_USER_DATA ]\r\n    lastUpdateTime=2026-11-28 18:00:02\r\n        android.permission.POST_NOTIFICATIONS: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]\r\n",
+  "keyguard": "    mShowingDream=false mDreamingLockscreen=false\r\n    isKeyguardShowing=false\r\n",
+  "coldStarts": [
+    {
+      "i": 0,
+      "LaunchState": "COLD",
+      "TotalTime": 665,
+      "WaitTime": 671,
+      "Status": "ok",
+      "raw": "Starting: Intent { cmp=studio.arrowpuzzle.game/.MainActivity }\r\nStatus: ok\r\nLaunchState: COLD\r\nActivity: studio.arrowpuzzle.game/.MainActivity\r\nTotalTime: 665\r\nWaitTime: 671\r\nComplete\r\n"
+    },
+    {
+      "i": 1,
+      "LaunchState": "COLD",
+      "TotalTime": 619,
+      "WaitTime": 622,
+      "Status": "ok",
+      "raw": "Starting: Intent { cmp=studio.arrowpuzzle.game/.MainActivity }\r\nStatus: ok\r\nLaunchState: COLD\r\nActivity: studio.arrowpuzzle.game/.MainActivity\r\nTotalTime: 619\r\nWaitTime: 622\r\nComplete\r\n"
+    },
+    {
+      "i": 2,
+      "LaunchState": "COLD",
+      "TotalTime": 668,
+      "WaitTime": 671,
+      "Status": "ok",
+      "raw": "Starting: Intent { cmp=studio.arrowpuzzle.game/.MainActivity }\r\nStatus: ok\r\nLaunchState: COLD\r\nActivity: studio.arrowpuzzle.game/.MainActivity\r\nTotalTime: 668\r\nWaitTime: 671\r\nComplete\r\n"
+    },
+    {
+      "i": 3,
+      "LaunchState": "COLD",
+      "TotalTime": 616,
+      "WaitTime": 619,
+      "Status": "ok",
+      "raw": "Starting: Intent { cmp=studio.arrowpuzzle.game/.MainActivity }\r\nStatus: ok\r\nLaunchState: COLD\r\nActivity: studio.arrowpuzzle.game/.MainActivity\r\nTotalTime: 616\r\nWaitTime: 619\r\nComplete\r\n"
+    },
+    {
+      "i": 4,
+      "LaunchState": "COLD",
+      "TotalTime": 619,
+      "WaitTime": 626,
+      "Status": "ok",
+      "raw": "Starting: Intent { cmp=studio.arrowpuzzle.game/.MainActivity }\r\nStatus: ok\r\nLaunchState: COLD\r\nActivity: studio.arrowpuzzle.game/.MainActivity\r\nTotalTime: 619\r\nWaitTime: 626\r\nComplete\r\n"
+    }
+  ],
+  "pid": "21406",
+  "psAfterStart": " 3236 24469 u0_i9084     17:19:32 00:00:00 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0\r\n13971 23621 u0_a428      18:00:50 00:00:02 studio.arrowpuzzle.game.test\r\n21406 23621 u0_a427      18:47:44 00:00:05 studio.arrowpuzzle.game\r\n21442 24469 u0_i9098     18:47:45 00:00:02 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0\r\n24469 23621 webview_zygote 03:12:34 00:00:01 webview_zygote\r\n",
+  "modeBefore": null,
+  "play": {
+    "wallMs": 60834,
+    "cpu0": {
+      "utime": 643,
+      "stime": 252,
+      "threads": 59,
+      "rssPages": 71380
+    },
+    "cpu1": {
+      "utime": 1580,
+      "stime": 748,
+      "threads": 60,
+      "rssPages": 75805
+    },
+    "up0": "596670.35 2865040.28",
+    "up1": "596731.65 2865443.60",
+    "stats": {
+      "taps": 33,
+      "dumps": 9,
+      "boardsCleared": 1,
+      "panels": [
+        "Next puzzle"
+      ],
+      "fits": [
+        {
+          "n": 13,
+          "fx": {
+            "s": 109.5,
+            "o": 101.5,
+            "slack": 16
+          },
+          "fy": {
+            "s": 109.5,
+            "o": 756.25,
+            "slack": 16.5
+          }
+        },
+        {
+          "n": 12,
+          "fx": {
+            "s": 109.5,
+            "o": 101.5,
+            "slack": 16
+          },
+          "fy": {
+            "s": 109.5,
+            "o": 756.25,
+            "slack": 16.5
+          }
+        },
+        {
+          "n": 12,
+          "fx": {
+            "s": 109.5,
+            "o": 101.5,
+            "slack": 16
+          },
+          "fy": {
+            "s": 109.5,
+            "o": 756.25,
+            "slack": 16.5
+          }
+        },
+        {
+          "n": 12,
+          "fx": {
+            "s": 109.5,
+            "o": 101.5,
+            "slack": 16
+          },
+          "fy": {
+            "s": 109.5,
+            "o": 756.25,
+            "slack": 16.5
+          }
+        },
+        {
+          "n": 12,
+          "fx": {
+            "s": 109.5,
+            "o": 101.5,
+            "slack": 16
+          },
+          "fy": {
+            "s": 109.5,
+            "o": 756.25,
+            "slack": 16.5
+          }
+        },
+        {
+          "n": 12,
+          "fx": {
+            "s": 109.5,
+            "o": 101.5,
+            "slack": 16
+          },
+          "fy": {
+            "s": 109.5,
+            "o": 756.25,
+            "slack": 16.5
+          }
+        },
+        {
+          "n": 12,
+          "fx": {
+            "s": 109.5,
+            "o": 101.5,
+            "slack": 16
+          },
+          "fy": {
+            "s": 109.5,
+            "o": 756.25,
+            "slack": 16.5
+          }
+        },
+        {
+          "n": 12,
+          "fx": {
+            "s": 109.5,
+            "o": 101.5,
+            "slack": 16
+          },
+          "fy": {
+            "s": 109.5,
+            "o": 756.25,
+            "slack": 16.5
+          }
+        }
+      ]
+    },
+    "framestatsUnique": 831
+  },
+  "sustain": [
+    {
+      "tag": "s00",
+      "t": 1795871967530,
+      "uptime": "596740.78 2865510.10",
+      "procStat": {
+        "utime": 1592,
+        "stime": 755,
+        "threads": 60,
+        "rssPages": 64371
+      },
+      "minute": 0
+    },
+    {
+      "tag": "s01",
+      "t": 1795872025397,
+      "uptime": "596798.64 2865889.15",
+      "procStat": {
+        "utime": 2868,
+        "stime": 1346,
+        "threads": 60,
+        "rssPages": 73297
+      },
+      "minute": 1,
+      "taps": 38,
+      "cleared": 1
+    },
+    {
+      "tag": "s02",
+      "t": 1795872084979,
+      "uptime": "596861.10 2866311.79",
+      "procStat": {
+        "utime": 3745,
+        "stime": 1770,
+        "threads": 61,
+        "rssPages": 64989
+      },
+      "minute": 2,
+      "taps": 31,
+      "cleared": 2
+    },
+    {
+      "tag": "s03",
+      "t": 1795872146439,
+      "uptime": "596925.02 2866765.21",
+      "procStat": {
+        "utime": 4405,
+        "stime": 2116,
+        "threads": 61,
+        "rssPages": 64957
+      },
+      "minute": 3,
+      "taps": 23,
+      "cleared": 2
+    },
+    {
+      "tag": "s04",
+      "t": 1795872212534,
+      "uptime": "596987.69 2867201.06",
+      "procStat": {
+        "utime": 5261,
+        "stime": 2532,
+        "threads": 61,
+        "rssPages": 65132
+      },
+      "minute": 4,
+      "taps": 23,
+      "cleared": 3
+    },
+    {
+      "tag": "s05",
+      "t": 1795872272951,
+      "uptime": "597046.57 2867577.33",
+      "procStat": {
+        "utime": 6295,
+        "stime": 3058,
+        "threads": 61,
+        "rssPages": 70335
+      },
+      "minute": 5,
+      "taps": 32,
+      "cleared": 3
+    },
+    {
+      "tag": "s06",
+      "t": 1795872333078,
+      "uptime": "597106.56 2867958.30",
+      "procStat": {
+        "utime": 7394,
+        "stime": 3594,
+        "threads": 61,
+        "rssPages": 67044
+      },
+      "minute": 6,
+      "taps": 36,
+      "cleared": 3
+    },
+    {
+      "tag": "s07",
+      "t": 1795872391526,
+      "uptime": "597164.78 2868363.64",
+      "procStat": {
+        "utime": 7799,
+        "stime": 3783,
+        "threads": 61,
+        "rssPages": 66847
+      },
+      "minute": 7,
+      "taps": 25,
+      "cleared": 3
+    },
+    {
+      "tag": "s08",
+      "t": 1795872451235,
+      "uptime": "597225.68 2868782.64",
+      "procStat": {
+        "utime": 8236,
+        "stime": 4006,
+        "threads": 61,
+        "rssPages": 66759
+      },
+      "minute": 8,
+      "taps": 26,
+      "cleared": 3
+    },
+    {
+      "tag": "s09",
+      "t": 1795872511906,
+      "uptime": "597285.40 2869198.18",
+      "procStat": {
+        "utime": 8647,
+        "stime": 4225,
+        "threads": 61,
+        "rssPages": 67021
+      },
+      "minute": 9,
+      "taps": 26,
+      "cleared": 3
+    }
+  ],
+  "finalStats": {
+    "taps": 293,
+    "dumps": 108,
+    "boardsCleared": 3,
+    "panels": [
+      "Next puzzle",
+      "Next puzzle",
+      "Next puzzle"
+    ],
+    "fits": [
+      {
+        "n": 13,
+        "fx": {
+          "s": 109.5,
+          "o": 101.5,
+          "slack": 16
+        },
+        "fy": {
+          "s": 109.5,
+          "o": 756.25,
+          "slack": 16.5
+        }
+      },
+      {
+        "n": 12,
+        "fx": {
+          "s": 109.5,
+          "o": 101.5,
+          "slack": 16
+        },
+        "fy": {
+          "s": 109.5,
+          "o": 756.25,
+          "slack": 16.5
+        }
+      },
+      {
+        "n": 12,
+        "fx": {
+          "s": 109.5,
+          "o": 101.5,
+          "slack": 16
+        },
+        "fy": {
+          "s": 109.5,
+          "o": 756.25,
+          "slack": 16.5
+        }
+      },
+      {
+        "n": 12,
+        "fx": {
+          "s": 109.5,
+          "o": 101.5,
+          "slack": 16
+        },
+        "fy": {
+          "s": 109.5,
+          "o": 756.25,
+          "slack": 16.5
+        }
+      },
+      {
+        "n": 12,
+        "fx": {
+          "s": 109.5,
+          "o": 101.5,
+          "slack": 16
+        },
+        "fy": {
+          "s": 109.5,
+          "o": 756.25,
+          "slack": 16.5
+        }
+      },
+      {
+        "n": 12,
+        "fx": {
+          "s": 109.5,
+          "o": 101.5,
+          "slack": 16
+        },
+        "fy": {
+          "s": 109.5,
+          "o": 756.25,
+          "slack": 16.5
+        }
+      },
+      {
+        "n": 12,
+        "fx": {
+          "s": 109.5,
+          "o": 101.5,
+          "slack": 16
+        },
+        "fy": {
+          "s": 109.5,
+          "o": 756.25,
+          "slack": 16.5
+        }
+      },
+      {
+        "n": 12,
+        "fx": {
+          "s": 109.5,
+          "o": 101.5,
+          "slack": 16
+        },
+        "fy": {
+          "s": 109.5,
+          "o": 756.25,
+          "slack": 16.5
+        }
+      },
+      {
+        "n": 12,
+        "fx": {
+          "s": 109.5,
+          "o": 101.5,
+          "slack": 16
+        },
+        "fy": {
+          "s": 109.5,
+          "o": 756.25,
+          "slack": 16.5
+        }
+      },
+      {
+        "n": 12,
+        "fx": {
+          "s": 109.5,
+          "o": 101.5,
+          "slack": 16
+        },
+        "fy": {
+          "s": 109.5,
+          "o": 756.25,
+          "slack": 16.5
+        }
+      },
+      {
+        "n": 12,
+        "fx": {
+          "s": 109.5,
+          "o": 101.5,
+          "slack": 16
+        },
+        "fy": {
+          "s": 109.5,
+          "o": 756.25,
+          "slack": 16.5
+        }
+      },
+      {
+        "n": 12,
+        "fx": {
+          "s": 109.5,
+          "o": 101.5,
+          "slack": 16
+        },
+        "fy": {
+          "s": 109.5,
+          "o": 756.25,
+          "slack": 16.5
+        }
+      },
+      {
+        "n": 12,
+        "fx": {
+          "s": 109.5,
+          "o": 101.5,
+          "slack": 16
+        },
+        "fy": {
+          "s": 109.5,
+          "o": 756.25,
+          "slack": 16.5
+        }
+      },
+      {
+        "n": 12,
+        "fx": {
+          "s": 109.5,
+          "o": 101.5,
+          "slack": 16
+        },
+        "fy": {
+          "s": 109.5,
+          "o": 756.25,
+          "slack": 16.5
+        }
+      },
+      {
+        "n": 12,
+        "fx": {
+          "s": 109.5,
+          "o": 101.5,
+          "slack": 16
+        },
+        "fy": {
+          "s": 109.5,
+          "o": 756.25,
+          "slack": 16.5
+        }
+      },
+      {
+        "n": 10,
+        "fx": {
+          "s": 109.5,
+          "o": 101.5,
+          "slack": 16
+        },
+        "fy": {
+          "s": 109.5,
+          "o": 756.25,
+          "slack": 16.5
+        }
+      },
+      {
+        "n": 8,
+        "fx": {
+          "s": 109.5,
+          "o": 101.5,
+          "slack": 16
+        },
+        "fy": {
+          "s": 109.5,
+          "o": 756.25,
+          "slack": 16.5
+        }
+      },
+      {
+        "n": 6,
+        "fx": {
+          "s": 109.5,
+          "o": 101.75,
+          "slack": 16.5
+        },
+        "fy": {
+          "s": 114.5,
+          "o": 738.75,
+          "slack": 21.5
+        }
+      },
+      {
+        "n": 6,
+        "fx": {
+          "s": 109.5,
+          "o": 101.75,
+          "slack": 16.5
+        },
+        "fy": {
+          "s": 114.5,
+          "o": 738.75,
+          "slack": 21.5
+        }
+      },
+      {
+        "n": 5,
+        "fx": {
+          "s": 109.5,
+          "o": 101.75,
+          "slack": 16.5
+        },
+        "fy": {
+          "s": 109.5,
+          "o": 766,
+          "slack": 36
+        }
+      },
+      {
+        "n": 5,
+        "fx": {
+          "s": 109.5,
+          "o": 101.75,
+          "slack": 16.5
+        },
+        "fy": {
+          "s": 109.5,
+          "o": 766,
+          "slack": 36
+        }
+      },
+      {
+        "n": 5,
+        "fx": {
+          "s": 109.5,
+          "o": 101.75,
+          "slack": 16.5
+        },
+        "fy": {
+          "s": 109.5,
+          "o": 766,
+          "slack": 36
+        }
+      },
+      {
+        "n": 5,
+        "fx": {
+          "s": 109.5,
+          "o": 101.75,
+          "slack": 16.5
+        },
+        "fy": {
+          "s": 109.5,
+          "o": 766,
+          "slack": 36
+        }
+      },
+      {
+        "n": 5,
+        "fx": {
+          "s": 109.5,
+          "o": 101.75,
+          "slack": 16.5
+        },
+        "fy": {
+          "s": 109.5,
+          "o": 766,
+          "slack": 36
+        }
+      },
+      {
+        "n": 5,
+        "fx": {
+          "s": 109.5,
+          "o": 101.75,
+          "slack": 16.5
+        },
+        "fy": {
+          "s": 109.5,
+          "o": 766,
+          "slack": 36
+        }
+      },
+      {
+        "n": 3,
+        "fx": {
+          "s": 121,
+          "o": 27,
+          "slack": 28
+        },
+        "fy": {
+          "s": 91.5,
+          "o": 847,
+          "slack": 54
+        }
+      },
+      {
+        "n": 1,
+        "fx": {
+          "s": 20,
+          "o": 529,
+          "slack": 236
+        },
+        "fy": {
+          "s": 20,
+          "o": 1204,
+          "slack": 56
+        }
+      },
+      {
+        "n": 13,
+        "fx": {
+          "s": 98.5,
+          "o": 96,
+          "slack": 14
+        },
+        "fy": {
+          "s": 99,
+          "o": 749,
+          "slack": 16
+        }
+      },
+      {
+        "n": 12,
+        "fx": {
+          "s": 98.5,
+          "o": 96,
+          "slack": 14
+        },
+        "fy": {
+          "s": 99,
+          "o": 749,
+          "slack": 16
+        }
+      },
+      {
+        "n": 12,
+        "fx": {
+          "s": 98.5,
+          "o": 96,
+          "slack": 14
+        },
+        "fy": {
+          "s": 99,
+          "o": 749,
+          "slack": 16
+        }
+      },
+      {
+        "n": 12,
+        "fx": {
+          "s": 98.5,
+          "o": 96,
+          "slack": 14
+        },
+        "fy": {
+          "s": 99,
+          "o": 749,
+          "slack": 16
+        }
+      },
+      {
+        "n": 12,
+        "fx": {
+          "s": 98.5,
+          "o": 96,
+          "slack": 14
+        },
+        "fy": {
+          "s": 99,
+          "o": 749,
+          "slack": 16
+        }
+      },
+      {
+        "n": 12,
+        "fx": {
+          "s": 98.5,
+          "o": 96,
+          "slack": 14
+        },
+        "fy": {
+          "s": 99,
+          "o": 749,
+          "slack": 16
+        }
+      },
+      {
+        "n": 12,
+        "fx": {
+          "s": 98.5,
+          "o": 96,
+          "slack": 14
+        },
+        "fy": {
+          "s": 99,
+          "o": 749,
+          "slack": 16
+        }
+      },
+      {
+        "n": 12,
+        "fx": {
+          "s": 98.5,
+          "o": 96,
+          "slack": 14
+        },
+        "fy": {
+          "s": 99,
+          "o": 749,
+          "slack": 16
+        }
+      },
+      {
+        "n": 12,
+        "fx": {
+          "s": 98.5,
+          "o": 96,
+          "slack": 14
+        },
+        "fy": {
+          "s": 99,
+          "o": 749,
+          "slack": 16
+        }
+      },
+      {
+        "n": 12,
+        "fx": {
+          "s": 98.5,
+          "o": 96,
+          "slack": 14
+        },
+        "fy": {
+          "s": 99,
+          "o": 749,
+          "slack": 16
+        }
+      },
+      {
+        "n": 12,
+        "fx": {
+          "s": 98.5,
+          "o": 96,
+          "slack": 14
+        },
+        "fy": {
+          "s": 99,
+          "o": 749,
+          "slack": 16
+        }
+      },
+      {
+        "n": 12,
+        "fx": {
+          "s": 98.5,
+          "o": 96,
+          "slack": 14
+        },
+        "fy": {
+          "s": 99,
+          "o": 749,
+          "slack": 16
+        }
+      },
+      {
+        "n": 10,
+        "fx": {
+          "s": 99,
+          "o": 93,
+          "slack": 16
+        },
+        "fy": {
+          "s": 99,
+          "o": 749,
+          "slack": 16
+        }
+      }
+    ]
+  },
+  "stayOnAfter": "15",
+  "finished": "2026-11-28T13:28:44.087Z",
+  "batteryEnd": "Current Battery Service state:\r\n  AC powered: false\r\n  USB powered: true\r\n  Wireless powered: false\r\n  Dock powered: false\r\n  Max charging current: 0\r\n Time when the latest updated value of the Max charging current was sent via battery changed broadcast: 0\r\n  Max charging voltage: 0\r\n  Charge counter: 4245000\r\n  status: 4\r\n  health: 2\r\n  present: true\r\n  level: 84\r\n  scale: 100\r\n  voltage: 4188\r\n Time when the latest updated value of the voltage was sent via battery changed broadcast: 0\r\n The last voltage value sent via the battery changed broadcast: 4188\r\n  temperature: 342\r\n  technology: Li-ion\r\n  Charging state: 0\r\n  Charging policy: 0\r\n  Capacity level: -1\r\n  batteryMiscEvent: 285278208\r\n  batteryCurrentEvent: 32768\r\n  mSecPlugTypeSummary: 2\r\n  LED Charging: true\r\n  LED Low Battery: true\r\n  current now: -4\r\n  charge counter: 4245000\r\n  Adaptive Fast Charging Settings: true\r\n  Super Fast Charging Settings: false\r\nFEATURE_WIRELESS_FAST_CHARGER_CONTROL: true\r\n  mWasUsedWirelessFastChargerPreviously: false\r\n  mWirelessFastChargingSettingsEnable: true\r\nLLB CAL: 20230419\r\nLLB MAN: \r\nLLB CURRENT: YEAR2026M11D28\r\nLLB DIFF: 188\r\nSEC_FEATURE_BATTERY_FULL_CAPACITY: true\r\n  mFullCapacityEnable: false\r\nFEATURE_HICCUP_CONTROL: true\r\nFEATURE_SUPPORTED_DAILY_BOARD: false\r\nSEC_FEATURE_BATTERY_LIFE_EXTENDER: false\r\nSEC_FEATURE_USE_WIRELESS_POWER_SHARING: false\r\n mProtectBatteryMode: 1\r\n mProtectionThreshold: 80\r\n mMaximumProtectionThreshold: 85\r\n mLtcHighThreshold: 95\r\n mLtcHighSocDuration: 10080\r\n mLtcReleaseThreshold: 75\r\n[Not Battery Adaptive Protect Mode]\r\n  FEATURE_SAVE_BATTERY_CYCLE: true\r\n  FEATURE_FULL_BATTERY_CYCLE: false\r\n  battery IcAuthenticationResults: [false]\r\n  battery FirstUseDate: [20241028]\r\n  mSavedBatteryAsoc: [83]\r\n  mSavedBatteryUsage: [71888]\r\n  mSavedFullStatusDuration: unsupported\r\n\r\n[EventLogBuffer]\r\n11-28 03:12:35.541  android.intent.action.ACTION_POWER_CONNECTED\r\n11-28 03:12:51.859  Sending ACTION_POPUP_BATTERY_DETERIORATION : 1\r\n11-28 03:54:59.089  android.intent.action.ACTION_POWER_DISCONNECTED\r\n11-28 07:01:12.626  android.intent.action.ACTION_POWER_CONNECTED\r\n11-28 07:01:27.489  android.intent.action.ACTION_POWER_DISCONNECTED\r\n11-28 07:03:57.252  android.intent.action.ACTION_POWER_CONNECTED\r\n11-28 07:16:20.835  android.intent.action.ACTION_POWER_DISCONNECTED\r\n11-28 07:24:13.369  android.intent.action.ACTION_POWER_CONNECTED\r\n11-28 08:17:49.973  android.intent.action.ACTION_POWER_DISCONNECTED\r\n11-28 08:19:19.595  android.intent.action.ACTION_POWER_CONNECTED\r\n11-28 14:33:43.129  android.intent.action.ACTION_POWER_DISCONNECTED\r\n11-28 15:03:04.682  android.intent.action.ACTION_POWER_CONNECTED\r\n\r\n[SleepChargingLogBuffer]\r\n\r\n[BattInfoLogBuffer]\r\n11-28 03:12:30.033  mBatteryType:0 ,mBatteryCount:1\r\n11-28 03:12:33.037  Final IcAuthenticationResults:[false]\r\n11-28 03:12:33.040  [SS][BattInfo]QrData efsValue:GH43-05148A+AA1W405AS+01524C    \r\n11-28 03:12:33.043  [SS][BattInfo]FirstUseDateData efsValue:20241028    \r\n11-28 03:12:33.045  [SS][BattInfo]AsocData efsValue:83    \r\n11-28 03:12:33.057  [SS][BattInfo]AsocData efsValue:83    \r\n11-28 03:12:33.063  [SS][BattInfo]DischargeLevelData efsValue:71878    \r\n\r\n[BattActionChangedLogBuffer]\r\n11-28 14:57:56.237  Sending ACTION_BATTERY_CHANGED: level:80, status:3, health:2, remain:0, ac:false, usb:false, wireless:false, pogo:false, misc:0x10000, charge_type:0, charger_type:0, voltage:4109, temperature:362, online:1, charging_status:0, cycle_count:0, current_avg:-572, ps:false, hvc:false, current_event:0x40000000, mcc:0, mcv:0, cc:4050000, present:true, scale:100, technology:Li-ion, protection:0\r\n11-28 15:03:04.932  Sending ACTION_BATTERY_CHANGED: level:80, status:2, health:2, remain:330, ac:false, usb:true, wireless:false, pogo:false, misc:0x10000, charge_type:1, charger_type:1, voltage:4082, temperature:354, online:19, charging_status:0, cycle_count:0, current_avg:-143, ps:false, hvc:true, current_event:0x40000004, mcc:0, mcv:0, cc:4020000, present:true, scale:100, technology:Li-ion, protection:0\r\n11-28 15:03:05.035  Sending ACTION_BATTERY_CHANGED: level:80, status:2, health:2, remain:330, ac:false, usb:true, wireless:false, pogo:false, misc:0x10000, charge_type:1, charger_type:1, voltage:4082, temperature:354, online:19, charging_status:0, cycle_count:0, current_avg:33, ps:false, hvc:true, current_event:0x4, mcc:0, mcv:0, cc:4020000, present:true, scale:100, technology:Li-ion, protection:0\r\n11-28 15:03:06.559  Sending ACTION_BATTERY_CHANGED: level:80, status:2, health:2, remain:330, ac:false, usb:true, wireless:false, pogo:false, misc:0x10000, charge_type:1, charger_type:1, voltage:4082, temperature:354, online:19, charging_status:0, cycle_count:0, current_avg:-38, ps:false, hvc:true, current_event:0x40000004, mcc:0, mcv:0, cc:4020000, present:true, scale:100, technology:Li-ion, protection:0\r\n11-28 15:03:06.686  Sending ACTION_BATTERY_CHANGED: level:80, status:2, health:2, remain:330, ac:false, usb:true, wireless:false, pogo:false, misc:0x10000, charge_type:1, charger_type:1, voltage:4082, temperature:354, online:19, charging_status:0, cycle_count:0, current_avg:793, ps:false, hvc:true, current_event:0x4, mcc:0, mcv:0, cc:4020000, present:true, scale:100, technology:Li-ion, protection:0\r\n11-28 15:03:07.328  Sending ACTION_BATTERY_CHANGED: level:80, status:2, health:2, remain:445, ac:false, usb:true, wireless:false, pogo:false, misc:0x10010000, charge_type:1, charger_type:1, voltage:4151, temperature:356, online:19, charging_status:0, cycle_count:0, current_avg:1128, ps:false, hvc:true, current_event:0x8004, mcc:0, mcv:0, cc:4020000, present:true, scale:100, technology:Li-ion, protection:0\r\n11-28 15:03:08.023  Sending ACTION_BATTERY_CHANGED: level:80, status:2, health:2, remain:445, ac:false, usb:true, wireless:false, pogo:false, misc:0x10010000, charge_type:1, charger_type:1, voltage:4151, temperature:356, online:19, charging_status:0, cycle_count:0, current_avg:-49, ps:false, hvc:true, current_event:0x40000004, mcc:0, mcv:0, cc:4020000, present:true, scale:100, technology:Li-ion, protection:0\r\n11-28 15:03:08.571  Sending ACTION_BATTERY_CHANGED: level:80, status:2, health:2, remain:445, ac:false, usb:true, wireless:false, pogo:false, misc:0x10010000, charge_type:1, charger_type:1, voltage:4151, temperature:356, online:19, charging_status:0, cycle_count:0, current_avg:-1476, ps:false, hvc:true, current_event:0x4, mcc:0, mcv:0, cc:4020000, present:true, scale:100, technology:Li-ion, protection:0\r\n11-28 15:03:17.371  Sending ACTION_BATTERY_CHANGED: level:80, status:2, health:2, remain:463, ac:false, usb:true, wireless:false, pogo:false, misc:0x10010000, charge_type:1, charger_type:1, voltage:4183, temperature:357, online:19, charging_status:0, cycle_count:0, current_avg:1204, ps:false, hvc:true, current_event:0x8000, mcc:0, mcv:0, cc:4020000, present:true, scale:100, technology:Li-ion, protection:0\r\n11-28 15:04:17.795  Sending ACTION_BATTERY_CHANGED: level:81, status:2, health:2, remain:413, ac:false, usb:true, wireless:false, pogo:false, misc:0x10010000, charge_type:1, charger_type:1, voltage:4226, temperature:360, online:19, charging_status:0, cycle_count:0, current_avg:1668, ps:false, hvc:true, current_event:0x8000, mcc:0, mcv:0, cc:4045000, present:true, scale:100, technology:Li-ion, protection:0\r\n11-28 15:05:58.607  Sending ACTION_BATTERY_CHANGED: level:82, status:2, health:2, remain:323, ac:false, usb:true, wireless:false, pogo:false, misc:0x10010000, charge_type:1, charger_type:1, voltage:4248, temperature:364, online:19, charging_status:0, cycle_count:0, current_avg:1750, ps:false, hvc:true, current_event:0x8000, mcc:0, mcv:0, cc:4095000, present:true, scale:100, technology:Li-ion, protection:0\r\n11-28 15:07:59.485  Sending ACTION_BATTERY_CHANGED: level:83, status:2, health:2, remain:236, ac:false, usb:true, wireless:false, pogo:false, misc:0x10010000, charge_type:1, charger_type:1, voltage:4264, temperature:368, online:19, charging_status:0, cycle_count:0, current_avg:1716, ps:false, hvc:true, current_event:0x8000, mcc:0, mcv:0, cc:4145000, present:true, scale:100, technology:Li-ion, protection:0\r\n11-28 15:09:50.393  Sending ACTION_BATTERY_CHANGED: level:84, status:2, health:2, remain:146, ac:false, usb:true, wireless:false, pogo:false, misc:0x10010000, charge_type:1, charger_type:1, voltage:4278, temperature:371, online:19, charging_status:0, cycle_count:0, current_avg:1698, ps:false, hvc:true, current_event:0x8000, mcc:0, mcv:0, cc:4195000, present:true, scale:100, technology:Li-ion, protection:0\r\n11-28 15:12:01.220  Sending ACTION_BATTERY_CHANGED: level:85, status:4, health:2, remain:0, ac:false, usb:true, wireless:false, pogo:false, misc:0x11010000, charge_type:1, charger_type:1, voltage:4278, temperature:375, online:19, charging_status:0, cycle_count:0, current_avg:1298, ps:false, hvc:true, current_event:0x8000, mcc:0, mcv:0, cc:4250000, present:true, scale:100, technology:Li-ion, protection:0\r\n11-28 15:12:51.412  Sending ACTION_BATTERY_CHANGED: level:85, status:4, health:2, remain:0, ac:false, usb:true, wireless:false, pogo:false, misc:0x11010000, charge_type:1, charger_type:1, voltage:4207, temperature:370, online:19, charging_status:0, cycle_count:0, current_avg:-4, ps:false, hvc:true, current_event:0x8000, mcc:0, mcv:0, cc:4250000, present:true, scale:100, technology:Li-ion, protection:0\r\n11-28 16:28:01.084  Sending ACTION_BATTERY_CHANGED: level:85, status:4, health:2, remain:0, ac:false, usb:true, wireless:false, pogo:false, misc:0x11010000, charge_type:1, charger_type:1, voltage:4192, temperature:382, online:19, charging_status:0, cycle_count:0, current_avg:-15, ps:false, hvc:true, current_event:0x8000, mcc:0, mcv:0, cc:4250000, present:true, scale:100, technology:Li-ion, protection:0\r\n11-28 17:05:41.115  Sending ACTION_BATTERY_CHANGED: level:84, status:4, health:2, remain:0, ac:false, usb:true, wireless:false, pogo:false, misc:0x11010000, charge_type:1, charger_type:1, voltage:4187, temperature:373, online:19, charging_status:0, cycle_count:0, current_avg:-1, ps:false, hvc:true, current_event:0x8000, mcc:0, mcv:0, cc:4250000, present:true, scale:100, technology:Li-ion, protection:0\r\n11-28 17:55:13.382  Sending ACTION_BATTERY_CHANGED: level:84, status:4, health:2, remain:0, ac:false, usb:true, wireless:false, pogo:false, misc:0x11010000, charge_type:1, charger_type:1, voltage:4188, temperature:361, online:19, charging_status:0, cycle_count:0, current_avg:-5, ps:false, hvc:true, current_event:0x8000, mcc:0, mcv:0, cc:4245000, present:true, scale:100, technology:Li-ion, protection:0\r\n11-28 18:08:37.347  Sending ACTION_BATTERY_CHANGED: level:84, status:4, health:2, remain:0, ac:false, usb:true, wireless:false, pogo:false, misc:0x11010000, charge_type:1, charger_type:1, voltage:4188, temperature:349, online:19, charging_status:0, cycle_count:0, current_avg:-5, ps:false, hvc:true, current_event:0x8000, mcc:0, mcv:0, cc:4245000, present:true, scale:100, technology:Li-ion, protection:0\r\n11-28 18:27:02.821  Sending ACTION_BATTERY_CHANGED: level:84, status:4, health:2, remain:0, ac:false, usb:true, wireless:false, pogo:false, misc:0x11010000, charge_type:1, charger_type:1, voltage:4188, temperature:337, online:19, charging_status:0, cycle_count:0, current_avg:-5, ps:false, hvc:true, current_event:0x8000, mcc:0, mcv:0, cc:4245000, present:true, scale:100, technology:Li-ion, protection:0\r\n\r\n[HiccupLogBuffer]\r\n\r\nHiccup history file (/data/log/battery_service/hiccup_history):\r\n(file not found)\r\n\r\nmBatteryChangedConditionCounts:[14, 1, 1, 20, 13, 8, 27, 0, 0, 13, 11, 0, 11, 0, 0, 14, 56, 15, 0, 0, 0, 1]\r\n\r\nEFS Factory Battery Test:\r\n  batttest_init     (AT+BATTTEST=2,1): Not found or empty\r\n  batttest_init_2nd (AT+BATTTEST=2,5): Not found or empty\r\n  batttest_init_3rd (AT+BATTTEST=2,7): Not found or empty\r\n\r\nBatteryInfoBackUp\r\n  mSavedBatteryMaxTemp: 900\r\n  mSavedBatteryMaxCurrent: 5581\r\n  mSavedBatteryBsoh: 96\r\n"
+}

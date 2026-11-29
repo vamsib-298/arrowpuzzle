@@ -1,0 +1,256 @@
+{
+  "label": "baseline_c7cf9c8",
+  "servicesPath": "research\\r002\\alt\\services_baseline_c7cf9c8.js",
+  "node": "v26.13.0",
+  "scenarios": {
+    "S1_lateCommitAfterRefund": {
+      "pass": false,
+      "status": "owned",
+      "state": "owned"
+    },
+    "S1b_restoreStaleOwnedAfterRefund": {
+      "pass": false,
+      "state": "owned"
+    },
+    "S2a_refundKeepsPurchaseTxnId": {
+      "pass": true,
+      "txnId": "t1"
+    },
+    "S2a_shopCallKeepsPurchaseTxnId": {
+      "pass": false,
+      "txnId": "refund-2000",
+      "shopCall": "legacy"
+    },
+    "S2b_staleRefundAfterRepurchase": {
+      "pass": false,
+      "status": "refunded",
+      "current": {
+        "sku": "remove_ads",
+        "txnId": "t1",
+        "state": "refunded",
+        "token": "tok2",
+        "updatedAt": 4000
+      }
+    },
+    "S3_clockSkewSameTxnRefund": {
+      "pass": true,
+      "state": "refunded"
+    },
+    "S3b_causalRepurchaseAfterSeenRefund": {
+      "pass": true,
+      "current": {
+        "sku": "remove_ads",
+        "txnId": "t2",
+        "state": "owned",
+        "token": "tok2",
+        "updatedAt": 500000
+      }
+    },
+    "S4_pendingResurrectedAfterCommit": {
+      "pass": false,
+      "pending": [
+        "t1"
+      ]
+    },
+    "S4b_pendingResurrectedAfterCancel": {
+      "pass": false,
+      "pending": [
+        "t1"
+      ]
+    },
+    "S4c_lateCommitAfterCancelHonoursStore": {
+      "pass": true
+    },
+    "S6_equalKeyDifferentTokenCommutes": {
+      "pass": false
+    },
+    "S5_ledgerTimestampCommutes": {
+      "pass": false
+    },
+    "S5b_masteryKeptWhenServerHasNone": {
+      "pass": false,
+      "mastery": null
+    },
+    "S5c_achievementTimestampCommutes": {
+      "pass": false
+    }
+  },
+  "entitlementLaws": {
+    "trials": 3000,
+    "commutativity": 2629,
+    "associativity": 0,
+    "idempotence": 0,
+    "firstCommExample": {
+      "a": {
+        "adFree": false,
+        "owned": {
+          "remove_ads": {
+            "sku": "remove_ads",
+            "txnId": "tx1",
+            "state": "refunded",
+            "token": "k1",
+            "updatedAt": 101
+          },
+          "theme_bundle": {
+            "sku": "theme_bundle",
+            "txnId": "tx0",
+            "state": "revoked",
+            "token": "k0",
+            "updatedAt": 101
+          }
+        },
+        "pendingTxns": {},
+        "settledTxns": {
+          "founder_pass": {
+            "tx2": "refunded"
+          }
+        },
+        "txns": {},
+        "restoredAt": 1
+      },
+      "b": {
+        "adFree": false,
+        "owned": {
+          "theme_bundle": {
+            "sku": "theme_bundle",
+            "txnId": "tx1",
+            "state": "revoked",
+            "token": "k1",
+            "updatedAt": 101
+          },
+          "founder_pass": {
+            "sku": "founder_pass",
+            "txnId": "tx0",
+            "state": "revoked",
+            "token": "k1",
+            "updatedAt": 100
+          }
+        },
+        "pendingTxns": {
+          "tx0": {
+            "sku": "founder_pass",
+            "state": "pending",
+            "ts": 2
+          }
+        },
+        "settledTxns": {},
+        "txns": {
+          "founder_pass": {
+            "tx0": {
+              "sku": "founder_pass",
+              "txnId": "tx0",
+              "state": "canceled",
+              "token": "k1",
+              "updatedAt": 101
+            }
+          }
+        },
+        "restoredAt": 4
+      }
+    }
+  },
+  "profileLaws": {
+    "trials": 3000,
+    "commutativity": 2439,
+    "associativity": 396,
+    "idempotence": 0,
+    "xpLedgerMismatch": 0,
+    "ledgerXpLost": 0
+  },
+  "simulation": {
+    "noSkew_noRedelivery": {
+      "runs": 400,
+      "notConverged": 130,
+      "runsWithFalsePositive": 289,
+      "runsWithFalseNegative": 82,
+      "runsWithAdFreeWrong": 163,
+      "runsWithStalePending": 397,
+      "errors": 0
+    },
+    "noSkew_redelivery10pct": {
+      "runs": 400,
+      "notConverged": 182,
+      "runsWithFalsePositive": 267,
+      "runsWithFalseNegative": 82,
+      "runsWithAdFreeWrong": 164,
+      "runsWithStalePending": 398,
+      "errors": 0
+    },
+    "skew10min_noRedelivery": {
+      "runs": 400,
+      "notConverged": 130,
+      "runsWithFalsePositive": 289,
+      "runsWithFalseNegative": 82,
+      "runsWithAdFreeWrong": 163,
+      "runsWithStalePending": 397,
+      "errors": 0
+    },
+    "skew10min_redelivery10pct": {
+      "runs": 400,
+      "notConverged": 182,
+      "runsWithFalsePositive": 267,
+      "runsWithFalseNegative": 82,
+      "runsWithAdFreeWrong": 164,
+      "runsWithStalePending": 398,
+      "errors": 0
+    }
+  },
+  "adInvariants": {
+    "trials": 400,
+    "impressions": 8281,
+    "cooldownViolations": 0,
+    "hourlyViolations": 0,
+    "boundaryChecks": {
+      "atCooldownMinus1": "cooldown",
+      "atCooldownExact": "allowed",
+      "fifthAt3600000": "hourly_cap",
+      "fifthAt3600001": "allowed",
+      "rewardedDedupAcrossAdapterRestart": "rewarded"
+    }
+  },
+  "adCadence": {
+    "median30s": {
+      "levelsPerHour": 99.95,
+      "adsPerHour": 4,
+      "adsFirstHour": 4,
+      "shareOfCompletionsWithAd": 0.04,
+      "meanMaxAdsIn15min": 4,
+      "worstMaxAdsIn15min": 4
+    },
+    "median60s": {
+      "levelsPerHour": 49.8,
+      "adsPerHour": 4,
+      "adsFirstHour": 4,
+      "shareOfCompletionsWithAd": 0.0803,
+      "meanMaxAdsIn15min": 3.982,
+      "worstMaxAdsIn15min": 4
+    },
+    "median120s": {
+      "levelsPerHour": 25.08,
+      "adsPerHour": 4,
+      "adsFirstHour": 4,
+      "shareOfCompletionsWithAd": 0.1595,
+      "meanMaxAdsIn15min": 3.79,
+      "worstMaxAdsIn15min": 4
+    },
+    "median240s": {
+      "levelsPerHour": 12.49,
+      "adsPerHour": 3.995,
+      "adsFirstHour": 4,
+      "shareOfCompletionsWithAd": 0.3199,
+      "meanMaxAdsIn15min": 3.197,
+      "worstMaxAdsIn15min": 4
+    },
+    "median480s": {
+      "levelsPerHour": 6.25,
+      "adsPerHour": 3.692,
+      "adsFirstHour": 3.922,
+      "shareOfCompletionsWithAd": 0.5907,
+      "meanMaxAdsIn15min": 2.63,
+      "worstMaxAdsIn15min": 4
+    },
+    "analyticUpperBoundPerHour": 4
+  },
+  "scenarioPassCount": "4/14",
+  "ms": 6204
+}

@@ -18,7 +18,7 @@ const themes = { light: 'Paper', night: 'Night', contrast: 'High contrast', neon
 const defaults = {
   version: 2,
   rulesetVersion: 2,
-  generatorVersion: 2,
+  generatorVersion: Generator.version,
   guestId: 'guest-local',
   mode: 'classic',
   sessions: {},
@@ -29,7 +29,7 @@ const defaults = {
   silhouettes: {},
   dailyDates: [],
   tutorialDone: false,
-  entitlements: { adFree: false, owned: {}, pendingTxns: {}, restoredAt: 0 },
+  entitlements: { adFree: false, owned: {}, pendingTxns: {}, restoredAt: 0, txns: {} },
   reminders: { enabled: false, hour: 19, minute: 0, tzOffset: 0 },
   mastery: { solved: 0, mistakes: 0, ambiguities: 0, hintsUsed: 0, bentSolved: 0, deepSolved: 0 },
   adaptive: { skill: 1.0, confidence: 0.35, tier: 1, recoveryPending: false, lastPerf: 0.5, recentFamilies: [] },
@@ -118,7 +118,7 @@ function migrateBook(data) {
   const out = structuredClone(defaults);
   out.saveGeneration = data.saveGeneration || 0;
   out.rulesetVersion = Number.isInteger(data.rulesetVersion) && data.rulesetVersion > 0 ? data.rulesetVersion : 2;
-  out.generatorVersion = Number.isInteger(data.generatorVersion) && data.generatorVersion > 0 ? data.generatorVersion : 2;
+  out.generatorVersion = Number.isInteger(data.generatorVersion) && data.generatorVersion > 0 ? data.generatorVersion : Generator.version;
   out.guestId = typeof data.guestId === 'string' && data.guestId.length >= 4 ? data.guestId : 'guest-' + Math.random().toString(36).slice(2, 10);
   out.sessions = record(data.sessions) ? data.sessions : {};
   out.wins = record(data.wins) ? data.wins : {};
@@ -135,7 +135,8 @@ function migrateBook(data) {
           adFree: Boolean(data.entitlements.adFree),
           owned: record(data.entitlements.owned) ? data.entitlements.owned : {},
           pendingTxns: record(data.entitlements.pendingTxns) ? data.entitlements.pendingTxns : {},
-          restoredAt: Number.isFinite(data.entitlements.restoredAt) ? data.entitlements.restoredAt : 0
+          restoredAt: Number.isFinite(data.entitlements.restoredAt) ? data.entitlements.restoredAt : 0,
+          txns: record(data.entitlements.txns) ? data.entitlements.txns : {}
         };
   }
   if (record(data.reminders)) {
@@ -194,6 +195,7 @@ let board, state, index, sessionKey, mark = -1, selectedMech = -1, hintRay = -1,
 let combo = 0, activeVoices = 0, ambientSrc = null, masterGain = null, duckScale = 1, timerInterval = 0, timeLeft = 90, recoilId = -1, recoilDelta = [0, 0];
 let breakthroughIds = new Set(), clearedRegions = new Set(), boardComps = [], cachedBoardKey = null, staticNodes = [], shapeCache = new Map();
 let terminalSerial = -1;
+let campaignPrefetch = null, activeCampaignId = null;
 let highestQuarter = 0, pendingFinale = false, clearConfetti = null, stopChime = null;
 function cancelCelebration() {
   clearConfetti?.(); clearConfetti = null;
@@ -282,6 +284,7 @@ function save() {
     : (state.history || []).map(a => a.id);
   book.sessions[sessionKey] = {
     index,
+    ...(activeCampaignId ? { campaignId: activeCampaignId } : {}),
     boardSig: boardSignature(board),
     highestQuarter,
     attempts,
@@ -320,6 +323,10 @@ function save() {
 
 function unlimited() { return ['zen', 'flow'].includes(book.mode); }
 function stream() { return ['endless', 'flow', 'expert', 'art', 'timeattack', 'mastermind'].includes(book.mode); }
+function campaignMode() { return book.mode === 'classic' || book.mode === 'zen'; }
+function studioSeed(offset) {
+  return ((campaignMode() && index >= Campaign.packaged ? Campaign.describe(index).seed : index) + offset) >>> 0;
+}
 function limitIndex() {
   if (book.mode === 'adventure') return adventureLevels().length - 1;
   if (stream()) return 2147483646;
@@ -340,10 +347,26 @@ function wrapRules2(spec) {
   };
 }
 
-function getBoard() {
+function prefetchNext() {
+  if (!campaignMode() || index < Campaign.packaged - 1 || typeof Worker === 'undefined') return;
+  const spec = Campaign.describe(Campaign.next(index));
+  const entry = { id: spec.id, controller: new AbortController(), board: null };
+  campaignPrefetch = entry;
+  Workshop.background.requestAsync(spec.seed, spec.config, { isActive: false, signal: entry.controller.signal }).then(result => {
+    if (result.status === 'ok' && campaignPrefetch === entry) entry.board = result.board;
+    if (result.status === 'error' || result.status === 'invalid') console.warn('Campaign prefetch:', result.error || result.status);
+  });
+}
+
+function getBoard(warm) {
+  activeShapeName = '';
+  if (campaignMode() && index >= Campaign.packaged) {
+    const spec = Campaign.describe(index);
+    activeCampaignId = spec.id;
+    return warm?.id === spec.id && warm.board ? warm.board : Campaign.generate(spec, LEVELS).board;
+  }
   const level = LEVELS[index % LEVELS.length];
   const backup = Engine.compile(level.n, level.paths);
-  activeShapeName = '';
   if (book.mode === 'custom') {
     return book.custom.rules === 2 ? wrapRules2(book.custom) : Engine.compile(book.custom.n, book.custom.paths);
   }
@@ -386,14 +409,14 @@ function startTimer() {
   }, 1000);
 }
 
-function load(override) {
+function load(override, carry) {
   clearGesture();
   stopMotion();
   stopTimer();
   sessionKey = key();
   const saved = book.sessions[sessionKey];
   index = override ?? (book.mode === 'daily' ? dailyIndex() : saved?.index ?? 0);
-  if (!Number.isInteger(index) || index < 0 || index > limitIndex()) { index = 0; damaged = true; }
+  if (!(campaignMode() ? Campaign.validIndex(index) : Number.isInteger(index) && index >= 0 && index <= limitIndex())) { index = 0; damaged = true; }
   if (book.mode === 'endless') {
     if (override !== undefined && state && Engine.status(state) === 'won' && override === saved?.index + 1 && book.prefs.personalize) {
       const fam = activeDna ? PuzzleDNA.classify(board, activeDna).primary : null;
@@ -425,16 +448,32 @@ function load(override) {
   clearedRegions.clear();
   shapeCache.clear();
   cachedBoardKey = null;
-  board = getBoard();
+  const warm = campaignPrefetch;
+  campaignPrefetch = null;
+  warm?.controller.abort();
+  activeCampaignId = null;
+  const generated = campaignMode() && index >= Campaign.packaged;
+  const compilePinned = (n, paths) => {
+    const pinned = Engine.compile(n, paths);
+    if (!Workshop.valid(pinned)) throw Error('Unsolvable saved board');
+    return pinned;
+  };
   let revisionOk = true;
-  if (override === undefined && saved?.index === index) {
+  if (carry) {
+    board = carry.board;
+    activeCampaignId = carry.id;
+  } else if (generated && saved?.index === index && saved.boardSig) {
     try {
-      board = ProfileJournal.resolveBoard(saved, board, (n, paths) => {
-        const pinned = Engine.compile(n, paths);
-        if (!Workshop.valid(pinned)) throw Error('Unsolvable saved board');
-        return pinned;
-      }, spec => wrapRules2(Workshop.decode(JSON.stringify(spec))));
-    } catch { revisionOk = false; damaged = true; }
+      board = ProfileJournal.restoreStatic(saved.boardSig, compilePinned);
+      activeCampaignId = saved.campaignId ?? Campaign.describe(index).id;
+    } catch { revisionOk = false; damaged = true; board = getBoard(warm); }
+  } else {
+    board = getBoard(warm);
+    if (override === undefined && saved?.index === index) {
+      try {
+        board = ProfileJournal.resolveBoard(saved, board, compilePinned, spec => wrapRules2(Workshop.decode(JSON.stringify(spec))));
+      } catch { revisionOk = false; damaged = true; }
+    }
   }
   boardComps = board.rules === 2 ? [] : Engine.components(board).filter(g => g.length >= 2);
   activeDna = board.rules === 2 ? null : PuzzleDNA.extract(board);
@@ -473,6 +512,7 @@ function load(override) {
   render();
   startTimer();
   if (state.paused) showPause(); else terminal();
+  prefetchNext();
 }
 
 function stopMotion() {
@@ -675,6 +715,8 @@ function drawBoard(skipCamUpdate = false) {
       g.classList.add('recoil');
       g.style.setProperty('--rx', recoilDelta[0] + 'px');
       g.style.setProperty('--ry', recoilDelta[1] + 'px');
+      // The nudge plays once; later redraws (pan culling, long-press, settings) must not replay it.
+      g.addEventListener('animationend', () => { if (recoilId === id) recoilId = -1; g.classList.remove('recoil'); }, { once: true });
     }
     g.append(svgEl('path', { d: geom.d, class: cls, 'stroke-width': sw }));
 
@@ -720,7 +762,7 @@ function render() {
   by('title').textContent = mode === 'daily' ? 'Daily puzzle'
     : mode === 'custom' ? book.custom.name
     : mode === 'adventure' ? board.name
-    : 'Puzzle ' + String(index + 1).padStart(2, '0');
+    : 'Puzzle ' + Campaign.level(index).padStart(2, '0');
   by('mode').textContent = modes[mode] + ' ▾';
   updateMetaBadge();
   by('lives').textContent = unlimited() ? '∞  Unlimited' : ('♥ '.repeat(state.lives) + '♡ '.repeat(3 - state.lives)).trim();
@@ -742,7 +784,7 @@ function render() {
     'Trace the last segment to see which way an arrow leaves.',
     'Use Hint to find a clear arrow. Tap Hint again to see why.'
   ];
-  const role = mode === 'classic' || mode === 'zen' ? LEVELS[index].role : 'standard';
+  const role = campaignMode() ? LEVELS[index]?.role : 'standard';
   by('message').textContent = viewMessage || (role === 'tutorial' ? lesson[index] : role === 'milestone' ? 'Milestone puzzle. Trace the dependency chain carefully.' : 'Find a clear exit.');
   by('undo').disabled = !state.history.length;
   drawBoard();
@@ -895,7 +937,10 @@ function startFlight(id, pts) {
     const tick = now => {
       for (const [fid, f] of flights.entries()) {
         const frac = Math.min(1, (now - f.start) / 360);
-        f.ghost.setAttribute('d', shape(f.travel(f.distance * frac * frac)));
+        // Quartic 2u^3 - u^4: starts at rest with zero acceleration (no start jolt) and ends at speed 2 with zero acceleration.
+        // It is the minimum-jerk polynomial for those endpoint conditions (research/r002/r002_06_motion.cjs).
+        const ease = frac * frac * frac * (2 - frac);
+        f.ghost.setAttribute('d', shape(f.travel(f.distance * ease)));
         if (frac >= 1) {
           f.ghost.remove();
           flights.delete(fid);
@@ -936,9 +981,11 @@ function act(id, actionType = 'attempt') {
     viewMessage = r.blocker >= 0
       ? 'Blocked by arrow ' + (r.blocker + 1) + '. Its dashed outline marks the blocker.'
       : 'Path is blocked by a lock, gate, or loop.';
-    const pts = arrowVisualPts(id), h = pts.at(-1), a = pts.at(-2), len = Math.hypot(h[0] - a[0], h[1] - a[1]) || 1;
-    recoilId = id;
-    recoilDelta = [((h[0] - a[0]) / len) * 6, ((h[1] - a[1]) / len) * 6];
+    if (motionAllowed()) {
+      const pts = arrowVisualPts(id), h = pts.at(-1), a = pts.at(-2), len = Math.hypot(h[0] - a[0], h[1] - a[1]) || 1;
+      recoilId = id;
+      recoilDelta = [((h[0] - a[0]) / len) * 6, ((h[1] - a[1]) / len) * 6];
+    }
   } else if (r.event === 'removed') {
     combo++;
     const freed = board.rules === 2 ? [] : board.unlocks[id].filter(u => state.live[u] && board.blockers[u].every(b => !state.live[b]));
@@ -1004,7 +1051,7 @@ function panel(title, description, actions, extra) {
     const b = document.createElement('button');
     b.textContent = name;
     if (i === 0) b.className = 'primary';
-    b.onclick = () => { close(); fn(); };
+    b.onclick = () => { if (sheet.open && b.isConnected) { close(); fn(); } };
     rows.append(b);
   });
   sheet.showModal();
@@ -1028,12 +1075,15 @@ function terminal() {
   if (st === 'won') {
     if (terminalSerial === state.serial) return;
     terminalSerial = state.serial;
+    const completedIndex = index, completedKey = sessionKey;
     stopTimer();
     panel('Board cleared', book.mode === 'daily'
       ? 'Daily challenge complete for ' + sessionKey.slice(6) + ' (' + book.dailyDates.length + ' total days).'
       : 'All ' + board.arrows.length + ' arrows found their exit.',
       [
-        ...(book.mode !== 'daily' && index < limitIndex() ? [['Next puzzle', () => load(index + 1)]] : []),
+        ...(book.mode !== 'daily' && (campaignMode() || index < limitIndex()) ? [['Next puzzle', () => {
+          if (index === completedIndex && sessionKey === completedKey && Engine.status(state) === 'won') load(Campaign.next(index));
+        }]] : []),
         ['Puzzle library', library],
         ['Play again', restart]
       ],
@@ -1046,7 +1096,10 @@ function terminal() {
     panel('Out of lives', 'Undo the last attempt, retry this board, or switch to Zen mode.', [
       ['Undo last attempt', undo],
       ['Retry puzzle', restart],
-      ['Continue in Zen mode', () => { book.mode = 'zen'; load(index); }]
+      ['Continue in Zen mode', () => {
+        const carry = book.mode === 'classic' ? { board, id: activeCampaignId } : null;
+        book.mode = 'zen'; load(index, carry);
+      }]
     ]);
   }
 }
@@ -1068,20 +1121,22 @@ function showPause() {
   ]);
 }
 
-function library() {
-  panel('Puzzle library', Object.keys(book.wins).length + ' completed entries on this device.', [
+function library(error) {
+  panel('Puzzle library', error || Object.keys(book.wins).length + ' completed entries on this device.', [
     ['Open puzzle', () => {
-      const v = Number(input.value);
-      if (!Number.isInteger(v) || v < 1 || v > LEVELS.length) { library(); return; }
-      if (!['classic', 'zen'].includes(book.mode)) book.mode = 'classic';
-      load(v - 1);
+      let targetIndex;
+      try { targetIndex = Campaign.fromLevel(input.value.trim()); }
+      catch (err) { library(err.message); return; }
+      if (!campaignMode()) book.mode = 'classic';
+      load(targetIndex);
     }],
     ['Back', terminal]
   ], target => {
-    const l = document.createElement('label'); l.textContent = 'Puzzle (1–1,000)'; l.append(input); target.append(l); input.value = index + 1;
+    const l = document.createElement('label'); l.textContent = 'Puzzle number'; l.append(input); target.append(l);
+    if (!error) input.value = Campaign.level(index);
   });
 }
-const input = document.createElement('input'); input.type = 'number'; input.min = 1; input.max = 1000;
+const input = document.createElement('input'); input.type = 'text'; input.inputMode = 'numeric'; input.pattern = '[0-9]+';
 
 function settings() {
   panel('Settings & Accessibility', 'Preferences and privacy settings are saved locally on this device.', [['Done', () => { render(); terminal(); }]], target => {
@@ -1185,7 +1240,7 @@ function shopModal() {
       btn.textContent = isOwned ? 'Refund (Test)' : 'Buy (Sandbox)';
       btn.onclick = () => {
         if (isOwned) {
-          pm.revokePurchase(sku.id, 'refund-' + Date.now(), 'refund');
+          pm.revokePurchase(sku.id, rec.txnId, 'refund', 'refund-' + Date.now());
         } else {
           const txn = 'txn-' + sku.id + '-' + Date.now();
           pm.startPending(sku.id, txn);
@@ -1308,7 +1363,7 @@ function openStudio(tab = 'editor') {
       let built = null;
       const runBuild = () => {
         try {
-          const res = Generator.generateTextPuzzle(txtInput.value, index + 707);
+          const res = Generator.generateTextPuzzle(txtInput.value, studioSeed(707));
           if (!res.valid) { built = null; statusP.textContent = 'Unavailable: ' + res.reason; preview.value = ''; return; }
           built = { rules: 1, name: 'Text: ' + res.text, n: res.n, paths: res.paths };
           statusP.textContent = `Valid "${res.text}" on ${res.n}x${res.n} grid (${res.paths.length} arrows, ${res.mask.length} glyph cells).`;
@@ -1348,7 +1403,7 @@ function openStudio(tab = 'editor') {
         target.append(infoP, pre);
       }
     } else if (tab === 'lab') {
-      const res = Studio.runBatchLab({ seed: index + 500, width: 10, height: 10, count: 13, template: 'cascade', batch: 6 });
+      const res = Studio.runBatchLab({ seed: studioSeed(500), width: 10, height: 10, count: 13, template: 'cascade', batch: 6 });
       const info = document.createElement('p');
       info.textContent = 'Batch of 6 candidates: ' + res.accepted.length + ' accepted, ' + res.uniqueStructures + ' unique structures.';
       target.append(info);
@@ -1461,7 +1516,7 @@ function tutorialModal(step = 0) {
 
 by('settings').onclick = settings;
 by('achievementsBtn').onclick = achievementsModal;
-by('library').onclick = library;
+by('library').onclick = () => library();
 by('pause').onclick = pause;
 by('undo').onclick = undo;
 by('studioBtn').onclick = () => openStudio('editor');

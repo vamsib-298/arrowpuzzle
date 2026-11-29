@@ -61,7 +61,7 @@
       "finalTier": 4,
       "finalSkill": 3.948,
       "meanTier": 3.55,
-      "meanDifficulty": 69.8,
+      "meanDifficulty": 70.1,
       "recoveryTriggers": 0,
       "maxAdjacentJump": 33,
       "maxConsecutiveFamily": 1
@@ -127,9 +127,9 @@
       "finalTier": 4,
       "finalSkill": 3.84,
       "meanTier": 1.3,
-      "meanDifficulty": 58.1,
+      "meanDifficulty": 58.85,
       "recoveryTriggers": 7,
-      "maxAdjacentJump": 25,
+      "maxAdjacentJump": 30,
       "maxConsecutiveFamily": 7
     },
     "playstyle_shift": {
@@ -160,7 +160,7 @@
       "finalTier": 2,
       "finalSkill": 2.518,
       "meanTier": 3.15,
-      "meanDifficulty": 69.8,
+      "meanDifficulty": 70.1,
       "recoveryTriggers": 0,
       "maxAdjacentJump": 22,
       "maxConsecutiveFamily": 1
@@ -180,8 +180,8 @@
     "zeroGroupLeakage": true,
     "syntheticTargetWarning": "Synthetic difficulty proxy ONLY — zero live human playtesting labels available.",
     "olsBaseline": {
-      "mae": 1.95,
-      "spearmanRho": 0.953
+      "mae": 1.89,
+      "spearmanRho": 0.952
     },
     "deterministicRule": {
       "mae": 3.59,

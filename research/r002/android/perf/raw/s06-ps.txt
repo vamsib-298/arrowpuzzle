@@ -1,0 +1,5 @@
+ 3236 24469 u0_i9084     17:19:32 00:00:00 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+13971 23621 u0_a428      18:00:50 00:00:02 studio.arrowpuzzle.game.test
+21406 23621 u0_a427      18:47:44 00:01:49 studio.arrowpuzzle.game
+21442 24469 u0_i9098     18:47:45 00:01:02 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+24469 23621 webview_zygote 03:12:34 00:00:01 webview_zygote

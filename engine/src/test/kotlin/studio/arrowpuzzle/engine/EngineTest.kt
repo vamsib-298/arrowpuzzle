@@ -151,6 +151,31 @@ class EngineTest {
         val solvability = revPuzzle.analyzeSolvability()
         assertTrue(solvability.hasSolution)
         assertTrue(solvability.allReachableSolvable)
+        assertFalse(solvability.truncated)
+    }
+
+    @Test
+    fun truncatedSolvabilityAnalysisNeverInventsDeadEnds() {
+        val spinners = MechanicsPuzzle(MechanicsSpec(6, listOf(listOf(0, 1), listOf(12, 13), listOf(24, 25)), rotating = setOf(0, 1, 2)))
+        val full = spinners.analyzeSolvability(1_000_000)
+        assertEquals(125, full.exploredStates)
+        assertEquals(0, full.deadEndCount)
+        assertFalse(full.truncated)
+        assertTrue(full.allReachableSolvable)
+        val cut = spinners.analyzeSolvability(40)
+        assertTrue(cut.hasSolution)
+        assertTrue(cut.truncated)
+        assertEquals(0, cut.deadEndCount)
+        assertTrue(cut.undeterminedStates > 0)
+        assertFalse(cut.allReachableSolvable)
+        val budget = spinners.analyzeSolvability(5)
+        assertTrue(budget.truncated)
+        assertEquals(0, budget.deadEndCount)
+        val deadlocked = MechanicsPuzzle(MechanicsSpec(5, listOf(listOf(10, 11), listOf(12, 7), listOf(23, 24)), locks = listOf(1 to 0)))
+        val dead = deadlocked.analyzeSolvability(8_000)
+        assertFalse(dead.hasSolution)
+        assertFalse(dead.truncated)
+        assertEquals(dead.exploredStates, dead.deadEndCount)
     }
 
     @Test
@@ -178,5 +203,40 @@ class EngineTest {
             assertFalse(session.state.live.any { it })
             assertEquals(-1, puzzle.hint(session.state))
         }
+    }
+
+    @Test
+    fun criticalPathHintPrefersChainOverSingleton() {
+            val board = Board(
+                6,
+                listOf(
+                    listOf(30, 31), // 0: isolated singleton, height = 1
+                    listOf(2, 3),   // 1: blocks arrow 3, height = 2
+                    listOf(8, 9),   // 2: blocks arrow 3, height = 2
+                    listOf(20, 14)  // 3: blocked by both 1 and 2
+                )
+            )
+            val session = Session(board)
+            val hint = board.explainHint(session.state)
+            assertEquals(1, hint.id)
+    }
+
+    @Test
+    fun admissibleAStarMatchesBfsOnLinkedGroups() {
+            val spec = MechanicsSpec(
+                n = 6,
+                paths = listOf(
+                    listOf(0, 1), listOf(6, 7), listOf(12, 13), listOf(18, 19),
+                    listOf(3, 2), listOf(30, 31)
+                ),
+                links = listOf(listOf(0, 1, 2, 3)),
+                rotating = setOf(0, 4)
+            )
+            val puzzle = MechanicsPuzzle(spec)
+            val bfs = puzzle.solveBfs(50_000)
+            val astar = puzzle.solveAStar(50_000)
+            assertEquals("solved", bfs.status)
+            assertEquals("solved", astar.status)
+            assertEquals(bfs.actions.size, astar.actions.size)
     }
 }

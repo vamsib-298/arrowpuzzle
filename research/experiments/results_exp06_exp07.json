@@ -1,0 +1,744 @@
+{
+  "exp06_trajectories": [
+    {
+      "curve": "current_quadratic_u2",
+      "v0": 0.001,
+      "a0": 1,
+      "vEnd": 1.999,
+      "maxV": 1.999,
+      "maxA": 2,
+      "jerkIntegralL2": 625,
+      "c1StartSmooth": true,
+      "c2StartSmooth": false
+    },
+    {
+      "curve": "cubic_ease_in_u3",
+      "v0": 0,
+      "a0": 0.003,
+      "vEnd": 2.997,
+      "maxV": 2.997,
+      "maxA": 5.988,
+      "jerkIntegralL2": 2825.93,
+      "c1StartSmooth": true,
+      "c2StartSmooth": true
+    },
+    {
+      "curve": "quartic_c2_exit_2u3_minus_u4",
+      "v0": 0,
+      "a0": 0.006,
+      "vEnd": 2,
+      "maxV": 2,
+      "maxA": 3,
+      "jerkIntegralL2": 47.73,
+      "c1StartSmooth": true,
+      "c2StartSmooth": true
+    },
+    {
+      "curve": "flash_hogan_1985_min_jerk",
+      "v0": 0,
+      "a0": 0.0299,
+      "vEnd": 0,
+      "maxV": 1.875,
+      "maxA": 5.773,
+      "jerkIntegralL2": 713.28,
+      "c1StartSmooth": true,
+      "c2StartSmooth": false
+    }
+  ],
+  "exp06_spring_damper_integrators": [
+    {
+      "fps": 120,
+      "dtMs": 8.33,
+      "explicitEulerMaxErrPx": 1.01,
+      "symplecticEulerMaxErrPx": 1.4567,
+      "rk4MaxErrPx": 0.000364,
+      "analyticalMaxErrPx": 0
+    },
+    {
+      "fps": 60,
+      "dtMs": 16.67,
+      "explicitEulerMaxErrPx": 2.5959,
+      "symplecticEulerMaxErrPx": 2.8922,
+      "rk4MaxErrPx": 0.007235,
+      "analyticalMaxErrPx": 0
+    },
+    {
+      "fps": 30,
+      "dtMs": 33.33,
+      "explicitEulerMaxErrPx": 11.5585,
+      "symplecticEulerMaxErrPx": 7.5336,
+      "rk4MaxErrPx": 0.157042,
+      "analyticalMaxErrPx": 0
+    },
+    {
+      "fps": 15,
+      "dtMs": 66.67,
+      "explicitEulerMaxErrPx": 74.0762,
+      "symplecticEulerMaxErrPx": 6224.2183,
+      "rk4MaxErrPx": 4.496829,
+      "analyticalMaxErrPx": 0
+    }
+  ],
+  "exp06_bezier_corner_quadrature": {
+    "cornerRadiusUnits": 7.5,
+    "sharpCornerUnits": 15,
+    "closedFormArcUnits": 12.174189,
+    "gaussLegendre8ArcUnits": 12.17419,
+    "quadratureAgreementErr": 2.2e-7,
+    "lengthDeficitPer90DegBendUnits": 2.8258,
+    "relativePulsationOn2CellBendPct": 5.05
+  },
+  "exp07_wcag_failures": [],
+  "exp07_cvd_low_discriminability_warnings": [
+    {
+      "theme": "light",
+      "cvd": "protanopia",
+      "pair": "ok_vs_warn",
+      "dE00": 11.12
+    },
+    {
+      "theme": "night",
+      "cvd": "protanopia",
+      "pair": "ok_vs_warn",
+      "dE00": 11.89
+    },
+    {
+      "theme": "contrast",
+      "cvd": "protanopia",
+      "pair": "ok_vs_warn",
+      "dE00": 9.12
+    },
+    {
+      "theme": "contrast",
+      "cvd": "deuteranopia",
+      "pair": "ok_vs_warn",
+      "dE00": 10.37
+    },
+    {
+      "theme": "pastel",
+      "cvd": "protanopia",
+      "pair": "ink_vs_accent",
+      "dE00": 8.24
+    },
+    {
+      "theme": "pastel",
+      "cvd": "deuteranopia",
+      "pair": "ok_vs_warn",
+      "dE00": 3.79
+    },
+    {
+      "theme": "pastel",
+      "cvd": "deuteranopia",
+      "pair": "ink_vs_accent",
+      "dE00": 11.63
+    },
+    {
+      "theme": "nature",
+      "cvd": "protanopia",
+      "pair": "ok_vs_warn",
+      "dE00": 4.8
+    },
+    {
+      "theme": "nature",
+      "cvd": "protanopia",
+      "pair": "ink_vs_accent",
+      "dE00": 6.84
+    },
+    {
+      "theme": "nature",
+      "cvd": "deuteranopia",
+      "pair": "ok_vs_warn",
+      "dE00": 7.42
+    }
+  ],
+  "exp07_theme_audit": {
+    "light": {
+      "wcag": {
+        "ink_on_card": {
+          "contrast": 11.51,
+          "required": 4.5,
+          "pass": true
+        },
+        "ink_on_bg": {
+          "contrast": 10.65,
+          "required": 4.5,
+          "pass": true
+        },
+        "ink_on_tint": {
+          "contrast": 9.58,
+          "required": 4.5,
+          "pass": true
+        },
+        "soft_on_card": {
+          "contrast": 5.7,
+          "required": 4.5,
+          "pass": true
+        },
+        "soft_on_bg": {
+          "contrast": 5.28,
+          "required": 4.5,
+          "pass": true
+        },
+        "soft_on_tint": {
+          "contrast": 4.75,
+          "required": 4.5,
+          "pass": true
+        },
+        "accent_on_card": {
+          "contrast": 4.74,
+          "required": 4.5,
+          "pass": true
+        },
+        "accent_on_tint": {
+          "contrast": 3.95,
+          "required": 3,
+          "pass": true
+        },
+        "ok_on_card": {
+          "contrast": 6.15,
+          "required": 3,
+          "pass": true
+        },
+        "warn_on_card": {
+          "contrast": 6,
+          "required": 4.5,
+          "pass": true
+        },
+        "bg_on_ink_primaryBtn": {
+          "contrast": 10.65,
+          "required": 4.5,
+          "pass": true
+        }
+      },
+      "oklch": {
+        "ink": {
+          "L": 0.3369,
+          "C": 0.0464,
+          "H": 175.6
+        },
+        "accent": {
+          "L": 0.5687,
+          "C": 0.1476,
+          "H": 37.8
+        },
+        "ok": {
+          "L": 0.4812,
+          "C": 0.0868,
+          "H": 162.3
+        },
+        "warn": {
+          "L": 0.5129,
+          "C": 0.1424,
+          "H": 38.1
+        }
+      },
+      "cvd": {
+        "protanopia": {
+          "dE00_ink_vs_accent": 21.31,
+          "dE00_ok_vs_warn": 11.12,
+          "dE00_ink_vs_ok": 16.38
+        },
+        "deuteranopia": {
+          "dE00_ink_vs_accent": 32.79,
+          "dE00_ok_vs_warn": 17.14,
+          "dE00_ink_vs_ok": 14.91
+        },
+        "tritanopia": {
+          "dE00_ink_vs_accent": 52.39,
+          "dE00_ok_vs_warn": 55.16,
+          "dE00_ink_vs_ok": 14.73
+        }
+      }
+    },
+    "night": {
+      "wcag": {
+        "ink_on_card": {
+          "contrast": 11.04,
+          "required": 4.5,
+          "pass": true
+        },
+        "ink_on_bg": {
+          "contrast": 13.71,
+          "required": 4.5,
+          "pass": true
+        },
+        "ink_on_tint": {
+          "contrast": 8.47,
+          "required": 4.5,
+          "pass": true
+        },
+        "soft_on_card": {
+          "contrast": 7.41,
+          "required": 4.5,
+          "pass": true
+        },
+        "soft_on_bg": {
+          "contrast": 9.2,
+          "required": 4.5,
+          "pass": true
+        },
+        "soft_on_tint": {
+          "contrast": 5.69,
+          "required": 4.5,
+          "pass": true
+        },
+        "accent_on_card": {
+          "contrast": 6.75,
+          "required": 4.5,
+          "pass": true
+        },
+        "accent_on_tint": {
+          "contrast": 5.18,
+          "required": 3,
+          "pass": true
+        },
+        "ok_on_card": {
+          "contrast": 7.68,
+          "required": 3,
+          "pass": true
+        },
+        "warn_on_card": {
+          "contrast": 5.96,
+          "required": 4.5,
+          "pass": true
+        },
+        "bg_on_ink_primaryBtn": {
+          "contrast": 13.71,
+          "required": 4.5,
+          "pass": true
+        }
+      },
+      "oklch": {
+        "ink": {
+          "L": 0.9636,
+          "C": 0.0351,
+          "H": 92.8
+        },
+        "accent": {
+          "L": 0.8183,
+          "C": 0.1101,
+          "H": 46.2
+        },
+        "ok": {
+          "L": 0.833,
+          "C": 0.1158,
+          "H": 162.5
+        },
+        "warn": {
+          "L": 0.7856,
+          "C": 0.1283,
+          "H": 38.5
+        }
+      },
+      "cvd": {
+        "protanopia": {
+          "dE00_ink_vs_accent": 15.92,
+          "dE00_ok_vs_warn": 11.89,
+          "dE00_ink_vs_ok": 7.41
+        },
+        "deuteranopia": {
+          "dE00_ink_vs_accent": 14.4,
+          "dE00_ok_vs_warn": 12.89,
+          "dE00_ink_vs_ok": 10.11
+        },
+        "tritanopia": {
+          "dE00_ink_vs_accent": 22.47,
+          "dE00_ok_vs_warn": 57.91,
+          "dE00_ink_vs_ok": 33.08
+        }
+      }
+    },
+    "contrast": {
+      "wcag": {
+        "ink_on_card": {
+          "contrast": 21,
+          "required": 4.5,
+          "pass": true
+        },
+        "ink_on_bg": {
+          "contrast": 21,
+          "required": 4.5,
+          "pass": true
+        },
+        "ink_on_tint": {
+          "contrast": 17.62,
+          "required": 4.5,
+          "pass": true
+        },
+        "soft_on_card": {
+          "contrast": 18.88,
+          "required": 4.5,
+          "pass": true
+        },
+        "soft_on_bg": {
+          "contrast": 18.88,
+          "required": 4.5,
+          "pass": true
+        },
+        "soft_on_tint": {
+          "contrast": 15.84,
+          "required": 4.5,
+          "pass": true
+        },
+        "accent_on_card": {
+          "contrast": 9.35,
+          "required": 4.5,
+          "pass": true
+        },
+        "accent_on_tint": {
+          "contrast": 7.84,
+          "required": 3,
+          "pass": true
+        },
+        "ok_on_card": {
+          "contrast": 8.41,
+          "required": 3,
+          "pass": true
+        },
+        "warn_on_card": {
+          "contrast": 9.35,
+          "required": 4.5,
+          "pass": true
+        },
+        "bg_on_ink_primaryBtn": {
+          "contrast": 21,
+          "required": 4.5,
+          "pass": true
+        }
+      },
+      "oklch": {
+        "ink": {
+          "L": 0,
+          "C": 0,
+          "H": 0
+        },
+        "accent": {
+          "L": 0.4136,
+          "C": 0.149,
+          "H": 33.9
+        },
+        "ok": {
+          "L": 0.4096,
+          "C": 0.1075,
+          "H": 152.1
+        },
+        "warn": {
+          "L": 0.4136,
+          "C": 0.149,
+          "H": 33.9
+        }
+      },
+      "cvd": {
+        "protanopia": {
+          "dE00_ink_vs_accent": 23.69,
+          "dE00_ok_vs_warn": 9.12,
+          "dE00_ink_vs_ok": 28.43
+        },
+        "deuteranopia": {
+          "dE00_ink_vs_accent": 31.24,
+          "dE00_ok_vs_warn": 10.37,
+          "dE00_ink_vs_ok": 24.66
+        },
+        "tritanopia": {
+          "dE00_ink_vs_accent": 33.8,
+          "dE00_ok_vs_warn": 52.09,
+          "dE00_ink_vs_ok": 29.99
+        }
+      }
+    },
+    "neon": {
+      "wcag": {
+        "ink_on_card": {
+          "contrast": 13.9,
+          "required": 4.5,
+          "pass": true
+        },
+        "ink_on_bg": {
+          "contrast": 15.54,
+          "required": 4.5,
+          "pass": true
+        },
+        "ink_on_tint": {
+          "contrast": 10.44,
+          "required": 4.5,
+          "pass": true
+        },
+        "soft_on_card": {
+          "contrast": 10.21,
+          "required": 4.5,
+          "pass": true
+        },
+        "soft_on_bg": {
+          "contrast": 11.42,
+          "required": 4.5,
+          "pass": true
+        },
+        "soft_on_tint": {
+          "contrast": 7.67,
+          "required": 4.5,
+          "pass": true
+        },
+        "accent_on_card": {
+          "contrast": 9.15,
+          "required": 4.5,
+          "pass": true
+        },
+        "accent_on_tint": {
+          "contrast": 6.87,
+          "required": 3,
+          "pass": true
+        },
+        "ok_on_card": {
+          "contrast": 13.29,
+          "required": 3,
+          "pass": true
+        },
+        "warn_on_card": {
+          "contrast": 7.45,
+          "required": 4.5,
+          "pass": true
+        },
+        "bg_on_ink_primaryBtn": {
+          "contrast": 15.54,
+          "required": 4.5,
+          "pass": true
+        }
+      },
+      "oklch": {
+        "ink": {
+          "L": 0.9274,
+          "C": 0.1095,
+          "H": 168.7
+        },
+        "accent": {
+          "L": 0.8265,
+          "C": 0.1293,
+          "H": 341.1
+        },
+        "ok": {
+          "L": 0.9083,
+          "C": 0.1481,
+          "H": 160.7
+        },
+        "warn": {
+          "L": 0.7707,
+          "C": 0.1527,
+          "H": 355.7
+        }
+      },
+      "cvd": {
+        "protanopia": {
+          "dE00_ink_vs_accent": 30.77,
+          "dE00_ok_vs_warn": 35.1,
+          "dE00_ink_vs_ok": 6.63
+        },
+        "deuteranopia": {
+          "dE00_ink_vs_accent": 16.85,
+          "dE00_ok_vs_warn": 15.15,
+          "dE00_ink_vs_ok": 6.98
+        },
+        "tritanopia": {
+          "dE00_ink_vs_accent": 60.68,
+          "dE00_ok_vs_warn": 66.88,
+          "dE00_ink_vs_ok": 3.33
+        }
+      }
+    },
+    "pastel": {
+      "wcag": {
+        "ink_on_card": {
+          "contrast": 10.89,
+          "required": 4.5,
+          "pass": true
+        },
+        "ink_on_bg": {
+          "contrast": 9.92,
+          "required": 4.5,
+          "pass": true
+        },
+        "ink_on_tint": {
+          "contrast": 8.62,
+          "required": 4.5,
+          "pass": true
+        },
+        "soft_on_card": {
+          "contrast": 6.52,
+          "required": 4.5,
+          "pass": true
+        },
+        "soft_on_bg": {
+          "contrast": 5.94,
+          "required": 4.5,
+          "pass": true
+        },
+        "soft_on_tint": {
+          "contrast": 5.16,
+          "required": 4.5,
+          "pass": true
+        },
+        "accent_on_card": {
+          "contrast": 6.85,
+          "required": 4.5,
+          "pass": true
+        },
+        "accent_on_tint": {
+          "contrast": 5.42,
+          "required": 3,
+          "pass": true
+        },
+        "ok_on_card": {
+          "contrast": 5.92,
+          "required": 3,
+          "pass": true
+        },
+        "warn_on_card": {
+          "contrast": 6.14,
+          "required": 4.5,
+          "pass": true
+        },
+        "bg_on_ink_primaryBtn": {
+          "contrast": 9.92,
+          "required": 4.5,
+          "pass": true
+        }
+      },
+      "oklch": {
+        "ink": {
+          "L": 0.3579,
+          "C": 0.0551,
+          "H": 318.9
+        },
+        "accent": {
+          "L": 0.4756,
+          "C": 0.1045,
+          "H": 343.7
+        },
+        "ok": {
+          "L": 0.4887,
+          "C": 0.0598,
+          "H": 165.7
+        },
+        "warn": {
+          "L": 0.5043,
+          "C": 0.1292,
+          "H": 3.9
+        }
+      },
+      "cvd": {
+        "protanopia": {
+          "dE00_ink_vs_accent": 8.24,
+          "dE00_ok_vs_warn": 14.09,
+          "dE00_ink_vs_ok": 24.96
+        },
+        "deuteranopia": {
+          "dE00_ink_vs_accent": 11.63,
+          "dE00_ok_vs_warn": 3.79,
+          "dE00_ink_vs_ok": 18.78
+        },
+        "tritanopia": {
+          "dE00_ink_vs_accent": 16.88,
+          "dE00_ok_vs_warn": 48.51,
+          "dE00_ink_vs_ok": 39.09
+        }
+      }
+    },
+    "nature": {
+      "wcag": {
+        "ink_on_card": {
+          "contrast": 9.6,
+          "required": 4.5,
+          "pass": true
+        },
+        "ink_on_bg": {
+          "contrast": 8.75,
+          "required": 4.5,
+          "pass": true
+        },
+        "ink_on_tint": {
+          "contrast": 7.84,
+          "required": 4.5,
+          "pass": true
+        },
+        "soft_on_card": {
+          "contrast": 6.09,
+          "required": 4.5,
+          "pass": true
+        },
+        "soft_on_bg": {
+          "contrast": 5.55,
+          "required": 4.5,
+          "pass": true
+        },
+        "soft_on_tint": {
+          "contrast": 4.98,
+          "required": 4.5,
+          "pass": true
+        },
+        "accent_on_card": {
+          "contrast": 6.27,
+          "required": 4.5,
+          "pass": true
+        },
+        "accent_on_tint": {
+          "contrast": 5.13,
+          "required": 3,
+          "pass": true
+        },
+        "ok_on_card": {
+          "contrast": 6.37,
+          "required": 3,
+          "pass": true
+        },
+        "warn_on_card": {
+          "contrast": 6.27,
+          "required": 4.5,
+          "pass": true
+        },
+        "bg_on_ink_primaryBtn": {
+          "contrast": 8.75,
+          "required": 4.5,
+          "pass": true
+        }
+      },
+      "oklch": {
+        "ink": {
+          "L": 0.3728,
+          "C": 0.0619,
+          "H": 144.2
+        },
+        "accent": {
+          "L": 0.4913,
+          "C": 0.1178,
+          "H": 39.1
+        },
+        "ok": {
+          "L": 0.4652,
+          "C": 0.1004,
+          "H": 145.8
+        },
+        "warn": {
+          "L": 0.4913,
+          "C": 0.1178,
+          "H": 39.1
+        }
+      },
+      "cvd": {
+        "protanopia": {
+          "dE00_ink_vs_accent": 6.84,
+          "dE00_ok_vs_warn": 4.8,
+          "dE00_ink_vs_ok": 10.93
+        },
+        "deuteranopia": {
+          "dE00_ink_vs_accent": 16.2,
+          "dE00_ok_vs_warn": 7.42,
+          "dE00_ink_vs_ok": 9.67
+        },
+        "tritanopia": {
+          "dE00_ink_vs_accent": 42.88,
+          "dE00_ok_vs_warn": 49.24,
+          "dE00_ink_vs_ok": 10.85
+        }
+      }
+    }
+  }
+}

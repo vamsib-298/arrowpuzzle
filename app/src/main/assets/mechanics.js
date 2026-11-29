@@ -151,18 +151,66 @@ const Mechanics = (() => {
   function solveAStar(puzzle, limit = 100000) {
     if (!Number.isInteger(limit) || limit < 1) throw Error('Invalid state budget');
     if (puzzle.count > 18) throw Error('Search supports up to 18 arrows');
-    const popCount = x => { let c = 0; while (x) { x &= x - 1; c++; } return c; };
-    const nodes = [{ state: puzzle.initial, g: 0, f: popCount(puzzle.initial.live), parent: -1, action: null }];
-    const bestG = new Map([[stateKey(puzzle.initial), 0]]);
-    const open = [0];
-    while (open.length) {
-      let bestPos = 0;
-      for (let i = 1; i < open.length; i++) {
-        if (nodes[open[i]].f < nodes[open[bestPos]].f || (nodes[open[i]].f === nodes[open[bestPos]].f && nodes[open[i]].g < nodes[open[bestPos]].g)) bestPos = i;
+    // Distinct linked-group representatives: each live group needs >= 1 escape action.
+    const reps = [];
+    const seenRep = new Set();
+    for (let i = 0; i < puzzle.count; i++) {
+      const r = Math.min(...puzzle.group[i]);
+      if (!seenRep.has(r)) { seenRep.add(r); reps.push(r); }
+    }
+    // Admissible & consistent heuristic: live linked groups + 1 if no group can escape now.
+    const heuristic = s => {
+      if (!s.live) return 0;
+      let groups = 0, anyEscape = false;
+      for (let i = 0; i < reps.length; i++) {
+        const r = reps[i];
+        if (s.live & (1 << r)) {
+          groups++;
+          if (!anyEscape) {
+            const members = puzzle.group[r];
+            let ok = true;
+            for (let m = 0; m < members.length; m++) {
+              if (!puzzle.clear(s, members[m], members)) { ok = false; break; }
+            }
+            if (ok) anyEscape = true;
+          }
+        }
       }
-      const idx = open[bestPos];
-      open[bestPos] = open[open.length - 1];
-      open.pop();
+      return groups + (anyEscape ? 0 : 1);
+    };
+    const nodes = [{ state: puzzle.initial, g: 0, f: heuristic(puzzle.initial), parent: -1, action: null }];
+    const bestG = new Map([[stateKey(puzzle.initial), 0]]);
+    // Binary min-heap ordered by (f, g) for O(log N) priority extraction.
+    const heap = [0];
+    const less = (i, j) => nodes[i].f < nodes[j].f || (nodes[i].f === nodes[j].f && nodes[i].g < nodes[j].g);
+    const push = v => {
+      let i = heap.length;
+      heap.push(v);
+      while (i > 0) {
+        const p = (i - 1) >> 1;
+        if (!less(heap[i], heap[p])) break;
+        const tmp = heap[p]; heap[p] = heap[i]; heap[i] = tmp;
+        i = p;
+      }
+    };
+    const pop = () => {
+      const top = heap[0], last = heap.pop();
+      if (heap.length) {
+        heap[0] = last;
+        let i = 0, len = heap.length;
+        while (true) {
+          let l = (i << 1) + 1, r = l + 1, best = i;
+          if (l < len && less(heap[l], heap[best])) best = l;
+          if (r < len && less(heap[r], heap[best])) best = r;
+          if (best === i) break;
+          const tmp = heap[i]; heap[i] = heap[best]; heap[best] = tmp;
+          i = best;
+        }
+      }
+      return top;
+    };
+    while (heap.length) {
+      const idx = pop();
       const cur = nodes[idx];
       if (cur.g > bestG.get(stateKey(cur.state))) continue;
       if (!cur.state.live) {
@@ -174,7 +222,10 @@ const Mechanics = (() => {
         return { status: 'solved', actions, visited: bestG.size };
       }
       for (let id = 0; id < puzzle.count; id++) {
+        if (!(cur.state.live & (1 << id))) continue;
+        const rep = Math.min(...puzzle.group[id]);
         for (const type of ['escape', 'rotate', 'reverse']) {
+          if (type === 'escape' && id !== rep) continue;
           const action = { type, id }, next = puzzle.step(cur.state, action);
           if (!next) continue;
           const k = stateKey(next), ng = cur.g + 1;
@@ -182,8 +233,8 @@ const Mechanics = (() => {
             if (!bestG.has(k) && bestG.size >= limit) return { status: 'budget', visited: bestG.size };
             bestG.set(k, ng);
             const ni = nodes.length;
-            nodes.push({ state: next, g: ng, f: ng + popCount(next.live), parent: idx, action });
-            open.push(ni);
+            nodes.push({ state: next, g: ng, f: ng + heuristic(next), parent: idx, action });
+            push(ni);
           }
         }
       }
@@ -191,39 +242,59 @@ const Mechanics = (() => {
     return { status: 'deadlock', visited: bestG.size };
   }
 
+  // deadEndCount counts only proven dead ends: states whose whole future was expanded without a win.
+  // When stateLimit cuts the search, states that can reach the unexpanded frontier are reported as
+  // undeterminedStates instead of dead ends, and truncated is true.
   function analyzeSolvability(puzzle, stateLimit = 5000) {
     const bfs = solve(puzzle, stateLimit);
-    if (bfs.status !== 'solved') {
-      return { hasSolution: false, allReachableSolvable: false, exploredStates: bfs.visited, deadEndCount: 1, recoverableViaUndoOrRestart: false };
+    if (bfs.status === 'deadlock') {
+      return { hasSolution: false, allReachableSolvable: false, exploredStates: bfs.visited, deadEndCount: bfs.visited, undeterminedStates: 0, truncated: false, recoverableViaUndoOrRestart: false };
     }
-    const states = new Map(), adj = new Map(), rev = new Map();
+    if (bfs.status !== 'solved') {
+      return { hasSolution: false, allReachableSolvable: false, exploredStates: bfs.visited, deadEndCount: 0, undeterminedStates: bfs.visited, truncated: true, recoverableViaUndoOrRestart: false };
+    }
+    const states = new Map(), expanded = new Set(), rev = new Map();
     const k0 = stateKey(puzzle.initial);
     states.set(k0, puzzle.initial);
     const q = [k0];
-    for (let i = 0; i < q.length && states.size < stateLimit; i++) {
-      const k = q[i], s = states.get(k), out = [];
-      adj.set(k, out);
-      if (!s.live) continue;
-      for (let id = 0; id < puzzle.count; id++) {
-        for (const type of ['escape', 'rotate', 'reverse']) {
-          const ns = puzzle.step(s, { type, id });
-          if (!ns) continue;
-          const nk = stateKey(ns);
-          out.push(nk);
-          if (!rev.has(nk)) rev.set(nk, []);
-          rev.get(nk).push(k);
-          if (!states.has(nk) && states.size < stateLimit) { states.set(nk, ns); q.push(nk); }
+    for (let i = 0; i < q.length; i++) {
+      const k = q[i], s = states.get(k);
+      let complete = true;
+      if (s.live) {
+        for (let id = 0; id < puzzle.count; id++) {
+          for (const type of ['escape', 'rotate', 'reverse']) {
+            const ns = puzzle.step(s, { type, id });
+            if (!ns) continue;
+            const nk = stateKey(ns);
+            if (!states.has(nk)) {
+              if (states.size >= stateLimit) { complete = false; continue; }
+              states.set(nk, ns);
+              q.push(nk);
+            }
+            if (!rev.has(nk)) rev.set(nk, []);
+            rev.get(nk).push(k);
+          }
         }
       }
+      if (complete) expanded.add(k);
     }
-    const canWin = new Set(), rq = [];
-    for (const [k, s] of states) if (!s.live) { canWin.add(k); rq.push(k); }
-    for (let i = 0; i < rq.length; i++) {
-      for (const u of rev.get(rq[i]) || []) if (!canWin.has(u)) { canWin.add(u); rq.push(u); }
+    const reverseClosure = seeds => {
+      const seen = new Set(seeds), rq = [...seeds];
+      for (let i = 0; i < rq.length; i++) {
+        for (const u of rev.get(rq[i]) || []) if (!seen.has(u)) { seen.add(u); rq.push(u); }
+      }
+      return seen;
+    };
+    const canWin = reverseClosure([...states].filter(([, s]) => !s.live).map(([k]) => k));
+    const mayWin = reverseClosure([...states.keys()].filter(k => !expanded.has(k)));
+    let deadEndCount = 0, undeterminedStates = 0;
+    for (const k of states.keys()) {
+      if (canWin.has(k)) continue;
+      if (mayWin.has(k)) undeterminedStates++;
+      else deadEndCount++;
     }
-    let deadEndCount = 0;
-    for (const k of states.keys()) if (!canWin.has(k)) deadEndCount++;
-    return { hasSolution: true, allReachableSolvable: deadEndCount === 0, exploredStates: states.size, deadEndCount, recoverableViaUndoOrRestart: deadEndCount > 0 };
+    const truncated = expanded.size < states.size;
+    return { hasSolution: true, allReachableSolvable: !truncated && deadEndCount === 0, exploredStates: states.size, deadEndCount, undeterminedStates, truncated, recoverableViaUndoOrRestart: deadEndCount > 0 };
   }
 
   function createSession(puzzle, unlimited = false) {

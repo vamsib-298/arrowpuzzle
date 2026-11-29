@@ -94,7 +94,6 @@ def main() -> None:
         stage = sys.argv[sys.argv.index("--stage") + 1]
 
     reg = json.loads(reg_path.read_text(encoding="utf8"))
-    evidence_catalog = reg.get("evidence_catalog", {})
 
     if stage == "baseline":
         reg["checkpoint"] = 5
@@ -121,7 +120,7 @@ def main() -> None:
     counts = Counter(m["status"] for m in micro)
 
     header = f"# Arrow Atlas engineering checkpoint — Independent Audit 003 ({stage.upper()})\n\n28 November 2026 · version 0.1.0\n\n"
-    write(reg_path, json.dumps({"checkpoint": reg["checkpoint"], "audit": reg["audit"], "evidence_catalog": evidence_catalog, "phases": phases}, ensure_ascii=False, indent=2))
+    write(reg_path, json.dumps(reg, ensure_ascii=False, indent=2))
 
     matrix = "| Feature / task | Description | Status | Verified or N/A / total | Evidence |\n|---|---|---|---|---|\n"
     for t in all_tasks:

@@ -1,0 +1,440 @@
+{
+  "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+  "node": "v26.13.0",
+  "scriptSha256": "6e23705031b9421d870968624ba2885070c564bf0765cfb04f33b4f3214873ae",
+  "assetSha256": {
+    "index.html": "b428ae5a104475bdcf07eedc97ed15148787a2a8b162a6bf9891af323220fb94",
+    "game.js": "26b6e08b30837d149aa9685b53954fd012896337b99b893e47561075d1ab60bf",
+    "style.css": "7449e01e40bab10df100ac2e4b6ede2a4e0459e224cc3a15779c93d64f5bd6f2",
+    "levels.js": "e316b9d49dadc3d35cde4bbf6ab689bb558ee5c6b96cd3f1ad4b8bbba7b2be1a",
+    "engine.js": "8bb6fc608630c507dd018d0fecd8683f8e9b8111294081efabe5c780d38ff75c",
+    "journal.js": "82477b07988b87f55caff4f2b224b565d638621eb33b05afa245f001914d1706",
+    "services.js": "60e7fc9bf0205513bf58f77076c03262f6328c369df73209901055f2d03c419d",
+    "celebration.js": "1c41af7d9ada8ea55e8ecc6e7dc14200e69f77c87cfc28395746cc9785dfe0ad",
+    "workshop.js": "1053665318ce37136e110ec3ba57ba61bfcd6b5bede7e38ad22569a6c0d9cedb",
+    "generator.js": "cf59f028f535523bd08d44a6e369b791c85bb9dc3b695d12adf33593df3f52c2",
+    "mechanics.js": "a67c45c489cd63e3e639856690505fd363b9d61645189674e57bcbcee1f88cd6",
+    "touch.js": "13da16c2083e3332ef0b1e652e761f52db57e24d8e0b8da43e6403e4dedebcaf",
+    "dna.js": "33c4f5dac30e7bec8d7e5fdb7da929bd102f1e1b3812757fc2564be344219208",
+    "studio.js": "7b89608eedb96b47587829768e5a1013c45e92ff63bc871774455cf49596b87f",
+    "worker.js": "5e59e6c157359a3f4d3bcc89e81f5352210720c357722921f2aa6f247f97b9fa"
+  },
+  "viewports": [
+    {
+      "width": 320,
+      "height": 568,
+      "documentHeight": 708,
+      "board": {
+        "x": 15,
+        "y": 196.421875,
+        "width": 290,
+        "height": 289.671875,
+        "top": 196.421875,
+        "right": 305,
+        "bottom": 486.09375,
+        "left": 15
+      },
+      "toolbarBottom": 644.109375
+    },
+    {
+      "width": 800,
+      "height": 390,
+      "documentHeight": 640,
+      "board": {
+        "x": 145,
+        "y": 195.15625,
+        "width": 510,
+        "height": 226.1875,
+        "top": 195.15625,
+        "right": 655,
+        "bottom": 421.34375,
+        "left": 145
+      },
+      "toolbarBottom": 576.390625
+    },
+    {
+      "width": 800,
+      "height": 1280,
+      "documentHeight": 1280,
+      "board": {
+        "x": 145,
+        "y": 211.15625,
+        "width": 510,
+        "height": 480,
+        "top": 211.15625,
+        "right": 655,
+        "bottom": 691.15625,
+        "left": 145
+      },
+      "toolbarBottom": 846.203125
+    },
+    {
+      "width": 390,
+      "height": 800,
+      "documentHeight": 823,
+      "board": {
+        "x": 15,
+        "y": 196.421875,
+        "width": 360,
+        "height": 408,
+        "top": 196.421875,
+        "right": 375,
+        "bottom": 604.421875,
+        "left": 15
+      },
+      "toolbarBottom": 759.46875
+    }
+  ],
+  "initialControls": [
+    "Achievements and mastery",
+    "Settings",
+    "Classic ▾",
+    "Puzzle library",
+    "Toggle board zoom",
+    "✧ Hint",
+    "↶ Undo",
+    "Ⅱ Pause",
+    "How to play",
+    "Studio & Editor"
+  ],
+  "modesSeen": {
+    "classic": {
+      "title": "Puzzle 01",
+      "lives": "♥ ♥ ♥",
+      "arrows": 4
+    },
+    "zen": {
+      "title": "Puzzle 01",
+      "lives": "∞  Unlimited",
+      "arrows": 4
+    },
+    "daily": {
+      "title": "Daily puzzle",
+      "lives": "♥ ♥ ♥",
+      "arrows": 21
+    },
+    "adventure": {
+      "title": "Ch 1-1 · First Opening",
+      "lives": "♥ ♥ ♥",
+      "arrows": 4
+    },
+    "endless": {
+      "title": "Puzzle 01",
+      "lives": "♥ ♥ ♥",
+      "arrows": 7
+    },
+    "flow": {
+      "title": "Puzzle 01",
+      "lives": "∞  Unlimited",
+      "arrows": 7
+    },
+    "expert": {
+      "title": "Puzzle 01",
+      "lives": "♥ ♥ ♥",
+      "arrows": 22
+    },
+    "art": {
+      "title": "Puzzle 01",
+      "lives": "♥ ♥ ♥",
+      "arrows": 6
+    },
+    "timeattack": {
+      "title": "Puzzle 01",
+      "lives": "♥ ♥ ♥",
+      "arrows": 7
+    },
+    "mastermind": {
+      "title": "Puzzle 01",
+      "lives": "♥ ♥ ♥",
+      "arrows": 13
+    },
+    "custom": {
+      "title": "My puzzle",
+      "lives": "♥ ♥ ♥",
+      "arrows": 13
+    }
+  },
+  "screens": {
+    "guide1": {
+      "title": "Tutorial · 1 · Clear Exits",
+      "buttons": [
+        "Next tip",
+        "Skip tutorial"
+      ],
+      "fields": []
+    },
+    "guide2": {
+      "title": "Tutorial · 2 · Blocked Paths & Lives",
+      "buttons": [
+        "Next tip",
+        "Skip tutorial"
+      ],
+      "fields": []
+    },
+    "guide3": {
+      "title": "Tutorial · 3 · Zoom, Hints & Undo",
+      "buttons": [
+        "Next tip",
+        "Skip tutorial"
+      ],
+      "fields": []
+    },
+    "guide4": {
+      "title": "Tutorial · 4 · Advanced Mechanics",
+      "buttons": [
+        "Start playing",
+        "Skip tutorial"
+      ],
+      "fields": []
+    },
+    "pause": {
+      "title": "Paused",
+      "buttons": [
+        "Resume",
+        "Restart puzzle"
+      ],
+      "fields": []
+    },
+    "library": {
+      "title": "Puzzle library",
+      "buttons": [
+        "Open puzzle",
+        "Back"
+      ],
+      "fields": [
+        "Puzzle (1–1,000)"
+      ]
+    },
+    "mastery": {
+      "title": "Mastery & Achievements",
+      "buttons": [
+        "Back"
+      ],
+      "fields": []
+    },
+    "settings": {
+      "title": "Settings & Accessibility",
+      "buttons": [
+        "Shop & Sandbox Purchases",
+        "Cloud & Leaderboard Status",
+        "Reset local mastery & analytics",
+        "Done"
+      ],
+      "fields": [
+        "Theme",
+        "Text size",
+        "Ad consent (sandbox)",
+        "Sound effects",
+        "Ambient pad",
+        "Haptics",
+        "Thicker arrows",
+        "Larger tap area",
+        "Reduce motion",
+        "Adaptive difficulty",
+        "Local mastery stats",
+        "Daily reminder (19:00)"
+      ]
+    },
+    "sandbox": {
+      "title": "Shop & Purchases (Local Sandbox)",
+      "buttons": [
+        "Buy (Sandbox)",
+        "Buy (Sandbox)",
+        "Buy (Sandbox)",
+        "Restore sandbox purchases",
+        "Back to Settings"
+      ],
+      "fields": []
+    },
+    "onlineStatus": {
+      "title": "Online & Compliance Status",
+      "buttons": [
+        "Back to Settings"
+      ],
+      "fields": []
+    },
+    "editor": {
+      "title": "Puzzle Studio & Editor",
+      "buttons": [
+        "Visual Editor",
+        "Text Puzzle",
+        "Solver Graph",
+        "Gen Lab",
+        "Replay Debugger",
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "29",
+        "30",
+        "31",
+        "32",
+        "33",
+        "34",
+        "35",
+        "Add arrow",
+        "Clear draft",
+        "Validate & Play",
+        "Close"
+      ],
+      "fields": []
+    },
+    "Text Puzzle": {
+      "title": "Puzzle Studio & Editor",
+      "buttons": [
+        "Visual Editor",
+        "Text Puzzle",
+        "Solver Graph",
+        "Gen Lab",
+        "Replay Debugger",
+        "Preview & Generate",
+        "Play Text Puzzle",
+        "Close"
+      ],
+      "fields": []
+    },
+    "Solver Graph": {
+      "title": "Puzzle Studio & Editor",
+      "buttons": [
+        "Visual Editor",
+        "Text Puzzle",
+        "Solver Graph",
+        "Gen Lab",
+        "Replay Debugger",
+        "Close"
+      ],
+      "fields": []
+    },
+    "Gen Lab": {
+      "title": "Puzzle Studio & Editor",
+      "buttons": [
+        "Visual Editor",
+        "Text Puzzle",
+        "Solver Graph",
+        "Gen Lab",
+        "Replay Debugger",
+        "Seed 501 · Gateway · Depth 9 · Q=0.819",
+        "Seed 502 · Gateway · Depth 6 · Q=0.777",
+        "Seed 505 · Gateway · Depth 6 · Q=0.701",
+        "Seed 500 · Island · Depth 4 · Q=0.616",
+        "Close"
+      ],
+      "fields": []
+    },
+    "Replay Debugger": {
+      "title": "Puzzle Studio & Editor",
+      "buttons": [
+        "Visual Editor",
+        "Text Puzzle",
+        "Solver Graph",
+        "Gen Lab",
+        "Replay Debugger",
+        "Find First Divergence",
+        "Export Anonymized Telemetry",
+        "Close"
+      ],
+      "fields": []
+    },
+    "modeMenu": {
+      "title": "Choose a mode",
+      "buttons": [
+        "Classic · three lives",
+        "Zen · unlimited lives",
+        "Daily · same board all day (UTC)",
+        "Adventure · rules 2 mechanics chapters",
+        "Endless",
+        "Flow",
+        "Expert",
+        "Silhouettes",
+        "Time Attack",
+        "Mastermind",
+        "Puzzle workshop",
+        "Back"
+      ],
+      "fields": []
+    },
+    "workshop": {
+      "title": "Puzzle workshop",
+      "buttons": [
+        "Play this puzzle",
+        "Visual Editor & Studio",
+        "Select text to copy",
+        "Back"
+      ],
+      "fields": []
+    },
+    "failure": {
+      "title": "Out of lives",
+      "buttons": [
+        "Undo last attempt",
+        "Retry puzzle",
+        "Continue in Zen mode"
+      ],
+      "fields": []
+    },
+    "lastClassicWin": {
+      "title": "Board cleared",
+      "buttons": [
+        "Puzzle library",
+        "Play again"
+      ],
+      "fields": []
+    }
+  },
+  "unsolicited": {
+    "hintsUsed": 0,
+    "highlighted": [
+      1
+    ],
+    "hintRay": false,
+    "live": [
+      false,
+      true,
+      true,
+      true
+    ],
+    "afterUndo": [
+      {
+        "id": 1,
+        "blocked": true
+      }
+    ]
+  },
+  "retry": {
+    "lostLives": 0,
+    "lives": 3,
+    "sameBoard": true,
+    "attempts": 0
+  },
+  "terminal": {
+    "level": 1000,
+    "status": "won",
+    "next": false
+  },
+  "pageErrors": []
+}

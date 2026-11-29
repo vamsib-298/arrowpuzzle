@@ -1,0 +1,91 @@
+{
+  "generatedAt": "2026-11-28T10:38:48.726Z",
+  "label": "baseline_c7cf9c8",
+  "assets": "C:\\Users\\91961\\Gopi\\arrowpuzzle\\.work\\baseline-c7cf9c8\\app\\src\\main\\assets",
+  "results": [
+    {
+      "name": "default motion",
+      "blockedArrow": 1,
+      "osReducedMotion": false,
+      "inAppReduced": false,
+      "immediately": {
+        "present": true,
+        "recoilClass": true,
+        "opacity": 1,
+        "animationName": "recoil-nudge",
+        "runningAnimations": 1
+      },
+      "after400ms": {
+        "present": true,
+        "recoilClass": true,
+        "opacity": 1,
+        "animationName": "recoil-nudge",
+        "runningAnimations": 0
+      },
+      "afterRedraw": {
+        "present": true,
+        "recoilClass": true,
+        "opacity": 1,
+        "animationName": "recoil-nudge",
+        "runningAnimations": 1
+      },
+      "errors": []
+    },
+    {
+      "name": "OS prefers-reduced-motion",
+      "blockedArrow": 1,
+      "osReducedMotion": true,
+      "inAppReduced": false,
+      "immediately": {
+        "present": true,
+        "recoilClass": true,
+        "opacity": 0,
+        "animationName": "none",
+        "runningAnimations": 0
+      },
+      "after400ms": {
+        "present": true,
+        "recoilClass": true,
+        "opacity": 0,
+        "animationName": "none",
+        "runningAnimations": 0
+      },
+      "afterRedraw": {
+        "present": true,
+        "recoilClass": true,
+        "opacity": 0,
+        "animationName": "none",
+        "runningAnimations": 0
+      },
+      "errors": []
+    },
+    {
+      "name": "in-app reduced motion",
+      "blockedArrow": 1,
+      "osReducedMotion": false,
+      "inAppReduced": true,
+      "immediately": {
+        "present": true,
+        "recoilClass": true,
+        "opacity": 1,
+        "animationName": "recoil-nudge",
+        "runningAnimations": 1
+      },
+      "after400ms": {
+        "present": true,
+        "recoilClass": true,
+        "opacity": 1,
+        "animationName": "recoil-nudge",
+        "runningAnimations": 0
+      },
+      "afterRedraw": {
+        "present": true,
+        "recoilClass": true,
+        "opacity": 1,
+        "animationName": "recoil-nudge",
+        "runningAnimations": 1
+      },
+      "errors": []
+    }
+  ]
+}

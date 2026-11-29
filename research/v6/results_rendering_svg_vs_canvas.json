@@ -1,0 +1,102 @@
+{
+  "timestamp": "2026-11-28T15:48:31.929Z",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+  "results": {
+    "small_6x6": {
+      "arrows": 6,
+      "svg": {
+        "initMs": 2.2,
+        "redrawP50Ms": 0.2,
+        "redrawP95Ms": 0.4,
+        "zoomRedrawP50Ms": 0.2,
+        "zoomRedrawP95Ms": 0.3,
+        "domNodesAt2x": 13,
+        "cullStatsAt2x": {
+          "drawn": 6,
+          "culled": 0
+        }
+      },
+      "canvas2d": {
+        "initMs": 3.4,
+        "redrawP50Ms": 0.1,
+        "redrawP95Ms": 0.2,
+        "zoomRedrawP50Ms": 0.1,
+        "zoomRedrawP95Ms": 0.1,
+        "domNodes": 1
+      },
+      "jsHeapMB": 3.86
+    },
+    "medium_12x12": {
+      "arrows": 22,
+      "svg": {
+        "initMs": 8.2,
+        "redrawP50Ms": 0.6,
+        "redrawP95Ms": 0.9,
+        "zoomRedrawP50Ms": 0.4,
+        "zoomRedrawP95Ms": 1,
+        "domNodesAt2x": 33,
+        "cullStatsAt2x": {
+          "drawn": 16,
+          "culled": 6
+        }
+      },
+      "canvas2d": {
+        "initMs": 1.3,
+        "redrawP50Ms": 0.3,
+        "redrawP95Ms": 0.5,
+        "zoomRedrawP50Ms": 0.2,
+        "zoomRedrawP95Ms": 0.3,
+        "domNodes": 1
+      },
+      "jsHeapMB": 5.62
+    },
+    "large_24x24": {
+      "arrows": 80,
+      "svg": {
+        "initMs": 11,
+        "redrawP50Ms": 2.1,
+        "redrawP95Ms": 12,
+        "zoomRedrawP50Ms": 0.8,
+        "zoomRedrawP95Ms": 1.7,
+        "domNodesAt2x": 57,
+        "cullStatsAt2x": {
+          "drawn": 28,
+          "culled": 52
+        }
+      },
+      "canvas2d": {
+        "initMs": 20.9,
+        "redrawP50Ms": 0.8,
+        "redrawP95Ms": 3.8,
+        "zoomRedrawP50Ms": 0.4,
+        "zoomRedrawP95Ms": 0.6,
+        "domNodes": 1
+      },
+      "jsHeapMB": 5.53
+    },
+    "extreme_48x48": {
+      "arrows": 260,
+      "svg": {
+        "initMs": 21.4,
+        "redrawP50Ms": 5.9,
+        "redrawP95Ms": 9.5,
+        "zoomRedrawP50Ms": 1,
+        "zoomRedrawP95Ms": 1.8,
+        "domNodesAt2x": 65,
+        "cullStatsAt2x": {
+          "drawn": 32,
+          "culled": 228
+        }
+      },
+      "canvas2d": {
+        "initMs": 10.7,
+        "redrawP50Ms": 2.4,
+        "redrawP95Ms": 10.7,
+        "zoomRedrawP50Ms": 1.6,
+        "zoomRedrawP95Ms": 5.1,
+        "domNodes": 1
+      },
+      "jsHeapMB": 8.66
+    }
+  }
+}

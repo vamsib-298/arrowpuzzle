@@ -1,0 +1,419 @@
+{
+  "exp03_admissibility": {
+    "pLinked": {
+      "arrows": 6,
+      "linkedGroups": 3,
+      "trueOptimalCost_hStar": 4,
+      "oldHeuristic_popCount": 6,
+      "oldViolatesAdmissibility": true,
+      "newHeuristic_admissible": 3,
+      "newIsAdmissible": true,
+      "bfsLen": 4,
+      "oldAStarLen": 4,
+      "newAStarLen": 4
+    },
+    "synth5": {
+      "arrows": 10,
+      "linkedGroups": 3,
+      "trueOptimalCost_hStar": -1,
+      "oldHeuristic_popCount": 10,
+      "oldViolatesAdmissibility": false,
+      "newHeuristic_admissible": 4,
+      "newIsAdmissible": true
+    }
+  },
+  "exp03_solver_benchmarks": [
+    {
+      "name": "Ch 2-1 · Brass Lock",
+      "arrows": 3,
+      "bfs": {
+        "status": "solved",
+        "len": 3,
+        "visited": 3,
+        "ms": 1.152
+      },
+      "oldAStar_unsorted_popCount": {
+        "status": "solved",
+        "len": 3,
+        "visited": 4,
+        "ms": 0.184
+      },
+      "newAStar_heap_admissible": {
+        "status": "solved",
+        "len": 3,
+        "visited": 4,
+        "ms": 0.099
+      },
+      "idaStar_admissible": {
+        "status": "solved",
+        "len": 3,
+        "visited": 4,
+        "ms": 0.506
+      }
+    },
+    {
+      "name": "Ch 2-2 · Double Key",
+      "arrows": 4,
+      "bfs": {
+        "status": "solved",
+        "len": 4,
+        "visited": 5,
+        "ms": 0.162
+      },
+      "oldAStar_unsorted_popCount": {
+        "status": "solved",
+        "len": 4,
+        "visited": 6,
+        "ms": 0.137
+      },
+      "newAStar_heap_admissible": {
+        "status": "solved",
+        "len": 4,
+        "visited": 6,
+        "ms": 0.121
+      },
+      "idaStar_admissible": {
+        "status": "solved",
+        "len": 4,
+        "visited": 5,
+        "ms": 0.151
+      }
+    },
+    {
+      "name": "Ch 3-1 · Twin Escapes",
+      "arrows": 3,
+      "bfs": {
+        "status": "solved",
+        "len": 2,
+        "visited": 2,
+        "ms": 0.049
+      },
+      "oldAStar_unsorted_popCount": {
+        "status": "solved",
+        "len": 2,
+        "visited": 3,
+        "ms": 0.106
+      },
+      "newAStar_heap_admissible": {
+        "status": "solved",
+        "len": 2,
+        "visited": 3,
+        "ms": 0.099
+      },
+      "idaStar_admissible": {
+        "status": "solved",
+        "len": 2,
+        "visited": 3,
+        "ms": 0.1
+      }
+    },
+    {
+      "name": "Ch 3-2 · Synchronized Trio",
+      "arrows": 4,
+      "bfs": {
+        "status": "solved",
+        "len": 3,
+        "visited": 4,
+        "ms": 0.194
+      },
+      "oldAStar_unsorted_popCount": {
+        "status": "solved",
+        "len": 3,
+        "visited": 5,
+        "ms": 0.148
+      },
+      "newAStar_heap_admissible": {
+        "status": "solved",
+        "len": 3,
+        "visited": 5,
+        "ms": 0.241
+      },
+      "idaStar_admissible": {
+        "status": "solved",
+        "len": 3,
+        "visited": 4,
+        "ms": 0.166
+      }
+    },
+    {
+      "name": "Ch 4-1 · Quarter Turn",
+      "arrows": 3,
+      "bfs": {
+        "status": "solved",
+        "len": 4,
+        "visited": 10,
+        "ms": 0.254
+      },
+      "oldAStar_unsorted_popCount": {
+        "status": "solved",
+        "len": 4,
+        "visited": 10,
+        "ms": 0.378
+      },
+      "newAStar_heap_admissible": {
+        "status": "solved",
+        "len": 4,
+        "visited": 10,
+        "ms": 0.325
+      },
+      "idaStar_admissible": {
+        "status": "solved",
+        "len": 4,
+        "visited": 8,
+        "ms": 0.175
+      }
+    },
+    {
+      "name": "Ch 4-2 · Two-Way Flip",
+      "arrows": 3,
+      "bfs": {
+        "status": "solved",
+        "len": 4,
+        "visited": 7,
+        "ms": 0.218
+      },
+      "oldAStar_unsorted_popCount": {
+        "status": "solved",
+        "len": 4,
+        "visited": 8,
+        "ms": 0.246
+      },
+      "newAStar_heap_admissible": {
+        "status": "solved",
+        "len": 4,
+        "visited": 8,
+        "ms": 0.239
+      },
+      "idaStar_admissible": {
+        "status": "solved",
+        "len": 4,
+        "visited": 8,
+        "ms": 0.547
+      }
+    },
+    {
+      "name": "Ch 5-1 · Warp Gate",
+      "arrows": 2,
+      "bfs": {
+        "status": "solved",
+        "len": 2,
+        "visited": 2,
+        "ms": 0.046
+      },
+      "oldAStar_unsorted_popCount": {
+        "status": "solved",
+        "len": 2,
+        "visited": 3,
+        "ms": 0.068
+      },
+      "newAStar_heap_admissible": {
+        "status": "solved",
+        "len": 2,
+        "visited": 3,
+        "ms": 0.045
+      },
+      "idaStar_admissible": {
+        "status": "solved",
+        "len": 2,
+        "visited": 3,
+        "ms": 0.041
+      }
+    },
+    {
+      "name": "Ch 5-2 · Shielded Exit",
+      "arrows": 2,
+      "bfs": {
+        "status": "solved",
+        "len": 2,
+        "visited": 2,
+        "ms": 0.853
+      },
+      "oldAStar_unsorted_popCount": {
+        "status": "solved",
+        "len": 2,
+        "visited": 3,
+        "ms": 0.039
+      },
+      "newAStar_heap_admissible": {
+        "status": "solved",
+        "len": 2,
+        "visited": 3,
+        "ms": 0.074
+      },
+      "idaStar_admissible": {
+        "status": "solved",
+        "len": 2,
+        "visited": 3,
+        "ms": 0.039
+      }
+    },
+    {
+      "name": "Ch 6-1 · Clockwork Vault",
+      "arrows": 4,
+      "bfs": {
+        "status": "solved",
+        "len": 5,
+        "visited": 31,
+        "ms": 0.513
+      },
+      "oldAStar_unsorted_popCount": {
+        "status": "solved",
+        "len": 5,
+        "visited": 19,
+        "ms": 0.217
+      },
+      "newAStar_heap_admissible": {
+        "status": "solved",
+        "len": 5,
+        "visited": 18,
+        "ms": 0.278
+      },
+      "idaStar_admissible": {
+        "status": "solved",
+        "len": 5,
+        "visited": 12,
+        "ms": 0.172
+      }
+    },
+    {
+      "name": "Synth-1 · Multi-Rotate Chain (6 arrows)",
+      "arrows": 6,
+      "bfs": {
+        "status": "solved",
+        "len": 9,
+        "visited": 163,
+        "ms": 4.841
+      },
+      "oldAStar_unsorted_popCount": {
+        "status": "solved",
+        "len": 9,
+        "visited": 78,
+        "ms": 2.08
+      },
+      "newAStar_heap_admissible": {
+        "status": "solved",
+        "len": 9,
+        "visited": 70,
+        "ms": 1.883
+      },
+      "idaStar_admissible": {
+        "status": "solved",
+        "len": 9,
+        "visited": 140,
+        "ms": 3.77
+      }
+    },
+    {
+      "name": "Synth-2 · Linked + Rotate + Reverse (8 arrows)",
+      "arrows": 8,
+      "bfs": {
+        "status": "deadlock",
+        "len": -1,
+        "visited": 384,
+        "ms": 10.792
+      },
+      "oldAStar_unsorted_popCount": {
+        "status": "deadlock",
+        "len": -1,
+        "visited": 384,
+        "ms": 12.79
+      },
+      "newAStar_heap_admissible": {
+        "status": "deadlock",
+        "len": -1,
+        "visited": 384,
+        "ms": 10.035
+      },
+      "idaStar_admissible": {
+        "status": "budget",
+        "len": 0,
+        "visited": 60001,
+        "ms": 139.62
+      }
+    },
+    {
+      "name": "Synth-3 · Deep Lock-Rotate-Gate Vault (8 arrows)",
+      "arrows": 8,
+      "bfs": {
+        "status": "solved",
+        "len": 12,
+        "visited": 4767,
+        "ms": 65.903
+      },
+      "oldAStar_unsorted_popCount": {
+        "status": "solved",
+        "len": 12,
+        "visited": 974,
+        "ms": 11.156
+      },
+      "newAStar_heap_admissible": {
+        "status": "solved",
+        "len": 12,
+        "visited": 840,
+        "ms": 8.408
+      },
+      "idaStar_admissible": {
+        "status": "solved",
+        "len": 12,
+        "visited": 9839,
+        "ms": 26.615
+      }
+    },
+    {
+      "name": "Synth-4 · High-Branching Rotate-Flip Stress (9 arrows)",
+      "arrows": 9,
+      "bfs": {
+        "status": "solved",
+        "len": 13,
+        "visited": 49045,
+        "ms": 517.348
+      },
+      "oldAStar_unsorted_popCount": {
+        "status": "solved",
+        "len": 13,
+        "visited": 4439,
+        "ms": 52.426
+      },
+      "newAStar_heap_admissible": {
+        "status": "solved",
+        "len": 13,
+        "visited": 4128,
+        "ms": 32.883
+      },
+      "idaStar_admissible": {
+        "status": "budget",
+        "len": 0,
+        "visited": 60001,
+        "ms": 131.955
+      }
+    },
+    {
+      "name": "Synth-5 · Big Linked Clusters (10 arrows, 3 linked groups)",
+      "arrows": 10,
+      "bfs": {
+        "status": "deadlock",
+        "len": -1,
+        "visited": 512,
+        "ms": 4.222
+      },
+      "oldAStar_unsorted_popCount": {
+        "status": "deadlock",
+        "len": -1,
+        "visited": 512,
+        "ms": 5.113
+      },
+      "newAStar_heap_admissible": {
+        "status": "deadlock",
+        "len": -1,
+        "visited": 512,
+        "ms": 4.968
+      },
+      "idaStar_admissible": {
+        "status": "budget",
+        "len": 0,
+        "visited": 60001,
+        "ms": 108.624
+      }
+    }
+  ]
+}

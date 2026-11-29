@@ -1,0 +1,1306 @@
+{
+  "generatedAt": "2026-11-28T13:31:42.424Z",
+  "node": "v26.13.0",
+  "baseRev": "c7cf9c8",
+  "command": "node .work\\swarm\\slot.cjs cpu --tag A04G -- node research\\r002\\r002_04g_incremental.cjs",
+  "params": {
+    "OPS": 40,
+    "SEQS": 1,
+    "BENCH_SAMPLES": 150,
+    "levels": 1000,
+    "seedFormula": "0xA0469 + levelIndex*7919 + seq*104729 + modeIndex*15485863 (splitmix32)"
+  },
+  "differential": {
+    "current": {
+      "game": {
+        "sequences": 1000,
+        "ops": 40000,
+        "opsByType": {
+          "removeFree": 21953,
+          "undoLIFO": 7056,
+          "removeRemoved": 1530,
+          "badId.remove": 860,
+          "redo": 886,
+          "restart": 1043,
+          "undoPastStart": 925,
+          "attemptBlocked": 4269,
+          "doubleUndo": 605,
+          "badId.undo": 873
+        },
+        "divergedSequences": 0,
+        "divergedByOp": {},
+        "failByCheck": {},
+        "threw": 0,
+        "opsWithInternalInvariantBroken": 0,
+        "firstDivergenceOpIndex": null,
+        "oracleDisagree": 0,
+        "examples": []
+      },
+      "gameInt": {
+        "sequences": 1000,
+        "ops": 40000,
+        "opsByType": {
+          "removeFree": 22562,
+          "undoLIFO": 7380,
+          "removeRemoved": 1611,
+          "doubleUndo": 598,
+          "redo": 892,
+          "restart": 1070,
+          "attemptBlocked": 4155,
+          "badId.undo": 865,
+          "badId.remove": 867
+        },
+        "divergedSequences": 0,
+        "divergedByOp": {},
+        "failByCheck": {},
+        "threw": 0,
+        "opsWithInternalInvariantBroken": 0,
+        "firstDivergenceOpIndex": null,
+        "oracleDisagree": 0,
+        "examples": []
+      },
+      "api": {
+        "sequences": 1000,
+        "ops": 40000,
+        "opsByType": {
+          "removeFree": 18176,
+          "undoLIFO": 4870,
+          "undoArbitrary": 2519,
+          "badId.undo": 752,
+          "restoreRandom": 2380,
+          "undoPastStart": 2593,
+          "badId.remove": 747,
+          "restart": 897,
+          "attemptBlocked": 3288,
+          "redo": 515,
+          "removeRemoved": 1339,
+          "doubleUndo": 456,
+          "restoreSame": 880,
+          "restoreEdge": 588
+        },
+        "divergedSequences": 0,
+        "divergedByOp": {},
+        "failByCheck": {},
+        "threw": 0,
+        "opsWithInternalInvariantBroken": 0,
+        "firstDivergenceOpIndex": null,
+        "oracleDisagree": 0,
+        "examples": []
+      },
+      "apiInt": {
+        "sequences": 1000,
+        "ops": 40000,
+        "opsByType": {
+          "removeFree": 19809,
+          "restart": 883,
+          "restoreRandom": 2440,
+          "undoLIFO": 5481,
+          "redo": 528,
+          "restoreSame": 882,
+          "undoArbitrary": 2806,
+          "attemptBlocked": 3245,
+          "removeRemoved": 1369,
+          "badId.remove": 770,
+          "doubleUndo": 485,
+          "badId.undo": 720,
+          "restoreEdge": 582
+        },
+        "divergedSequences": 0,
+        "divergedByOp": {},
+        "failByCheck": {},
+        "threw": 0,
+        "opsWithInternalInvariantBroken": 0,
+        "firstDivergenceOpIndex": null,
+        "oracleDisagree": 0,
+        "examples": []
+      },
+      "wallMsIncludingOracle": 61926
+    },
+    "baseline": {
+      "game": {
+        "sequences": 1000,
+        "ops": 20240,
+        "opsByType": {
+          "removeFree": 11015,
+          "undoLIFO": 3687,
+          "removeRemoved": 799,
+          "badId.remove": 454,
+          "redo": 445,
+          "restart": 490,
+          "undoPastStart": 458,
+          "attemptBlocked": 2167,
+          "badId.undo": 443,
+          "doubleUndo": 282
+        },
+        "divergedSequences": 674,
+        "divergedByOp": {
+          "undoPastStart": 458,
+          "badId.undo": 216
+        },
+        "failByCheck": {
+          "threw": 674
+        },
+        "threw": 674,
+        "opsWithInternalInvariantBroken": 0,
+        "firstDivergenceOpIndex": {
+          "n": 674,
+          "min": 0,
+          "median": 4,
+          "max": 39
+        },
+        "oracleDisagree": 0,
+        "examples": [
+          {
+            "level": "atlas-0001",
+            "mode": "game",
+            "op": 28,
+            "label": "undoPastStart",
+            "expect": false,
+            "threw": "TypeError: board.unlocks[id] is not iterable",
+            "failed": [
+              "threw"
+            ],
+            "internal": [],
+            "liveCount": 4,
+            "oracleFree": [
+              0,
+              2,
+              3
+            ],
+            "graphFree": [
+              0,
+              2,
+              3
+            ],
+            "graphLegal": 3
+          },
+          {
+            "level": "atlas-0002",
+            "mode": "game",
+            "op": 0,
+            "label": "undoPastStart",
+            "expect": false,
+            "threw": "TypeError: board.unlocks[id] is not iterable",
+            "failed": [
+              "threw"
+            ],
+            "internal": [],
+            "liveCount": 4,
+            "oracleFree": [
+              2,
+              3
+            ],
+            "graphFree": [
+              2,
+              3
+            ],
+            "graphLegal": 2
+          },
+          {
+            "level": "atlas-0005",
+            "mode": "game",
+            "op": 1,
+            "label": "badId.undo(1.5)",
+            "expect": false,
+            "threw": "TypeError: board.unlocks[id] is not iterable",
+            "failed": [
+              "threw"
+            ],
+            "internal": [],
+            "liveCount": 5,
+            "oracleFree": [
+              2,
+              4,
+              5
+            ],
+            "graphFree": [
+              2,
+              4,
+              5
+            ],
+            "graphLegal": 3
+          },
+          {
+            "level": "atlas-0006",
+            "mode": "game",
+            "op": 1,
+            "label": "undoPastStart",
+            "expect": false,
+            "threw": "TypeError: board.unlocks[id] is not iterable",
+            "failed": [
+              "threw"
+            ],
+            "internal": [],
+            "liveCount": 6,
+            "oracleFree": [
+              1,
+              3,
+              5
+            ],
+            "graphFree": [
+              1,
+              3,
+              5
+            ],
+            "graphLegal": 3
+          },
+          {
+            "level": "atlas-0007",
+            "mode": "game",
+            "op": 17,
+            "label": "badId.undo(NaN)",
+            "expect": false,
+            "threw": "TypeError: board.unlocks[id] is not iterable",
+            "failed": [
+              "threw"
+            ],
+            "internal": [],
+            "liveCount": 6,
+            "oracleFree": [
+              2,
+              6
+            ],
+            "graphFree": [
+              2,
+              6
+            ],
+            "graphLegal": 2
+          },
+          {
+            "level": "atlas-0009",
+            "mode": "game",
+            "op": 4,
+            "label": "undoPastStart",
+            "expect": false,
+            "threw": "TypeError: board.unlocks[id] is not iterable",
+            "failed": [
+              "threw"
+            ],
+            "internal": [],
+            "liveCount": 5,
+            "oracleFree": [
+              3,
+              4
+            ],
+            "graphFree": [
+              3,
+              4
+            ],
+            "graphLegal": 2
+          }
+        ]
+      },
+      "gameInt": {
+        "sequences": 1000,
+        "ops": 40000,
+        "opsByType": {
+          "removeFree": 22562,
+          "undoLIFO": 7380,
+          "removeRemoved": 1611,
+          "doubleUndo": 598,
+          "redo": 892,
+          "restart": 1070,
+          "attemptBlocked": 4155,
+          "badId.undo": 865,
+          "badId.remove": 867
+        },
+        "divergedSequences": 0,
+        "divergedByOp": {},
+        "failByCheck": {},
+        "threw": 0,
+        "opsWithInternalInvariantBroken": 0,
+        "firstDivergenceOpIndex": null,
+        "oracleDisagree": 0,
+        "examples": []
+      },
+      "api": {
+        "sequences": 1000,
+        "ops": 15024,
+        "opsByType": {
+          "removeFree": 7291,
+          "undoLIFO": 1864,
+          "undoArbitrary": 869,
+          "badId.undo": 248,
+          "restoreRandom": 881,
+          "undoPastStart": 648,
+          "attemptBlocked": 1295,
+          "restart": 326,
+          "removeRemoved": 433,
+          "doubleUndo": 159,
+          "restoreSame": 355,
+          "redo": 184,
+          "badId.remove": 276,
+          "restoreEdge": 195
+        },
+        "divergedSequences": 878,
+        "divergedByOp": {
+          "undoPastStart": 648,
+          "undoArbitrary": 116,
+          "badId.undo": 114
+        },
+        "failByCheck": {
+          "threw": 762,
+          "inDegree": 116,
+          "legalCount": 107,
+          "freeSet": 107,
+          "solvedFlag": 26,
+          "solveOrderExact": 116,
+          "solveOrderInvalid": 116
+        },
+        "threw": 762,
+        "opsWithInternalInvariantBroken": 4118,
+        "firstDivergenceOpIndex": {
+          "n": 878,
+          "min": 0,
+          "median": 7,
+          "max": 39
+        },
+        "oracleDisagree": 0,
+        "examples": [
+          {
+            "level": "atlas-0001",
+            "mode": "api",
+            "op": 21,
+            "label": "undoPastStart",
+            "expect": false,
+            "threw": "TypeError: board.unlocks[id] is not iterable",
+            "failed": [
+              "threw"
+            ],
+            "internal": [],
+            "liveCount": 0,
+            "oracleFree": [],
+            "graphFree": [],
+            "graphLegal": 0
+          },
+          {
+            "level": "atlas-0002",
+            "mode": "api",
+            "op": 25,
+            "label": "undoArbitrary",
+            "ret": true,
+            "expect": true,
+            "threw": null,
+            "failed": [
+              "inDegree",
+              "legalCount",
+              "freeSet",
+              "solvedFlag",
+              "solveOrderExact",
+              "solveOrderInvalid"
+            ],
+            "internal": [],
+            "liveCount": 1,
+            "oracleFree": [
+              0
+            ],
+            "graphFree": [],
+            "graphLegal": 0
+          },
+          {
+            "level": "atlas-0003",
+            "mode": "api",
+            "op": 3,
+            "label": "undoPastStart",
+            "expect": false,
+            "threw": "TypeError: board.unlocks[id] is not iterable",
+            "failed": [
+              "threw"
+            ],
+            "internal": [],
+            "liveCount": 5,
+            "oracleFree": [
+              1,
+              3,
+              4
+            ],
+            "graphFree": [
+              1,
+              3,
+              4
+            ],
+            "graphLegal": 3
+          },
+          {
+            "level": "atlas-0004",
+            "mode": "api",
+            "op": 34,
+            "label": "undoPastStart",
+            "expect": false,
+            "threw": "TypeError: board.unlocks[id] is not iterable",
+            "failed": [
+              "threw"
+            ],
+            "internal": [],
+            "liveCount": 3,
+            "oracleFree": [
+              3,
+              4
+            ],
+            "graphFree": [
+              3,
+              4
+            ],
+            "graphLegal": 2
+          },
+          {
+            "level": "atlas-0005",
+            "mode": "api",
+            "op": 2,
+            "label": "undoPastStart",
+            "expect": false,
+            "threw": "TypeError: board.unlocks[id] is not iterable",
+            "failed": [
+              "threw"
+            ],
+            "internal": [],
+            "liveCount": 0,
+            "oracleFree": [],
+            "graphFree": [],
+            "graphLegal": 0
+          },
+          {
+            "level": "atlas-0006",
+            "mode": "api",
+            "op": 4,
+            "label": "undoPastStart",
+            "expect": false,
+            "threw": "TypeError: board.unlocks[id] is not iterable",
+            "failed": [
+              "threw"
+            ],
+            "internal": [],
+            "liveCount": 6,
+            "oracleFree": [
+              1,
+              3,
+              5
+            ],
+            "graphFree": [
+              1,
+              3,
+              5
+            ],
+            "graphLegal": 3
+          }
+        ]
+      },
+      "apiInt": {
+        "sequences": 1000,
+        "ops": 34577,
+        "opsByType": {
+          "removeFree": 17286,
+          "restart": 763,
+          "restoreRandom": 2088,
+          "undoLIFO": 4678,
+          "redo": 439,
+          "restoreSame": 769,
+          "undoArbitrary": 2413,
+          "attemptBlocked": 2783,
+          "removeRemoved": 1170,
+          "badId.remove": 652,
+          "doubleUndo": 407,
+          "badId.undo": 625,
+          "restoreEdge": 504
+        },
+        "divergedSequences": 313,
+        "divergedByOp": {
+          "undoArbitrary": 310,
+          "undoLIFO": 3
+        },
+        "failByCheck": {
+          "inDegree": 313,
+          "solvedFlag": 67,
+          "solveOrderExact": 313,
+          "solveOrderInvalid": 313,
+          "legalCount": 290,
+          "freeSet": 290
+        },
+        "threw": 0,
+        "opsWithInternalInvariantBroken": 13374,
+        "firstDivergenceOpIndex": {
+          "n": 313,
+          "min": 1,
+          "median": 21,
+          "max": 39
+        },
+        "oracleDisagree": 0,
+        "examples": [
+          {
+            "level": "atlas-0002",
+            "mode": "apiInt",
+            "op": 28,
+            "label": "undoArbitrary",
+            "ret": true,
+            "expect": true,
+            "threw": null,
+            "failed": [
+              "inDegree",
+              "solvedFlag",
+              "solveOrderExact",
+              "solveOrderInvalid"
+            ],
+            "internal": [],
+            "liveCount": 2,
+            "oracleFree": [
+              3
+            ],
+            "graphFree": [
+              3
+            ],
+            "graphLegal": 1
+          },
+          {
+            "level": "atlas-0009",
+            "mode": "apiInt",
+            "op": 16,
+            "label": "undoArbitrary",
+            "ret": true,
+            "expect": true,
+            "threw": null,
+            "failed": [
+              "inDegree",
+              "legalCount",
+              "freeSet",
+              "solveOrderExact",
+              "solveOrderInvalid"
+            ],
+            "internal": [],
+            "liveCount": 5,
+            "oracleFree": [
+              3,
+              4
+            ],
+            "graphFree": [
+              2,
+              3,
+              4
+            ],
+            "graphLegal": 3
+          },
+          {
+            "level": "atlas-0015",
+            "mode": "apiInt",
+            "op": 6,
+            "label": "undoArbitrary",
+            "ret": true,
+            "expect": true,
+            "threw": null,
+            "failed": [
+              "inDegree",
+              "legalCount",
+              "freeSet",
+              "solveOrderExact",
+              "solveOrderInvalid"
+            ],
+            "internal": [
+              "deadArrowPending"
+            ],
+            "liveCount": 6,
+            "oracleFree": [
+              1,
+              3,
+              6
+            ],
+            "graphFree": [
+              0,
+              1,
+              3,
+              6
+            ],
+            "graphLegal": 4
+          },
+          {
+            "level": "atlas-0018",
+            "mode": "apiInt",
+            "op": 25,
+            "label": "undoArbitrary",
+            "ret": true,
+            "expect": true,
+            "threw": null,
+            "failed": [
+              "inDegree",
+              "legalCount",
+              "freeSet",
+              "solveOrderExact",
+              "solveOrderInvalid"
+            ],
+            "internal": [],
+            "liveCount": 6,
+            "oracleFree": [
+              1,
+              4,
+              5
+            ],
+            "graphFree": [
+              1,
+              3,
+              4,
+              5
+            ],
+            "graphLegal": 4
+          },
+          {
+            "level": "atlas-0022",
+            "mode": "apiInt",
+            "op": 32,
+            "label": "undoArbitrary",
+            "ret": true,
+            "expect": true,
+            "threw": null,
+            "failed": [
+              "inDegree",
+              "legalCount",
+              "freeSet",
+              "solveOrderExact",
+              "solveOrderInvalid"
+            ],
+            "internal": [],
+            "liveCount": 7,
+            "oracleFree": [
+              1,
+              2,
+              4,
+              6
+            ],
+            "graphFree": [
+              1,
+              2,
+              3,
+              4,
+              6
+            ],
+            "graphLegal": 5
+          },
+          {
+            "level": "atlas-0024",
+            "mode": "apiInt",
+            "op": 12,
+            "label": "undoArbitrary",
+            "ret": true,
+            "expect": true,
+            "threw": null,
+            "failed": [
+              "inDegree",
+              "legalCount",
+              "freeSet",
+              "solvedFlag",
+              "solveOrderExact",
+              "solveOrderInvalid"
+            ],
+            "internal": [
+              "deadArrowPending"
+            ],
+            "liveCount": 1,
+            "oracleFree": [
+              0
+            ],
+            "graphFree": [],
+            "graphLegal": 0
+          }
+        ]
+      },
+      "wallMsIncludingOracle": 9040
+    }
+  },
+  "edgeCases": {
+    "current": [
+      {
+        "name": "removeAlreadyRemoved",
+        "pass": true,
+        "detail": {
+          "ret": false
+        }
+      },
+      {
+        "name": "undoPastStart([].pop())",
+        "pass": true,
+        "detail": {
+          "ret": false,
+          "after": {
+            "live": [
+              1,
+              1,
+              1
+            ],
+            "pending": [
+              1,
+              0,
+              1
+            ],
+            "legal": 1,
+            "avail": [
+              1
+            ],
+            "keys": 3
+          }
+        }
+      },
+      {
+        "name": "undoOutOfRange(-1,3)",
+        "pass": true,
+        "detail": {
+          "ret": [
+            false,
+            false
+          ]
+        }
+      },
+      {
+        "name": "undoNonInteger(NaN,1.5)",
+        "pass": true,
+        "detail": {
+          "ret": [
+            false,
+            false
+          ]
+        }
+      },
+      {
+        "name": "doubleUndo",
+        "pass": true,
+        "detail": {
+          "ret": [
+            true,
+            true,
+            false
+          ]
+        }
+      },
+      {
+        "name": "emptyBoardObject",
+        "pass": true,
+        "detail": {
+          "legal": 0,
+          "avail": [],
+          "solve": {
+            "solved": true,
+            "order": []
+          },
+          "rm": false,
+          "un": false
+        }
+      },
+      {
+        "name": "emptyStateAfterSolvingLevel1",
+        "pass": true,
+        "detail": {
+          "arrows": 4
+        }
+      },
+      {
+        "name": "singleArrowBoard",
+        "pass": true,
+        "detail": [
+          1,
+          true,
+          0,
+          false,
+          true,
+          1,
+          false
+        ]
+      },
+      {
+        "name": "rules2Guard",
+        "pass": true,
+        "detail": {
+          "threwFor": 3
+        }
+      },
+      {
+        "name": "restoreThenUndoBlocked",
+        "pass": true,
+        "detail": {
+          "undo": true,
+          "legal": 1,
+          "avail": [
+            1
+          ],
+          "pending0": 1,
+          "remove0": false
+        }
+      },
+      {
+        "name": "restoreThenRemoveThenUndo",
+        "pass": true,
+        "detail": {
+          "remove1": true,
+          "pendingAfterRemove": [
+            0,
+            0,
+            0
+          ],
+          "undo0": true,
+          "legal": 1,
+          "avail": [
+            0
+          ],
+          "remove0": true
+        }
+      },
+      {
+        "name": "restoreRoundTripEqualsIncrementalState",
+        "pass": true,
+        "detail": {
+          "incPending": [
+            2,
+            1,
+            0,
+            1,
+            2,
+            1,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "restorePending": [
+            2,
+            1,
+            0,
+            1,
+            2,
+            1,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "name": "restoreFullEqualsReset",
+        "pass": true,
+        "detail": {
+          "live": [
+            1,
+            1,
+            1
+          ],
+          "pending": [
+            1,
+            0,
+            1
+          ],
+          "legal": 1,
+          "avail": [
+            1
+          ],
+          "keys": 3
+        }
+      },
+      {
+        "name": "documented:restoreShortMask([true])",
+        "pass": true,
+        "detail": {
+          "live": [
+            1,
+            0,
+            0
+          ],
+          "pending": [
+            0,
+            0,
+            0
+          ],
+          "legal": 1,
+          "avail": [
+            0
+          ],
+          "keys": 3
+        }
+      },
+      {
+        "name": "documented:stringId(\"1\")",
+        "pass": true,
+        "detail": {
+          "removeStr": true,
+          "undoStr": true
+        }
+      }
+    ],
+    "baseline": [
+      {
+        "name": "removeAlreadyRemoved",
+        "pass": true,
+        "detail": {
+          "ret": false
+        }
+      },
+      {
+        "name": "undoPastStart([].pop())",
+        "pass": false,
+        "detail": "threw TypeError: board.unlocks[id] is not iterable"
+      },
+      {
+        "name": "undoOutOfRange(-1,3)",
+        "pass": true,
+        "detail": {
+          "ret": [
+            false,
+            false
+          ]
+        }
+      },
+      {
+        "name": "undoNonInteger(NaN,1.5)",
+        "pass": false,
+        "detail": "threw TypeError: board.unlocks[id] is not iterable"
+      },
+      {
+        "name": "doubleUndo",
+        "pass": true,
+        "detail": {
+          "ret": [
+            true,
+            true,
+            false
+          ]
+        }
+      },
+      {
+        "name": "emptyBoardObject",
+        "pass": true,
+        "detail": {
+          "legal": 0,
+          "avail": [],
+          "solve": {
+            "solved": true,
+            "order": []
+          },
+          "rm": false,
+          "un": false
+        }
+      },
+      {
+        "name": "emptyStateAfterSolvingLevel1",
+        "pass": true,
+        "detail": {
+          "arrows": 4
+        }
+      },
+      {
+        "name": "singleArrowBoard",
+        "pass": true,
+        "detail": [
+          1,
+          true,
+          0,
+          false,
+          true,
+          1,
+          false
+        ]
+      },
+      {
+        "name": "rules2Guard",
+        "pass": true,
+        "detail": {
+          "threwFor": 3
+        }
+      },
+      {
+        "name": "restoreThenUndoBlocked",
+        "pass": false,
+        "detail": {
+          "undo": true,
+          "legal": 2,
+          "avail": [
+            0,
+            1
+          ],
+          "pending0": 0,
+          "remove0": true
+        }
+      },
+      {
+        "name": "restoreThenRemoveThenUndo",
+        "pass": false,
+        "detail": {
+          "remove1": true,
+          "pendingAfterRemove": [
+            -1,
+            0,
+            -1
+          ],
+          "undo0": true,
+          "legal": 0,
+          "avail": [],
+          "remove0": false
+        }
+      },
+      {
+        "name": "restoreRoundTripEqualsIncrementalState",
+        "pass": true,
+        "detail": {
+          "incPending": [
+            2,
+            1,
+            0,
+            1,
+            2,
+            1,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "restorePending": [
+            2,
+            1,
+            0,
+            1,
+            2,
+            1,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "name": "restoreFullEqualsReset",
+        "pass": true,
+        "detail": {
+          "live": [
+            1,
+            1,
+            1
+          ],
+          "pending": [
+            1,
+            0,
+            1
+          ],
+          "legal": 1,
+          "avail": [
+            1
+          ],
+          "keys": 3
+        }
+      },
+      {
+        "name": "documented:restoreShortMask([true])",
+        "pass": true,
+        "detail": {
+          "live": [
+            1,
+            0,
+            0
+          ],
+          "pending": [
+            0,
+            0,
+            0
+          ],
+          "legal": 1,
+          "avail": [
+            0
+          ],
+          "keys": 3
+        }
+      },
+      {
+        "name": "documented:stringId(\"1\")",
+        "pass": true,
+        "detail": {
+          "removeStr": true,
+          "undoStr": true
+        }
+      }
+    ]
+  },
+  "benchmark": {
+    "arrows4": {
+      "levels": [
+        {
+          "id": "atlas-0001",
+          "n": 5,
+          "edges": 1
+        },
+        {
+          "id": "atlas-0002",
+          "n": 5,
+          "edges": 3
+        }
+      ],
+      "incremental": {
+        "samples": 300,
+        "nsPerMoveMedian": 380.5,
+        "nsPerMoveP95": 999.6
+      },
+      "restoreCurrent": {
+        "samples": 300,
+        "nsPerMoveMedian": 702.3,
+        "nsPerMoveP95": 1386
+      },
+      "restoreBaseline": {
+        "samples": 300,
+        "nsPerMoveMedian": 557.3,
+        "nsPerMoveP95": 1038.8
+      },
+      "freshCompile": {
+        "samples": 300,
+        "nsPerMoveMedian": 10572.5,
+        "nsPerMoveP95": 38517.5
+      },
+      "speedupMedian": {
+        "vsRestoreCurrent": 1.8,
+        "vsFreshCompile": 27.8,
+        "restoreFixOverheadRatio": 1.26
+      }
+    },
+    "arrows12": {
+      "levels": [
+        {
+          "id": "atlas-0122",
+          "n": 9,
+          "edges": 14
+        },
+        {
+          "id": "atlas-0123",
+          "n": 8,
+          "edges": 15
+        },
+        {
+          "id": "atlas-0124",
+          "n": 9,
+          "edges": 16
+        },
+        {
+          "id": "atlas-0126",
+          "n": 9,
+          "edges": 8
+        },
+        {
+          "id": "atlas-0127",
+          "n": 8,
+          "edges": 10
+        }
+      ],
+      "incremental": {
+        "samples": 750,
+        "nsPerMoveMedian": 631.6,
+        "nsPerMoveP95": 8881.6
+      },
+      "restoreCurrent": {
+        "samples": 750,
+        "nsPerMoveMedian": 1892.4,
+        "nsPerMoveP95": 28501.7
+      },
+      "restoreBaseline": {
+        "samples": 750,
+        "nsPerMoveMedian": 1271.8,
+        "nsPerMoveP95": 20101.5
+      },
+      "freshCompile": {
+        "samples": 750,
+        "nsPerMoveMedian": 43472.9,
+        "nsPerMoveP95": 439862.5
+      },
+      "speedupMedian": {
+        "vsRestoreCurrent": 3,
+        "vsFreshCompile": 68.8,
+        "restoreFixOverheadRatio": 1.49
+      }
+    },
+    "arrows26": {
+      "levels": [
+        {
+          "id": "atlas-0961",
+          "n": 15,
+          "edges": 37
+        },
+        {
+          "id": "atlas-0962",
+          "n": 15,
+          "edges": 39
+        },
+        {
+          "id": "atlas-0963",
+          "n": 15,
+          "edges": 44
+        },
+        {
+          "id": "atlas-0964",
+          "n": 15,
+          "edges": 43
+        },
+        {
+          "id": "atlas-0965",
+          "n": 15,
+          "edges": 43
+        }
+      ],
+      "incremental": {
+        "samples": 750,
+        "nsPerMoveMedian": 807.3,
+        "nsPerMoveP95": 5225.2
+      },
+      "restoreCurrent": {
+        "samples": 750,
+        "nsPerMoveMedian": 5663.5,
+        "nsPerMoveP95": 39321.4
+      },
+      "restoreBaseline": {
+        "samples": 750,
+        "nsPerMoveMedian": 3645.4,
+        "nsPerMoveP95": 24525.5
+      },
+      "freshCompile": {
+        "samples": 750,
+        "nsPerMoveMedian": 130301.9,
+        "nsPerMoveP95": 757801.9
+      },
+      "speedupMedian": {
+        "vsRestoreCurrent": 7,
+        "vsFreshCompile": 161.4,
+        "restoreFixOverheadRatio": 1.55
+      }
+    },
+    "restoreAB_arrows12": {
+      "rounds": 41,
+      "currentNsPerRestoreMedian": 2850.3,
+      "baselineNsPerRestoreMedian": 1694.7,
+      "ratio": 1.68
+    },
+    "restoreAB_arrows26": {
+      "rounds": 41,
+      "currentNsPerRestoreMedian": 12967.5,
+      "baselineNsPerRestoreMedian": 8234.9,
+      "ratio": 1.57
+    },
+    "sink": 200
+  },
+  "totalMs": 130690
+}

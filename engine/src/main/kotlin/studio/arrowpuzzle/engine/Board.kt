@@ -204,15 +204,40 @@ class Board(val size: Int, paths: List<List<Int>>) {
         if (legal.isEmpty()) {
             return HintExplanation(-1, emptyList(), "No clear arrow remains.")
         }
+        // Compute longest remaining directed dependent chain height per live arrow in O(A + E).
+        val indeg = IntArray(count)
+        for (u in 0 until count) {
+            if (!state.live[u]) continue
+            for (v in dependents[u]) if (state.live[v]) indeg[v]++
+        }
+        val topo = IntArray(count)
+        var tail = 0
+        for (u in 0 until count) if (state.live[u] && indeg[u] == 0) topo[tail++] = u
+        var head = 0
+        while (head < tail) {
+            val u = topo[head++]
+            for (v in dependents[u]) if (state.live[v] && --indeg[v] == 0) topo[tail++] = v
+        }
+        val remHeight = IntArray(count)
+        for (i in tail - 1 downTo 0) {
+            val u = topo[i]
+            var h = 1
+            for (v in dependents[u]) if (state.live[v] && remHeight[v] + 1 > h) h = remHeight[v] + 1
+            remHeight[u] = h
+        }
+
         var bestId = -1
         var bestUnlocks: List<Int> = emptyList()
         var bestScore = -1
+        var bestHeight = -1
         for (id in legal) {
             val unlocks = dependents[id].filter { next ->
                 state.live[next] && blockers[next].all { it == id || !state.live[it] }
             }
-            if (unlocks.size > bestScore) {
+            val h = remHeight[id]
+            if (unlocks.size > bestScore || (unlocks.size == bestScore && h > bestHeight)) {
                 bestScore = unlocks.size
+                bestHeight = h
                 bestId = id
                 bestUnlocks = unlocks
             }

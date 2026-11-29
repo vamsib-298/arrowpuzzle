@@ -1,0 +1,478 @@
+{
+  "generatedAt": "2026-11-28T10:14:01.646Z",
+  "node": "v26.13.0",
+  "A_quartic": {
+    "coefficients": "s(u) = 2u^3 - u^4",
+    "s0": 0,
+    "s1": 1,
+    "v0": 0,
+    "v1": 2,
+    "a0": 0,
+    "a1": 0,
+    "j0": 12,
+    "j1": -12,
+    "peakAcceleration": {
+      "u": 0.5,
+      "value": 3
+    },
+    "monotone": true,
+    "uniqueness": "With s(0)=s'(0)=s''(0)=0 a quartic is a3 u^3 + a4 u^4; s(1)=1 and s''(1)=0 force a3=2, a4=-1.",
+    "uniquenessSolve": [
+      0,
+      0,
+      0,
+      2,
+      -1
+    ],
+    "physicalUnits": {
+      "T": 0.36,
+      "formulas": "x(t)=D s(t/T); v=(D/T)s'; a=(D/T^2)s''; j=(D/T^3)s'''",
+      "examples": [
+        {
+          "distanceUserUnits": 600,
+          "exitSpeedUnitsPerS": 3333.3,
+          "peakAccelUnitsPerS2": 13888.9,
+          "startJerkUnitsPerS3": 154321
+        },
+        {
+          "distanceUserUnits": 900,
+          "exitSpeedUnitsPerS": 5000,
+          "peakAccelUnitsPerS2": 20833.3,
+          "startJerkUnitsPerS3": 231481
+        },
+        {
+          "distanceUserUnits": 1400,
+          "exitSpeedUnitsPerS": 7777.8,
+          "peakAccelUnitsPerS2": 32407.4,
+          "startJerkUnitsPerS3": 360082
+        }
+      ]
+    }
+  },
+  "B_jerk": {
+    "exp06GridStudy": [
+      {
+        "N": 100,
+        "u2_jerkL2": 62.5,
+        "quartic_jerkL2": 45.34,
+        "reductionPct": 27.5,
+        "u2_interiorOnly": 0,
+        "quartic_interiorOnly": 41.149
+      },
+      {
+        "N": 1000,
+        "u2_jerkL2": 625,
+        "quartic_jerkL2": 47.73,
+        "reductionPct": 92.4,
+        "u2_interiorOnly": 0,
+        "quartic_interiorOnly": 47.284
+      },
+      {
+        "N": 10000,
+        "u2_jerkL2": 6250,
+        "quartic_jerkL2": 47.97,
+        "reductionPct": 99.2,
+        "u2_interiorOnly": 0,
+        "quartic_interiorOnly": 47.928
+      }
+    ],
+    "analyticInteriorJerkL2": {
+      "u2": 0,
+      "quartic": 48,
+      "flashHogan": 720,
+      "cubic": 36
+    },
+    "accelerationJumps": {
+      "u2": {
+        "atStart": 2,
+        "atEnd": -2,
+        "jerkL2": "infinite (two Dirac impulses)"
+      },
+      "quartic": {
+        "atStart": 0,
+        "atEnd": 0,
+        "jerkL2": 48
+      }
+    },
+    "frameSampled": [
+      {
+        "hz": 60,
+        "u2": {
+          "maxAbsJerkPerS3": 685.2,
+          "jerkEnergy": 15523.5
+        },
+        "quartic": {
+          "maxAbsJerkPerS3": 228.2,
+          "jerkEnergy": 7313.8
+        }
+      },
+      {
+        "hz": 120,
+        "u2": {
+          "maxAbsJerkPerS3": 1222.2,
+          "jerkEnergy": 29675.4
+        },
+        "quartic": {
+          "maxAbsJerkPerS3": 239.3,
+          "jerkEnergy": 7629.3
+        }
+      }
+    ]
+  },
+  "C_profiles": {
+    "profileTable": [
+      {
+        "name": "minJerk_restStart_exitV2_exitA0",
+        "coeffs": [
+          0,
+          0,
+          0,
+          2,
+          -1,
+          0
+        ],
+        "v1": 2,
+        "a1": 0,
+        "j0": 12,
+        "jerkL2": 48,
+        "snapL2": 576,
+        "peakAccel": 3,
+        "monotone": true
+      },
+      {
+        "name": "minJerk_restToRest_FlashHogan",
+        "coeffs": [
+          0,
+          0,
+          0,
+          10,
+          -15,
+          6
+        ],
+        "v1": 0,
+        "a1": 0,
+        "j0": 60,
+        "jerkL2": 720,
+        "snapL2": 43200,
+        "peakAccel": 5.7735,
+        "monotone": true
+      },
+      {
+        "name": "minJerk_restStart_freeExit",
+        "coeffs": [
+          0,
+          0,
+          0,
+          1.666666667,
+          -0.833333333,
+          0.166666667
+        ],
+        "v1": 2.5,
+        "a1": 3.333333,
+        "j0": 10,
+        "jerkL2": 20,
+        "snapL2": 133.333333,
+        "peakAccel": 3.3333,
+        "monotone": true
+      },
+      {
+        "name": "minJerk_restStart_freeExitV_exitA0",
+        "coeffs": [
+          0,
+          0,
+          0,
+          2.5,
+          -1.875,
+          0.375
+        ],
+        "v1": 1.875,
+        "a1": 0,
+        "j0": 15,
+        "jerkL2": 45,
+        "snapL2": 675,
+        "peakAccel": 2.8868,
+        "monotone": true
+      },
+      {
+        "name": "minSnap_restStart_exitV2_exitA0_exitJ0",
+        "coeffs": [
+          0,
+          0,
+          0,
+          0,
+          5,
+          -6,
+          2,
+          0
+        ],
+        "v1": 2,
+        "a1": 0,
+        "j0": 0,
+        "jerkL2": 68.571429,
+        "snapL2": 2880,
+        "peakAccel": 3.75,
+        "monotone": true
+      }
+    ],
+    "optimality": {
+      "perturbationsTested": 6,
+      "foundLowerJerk": 0,
+      "perturbationVanishesAtEnds": [
+        0,
+        0
+      ]
+    }
+  },
+  "D_frames": {
+    "hz30": {
+      "samples": 11,
+      "completedAtMs": 366.67,
+      "overshootMs": 6.67,
+      "maxPositionErrorVsCurve": 0
+    },
+    "hz60": {
+      "samples": 22,
+      "completedAtMs": 366.67,
+      "overshootMs": 6.67,
+      "maxPositionErrorVsCurve": 0
+    },
+    "hz90": {
+      "samples": 33,
+      "completedAtMs": 366.67,
+      "overshootMs": 6.67,
+      "maxPositionErrorVsCurve": 0
+    },
+    "hz120": {
+      "samples": 44,
+      "completedAtMs": 366.67,
+      "overshootMs": 6.67,
+      "maxPositionErrorVsCurve": 0
+    },
+    "hz60_jitter4ms": {
+      "samples": 23,
+      "completedAtMs": 370.64,
+      "overshootMs": 10.64,
+      "maxPositionErrorVsCurve": 0
+    },
+    "stall250msMidFlight": {
+      "samples": 10,
+      "completedAtMs": 416.67,
+      "overshootMs": 56.67,
+      "maxPositionErrorVsCurve": 0
+    },
+    "stall1000msMidFlight": {
+      "samples": 6,
+      "completedAtMs": 1100,
+      "overshootMs": 740,
+      "maxPositionErrorVsCurve": 0
+    },
+    "note": "Position is a pure function of elapsed wall time, so there is no accumulated integration error; a stall only skips samples. Completion latency is bounded by one frame interval (or the stall)."
+  },
+  "E_recoil": {
+    "model": "x'' + 2 zeta wn x' + wn^2 x = 0, x(0)=0, x'(0)=v0; x(t) = (v0/wd) e^(-zeta wn t) sin(wd t)",
+    "wn": 34,
+    "zeta": 0.55,
+    "wd": 28.3956,
+    "tPeakMs": 34.809,
+    "tPeakPctOf220ms": 15.82,
+    "endResidualFracOfPeak": -0.00136,
+    "stopCheck": [
+      {
+        "pct": 0,
+        "css": 0,
+        "analytic": 0,
+        "diff": 0
+      },
+      {
+        "pct": 16,
+        "css": 1,
+        "analytic": 0.9999,
+        "diff": 0.0001
+      },
+      {
+        "pct": 36,
+        "css": 0.45,
+        "analytic": 0.4065,
+        "diff": 0.0435
+      },
+      {
+        "pct": 54,
+        "css": -0.06,
+        "analytic": -0.0572,
+        "diff": -0.0028
+      },
+      {
+        "pct": 68,
+        "css": -0.13,
+        "analytic": -0.1251,
+        "diff": -0.0049
+      },
+      {
+        "pct": 84,
+        "css": -0.03,
+        "analytic": -0.0623,
+        "diff": 0.0323
+      },
+      {
+        "pct": 100,
+        "css": 0,
+        "analytic": -0.0014,
+        "diff": 0.0014
+      }
+    ],
+    "cssMaxDeviationFracOfPeak": 0.2927,
+    "cssMaxDeviationPxAt6px": 1.756,
+    "cssMaxDeviationAtPct": 7.5,
+    "uniformStops": [
+      {
+        "stops": 7,
+        "maxDeviationFracOfPeak": 0.3128,
+        "maxDeviationPxAt6px": 1.877
+      },
+      {
+        "stops": 9,
+        "maxDeviationFracOfPeak": 0.1928,
+        "maxDeviationPxAt6px": 1.157
+      },
+      {
+        "stops": 12,
+        "maxDeviationFracOfPeak": 0.1088,
+        "maxDeviationPxAt6px": 0.653
+      },
+      {
+        "stops": 16,
+        "maxDeviationFracOfPeak": 0.0608,
+        "maxDeviationPxAt6px": 0.365
+      },
+      {
+        "stops": 24,
+        "maxDeviationFracOfPeak": 0.0267,
+        "maxDeviationPxAt6px": 0.16
+      }
+    ],
+    "continuity": "CSS keyframes with animation-timing-function linear give a C0 piecewise-linear path: velocity jumps at each stop."
+  },
+  "F_integrators": {
+    "stability": {
+      "eigenvalues": "-zeta wn ± i wd = -18.7 ± 28.396i",
+      "explicitEulerMaxDtMs": 32.353,
+      "semiImplicitEulerMaxDtMs": 34.7,
+      "rk4MaxDtMs": 76.9,
+      "peakDisplacementPx": 4.909
+    },
+    "integratorStudy": [
+      {
+        "hz": 120,
+        "dtMs": 8.33,
+        "eulerFrameStep": {
+          "maxErrPx": 1.01004,
+          "steps": 27
+        },
+        "semiImplicitFrameStep": {
+          "maxErrPx": 1.45668,
+          "steps": 27
+        },
+        "rk4FrameStep": {
+          "maxErrPx": 0.00036,
+          "steps": 27
+        },
+        "euler_1msSubsteps": {
+          "maxErrPx": 0.09935,
+          "steps": 243
+        },
+        "semiImplicit_2msSubsteps": {
+          "maxErrPx": 0.34095,
+          "steps": 135
+        },
+        "rk4_8msSubsteps": {
+          "maxErrPx": 0.00029,
+          "steps": 54
+        }
+      },
+      {
+        "hz": 60,
+        "dtMs": 16.67,
+        "eulerFrameStep": {
+          "maxErrPx": 2.59586,
+          "steps": 14
+        },
+        "semiImplicitFrameStep": {
+          "maxErrPx": 2.89222,
+          "steps": 14
+        },
+        "rk4FrameStep": {
+          "maxErrPx": 0.00724,
+          "steps": 14
+        },
+        "euler_1msSubsteps": {
+          "maxErrPx": 0.10071,
+          "steps": 238
+        },
+        "semiImplicit_2msSubsteps": {
+          "maxErrPx": 0.34358,
+          "steps": 126
+        },
+        "rk4_8msSubsteps": {
+          "maxErrPx": 0.00029,
+          "steps": 42
+        }
+      },
+      {
+        "hz": 30,
+        "dtMs": 33.33,
+        "eulerFrameStep": {
+          "maxErrPx": 11.5585,
+          "steps": 7
+        },
+        "semiImplicitFrameStep": {
+          "maxErrPx": 7.5336,
+          "steps": 7
+        },
+        "rk4FrameStep": {
+          "maxErrPx": 0.15704,
+          "steps": 7
+        },
+        "euler_1msSubsteps": {
+          "maxErrPx": 0.1014,
+          "steps": 238
+        },
+        "semiImplicit_2msSubsteps": {
+          "maxErrPx": 0.31223,
+          "steps": 119
+        },
+        "rk4_8msSubsteps": {
+          "maxErrPx": 0.00029,
+          "steps": 35
+        }
+      },
+      {
+        "hz": 15,
+        "dtMs": 66.67,
+        "eulerFrameStep": {
+          "maxErrPx": 74.07617,
+          "steps": 4
+        },
+        "semiImplicitFrameStep": {
+          "maxErrPx": 6224.2183,
+          "steps": 4
+        },
+        "rk4FrameStep": {
+          "maxErrPx": 4.49683,
+          "steps": 4
+        },
+        "euler_1msSubsteps": {
+          "maxErrPx": 0.0712,
+          "steps": 268
+        },
+        "semiImplicit_2msSubsteps": {
+          "maxErrPx": 0.30789,
+          "steps": 136
+        },
+        "rk4_8msSubsteps": {
+          "maxErrPx": 0.0002,
+          "steps": 36
+        }
+      }
+    ]
+  }
+}

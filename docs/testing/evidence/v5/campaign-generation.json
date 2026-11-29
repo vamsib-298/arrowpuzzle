@@ -1,0 +1,1310 @@
+{
+  "measurement": {
+    "schema": 1,
+    "inputSha256LF": {
+      "tools/measure-campaign.cjs": "11794e3c1c7c0e306b47e1e5cd3013f2b5ab2c7d3d62332a0a70fc7cdb3b8544",
+      "tools/content.cjs": "bbd790eb51c907db5be90accae95a8e47b6f8b01cce9a2b094d7ebd595121965",
+      "app/src/main/assets/campaign.js": "dc5b4032f0f293f391bb74c62ebc65c264b34ce42515786ea923d6ea2522c68c",
+      "app/src/main/assets/generator.js": "0820b50a34e595fd755030859f4a8196d259ba0b46ef47217553c181046677a3",
+      "app/src/main/assets/engine.js": "fb6f05dfacf9b74a07466f887c7e66aa6974bf14172f8f68da7912e43f1a8a0f",
+      "app/src/main/assets/dna.js": "1ce5c1ef2e17df2d677545e99f87f468f1f2e7b7fcfa04cbca728356c5bde00a",
+      "app/src/main/assets/levels.js": "5f47d5beb83d992f7e8d97ef1b148552226a660169d532e63a609417ab43a056"
+    },
+    "plan": {
+      "catalogCensus": 1000,
+      "generatedBandUpperInclusive": [
+        "2000",
+        "10000",
+        "100000",
+        "1000000",
+        "4294967296",
+        "9007199254740992",
+        "18446744073709551616",
+        "1000000000000000000000000000000000000000000000000000000000000"
+      ],
+      "binsPerBand": 32,
+      "slotsPerBin": 8,
+      "explicitLevels": [
+        "1",
+        "10",
+        "50",
+        "100",
+        "500",
+        "1000",
+        "1001",
+        "2000",
+        "2001",
+        "10000",
+        "10001",
+        "100000",
+        "1000000",
+        "4294967295",
+        "4294967296",
+        "4294967297",
+        "4294967298",
+        "9007199254740991",
+        "9007199254740992",
+        "9007199254740993",
+        "9007199254740994",
+        "18446744073709551616",
+        "18446744073709551617",
+        "1000000000000000000000000000000",
+        "1000000000000000000000000000000000000000000000000000000000000"
+      ]
+    },
+    "witnesses": 3067,
+    "witnessMoves": 67732,
+    "coldRegenerations": 2067,
+    "sources": {
+      "catalog": 1000,
+      "generated": 2066,
+      "packaged": 1
+    },
+    "packagedFallbacks": [
+      {
+        "level": "2113357115087061268",
+        "seed": 333820653,
+        "template": "knot",
+        "catalogLevel": 998,
+        "catalogId": "atlas-0998"
+      }
+    ],
+    "sampleSha256": "9ef0b75b53a230e5e25c3fab92fdf00da72dc6cb036bee257f0c3881a61920e9",
+    "catalog": {
+      "count": 1000,
+      "side": {
+        "min": 5,
+        "p50": 12,
+        "p95": 14,
+        "max": 15
+      },
+      "arrows": {
+        "min": 4,
+        "p50": 18,
+        "p95": 24,
+        "max": 26
+      },
+      "depth": {
+        "min": 2,
+        "p50": 8,
+        "p95": 11,
+        "max": 14
+      },
+      "width": {
+        "min": 2,
+        "p50": 7,
+        "p95": 11,
+        "max": 14
+      },
+      "opening": {
+        "min": 1,
+        "p50": 6,
+        "p95": 10,
+        "max": 14
+      },
+      "density": {
+        "min": 0.2,
+        "p50": 0.504,
+        "p95": 0.63,
+        "max": 0.741
+      },
+      "cleanupRatio": {
+        "min": 0.038,
+        "p50": 0.111,
+        "p95": 0.429,
+        "max": 0.75
+      }
+    },
+    "continuation": {
+      "count": 2067,
+      "side": {
+        "min": 15,
+        "p50": 15,
+        "p95": 15,
+        "max": 15
+      },
+      "arrows": {
+        "min": 20,
+        "p50": 26,
+        "p95": 26,
+        "max": 26
+      },
+      "depth": {
+        "min": 2,
+        "p50": 7,
+        "p95": 11,
+        "max": 16
+      },
+      "width": {
+        "min": 5,
+        "p50": 11,
+        "p95": 17,
+        "max": 21
+      },
+      "opening": {
+        "min": 3,
+        "p50": 11,
+        "p95": 16,
+        "max": 20
+      },
+      "density": {
+        "min": 0.209,
+        "p50": 0.391,
+        "p95": 0.453,
+        "max": 0.493
+      },
+      "cleanupRatio": {
+        "min": 0.038,
+        "p50": 0.167,
+        "p95": 0.682,
+        "max": 0.9
+      }
+    },
+    "byContinuationBand": {
+      "to-2000": {
+        "count": 258,
+        "side": {
+          "min": 15,
+          "p50": 15,
+          "p95": 15,
+          "max": 15
+        },
+        "arrows": {
+          "min": 20,
+          "p50": 22,
+          "p95": 22,
+          "max": 22
+        },
+        "depth": {
+          "min": 2,
+          "p50": 6,
+          "p95": 11,
+          "max": 14
+        },
+        "width": {
+          "min": 5,
+          "p50": 10,
+          "p95": 16,
+          "max": 20
+        },
+        "opening": {
+          "min": 3,
+          "p50": 10,
+          "p95": 15,
+          "max": 20
+        },
+        "density": {
+          "min": 0.209,
+          "p50": 0.338,
+          "p95": 0.396,
+          "max": 0.422
+        },
+        "cleanupRatio": {
+          "min": 0.045,
+          "p50": 0.182,
+          "p95": 0.7,
+          "max": 0.864
+        }
+      },
+      "to-10000": {
+        "count": 258,
+        "side": {
+          "min": 15,
+          "p50": 15,
+          "p95": 15,
+          "max": 15
+        },
+        "arrows": {
+          "min": 20,
+          "p50": 24,
+          "p95": 24,
+          "max": 24
+        },
+        "depth": {
+          "min": 2,
+          "p50": 6,
+          "p95": 11,
+          "max": 14
+        },
+        "width": {
+          "min": 6,
+          "p50": 11,
+          "p95": 17,
+          "max": 18
+        },
+        "opening": {
+          "min": 5,
+          "p50": 10,
+          "p95": 15,
+          "max": 18
+        },
+        "density": {
+          "min": 0.267,
+          "p50": 0.369,
+          "p95": 0.431,
+          "max": 0.462
+        },
+        "cleanupRatio": {
+          "min": 0.042,
+          "p50": 0.167,
+          "p95": 0.7,
+          "max": 0.8
+        }
+      },
+      "to-100000": {
+        "count": 258,
+        "side": {
+          "min": 15,
+          "p50": 15,
+          "p95": 15,
+          "max": 15
+        },
+        "arrows": {
+          "min": 20,
+          "p50": 26,
+          "p95": 26,
+          "max": 26
+        },
+        "depth": {
+          "min": 2,
+          "p50": 7,
+          "p95": 12,
+          "max": 16
+        },
+        "width": {
+          "min": 6,
+          "p50": 11,
+          "p95": 18,
+          "max": 21
+        },
+        "opening": {
+          "min": 5,
+          "p50": 11,
+          "p95": 17,
+          "max": 19
+        },
+        "density": {
+          "min": 0.262,
+          "p50": 0.4,
+          "p95": 0.453,
+          "max": 0.48
+        },
+        "cleanupRatio": {
+          "min": 0.038,
+          "p50": 0.154,
+          "p95": 0.654,
+          "max": 0.808
+        }
+      },
+      "to-1000000": {
+        "count": 257,
+        "side": {
+          "min": 15,
+          "p50": 15,
+          "p95": 15,
+          "max": 15
+        },
+        "arrows": {
+          "min": 20,
+          "p50": 26,
+          "p95": 26,
+          "max": 26
+        },
+        "depth": {
+          "min": 2,
+          "p50": 7,
+          "p95": 12,
+          "max": 14
+        },
+        "width": {
+          "min": 7,
+          "p50": 11,
+          "p95": 18,
+          "max": 20
+        },
+        "opening": {
+          "min": 5,
+          "p50": 11,
+          "p95": 16,
+          "max": 19
+        },
+        "density": {
+          "min": 0.271,
+          "p50": 0.404,
+          "p95": 0.462,
+          "max": 0.484
+        },
+        "cleanupRatio": {
+          "min": 0.038,
+          "p50": 0.154,
+          "p95": 0.65,
+          "max": 0.7
+        }
+      },
+      "to-4294967296": {
+        "count": 258,
+        "side": {
+          "min": 15,
+          "p50": 15,
+          "p95": 15,
+          "max": 15
+        },
+        "arrows": {
+          "min": 20,
+          "p50": 26,
+          "p95": 26,
+          "max": 26
+        },
+        "depth": {
+          "min": 2,
+          "p50": 7,
+          "p95": 11,
+          "max": 14
+        },
+        "width": {
+          "min": 5,
+          "p50": 12,
+          "p95": 17,
+          "max": 20
+        },
+        "opening": {
+          "min": 4,
+          "p50": 11,
+          "p95": 16,
+          "max": 20
+        },
+        "density": {
+          "min": 0.271,
+          "p50": 0.396,
+          "p95": 0.458,
+          "max": 0.484
+        },
+        "cleanupRatio": {
+          "min": 0.038,
+          "p50": 0.154,
+          "p95": 0.692,
+          "max": 0.8
+        }
+      },
+      "to-9007199254740992": {
+        "count": 260,
+        "side": {
+          "min": 15,
+          "p50": 15,
+          "p95": 15,
+          "max": 15
+        },
+        "arrows": {
+          "min": 20,
+          "p50": 26,
+          "p95": 26,
+          "max": 26
+        },
+        "depth": {
+          "min": 2,
+          "p50": 7,
+          "p95": 11,
+          "max": 13
+        },
+        "width": {
+          "min": 7,
+          "p50": 12,
+          "p95": 18,
+          "max": 20
+        },
+        "opening": {
+          "min": 6,
+          "p50": 11,
+          "p95": 16,
+          "max": 18
+        },
+        "density": {
+          "min": 0.244,
+          "p50": 0.404,
+          "p95": 0.458,
+          "max": 0.489
+        },
+        "cleanupRatio": {
+          "min": 0.038,
+          "p50": 0.154,
+          "p95": 0.654,
+          "max": 0.9
+        }
+      },
+      "to-18446744073709551616": {
+        "count": 259,
+        "side": {
+          "min": 15,
+          "p50": 15,
+          "p95": 15,
+          "max": 15
+        },
+        "arrows": {
+          "min": 20,
+          "p50": 26,
+          "p95": 26,
+          "max": 26
+        },
+        "depth": {
+          "min": 2,
+          "p50": 7,
+          "p95": 11,
+          "max": 15
+        },
+        "width": {
+          "min": 7,
+          "p50": 12,
+          "p95": 17,
+          "max": 21
+        },
+        "opening": {
+          "min": 5,
+          "p50": 11,
+          "p95": 16,
+          "max": 20
+        },
+        "density": {
+          "min": 0.24,
+          "p50": 0.4,
+          "p95": 0.462,
+          "max": 0.493
+        },
+        "cleanupRatio": {
+          "min": 0.038,
+          "p50": 0.154,
+          "p95": 0.65,
+          "max": 0.75
+        }
+      },
+      "to-1000000000000000000000000000000000000000000000000000000000000": {
+        "count": 259,
+        "side": {
+          "min": 15,
+          "p50": 15,
+          "p95": 15,
+          "max": 15
+        },
+        "arrows": {
+          "min": 20,
+          "p50": 26,
+          "p95": 26,
+          "max": 26
+        },
+        "depth": {
+          "min": 2,
+          "p50": 6,
+          "p95": 11,
+          "max": 14
+        },
+        "width": {
+          "min": 7,
+          "p50": 12,
+          "p95": 18,
+          "max": 21
+        },
+        "opening": {
+          "min": 6,
+          "p50": 11,
+          "p95": 17,
+          "max": 20
+        },
+        "density": {
+          "min": 0.271,
+          "p50": 0.396,
+          "p95": 0.458,
+          "max": 0.489
+        },
+        "cleanupRatio": {
+          "min": 0.038,
+          "p50": 0.192,
+          "p95": 0.7,
+          "max": 0.85
+        }
+      }
+    },
+    "byRequestedTemplate": {
+      "cascade": {
+        "count": 518,
+        "side": {
+          "min": 15,
+          "p50": 15,
+          "p95": 15,
+          "max": 15
+        },
+        "arrows": {
+          "min": 22,
+          "p50": 26,
+          "p95": 26,
+          "max": 26
+        },
+        "depth": {
+          "min": 4,
+          "p50": 8,
+          "p95": 12,
+          "max": 14
+        },
+        "width": {
+          "min": 6,
+          "p50": 10,
+          "p95": 13,
+          "max": 17
+        },
+        "opening": {
+          "min": 5,
+          "p50": 10,
+          "p95": 13,
+          "max": 17
+        },
+        "density": {
+          "min": 0.293,
+          "p50": 0.391,
+          "p95": 0.436,
+          "max": 0.467
+        },
+        "cleanupRatio": {
+          "min": 0.038,
+          "p50": 0.115,
+          "p95": 0.269,
+          "max": 0.5
+        }
+      },
+      "gateway": {
+        "count": 258,
+        "side": {
+          "min": 15,
+          "p50": 15,
+          "p95": 15,
+          "max": 15
+        },
+        "arrows": {
+          "min": 22,
+          "p50": 26,
+          "p95": 26,
+          "max": 26
+        },
+        "depth": {
+          "min": 4,
+          "p50": 8,
+          "p95": 11,
+          "max": 14
+        },
+        "width": {
+          "min": 6,
+          "p50": 10,
+          "p95": 13,
+          "max": 15
+        },
+        "opening": {
+          "min": 3,
+          "p50": 10,
+          "p95": 13,
+          "max": 15
+        },
+        "density": {
+          "min": 0.209,
+          "p50": 0.391,
+          "p95": 0.444,
+          "max": 0.467
+        },
+        "cleanupRatio": {
+          "min": 0.038,
+          "p50": 0.115,
+          "p95": 0.269,
+          "max": 0.682
+        }
+      },
+      "island": {
+        "count": 256,
+        "side": {
+          "min": 15,
+          "p50": 15,
+          "p95": 15,
+          "max": 15
+        },
+        "arrows": {
+          "min": 22,
+          "p50": 26,
+          "p95": 26,
+          "max": 26
+        },
+        "depth": {
+          "min": 2,
+          "p50": 3,
+          "p95": 5,
+          "max": 7
+        },
+        "width": {
+          "min": 12,
+          "p50": 16,
+          "p95": 19,
+          "max": 21
+        },
+        "opening": {
+          "min": 6,
+          "p50": 14,
+          "p95": 18,
+          "max": 20
+        },
+        "density": {
+          "min": 0.276,
+          "p50": 0.387,
+          "p95": 0.431,
+          "max": 0.458
+        },
+        "cleanupRatio": {
+          "min": 0.308,
+          "p50": 0.545,
+          "p95": 0.731,
+          "max": 0.864
+        }
+      },
+      "knot": {
+        "count": 514,
+        "side": {
+          "min": 15,
+          "p50": 15,
+          "p95": 15,
+          "max": 15
+        },
+        "arrows": {
+          "min": 22,
+          "p50": 26,
+          "p95": 26,
+          "max": 26
+        },
+        "depth": {
+          "min": 4,
+          "p50": 8,
+          "p95": 12,
+          "max": 16
+        },
+        "width": {
+          "min": 5,
+          "p50": 10,
+          "p95": 13,
+          "max": 15
+        },
+        "opening": {
+          "min": 4,
+          "p50": 10,
+          "p95": 12,
+          "max": 15
+        },
+        "density": {
+          "min": 0.244,
+          "p50": 0.391,
+          "p95": 0.44,
+          "max": 0.476
+        },
+        "cleanupRatio": {
+          "min": 0.038,
+          "p50": 0.077,
+          "p95": 0.231,
+          "max": 0.346
+        }
+      },
+      "spiral": {
+        "count": 256,
+        "side": {
+          "min": 15,
+          "p50": 15,
+          "p95": 15,
+          "max": 15
+        },
+        "arrows": {
+          "min": 22,
+          "p50": 26,
+          "p95": 26,
+          "max": 26
+        },
+        "depth": {
+          "min": 2,
+          "p50": 4,
+          "p95": 5,
+          "max": 8
+        },
+        "width": {
+          "min": 10,
+          "p50": 15,
+          "p95": 18,
+          "max": 20
+        },
+        "opening": {
+          "min": 8,
+          "p50": 14,
+          "p95": 18,
+          "max": 20
+        },
+        "density": {
+          "min": 0.36,
+          "p50": 0.444,
+          "p95": 0.48,
+          "max": 0.493
+        },
+        "cleanupRatio": {
+          "min": 0.231,
+          "p50": 0.5,
+          "p95": 0.654,
+          "max": 0.731
+        }
+      },
+      "breather": {
+        "count": 265,
+        "side": {
+          "min": 15,
+          "p50": 15,
+          "p95": 15,
+          "max": 15
+        },
+        "arrows": {
+          "min": 20,
+          "p50": 20,
+          "p95": 20,
+          "max": 20
+        },
+        "depth": {
+          "min": 2,
+          "p50": 3,
+          "p95": 5,
+          "max": 7
+        },
+        "width": {
+          "min": 9,
+          "p50": 13,
+          "p95": 16,
+          "max": 18
+        },
+        "opening": {
+          "min": 6,
+          "p50": 12,
+          "p95": 15,
+          "max": 18
+        },
+        "density": {
+          "min": 0.24,
+          "p50": 0.311,
+          "p95": 0.347,
+          "max": 0.369
+        },
+        "cleanupRatio": {
+          "min": 0.3,
+          "p50": 0.6,
+          "p95": 0.75,
+          "max": 0.9
+        }
+      }
+    },
+    "duplicates": {
+      "exact": {
+        "distinct": 3066,
+        "repeated": 1,
+        "examples": [
+          [
+            "998",
+            "2113357115087061268"
+          ]
+        ]
+      },
+      "equivalent": {
+        "distinct": 3066,
+        "repeated": 1,
+        "examples": [
+          [
+            "998",
+            "2113357115087061268"
+          ]
+        ]
+      },
+      "structuralSignature": {
+        "distinct": 3055,
+        "repeated": 12,
+        "examples": [
+          [
+            "3",
+            "4"
+          ],
+          [
+            "2784",
+            "3616"
+          ],
+          [
+            "1592",
+            "5864"
+          ],
+          [
+            "489544608",
+            "3084208640"
+          ],
+          [
+            "2784",
+            "1799748428692880"
+          ]
+        ]
+      },
+      "continuationSeed": {
+        "distinct": 2067,
+        "repeated": 0,
+        "examples": []
+      }
+    },
+    "representatives": [
+      {
+        "level": "1",
+        "id": "atlas-0001",
+        "source": "catalog",
+        "side": 5,
+        "arrows": 4,
+        "depth": 2,
+        "width": 3,
+        "opening": 3,
+        "density": 0.36,
+        "cleanupRatio": 0.75,
+        "orderedLayoutSha256": "7bb4de523ad924d437511b8a60f2c24ef44b35dfb3eb3d12189317405505e1dc"
+      },
+      {
+        "level": "10",
+        "id": "atlas-0010",
+        "source": "catalog",
+        "side": 7,
+        "arrows": 5,
+        "depth": 3,
+        "width": 3,
+        "opening": 3,
+        "density": 0.265,
+        "cleanupRatio": 0.4,
+        "orderedLayoutSha256": "9dc6aef39149dbe1adcc48895f28d5c014135c7ab0a6c52b1f7fa85156d46731"
+      },
+      {
+        "level": "50",
+        "id": "atlas-0050",
+        "source": "catalog",
+        "side": 9,
+        "arrows": 9,
+        "depth": 5,
+        "width": 5,
+        "opening": 5,
+        "density": 0.333,
+        "cleanupRatio": 0.222,
+        "orderedLayoutSha256": "e1086f650fbafcf671c481010646c4a7d06c3a9f5a96bcf3d299cdad6a0bf96b"
+      },
+      {
+        "level": "100",
+        "id": "atlas-0100",
+        "source": "catalog",
+        "side": 10,
+        "arrows": 9,
+        "depth": 5,
+        "width": 4,
+        "opening": 4,
+        "density": 0.34,
+        "cleanupRatio": 0.111,
+        "orderedLayoutSha256": "445a1892a452f8033714b8c7f06bfb7f76acde96a55bf9bae74435fb82893f49"
+      },
+      {
+        "level": "500",
+        "id": "atlas-0500",
+        "source": "catalog",
+        "side": 12,
+        "arrows": 17,
+        "depth": 7,
+        "width": 7,
+        "opening": 4,
+        "density": 0.444,
+        "cleanupRatio": 0.059,
+        "orderedLayoutSha256": "f3e5f15997c2c5b3ea08c57a393755d8c29158d3895aecaa76609997eddbec95"
+      },
+      {
+        "level": "1000",
+        "id": "atlas-1000",
+        "source": "catalog",
+        "side": 15,
+        "arrows": 26,
+        "depth": 10,
+        "width": 7,
+        "opening": 7,
+        "density": 0.449,
+        "cleanupRatio": 0.077,
+        "orderedLayoutSha256": "f54276d4198d87bc2837620d5983adc56d405deae76321364a6e687a58bdcb3f"
+      },
+      {
+        "level": "1001",
+        "id": "campaign:1:g2:r1:1001",
+        "source": "generated",
+        "seed": 1820669884,
+        "template": "cascade",
+        "side": 15,
+        "arrows": 22,
+        "depth": 6,
+        "width": 10,
+        "opening": 10,
+        "density": 0.32,
+        "cleanupRatio": 0.182,
+        "orderedLayoutSha256": "c1020f23f6d796b8d99fa68c8d2bf6fa020402811648e258a05f5a74dd10aecf"
+      },
+      {
+        "level": "2000",
+        "id": "campaign:1:g2:r1:2000",
+        "source": "generated",
+        "seed": 529234044,
+        "template": "breather",
+        "side": 15,
+        "arrows": 20,
+        "depth": 4,
+        "width": 12,
+        "opening": 12,
+        "density": 0.316,
+        "cleanupRatio": 0.5,
+        "orderedLayoutSha256": "85c3d8dbddd30ffda211b8dc66d7293003a246951ffa02440e783ceab92df1b6"
+      },
+      {
+        "level": "2001",
+        "id": "campaign:1:g2:r1:2001",
+        "source": "generated",
+        "seed": 546011663,
+        "template": "cascade",
+        "side": 15,
+        "arrows": 24,
+        "depth": 7,
+        "width": 10,
+        "opening": 10,
+        "density": 0.378,
+        "cleanupRatio": 0.125,
+        "orderedLayoutSha256": "eec83fe737ad329f8b5ad1bffbd2f3c4e0552220fcc1377563c8ca4e2684f728"
+      },
+      {
+        "level": "10000",
+        "id": "campaign:1:g2:r1:10000",
+        "source": "generated",
+        "seed": 3887694573,
+        "template": "breather",
+        "side": 15,
+        "arrows": 20,
+        "depth": 4,
+        "width": 13,
+        "opening": 13,
+        "density": 0.32,
+        "cleanupRatio": 0.65,
+        "orderedLayoutSha256": "020486cbb0e82c40f7a3fbea1006bd425b8b1337218c7df6fcd9909504553eb5"
+      },
+      {
+        "level": "10001",
+        "id": "campaign:1:g2:r1:10001",
+        "source": "generated",
+        "seed": 3870916954,
+        "template": "cascade",
+        "side": 15,
+        "arrows": 26,
+        "depth": 7,
+        "width": 11,
+        "opening": 10,
+        "density": 0.364,
+        "cleanupRatio": 0.154,
+        "orderedLayoutSha256": "84ab4e0bf75272672bf0dbd5e97cb2c84b0a3fb2c0979d9a2a72677fbf53ae59"
+      },
+      {
+        "level": "100000",
+        "id": "campaign:1:g2:r1:100000",
+        "source": "generated",
+        "seed": 2785608167,
+        "template": "breather",
+        "side": 15,
+        "arrows": 20,
+        "depth": 3,
+        "width": 11,
+        "opening": 11,
+        "density": 0.338,
+        "cleanupRatio": 0.55,
+        "orderedLayoutSha256": "9c116f65645953e716a519d8b6269d48eb0d8ec723dc5cef63f1d94cc7f83498"
+      },
+      {
+        "level": "1000000",
+        "id": "campaign:1:g2:r1:1000000",
+        "source": "generated",
+        "seed": 925754741,
+        "template": "breather",
+        "side": 15,
+        "arrows": 20,
+        "depth": 3,
+        "width": 14,
+        "opening": 12,
+        "density": 0.333,
+        "cleanupRatio": 0.55,
+        "orderedLayoutSha256": "e1d9a3bf3844c94c0752d53784e97e62275b8bc44d6b3f680dedb3d59da544f6"
+      },
+      {
+        "level": "4294967295",
+        "id": "campaign:1:g2:r1:4294967295",
+        "source": "generated",
+        "seed": 3554027661,
+        "template": "knot",
+        "side": 15,
+        "arrows": 26,
+        "depth": 5,
+        "width": 13,
+        "opening": 13,
+        "density": 0.449,
+        "cleanupRatio": 0.231,
+        "orderedLayoutSha256": "d181bde0ea414d72562e338ba1bc331a41d81be19c48ddcd78c95a017d0844ac"
+      },
+      {
+        "level": "4294967296",
+        "id": "campaign:1:g2:r1:4294967296",
+        "source": "generated",
+        "seed": 3503694804,
+        "template": "breather",
+        "side": 15,
+        "arrows": 20,
+        "depth": 4,
+        "width": 14,
+        "opening": 13,
+        "density": 0.284,
+        "cleanupRatio": 0.65,
+        "orderedLayoutSha256": "1b38e4cbf55fb962a42bef81a99f9841242b4e53a95b7a07baddd7018ac2762e"
+      },
+      {
+        "level": "4294967297",
+        "id": "campaign:1:g2:r1:4294967297",
+        "source": "generated",
+        "seed": 3520472423,
+        "template": "cascade",
+        "side": 15,
+        "arrows": 26,
+        "depth": 6,
+        "width": 9,
+        "opening": 8,
+        "density": 0.369,
+        "cleanupRatio": 0.154,
+        "orderedLayoutSha256": "c21f6867e79d273c79493108c3674a48384dcb7dbc02f02ac4baccab07159ef2"
+      },
+      {
+        "level": "4294967298",
+        "id": "campaign:1:g2:r1:4294967298",
+        "source": "generated",
+        "seed": 3335918614,
+        "template": "gateway",
+        "side": 15,
+        "arrows": 26,
+        "depth": 10,
+        "width": 8,
+        "opening": 8,
+        "density": 0.404,
+        "cleanupRatio": 0.115,
+        "orderedLayoutSha256": "ab153a63bd7f94bfcfdc797d15e651ec72e4c47ee3be2ca8ece56b691da4e514"
+      },
+      {
+        "level": "9007199254740991",
+        "id": "campaign:1:g2:r1:9007199254740991",
+        "source": "generated",
+        "seed": 4203063664,
+        "template": "knot",
+        "side": 15,
+        "arrows": 26,
+        "depth": 6,
+        "width": 12,
+        "opening": 12,
+        "density": 0.396,
+        "cleanupRatio": 0.192,
+        "orderedLayoutSha256": "e515fb5f27f43628386a86533be53630fea080df0b718599fbcc5411ee170181"
+      },
+      {
+        "level": "9007199254740992",
+        "id": "campaign:1:g2:r1:9007199254740992",
+        "source": "generated",
+        "seed": 4253396521,
+        "template": "breather",
+        "side": 15,
+        "arrows": 20,
+        "depth": 3,
+        "width": 12,
+        "opening": 10,
+        "density": 0.32,
+        "cleanupRatio": 0.6,
+        "orderedLayoutSha256": "62cccae9cc25336ae287bc51dc583ea8fb7f98e2686564abcf09dde155c1bb7e"
+      },
+      {
+        "level": "9007199254740993",
+        "id": "campaign:1:g2:r1:9007199254740993",
+        "source": "generated",
+        "seed": 4236618902,
+        "template": "cascade",
+        "side": 15,
+        "arrows": 26,
+        "depth": 10,
+        "width": 8,
+        "opening": 7,
+        "density": 0.413,
+        "cleanupRatio": 0.077,
+        "orderedLayoutSha256": "9daa407b9c277226a30c31bf5bd8e4e7590321e632245104deabba73cb92c7e4"
+      },
+      {
+        "level": "9007199254740994",
+        "id": "campaign:1:g2:r1:9007199254740994",
+        "source": "generated",
+        "seed": 4286951759,
+        "template": "gateway",
+        "side": 15,
+        "arrows": 26,
+        "depth": 6,
+        "width": 10,
+        "opening": 10,
+        "density": 0.418,
+        "cleanupRatio": 0.154,
+        "orderedLayoutSha256": "c2c285c784d29fae457337fb17c4883c8b4f2ce1816fa4d8b57a5539e41f18ee"
+      },
+      {
+        "level": "18446744073709551616",
+        "id": "campaign:1:g2:r1:18446744073709551616",
+        "source": "generated",
+        "seed": 2310541450,
+        "template": "breather",
+        "side": 15,
+        "arrows": 20,
+        "depth": 7,
+        "width": 13,
+        "opening": 12,
+        "density": 0.32,
+        "cleanupRatio": 0.4,
+        "orderedLayoutSha256": "1a1dd5c2d3a8784858c790fc973b1bee1ea1ef5f70cb9b943c05c7e2ccb4fdeb"
+      },
+      {
+        "level": "18446744073709551617",
+        "id": "campaign:1:g2:r1:18446744073709551617",
+        "source": "generated",
+        "seed": 2327319069,
+        "template": "cascade",
+        "side": 15,
+        "arrows": 26,
+        "depth": 8,
+        "width": 9,
+        "opening": 9,
+        "density": 0.404,
+        "cleanupRatio": 0.115,
+        "orderedLayoutSha256": "0e0ff396f1e36c6f01189ca15a3fe5423fd82d09d0ed325423f2f62d1bb50a5a"
+      },
+      {
+        "level": "1000000000000000000000000000000",
+        "id": "campaign:1:g2:r1:1000000000000000000000000000000",
+        "source": "generated",
+        "seed": 782639701,
+        "template": "breather",
+        "side": 15,
+        "arrows": 20,
+        "depth": 2,
+        "width": 13,
+        "opening": 12,
+        "density": 0.302,
+        "cleanupRatio": 0.65,
+        "orderedLayoutSha256": "948d8d24061969c5c143b2ef0c4be3baeefeddcfac6871d23fb71d59cf0d0580"
+      },
+      {
+        "level": "1000000000000000000000000000000000000000000000000000000000000",
+        "id": "campaign:1:g2:r1:1000000000000000000000000000000000000000000000000000000000000",
+        "source": "generated",
+        "seed": 883130445,
+        "template": "breather",
+        "side": 15,
+        "arrows": 20,
+        "depth": 4,
+        "width": 13,
+        "opening": 12,
+        "density": 0.316,
+        "cleanupRatio": 0.55,
+        "orderedLayoutSha256": "3e89a7a59874e55190274f7832ed26f56b86041e1f4aa81f9d13107fe27d155b"
+      }
+    ]
+  },
+  "observation": {
+    "node": "v26.13.0",
+    "platform": "win32",
+    "arch": "x64",
+    "firstPassMillisecondsByBand": {
+      "catalog": {
+        "min": 0.022,
+        "p50": 0.058,
+        "p95": 0.114,
+        "max": 4.603
+      },
+      "to-2000": {
+        "min": 0.131,
+        "p50": 0.333,
+        "p95": 1.008,
+        "max": 4.627
+      },
+      "to-10000": {
+        "min": 0.113,
+        "p50": 0.244,
+        "p95": 0.585,
+        "max": 1.586
+      },
+      "to-100000": {
+        "min": 0.092,
+        "p50": 0.256,
+        "p95": 0.552,
+        "max": 1.161
+      },
+      "to-1000000": {
+        "min": 0.086,
+        "p50": 0.268,
+        "p95": 0.594,
+        "max": 8.1
+      },
+      "to-4294967296": {
+        "min": 0.123,
+        "p50": 0.365,
+        "p95": 0.677,
+        "max": 3.452
+      },
+      "to-9007199254740992": {
+        "min": 0.104,
+        "p50": 0.361,
+        "p95": 0.656,
+        "max": 2.302
+      },
+      "to-18446744073709551616": {
+        "min": 0.147,
+        "p50": 0.368,
+        "p95": 0.76,
+        "max": 1.503
+      },
+      "to-1000000000000000000000000000000000000000000000000000000000000": {
+        "min": 0.116,
+        "p50": 0.349,
+        "p95": 0.698,
+        "max": 5.788
+      }
+    },
+    "continuationMilliseconds": {
+      "min": 0.086,
+      "p50": 0.326,
+      "p95": 0.701,
+      "max": 8.1
+    },
+    "representativeMilliseconds": {
+      "1": 1.11,
+      "10": 0.081,
+      "50": 0.056,
+      "100": 0.053,
+      "500": 0.058,
+      "1000": 0.071,
+      "1001": 4.627,
+      "2000": 0.319,
+      "2001": 0.534,
+      "10000": 0.125,
+      "10001": 0.313,
+      "100000": 0.178,
+      "1000000": 0.185,
+      "4294967295": 0.419,
+      "4294967296": 0.278,
+      "4294967297": 0.311,
+      "4294967298": 0.336,
+      "9007199254740991": 0.652,
+      "9007199254740992": 0.261,
+      "9007199254740993": 0.488,
+      "9007199254740994": 0.682,
+      "18446744073709551616": 0.279,
+      "18446744073709551617": 0.476,
+      "1000000000000000000000000000000": 0.435,
+      "1000000000000000000000000000000000000000000000000000000000000": 0.415
+    }
+  }
+}

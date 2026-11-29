@@ -56,7 +56,9 @@ data class SolvabilityAnalysis(
     val allReachableSolvable: Boolean,
     val exploredStates: Int,
     val deadEndCount: Int,
-    val recoverableViaUndoOrRestart: Boolean
+    val recoverableViaUndoOrRestart: Boolean,
+    val undeterminedStates: Int = 0,
+    val truncated: Boolean = false
 )
 
 data class MechanicsHistoryEntry(
@@ -281,7 +283,34 @@ class MechanicsPuzzle(val spec: MechanicsSpec) {
         val bestG = HashMap<String, Int>()
         val pq = java.util.PriorityQueue<Int>(compareBy({ nodes[it].f }, { nodes[it].g }))
 
-        fun heuristic(s: MechanicsState): Int = s.liveCount(count)
+        // Distinct linked-group representatives: each live group needs >= 1 escape action.
+        val groupReps = IntArray(count) { id -> group[id].min() }
+        val reps = groupReps.distinct().toIntArray()
+
+        // Admissible & consistent heuristic: live linked groups + 1 if no group can escape immediately.
+        fun heuristic(s: MechanicsState): Int {
+            if (s.liveMask == 0L) return 0
+            var groups = 0
+            var anyEscape = false
+            for (r in reps) {
+                if (s.isLive(r)) {
+                    groups++
+                    if (!anyEscape) {
+                        val members = group[r]
+                        var ok = true
+                        for (m in members) {
+                            if (blockerFor(s, m, members) != -1) {
+                                ok = false
+                                break
+                            }
+                        }
+                        if (ok) anyEscape = true
+                    }
+                }
+            }
+            return groups + if (anyEscape) 0 else 1
+        }
+
         nodes.add(AStarNode(init, 0, heuristic(init), -1, null))
         bestG[init.key()] = 0
         pq.add(0)
@@ -304,7 +333,9 @@ class MechanicsPuzzle(val spec: MechanicsSpec) {
             }
             for (id in 0 until count) {
                 if (!cur.state.isLive(id)) continue
+                val rep = groupReps[id]
                 for (type in listOf("escape", "rotate", "reverse")) {
+                    if (type == "escape" && id != rep) continue
                     val action = MechanicsAction(type, id)
                     val next = step(cur.state, action) ?: continue
                     val ng = cur.g + 1
@@ -332,60 +363,79 @@ class MechanicsPuzzle(val spec: MechanicsSpec) {
         return cur.liveMask == 0L
     }
 
-    /** Distinguishes solvable puzzles from all-reachable-solvable and recoverable dead ends. */
+    /**
+     * Distinguishes solvable puzzles from all-reachable-solvable and recoverable dead ends.
+     * deadEndCount counts only proven dead ends; states that can reach an unexpanded frontier
+     * after [stateLimit] cuts the search are reported as undeterminedStates with truncated = true.
+     */
     fun analyzeSolvability(stateLimit: Int = 5_000): SolvabilityAnalysis {
         val init = initialState()
         val bfs = solveBfs(stateLimit)
-        if (bfs.status != "solved") {
-            return SolvabilityAnalysis(false, false, bfs.visited, 1, false)
+        if (bfs.status == "deadlock") {
+            return SolvabilityAnalysis(false, false, bfs.visited, bfs.visited, false, 0, false)
         }
-        val adj = HashMap<String, MutableList<String>>()
+        if (bfs.status != "solved") {
+            return SolvabilityAnalysis(false, false, bfs.visited, 0, false, bfs.visited, true)
+        }
+        val rev = HashMap<String, MutableList<String>>()
         val states = HashMap<String, MechanicsState>()
+        val expanded = HashSet<String>()
         val initKey = init.key()
         states[initKey] = init
         val queue = ArrayDeque<String>()
         queue.add(initKey)
-        while (queue.isNotEmpty() && states.size < stateLimit) {
+        while (queue.isNotEmpty()) {
             val k = queue.removeFirst()
             val s = states[k]!!
-            val out = adj.getOrPut(k) { mutableListOf() }
-            if (s.liveMask == 0L) continue
-            for (id in 0 until count) {
-                if (!s.isLive(id)) continue
-                for (type in listOf("escape", "rotate", "reverse")) {
-                    val ns = step(s, MechanicsAction(type, id)) ?: continue
-                    val nk = ns.key()
-                    out.add(nk)
-                    if (!states.containsKey(nk) && states.size < stateLimit) {
-                        states[nk] = ns
-                        queue.add(nk)
+            var complete = true
+            if (s.liveMask != 0L) {
+                for (id in 0 until count) {
+                    if (!s.isLive(id)) continue
+                    for (type in listOf("escape", "rotate", "reverse")) {
+                        val ns = step(s, MechanicsAction(type, id)) ?: continue
+                        val nk = ns.key()
+                        if (!states.containsKey(nk)) {
+                            if (states.size >= stateLimit) {
+                                complete = false
+                                continue
+                            }
+                            states[nk] = ns
+                            queue.add(nk)
+                        }
+                        rev.getOrPut(nk) { mutableListOf() }.add(k)
                     }
                 }
             }
+            if (complete) expanded.add(k)
         }
-        val rev = HashMap<String, MutableList<String>>()
-        for ((u, vs) in adj) for (v in vs) rev.getOrPut(v) { mutableListOf() }.add(u)
-        val canWin = HashSet<String>()
-        val revQ = ArrayDeque<String>()
-        for ((k, s) in states) {
-            if (s.liveMask == 0L) {
-                canWin.add(k)
-                revQ.add(k)
+        fun reverseClosure(seeds: List<String>): HashSet<String> {
+            val seen = HashSet(seeds)
+            val revQ = ArrayDeque(seeds)
+            while (revQ.isNotEmpty()) {
+                val v = revQ.removeFirst()
+                for (u in rev[v].orEmpty()) {
+                    if (seen.add(u)) revQ.add(u)
+                }
             }
+            return seen
         }
-        while (revQ.isNotEmpty()) {
-            val v = revQ.removeFirst()
-            for (u in rev[v].orEmpty()) {
-                if (canWin.add(u)) revQ.add(u)
-            }
+        val canWin = reverseClosure(states.filterValues { it.liveMask == 0L }.keys.toList())
+        val mayWin = reverseClosure(states.keys.filter { it !in expanded })
+        var deadEnds = 0
+        var undetermined = 0
+        for (k in states.keys) {
+            if (k in canWin) continue
+            if (k in mayWin) undetermined++ else deadEnds++
         }
-        val deadEnds = states.keys.count { it !in canWin }
+        val truncated = expanded.size < states.size
         return SolvabilityAnalysis(
             hasSolution = true,
-            allReachableSolvable = deadEnds == 0,
+            allReachableSolvable = !truncated && deadEnds == 0,
             exploredStates = states.size,
             deadEndCount = deadEnds,
-            recoverableViaUndoOrRestart = deadEnds > 0
+            recoverableViaUndoOrRestart = deadEnds > 0,
+            undeterminedStates = undetermined,
+            truncated = truncated
         )
     }
 }

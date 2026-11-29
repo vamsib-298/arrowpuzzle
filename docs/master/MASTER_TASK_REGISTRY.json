@@ -1,7 +1,48 @@
 {
   "checkpoint": 5,
   "audit": "INDEPENDENT_AUDIT_003_BASELINE",
+  "v5": {
+    "scope": "V5 investigation and forward gates. These are not part of the 902 historical Audit 003 microtasks.",
+    "readiness": "docs/reports/V5_RELEASE_READINESS.md",
+    "tasks": [
+      {"id":"V5-01","title":"Existing product investigation","status":"VERIFIED","dependencies":[],"evidence_refs":["v5_product"],"acceptance":"Source and disposable browser baseline only; no physical-device or human sign-off."},
+      {"id":"V5-02","title":"Competitive black-box research","status":"IN_PROGRESS","dependencies":[],"evidence_refs":["v5_references"],"acceptance":"17 public references, two directly inspected store stills and a web tutorial interaction. Native competitor runtime remains unverified."},
+      {"id":"V5-03","title":"Infinite progression architecture","status":"VERIFIED","dependencies":["V5-01"],"evidence_refs":["v5_campaign","v5_campaign_android"],"acceptance":"Unchanged packaged layouts; 3,067 witnesses replayed and 2,067 cold continuations matched. Six browser scenarios plus geometry parity passed; 1,000 to 1,001, retry and activity recreation verified on a Galaxy A54. Not a uniqueness, human difficulty, or release claim."},
+      {"id":"V5-04","title":"Mathematical puzzle quality","status":"NOT_STARTED","dependencies":["V5-01"]},
+      {"id":"V5-05","title":"Win, lose and retry lifecycle","status":"NOT_STARTED","dependencies":["V5-01"]},
+      {"id":"V5-06","title":"Explicit-request hint transactions","status":"NOT_STARTED","dependencies":["V5-05","V5-11"]},
+      {"id":"V5-07","title":"Minimal primary UI","status":"NOT_STARTED","dependencies":["V5-01","V5-05"]},
+      {"id":"V5-08","title":"Event-driven motion and physics","status":"NOT_STARTED","dependencies":["V5-05","V5-07"]},
+      {"id":"V5-09","title":"Procedural expressions and feedback","status":"NOT_STARTED","dependencies":["V5-08"]},
+      {"id":"V5-10","title":"Challenge and recovery pacing","status":"NOT_STARTED","dependencies":["V5-03","V5-04"]},
+      {"id":"V5-11","title":"Simple game economy","status":"NOT_STARTED","dependencies":["V5-05"]},
+      {"id":"V5-12","title":"Expand relevant research registries","status":"NOT_STARTED","dependencies":["V5-01"]},
+      {"id":"V5-13","title":"Long progression, persistence and economy simulation","status":"NOT_STARTED","dependencies":["V5-03","V5-04","V5-05","V5-06","V5-10","V5-11"]},
+      {"id":"V5-14","title":"Physical Android product verification","status":"IN_PROGRESS","dependencies":["V5-06","V5-07","V5-08","V5-09","V5-10","V5-11"],"evidence_refs":["v5_campaign_android"],"acceptance":"One focused A54 debug instrumentation test covers V5-03. Full release-candidate gameplay, lifecycle, sustained performance, and sensory/accessibility testing remain open."},
+      {"id":"V5-15","title":"Final release evidence","status":"IN_PROGRESS","dependencies":["V5-02","V5-12","V5-13","V5-14"],"acceptance":"Investigation evidence only. No V5 release sign-off."}
+    ]
+  },
   "evidence_catalog": {
+    "v5_product": [
+      "docs/research/PRODUCT_SIMPLIFICATION_REPORT.md",
+      "tools/audit-product-surface.js; docs/testing/evidence/v5/product-surface.json",
+      "11 modes and 19 dialog states inspected; the unsolicited move cue and the Classic 1,000 boundary were reproduced."
+    ],
+    "v5_references": [
+      "docs/research/COMPETITOR_BLACKBOX_RESEARCH.md",
+      "Public storefront/publisher and review evidence, with limitations per game.",
+      "No competitor executable, transaction, performance measurement or human playtest is certified."
+    ],
+    "v5_campaign": [
+      "docs/research/INFINITE_PROGRESSION_ARCHITECTURE.md",
+      "docs/research/DIFFICULTY_GROWTH_MODEL.md; docs/research/PUZZLE_GENERATION_CERTIFICATION.md; docs/testing/evidence/v5/campaign-generation.json; docs/testing/evidence/v5/campaign-browser.json; docs/testing/evidence/v5/campaign-regressions.tap",
+      "Campaign recipe v1 is independent of spending and prefetch timing. One sampled fallback repeated catalog level 998. Position is not a seed. Retains the P06 generator, P16 catalog and P19 recovery contracts."
+    ],
+    "v5_campaign_android": [
+      "docs/reports/ANDROID_RUNTIME_EVIDENCE.md",
+      "docs/testing/evidence/v5/campaign-device/measurement.md; docs/testing/evidence/v5/campaign-device/instrumentation.txt",
+      "Galaxy A54: 1 instrumentation test passed, including Classic 1,000 to 1,001, loss/retry and activity recreation at a large exact identifier. Not a signed release or a process-death test."
+    ],
     "baseline": [
       "docs/architecture/BASELINE.md",
       "PowerShell inventory and Git probes",

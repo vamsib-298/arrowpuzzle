@@ -1,0 +1,16 @@
+11-28 18:00:49.550 I/ActivityTaskManager(23763): Displayed studio.arrowpuzzle.game/.MainActivity for user 0: +591ms
+11-28 18:00:51.297 I/ActivityTaskManager(23763): Displayed studio.arrowpuzzle.game.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity for user 0: +385ms
+11-28 18:00:59.735 I/ActivityTaskManager(23763): Displayed studio.arrowpuzzle.game.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity for user 0: +148ms
+11-28 18:01:00.184 I/ActivityTaskManager(23763): Displayed studio.arrowpuzzle.game/.MainActivity for user 0: +207ms
+11-28 18:01:00.688 I/ActivityTaskManager(23763): Displayed studio.arrowpuzzle.game.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity for user 0: +100ms
+11-28 18:01:01.776 I/ActivityTaskManager(23763): Displayed studio.arrowpuzzle.game.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity for user 0: +128ms
+11-28 18:01:02.998 I/ActivityTaskManager(23763): Displayed studio.arrowpuzzle.game.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity for user 0: +136ms
+11-28 18:01:04.131 I/ActivityTaskManager(23763): Displayed studio.arrowpuzzle.game.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity for user 0: +165ms
+11-28 18:34:16.536 I/ActivityTaskManager(23763): Displayed studio.arrowpuzzle.game/.MainActivity for user 0: +641ms
+11-28 18:40:08.982 I/ActivityTaskManager(23763): Displayed studio.arrowpuzzle.game/.MainActivity for user 0: +631ms
+11-28 18:47:16.336 I/ActivityTaskManager(23763): Displayed studio.arrowpuzzle.game/.MainActivity for user 0: +665ms
+11-28 18:47:24.107 I/ActivityTaskManager(23763): Displayed studio.arrowpuzzle.game/.MainActivity for user 0: +619ms
+11-28 18:47:31.131 I/ActivityTaskManager(23763): Displayed studio.arrowpuzzle.game/.MainActivity for user 0: +668ms
+11-28 18:47:38.909 I/ActivityTaskManager(23763): Displayed studio.arrowpuzzle.game/.MainActivity for user 0: +616ms
+11-28 18:47:46.200 I/ActivityTaskManager(23763): Displayed studio.arrowpuzzle.game/.MainActivity for user 0: +619ms
+11-28 18:47:50.057 I/adbd    (24545): adbd service requested 'shell,v2,raw:logcat -d -v time | grep -E "Displayed studio.arrowpuzzle.game|Fully drawn studio.arrowpuzzle.game" | tail -20'

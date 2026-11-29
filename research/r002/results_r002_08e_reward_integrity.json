@@ -1,0 +1,1159 @@
+{
+  "generatedBy": "research/r002/r002_08e_reward_integrity.cjs",
+  "node": "v26.13.0",
+  "cases": [
+    {
+      "inv": "I1",
+      "id": "fresh-sequence",
+      "desc": "classic win, daily win, art win, 10 clears -> xp == sum(ledger) in memory and after reload",
+      "pass": true,
+      "obs": {
+        "memXp": 340,
+        "memSum": 340,
+        "diskXp": 340,
+        "diskSum": 340,
+        "ledger": 16,
+        "achievements": [
+          "first_clear",
+          "ten_clears"
+        ]
+      }
+    },
+    {
+      "inv": "I2",
+      "id": "grant-twice",
+      "desc": "grantReward(same txnId) twice",
+      "pass": true,
+      "obs": {
+        "r1": true,
+        "r2": false,
+        "xp": 15
+      }
+    },
+    {
+      "inv": "I2",
+      "id": "double-click-win",
+      "desc": "save() called 5x while board is won (double tap / zoom / visibility after win)",
+      "pass": true,
+      "obs": {
+        "xp": 40,
+        "ledger": [
+          "ach:first_clear",
+          "win:classic/0"
+        ],
+        "solved": 1
+      }
+    },
+    {
+      "inv": "I2",
+      "id": "double-click-art-win",
+      "desc": "save() 3x while an art board is won: XP once; silhouettes counter?",
+      "pass": true,
+      "obs": {
+        "xp": 75,
+        "heartCount": 3
+      }
+    },
+    {
+      "inv": "I2",
+      "id": "replay-after-reload",
+      "desc": "win, persist, reload, win the same board again (replay)",
+      "pass": true,
+      "obs": {
+        "before": 40,
+        "afterReplay": 40,
+        "afterReload": 40
+      }
+    },
+    {
+      "inv": "I2",
+      "id": "replay-daily-same-day",
+      "desc": "daily win twice on the same day (app relaunched in between)",
+      "pass": true,
+      "obs": {
+        "xp": 80,
+        "dailyDates": [
+          "2026-11-28"
+        ]
+      }
+    },
+    {
+      "inv": "I2",
+      "id": "unprefixed-ids",
+      "desc": "txnIds that collide with Object.prototype names cannot slip past the dedupe check",
+      "pass": true,
+      "informational": true,
+      "obs": {
+        "grantedForProtoNames": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "xp": 0,
+        "ledgerOwnKeys": []
+      }
+    },
+    {
+      "inv": "I3",
+      "id": "crash-after-grant-before-persist",
+      "desc": "grant in memory, process dies before persist(), relaunch, player re-does final move",
+      "pass": true,
+      "obs": {
+        "afterCrash": {
+          "xp": 0,
+          "won": false,
+          "attempts": 3
+        },
+        "afterRedo": 40,
+        "ledger": [
+          "ach:first_clear",
+          "win:classic/0"
+        ]
+      },
+      "note": "reward and the win are lost TOGETHER (atomic single JSON blob); board resumes before the final move, so the player re-earns it exactly once"
+    },
+    {
+      "inv": "I3",
+      "id": "crash-between-previous-and-primary-write",
+      "desc": "kill after the .previous mirror write but before the primary write",
+      "pass": true,
+      "obs": {
+        "threw": true,
+        "xp": 0,
+        "damaged": false,
+        "gen": 1,
+        "afterRedo": 40
+      }
+    },
+    {
+      "inv": "I3",
+      "id": "torn-primary-write",
+      "desc": "primary slot left truncated (half-written) after a crash",
+      "pass": true,
+      "obs": {
+        "xpBefore": 55,
+        "xpRecovered": 40,
+        "damaged": true,
+        "ledger": [
+          "ach:first_clear",
+          "win:classic/0"
+        ]
+      },
+      "note": "falls back to the .previous mirror: last commit (win classic/1) is rolled back together with its win flag, damaged=true shows the recovery banner"
+    },
+    {
+      "inv": "I3",
+      "id": "both-slots-corrupt",
+      "desc": "both slots unreadable",
+      "pass": true,
+      "obs": {
+        "xp": 0,
+        "damaged": true
+      },
+      "note": "all progress lost but flagged (not silent); next persist overwrites the corrupt slots"
+    },
+    {
+      "inv": "I4",
+      "id": "two-tabs-lost-update",
+      "desc": "two app instances on one localStorage each earn a different reward and save",
+      "pass": false,
+      "obs": {
+        "tabA": [
+          "ach:first_clear",
+          "win:classic/5"
+        ],
+        "tabB": [
+          "ach:first_clear",
+          "win:zen/7"
+        ],
+        "diskAfterB": [
+          "ach:first_clear",
+          "win:zen/7"
+        ],
+        "diskAfterA": [
+          "ach:first_clear",
+          "win:classic/5"
+        ],
+        "xpAfterA": 40
+      },
+      "note": "last writer wins on the whole profile; game.js has no storage-event listener and never merges on save"
+    },
+    {
+      "inv": "I4",
+      "id": "two-tabs-same-reward",
+      "desc": "two instances earn the SAME reward",
+      "pass": true,
+      "obs": {
+        "xp": 40
+      }
+    },
+    {
+      "inv": "I4",
+      "id": "mergeProfiles-disjoint",
+      "desc": "mergeProfiles(A,B) with disjoint + shared rewards",
+      "pass": true,
+      "obs": {
+        "ab": 70,
+        "ba": 70,
+        "idempotent": 70,
+        "keys": [
+          "daily:d1",
+          "win:classic/0",
+          "win:zen/1"
+        ]
+      }
+    },
+    {
+      "inv": "I4",
+      "id": "mergeProfiles-forged-entry",
+      "desc": "a forged copy with ts=0 for an existing txn and a 1e300 / 2^53 entry",
+      "pass": false,
+      "obs": {
+        "forgedXp": 1e+300,
+        "pickedEntry": {
+          "xp": 1000000,
+          "ts": 0
+        },
+        "unsafeSum": 18014398509481984,
+        "unsafeSumIsSafe": false
+      },
+      "note": "mergeProfiles is only called by tools/local-backend.cjs (test double), not by the shipped app"
+    },
+    {
+      "inv": "I5",
+      "id": "bad-json",
+      "desc": "load tampered/corrupt primary slot (no .previous)",
+      "pass": true,
+      "obs": {
+        "xp": 0,
+        "ledgerSum": 0,
+        "damaged": true,
+        "polluted": false,
+        "xpAfterReplayingWonBoard": 40,
+        "safe": true
+      }
+    },
+    {
+      "inv": "I5",
+      "id": "empty-string",
+      "desc": "load tampered/corrupt primary slot (no .previous)",
+      "pass": true,
+      "obs": {
+        "xp": 0,
+        "ledgerSum": 0,
+        "damaged": true,
+        "polluted": false,
+        "xpAfterReplayingWonBoard": 40,
+        "safe": true
+      }
+    },
+    {
+      "inv": "I5",
+      "id": "null-literal",
+      "desc": "load tampered/corrupt primary slot (no .previous)",
+      "pass": true,
+      "obs": {
+        "xp": 0,
+        "ledgerSum": 0,
+        "damaged": true,
+        "polluted": false,
+        "xpAfterReplayingWonBoard": 40,
+        "safe": true
+      }
+    },
+    {
+      "inv": "I5",
+      "id": "array",
+      "desc": "load tampered/corrupt primary slot (no .previous)",
+      "pass": true,
+      "obs": {
+        "xp": 0,
+        "ledgerSum": 0,
+        "damaged": true,
+        "polluted": false,
+        "xpAfterReplayingWonBoard": 40,
+        "safe": true
+      }
+    },
+    {
+      "inv": "I5",
+      "id": "wrong-version",
+      "desc": "load tampered/corrupt primary slot (no .previous)",
+      "pass": true,
+      "obs": {
+        "xp": 0,
+        "ledgerSum": 0,
+        "damaged": true,
+        "polluted": false,
+        "xpAfterReplayingWonBoard": 40,
+        "safe": true
+      }
+    },
+    {
+      "inv": "I5",
+      "id": "xp-negative",
+      "desc": "load tampered/corrupt primary slot (no .previous)",
+      "pass": true,
+      "obs": {
+        "xp": 0,
+        "ledgerSum": 15,
+        "damaged": false,
+        "polluted": false,
+        "xpAfterReplayingWonBoard": 25,
+        "safe": true
+      }
+    },
+    {
+      "inv": "I5",
+      "id": "xp-string",
+      "desc": "load tampered/corrupt primary slot (no .previous)",
+      "pass": true,
+      "obs": {
+        "xp": 0,
+        "ledgerSum": 15,
+        "damaged": false,
+        "polluted": false,
+        "xpAfterReplayingWonBoard": 25,
+        "safe": true
+      }
+    },
+    {
+      "inv": "I5",
+      "id": "xp-NaN(serialises-null)",
+      "desc": "load tampered/corrupt primary slot (no .previous)",
+      "pass": true,
+      "obs": {
+        "xp": 0,
+        "ledgerSum": 15,
+        "damaged": false,
+        "polluted": false,
+        "xpAfterReplayingWonBoard": 25,
+        "safe": true
+      }
+    },
+    {
+      "inv": "I5",
+      "id": "xp-fraction",
+      "desc": "load tampered/corrupt primary slot (no .previous)",
+      "pass": true,
+      "obs": {
+        "xp": 0,
+        "ledgerSum": 15,
+        "damaged": false,
+        "polluted": false,
+        "xpAfterReplayingWonBoard": 25,
+        "safe": true
+      }
+    },
+    {
+      "inv": "I5",
+      "id": "xp-1e300-unsigned",
+      "desc": "load tampered/corrupt primary slot (no .previous)",
+      "pass": false,
+      "obs": {
+        "xp": 1e+300,
+        "ledgerSum": 15,
+        "damaged": false,
+        "polluted": false,
+        "xpAfterReplayingWonBoard": 1e+300,
+        "safe": false
+      }
+    },
+    {
+      "inv": "I5",
+      "id": "xp-1e300-restamped",
+      "desc": "load tampered/corrupt primary slot (no .previous)",
+      "pass": false,
+      "obs": {
+        "xp": 1e+300,
+        "ledgerSum": 15,
+        "damaged": false,
+        "polluted": false,
+        "xpAfterReplayingWonBoard": 1e+300,
+        "safe": false
+      }
+    },
+    {
+      "inv": "I5",
+      "id": "xp-2^53+2-restamped",
+      "desc": "load tampered/corrupt primary slot (no .previous)",
+      "pass": false,
+      "obs": {
+        "xp": 9007199254740994,
+        "ledgerSum": 15,
+        "damaged": false,
+        "polluted": false,
+        "xpAfterReplayingWonBoard": 9007199254741020,
+        "safe": false
+      }
+    },
+    {
+      "inv": "I5",
+      "id": "xp-stale-checksum",
+      "desc": "load tampered/corrupt primary slot (no .previous)",
+      "pass": true,
+      "obs": {
+        "xp": 0,
+        "ledgerSum": 0,
+        "damaged": true,
+        "polluted": false,
+        "xpAfterReplayingWonBoard": 40,
+        "safe": true
+      }
+    },
+    {
+      "inv": "I5",
+      "id": "ledger-missing-xp-500",
+      "desc": "load tampered/corrupt primary slot (no .previous)",
+      "pass": false,
+      "obs": {
+        "xp": 500,
+        "ledgerSum": 0,
+        "damaged": false,
+        "polluted": false,
+        "xpAfterReplayingWonBoard": 540,
+        "safe": true
+      }
+    },
+    {
+      "inv": "I5",
+      "id": "ledger-array",
+      "desc": "load tampered/corrupt primary slot (no .previous)",
+      "pass": true,
+      "obs": {
+        "xp": 15,
+        "ledgerSum": 0,
+        "damaged": false,
+        "polluted": false,
+        "xpAfterReplayingWonBoard": 55,
+        "safe": true
+      }
+    },
+    {
+      "inv": "I5",
+      "id": "ledger-entry-negative",
+      "desc": "load tampered/corrupt primary slot (no .previous)",
+      "pass": true,
+      "obs": {
+        "xp": 15,
+        "ledgerSum": -1000000000,
+        "damaged": false,
+        "polluted": false,
+        "xpAfterReplayingWonBoard": 40,
+        "safe": true
+      }
+    },
+    {
+      "inv": "I5",
+      "id": "ledger-entry-null",
+      "desc": "load tampered/corrupt primary slot (no .previous)",
+      "pass": true,
+      "obs": {
+        "xp": 15,
+        "ledgerSum": 0,
+        "damaged": false,
+        "polluted": false,
+        "xpAfterReplayingWonBoard": 55,
+        "safe": true
+      }
+    },
+    {
+      "inv": "I5",
+      "id": "top-level-__proto__",
+      "desc": "load tampered/corrupt primary slot (no .previous)",
+      "pass": true,
+      "obs": {
+        "xp": 15,
+        "ledgerSum": 15,
+        "damaged": false,
+        "polluted": false,
+        "xpAfterReplayingWonBoard": 40,
+        "safe": true
+      }
+    },
+    {
+      "inv": "I5",
+      "id": "ledger-__proto__",
+      "desc": "load tampered/corrupt primary slot (no .previous)",
+      "pass": true,
+      "obs": {
+        "xp": 15,
+        "ledgerSum": 1000014,
+        "damaged": false,
+        "polluted": false,
+        "xpAfterReplayingWonBoard": 40,
+        "safe": true
+      }
+    },
+    {
+      "inv": "I5",
+      "id": "saveGeneration-negative",
+      "desc": "load tampered/corrupt primary slot (no .previous)",
+      "pass": true,
+      "obs": {
+        "xp": 0,
+        "ledgerSum": 0,
+        "damaged": true,
+        "polluted": false,
+        "xpAfterReplayingWonBoard": 40,
+        "safe": true
+      }
+    },
+    {
+      "inv": "I5",
+      "id": "huge-string-field",
+      "desc": "load tampered/corrupt primary slot (no .previous)",
+      "pass": true,
+      "obs": {
+        "xp": 15,
+        "ledgerSum": 15,
+        "damaged": false,
+        "polluted": false,
+        "xpAfterReplayingWonBoard": 40,
+        "safe": true
+      }
+    },
+    {
+      "inv": "I6",
+      "id": "quota-on-primary",
+      "desc": "storage full when the new save is written",
+      "pass": true,
+      "obs": {
+        "memXp": 55,
+        "diskXp": 40,
+        "primaryUnchanged": true,
+        "message": "Device storage is unavailable. Progress will last for this session.",
+        "reloadXp": 40,
+        "reloadDamaged": false,
+        "afterSpaceFreed": 55
+      }
+    },
+    {
+      "inv": "I6",
+      "id": "quota-on-previous-only",
+      "desc": ".previous write fails, primary would fit",
+      "pass": true,
+      "obs": {
+        "primaryUnchanged": true,
+        "reloadXp": 55,
+        "message": "Device storage is unavailable. Progress will last for this session."
+      }
+    },
+    {
+      "inv": "I6",
+      "id": "quota-persistent-then-freed",
+      "desc": "5 wins while storage stays full, then space frees up",
+      "pass": true,
+      "obs": {
+        "memXp": 115,
+        "diskWhileFull": 40,
+        "diskAfter": 115,
+        "ledger": 7
+      }
+    },
+    {
+      "inv": "I6",
+      "id": "quota-every-write-for-fresh-install",
+      "desc": "storage throws on every setItem from first launch (e.g. disabled storage)",
+      "pass": true,
+      "obs": {
+        "xp": 40,
+        "message": "Device storage is unavailable. Progress will last for this session."
+      }
+    }
+  ],
+  "ms": 2805,
+  "summary": {
+    "total": 40,
+    "pass": 34,
+    "fail": [
+      "I4:two-tabs-lost-update",
+      "I4:mergeProfiles-forged-entry",
+      "I5:xp-1e300-unsigned",
+      "I5:xp-1e300-restamped",
+      "I5:xp-2^53+2-restamped",
+      "I5:ledger-missing-xp-500"
+    ]
+  },
+  "patchedProposal": {
+    "patch": [
+      "  out.ledger = {};",
+      "  if (record(data.ledger)) for (const [k, e] of Object.entries(data.ledger)) if (k !== '__proto__' && record(e) && Number.isSafeInteger(e.xp) && e.xp >= 0 && e.xp <= 1000) out.ledger[k] = e;",
+      "  out.xp = Object.values(out.ledger).reduce((s, e) => s + e.xp, 0);"
+    ],
+    "generatedBy": "research/r002/r002_08e_reward_integrity.cjs",
+    "node": "v26.13.0",
+    "cases": [
+      {
+        "inv": "I1",
+        "id": "fresh-sequence",
+        "desc": "classic win, daily win, art win, 10 clears -> xp == sum(ledger) in memory and after reload",
+        "pass": true,
+        "obs": {
+          "memXp": 340,
+          "memSum": 340,
+          "diskXp": 340,
+          "diskSum": 340,
+          "ledger": 16,
+          "achievements": [
+            "first_clear",
+            "ten_clears"
+          ]
+        }
+      },
+      {
+        "inv": "I2",
+        "id": "grant-twice",
+        "desc": "grantReward(same txnId) twice",
+        "pass": true,
+        "obs": {
+          "r1": true,
+          "r2": false,
+          "xp": 15
+        }
+      },
+      {
+        "inv": "I2",
+        "id": "double-click-win",
+        "desc": "save() called 5x while board is won (double tap / zoom / visibility after win)",
+        "pass": true,
+        "obs": {
+          "xp": 40,
+          "ledger": [
+            "ach:first_clear",
+            "win:classic/0"
+          ],
+          "solved": 1
+        }
+      },
+      {
+        "inv": "I2",
+        "id": "double-click-art-win",
+        "desc": "save() 3x while an art board is won: XP once; silhouettes counter?",
+        "pass": true,
+        "obs": {
+          "xp": 75,
+          "heartCount": 3
+        }
+      },
+      {
+        "inv": "I2",
+        "id": "replay-after-reload",
+        "desc": "win, persist, reload, win the same board again (replay)",
+        "pass": true,
+        "obs": {
+          "before": 40,
+          "afterReplay": 40,
+          "afterReload": 40
+        }
+      },
+      {
+        "inv": "I2",
+        "id": "replay-daily-same-day",
+        "desc": "daily win twice on the same day (app relaunched in between)",
+        "pass": true,
+        "obs": {
+          "xp": 80,
+          "dailyDates": [
+            "2026-11-28"
+          ]
+        }
+      },
+      {
+        "inv": "I2",
+        "id": "unprefixed-ids",
+        "desc": "txnIds that collide with Object.prototype names cannot slip past the dedupe check",
+        "pass": true,
+        "informational": true,
+        "obs": {
+          "grantedForProtoNames": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "xp": 0,
+          "ledgerOwnKeys": []
+        }
+      },
+      {
+        "inv": "I3",
+        "id": "crash-after-grant-before-persist",
+        "desc": "grant in memory, process dies before persist(), relaunch, player re-does final move",
+        "pass": true,
+        "obs": {
+          "afterCrash": {
+            "xp": 0,
+            "won": false,
+            "attempts": 3
+          },
+          "afterRedo": 40,
+          "ledger": [
+            "ach:first_clear",
+            "win:classic/0"
+          ]
+        },
+        "note": "reward and the win are lost TOGETHER (atomic single JSON blob); board resumes before the final move, so the player re-earns it exactly once"
+      },
+      {
+        "inv": "I3",
+        "id": "crash-between-previous-and-primary-write",
+        "desc": "kill after the .previous mirror write but before the primary write",
+        "pass": true,
+        "obs": {
+          "threw": true,
+          "xp": 0,
+          "damaged": false,
+          "gen": 1,
+          "afterRedo": 40
+        }
+      },
+      {
+        "inv": "I3",
+        "id": "torn-primary-write",
+        "desc": "primary slot left truncated (half-written) after a crash",
+        "pass": true,
+        "obs": {
+          "xpBefore": 55,
+          "xpRecovered": 40,
+          "damaged": true,
+          "ledger": [
+            "ach:first_clear",
+            "win:classic/0"
+          ]
+        },
+        "note": "falls back to the .previous mirror: last commit (win classic/1) is rolled back together with its win flag, damaged=true shows the recovery banner"
+      },
+      {
+        "inv": "I3",
+        "id": "both-slots-corrupt",
+        "desc": "both slots unreadable",
+        "pass": true,
+        "obs": {
+          "xp": 0,
+          "damaged": true
+        },
+        "note": "all progress lost but flagged (not silent); next persist overwrites the corrupt slots"
+      },
+      {
+        "inv": "I4",
+        "id": "two-tabs-lost-update",
+        "desc": "two app instances on one localStorage each earn a different reward and save",
+        "pass": false,
+        "obs": {
+          "tabA": [
+            "ach:first_clear",
+            "win:classic/5"
+          ],
+          "tabB": [
+            "ach:first_clear",
+            "win:zen/7"
+          ],
+          "diskAfterB": [
+            "ach:first_clear",
+            "win:zen/7"
+          ],
+          "diskAfterA": [
+            "ach:first_clear",
+            "win:classic/5"
+          ],
+          "xpAfterA": 40
+        },
+        "note": "last writer wins on the whole profile; game.js has no storage-event listener and never merges on save"
+      },
+      {
+        "inv": "I4",
+        "id": "two-tabs-same-reward",
+        "desc": "two instances earn the SAME reward",
+        "pass": true,
+        "obs": {
+          "xp": 40
+        }
+      },
+      {
+        "inv": "I4",
+        "id": "mergeProfiles-disjoint",
+        "desc": "mergeProfiles(A,B) with disjoint + shared rewards",
+        "pass": true,
+        "obs": {
+          "ab": 70,
+          "ba": 70,
+          "idempotent": 70,
+          "keys": [
+            "daily:d1",
+            "win:classic/0",
+            "win:zen/1"
+          ]
+        }
+      },
+      {
+        "inv": "I4",
+        "id": "mergeProfiles-forged-entry",
+        "desc": "a forged copy with ts=0 for an existing txn and a 1e300 / 2^53 entry",
+        "pass": false,
+        "obs": {
+          "forgedXp": 1e+300,
+          "pickedEntry": {
+            "xp": 1000000,
+            "ts": 0
+          },
+          "unsafeSum": 18014398509481984,
+          "unsafeSumIsSafe": false
+        },
+        "note": "mergeProfiles is only called by tools/local-backend.cjs (test double), not by the shipped app"
+      },
+      {
+        "inv": "I5",
+        "id": "bad-json",
+        "desc": "load tampered/corrupt primary slot (no .previous)",
+        "pass": true,
+        "obs": {
+          "xp": 0,
+          "ledgerSum": 0,
+          "damaged": true,
+          "polluted": false,
+          "xpAfterReplayingWonBoard": 40,
+          "safe": true
+        }
+      },
+      {
+        "inv": "I5",
+        "id": "empty-string",
+        "desc": "load tampered/corrupt primary slot (no .previous)",
+        "pass": true,
+        "obs": {
+          "xp": 0,
+          "ledgerSum": 0,
+          "damaged": true,
+          "polluted": false,
+          "xpAfterReplayingWonBoard": 40,
+          "safe": true
+        }
+      },
+      {
+        "inv": "I5",
+        "id": "null-literal",
+        "desc": "load tampered/corrupt primary slot (no .previous)",
+        "pass": true,
+        "obs": {
+          "xp": 0,
+          "ledgerSum": 0,
+          "damaged": true,
+          "polluted": false,
+          "xpAfterReplayingWonBoard": 40,
+          "safe": true
+        }
+      },
+      {
+        "inv": "I5",
+        "id": "array",
+        "desc": "load tampered/corrupt primary slot (no .previous)",
+        "pass": true,
+        "obs": {
+          "xp": 0,
+          "ledgerSum": 0,
+          "damaged": true,
+          "polluted": false,
+          "xpAfterReplayingWonBoard": 40,
+          "safe": true
+        }
+      },
+      {
+        "inv": "I5",
+        "id": "wrong-version",
+        "desc": "load tampered/corrupt primary slot (no .previous)",
+        "pass": true,
+        "obs": {
+          "xp": 0,
+          "ledgerSum": 0,
+          "damaged": true,
+          "polluted": false,
+          "xpAfterReplayingWonBoard": 40,
+          "safe": true
+        }
+      },
+      {
+        "inv": "I5",
+        "id": "xp-negative",
+        "desc": "load tampered/corrupt primary slot (no .previous)",
+        "pass": true,
+        "obs": {
+          "xp": 15,
+          "ledgerSum": 15,
+          "damaged": false,
+          "polluted": false,
+          "xpAfterReplayingWonBoard": 40,
+          "safe": true
+        }
+      },
+      {
+        "inv": "I5",
+        "id": "xp-string",
+        "desc": "load tampered/corrupt primary slot (no .previous)",
+        "pass": true,
+        "obs": {
+          "xp": 15,
+          "ledgerSum": 15,
+          "damaged": false,
+          "polluted": false,
+          "xpAfterReplayingWonBoard": 40,
+          "safe": true
+        }
+      },
+      {
+        "inv": "I5",
+        "id": "xp-NaN(serialises-null)",
+        "desc": "load tampered/corrupt primary slot (no .previous)",
+        "pass": true,
+        "obs": {
+          "xp": 15,
+          "ledgerSum": 15,
+          "damaged": false,
+          "polluted": false,
+          "xpAfterReplayingWonBoard": 40,
+          "safe": true
+        }
+      },
+      {
+        "inv": "I5",
+        "id": "xp-fraction",
+        "desc": "load tampered/corrupt primary slot (no .previous)",
+        "pass": true,
+        "obs": {
+          "xp": 15,
+          "ledgerSum": 15,
+          "damaged": false,
+          "polluted": false,
+          "xpAfterReplayingWonBoard": 40,
+          "safe": true
+        }
+      },
+      {
+        "inv": "I5",
+        "id": "xp-1e300-unsigned",
+        "desc": "load tampered/corrupt primary slot (no .previous)",
+        "pass": true,
+        "obs": {
+          "xp": 15,
+          "ledgerSum": 15,
+          "damaged": false,
+          "polluted": false,
+          "xpAfterReplayingWonBoard": 40,
+          "safe": true
+        }
+      },
+      {
+        "inv": "I5",
+        "id": "xp-1e300-restamped",
+        "desc": "load tampered/corrupt primary slot (no .previous)",
+        "pass": true,
+        "obs": {
+          "xp": 15,
+          "ledgerSum": 15,
+          "damaged": false,
+          "polluted": false,
+          "xpAfterReplayingWonBoard": 40,
+          "safe": true
+        }
+      },
+      {
+        "inv": "I5",
+        "id": "xp-2^53+2-restamped",
+        "desc": "load tampered/corrupt primary slot (no .previous)",
+        "pass": true,
+        "obs": {
+          "xp": 15,
+          "ledgerSum": 15,
+          "damaged": false,
+          "polluted": false,
+          "xpAfterReplayingWonBoard": 40,
+          "safe": true
+        }
+      },
+      {
+        "inv": "I5",
+        "id": "xp-stale-checksum",
+        "desc": "load tampered/corrupt primary slot (no .previous)",
+        "pass": true,
+        "obs": {
+          "xp": 0,
+          "ledgerSum": 0,
+          "damaged": true,
+          "polluted": false,
+          "xpAfterReplayingWonBoard": 40,
+          "safe": true
+        }
+      },
+      {
+        "inv": "I5",
+        "id": "ledger-missing-xp-500",
+        "desc": "load tampered/corrupt primary slot (no .previous)",
+        "pass": true,
+        "obs": {
+          "xp": 0,
+          "ledgerSum": 0,
+          "damaged": false,
+          "polluted": false,
+          "xpAfterReplayingWonBoard": 40,
+          "safe": true
+        }
+      },
+      {
+        "inv": "I5",
+        "id": "ledger-array",
+        "desc": "load tampered/corrupt primary slot (no .previous)",
+        "pass": true,
+        "obs": {
+          "xp": 0,
+          "ledgerSum": 0,
+          "damaged": false,
+          "polluted": false,
+          "xpAfterReplayingWonBoard": 40,
+          "safe": true
+        }
+      },
+      {
+        "inv": "I5",
+        "id": "ledger-entry-negative",
+        "desc": "load tampered/corrupt primary slot (no .previous)",
+        "pass": true,
+        "obs": {
+          "xp": 0,
+          "ledgerSum": 0,
+          "damaged": false,
+          "polluted": false,
+          "xpAfterReplayingWonBoard": 40,
+          "safe": true
+        }
+      },
+      {
+        "inv": "I5",
+        "id": "ledger-entry-null",
+        "desc": "load tampered/corrupt primary slot (no .previous)",
+        "pass": true,
+        "obs": {
+          "xp": 0,
+          "ledgerSum": 0,
+          "damaged": false,
+          "polluted": false,
+          "xpAfterReplayingWonBoard": 40,
+          "safe": true
+        }
+      },
+      {
+        "inv": "I5",
+        "id": "top-level-__proto__",
+        "desc": "load tampered/corrupt primary slot (no .previous)",
+        "pass": true,
+        "obs": {
+          "xp": 15,
+          "ledgerSum": 15,
+          "damaged": false,
+          "polluted": false,
+          "xpAfterReplayingWonBoard": 40,
+          "safe": true
+        }
+      },
+      {
+        "inv": "I5",
+        "id": "ledger-__proto__",
+        "desc": "load tampered/corrupt primary slot (no .previous)",
+        "pass": true,
+        "obs": {
+          "xp": 15,
+          "ledgerSum": 15,
+          "damaged": false,
+          "polluted": false,
+          "xpAfterReplayingWonBoard": 40,
+          "safe": true
+        }
+      },
+      {
+        "inv": "I5",
+        "id": "saveGeneration-negative",
+        "desc": "load tampered/corrupt primary slot (no .previous)",
+        "pass": true,
+        "obs": {
+          "xp": 0,
+          "ledgerSum": 0,
+          "damaged": true,
+          "polluted": false,
+          "xpAfterReplayingWonBoard": 40,
+          "safe": true
+        }
+      },
+      {
+        "inv": "I5",
+        "id": "huge-string-field",
+        "desc": "load tampered/corrupt primary slot (no .previous)",
+        "pass": true,
+        "obs": {
+          "xp": 15,
+          "ledgerSum": 15,
+          "damaged": false,
+          "polluted": false,
+          "xpAfterReplayingWonBoard": 40,
+          "safe": true
+        }
+      },
+      {
+        "inv": "I6",
+        "id": "quota-on-primary",
+        "desc": "storage full when the new save is written",
+        "pass": true,
+        "obs": {
+          "memXp": 55,
+          "diskXp": 40,
+          "primaryUnchanged": true,
+          "message": "Device storage is unavailable. Progress will last for this session.",
+          "reloadXp": 40,
+          "reloadDamaged": false,
+          "afterSpaceFreed": 55
+        }
+      },
+      {
+        "inv": "I6",
+        "id": "quota-on-previous-only",
+        "desc": ".previous write fails, primary would fit",
+        "pass": true,
+        "obs": {
+          "primaryUnchanged": true,
+          "reloadXp": 55,
+          "message": "Device storage is unavailable. Progress will last for this session."
+        }
+      },
+      {
+        "inv": "I6",
+        "id": "quota-persistent-then-freed",
+        "desc": "5 wins while storage stays full, then space frees up",
+        "pass": true,
+        "obs": {
+          "memXp": 115,
+          "diskWhileFull": 40,
+          "diskAfter": 115,
+          "ledger": 7
+        }
+      },
+      {
+        "inv": "I6",
+        "id": "quota-every-write-for-fresh-install",
+        "desc": "storage throws on every setItem from first launch (e.g. disabled storage)",
+        "pass": true,
+        "obs": {
+          "xp": 40,
+          "message": "Device storage is unavailable. Progress will last for this session."
+        }
+      }
+    ],
+    "ms": 1081,
+    "summary": {
+      "total": 40,
+      "pass": 38,
+      "fail": [
+        "I4:two-tabs-lost-update",
+        "I4:mergeProfiles-forged-entry"
+      ]
+    }
+  }
+}

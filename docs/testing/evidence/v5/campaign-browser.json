@@ -1,0 +1,181 @@
+{
+  "status": "pass",
+  "command": "node tools/test-campaign-browser.cjs --write-evidence",
+  "method": "Headless desktop Chromium, loopback assets, disposable profile reset between cases, CSS reduced motion, native Enter on focused visible controls and Page.reload. No Android or human playtest.",
+  "checks": {
+    "warm": {
+      "status": "pass",
+      "titles": [
+        "Puzzle 1000",
+        "Puzzle 1001",
+        "Puzzle 1002"
+      ],
+      "geometry": [
+        "f597a59b56fd3fb9af02dbed6c31214af9988fac2098b95e348ff3a5a0c2e9cf",
+        "2e40cb02a08743f29d90c499b9f5936e459c0d6ddd8696d814c1c2cbdfacfadc"
+      ],
+      "firstReward": {
+        "xp": 40,
+        "winKeys": [
+          "classic/999"
+        ]
+      },
+      "secondReward": {
+        "xp": 55,
+        "winKeys": [
+          "classic/999",
+          "classic/1000"
+        ]
+      },
+      "replayAndDuplicateNext": "unchanged",
+      "trace": {
+        "main": [],
+        "replies": [
+          [
+            1,
+            "ok"
+          ],
+          [
+            2,
+            "ok"
+          ]
+        ]
+      }
+    },
+    "noWorker": {
+      "status": "pass",
+      "titles": [
+        "Puzzle 1000",
+        "Puzzle 1001",
+        "Puzzle 1002"
+      ],
+      "geometry": [
+        "f597a59b56fd3fb9af02dbed6c31214af9988fac2098b95e348ff3a5a0c2e9cf",
+        "2e40cb02a08743f29d90c499b9f5936e459c0d6ddd8696d814c1c2cbdfacfadc"
+      ],
+      "firstReward": {
+        "xp": 40,
+        "winKeys": [
+          "classic/999"
+        ]
+      },
+      "secondReward": {
+        "xp": 55,
+        "winKeys": [
+          "classic/999",
+          "classic/1000"
+        ]
+      },
+      "replayAndDuplicateNext": "unchanged",
+      "trace": {
+        "main": [
+          "campaign:1:g2:r1:1001",
+          "campaign:1:g2:r1:1002"
+        ],
+        "replies": []
+      }
+    },
+    "pinned": {
+      "status": "pass",
+      "candidate": "2e40cb02a08743f29d90c499b9f5936e459c0d6ddd8696d814c1c2cbdfacfadc",
+      "simulatedOldRevision": "155a7db2d3db6db499e53a2305cb417196262d27629a88ee87bd5a71dc9d8a01",
+      "reloadedAttempts": [
+        0,
+        2
+      ],
+      "reloadedVisibleArrows": [
+        0,
+        1,
+        3
+      ],
+      "reloadedLives": "2 lives",
+      "retry": "155a7db2d3db6db499e53a2305cb417196262d27629a88ee87bd5a71dc9d8a01",
+      "zenAfterReload": "155a7db2d3db6db499e53a2305cb417196262d27629a88ee87bd5a71dc9d8a01",
+      "generator": "Unavailable during pinned loads; Worker disabled"
+    },
+    "exactDecimal": {
+      "status": "pass",
+      "input": "009007199254740993",
+      "direct": "Puzzle 9007199254740993",
+      "rejected": [
+        "0",
+        "000",
+        "-1",
+        "+3",
+        "1e3",
+        "3.5"
+      ],
+      "titles": [
+        "Puzzle 9007199254740992",
+        "Puzzle 9007199254740993",
+        "Puzzle 9007199254740994"
+      ],
+      "savedIndexes": [
+        9007199254740991,
+        "9007199254740992",
+        "9007199254740993"
+      ],
+      "continuedAttempts": [
+        2
+      ],
+      "payout": {
+        "xp": 55,
+        "winKeys": [
+          "classic/9007199254740991",
+          "classic/9007199254740992"
+        ]
+      }
+    },
+    "cancelledLate": {
+      "status": "pass",
+      "geometry": [
+        "f597a59b56fd3fb9af02dbed6c31214af9988fac2098b95e348ff3a5a0c2e9cf",
+        "2e40cb02a08743f29d90c499b9f5936e459c0d6ddd8696d814c1c2cbdfacfadc"
+      ],
+      "trace": {
+        "main": [
+          "campaign:1:g2:r1:1001",
+          "campaign:1:g2:r1:1002"
+        ],
+        "replies": [
+          [
+            1,
+            "ok"
+          ],
+          [
+            2,
+            "ok"
+          ]
+        ],
+        "results": [
+          [
+            1,
+            "cancelled"
+          ],
+          [
+            2,
+            "cancelled"
+          ]
+        ],
+        "terminated": [
+          1,
+          2
+        ]
+      },
+      "scope": "Real worker calculations; delayed reply delivery and a simulated error from the retired first worker. Not a measurement of mid-search preemption."
+    },
+    "staleNext": {
+      "status": "pass",
+      "old": "Puzzle 1000",
+      "currentVictoryPreserved": "Puzzle 1001",
+      "currentNextOpened": "Puzzle 1002"
+    },
+    "workerGeometryParity": {
+      "status": "pass",
+      "levels": [
+        "1001",
+        "1002"
+      ]
+    }
+  }
+}

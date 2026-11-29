@@ -12,6 +12,8 @@ const Touch = (() => {
     const d3 = (px - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (py - a[1]);
     const hasNeg = (d1 < 0) || (d2 < 0) || (d3 < 0);
     const hasPos = (d1 > 0) || (d2 > 0) || (d3 > 0);
+    // All three orientations vanish only for a zero-area triangle; its edges are then the whole shape.
+    if (!hasNeg && !hasPos) return false;
     return !(hasNeg && hasPos);
   }
 

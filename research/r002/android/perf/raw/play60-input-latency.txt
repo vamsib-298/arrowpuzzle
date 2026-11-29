@@ -1,0 +1,7 @@
+    LatencyTracker:
+      mTimelines.size() = 54
+      mEventTimes.size() = 54
+    LatencyAggregatorWithHistograms:
+     Histograms:
+      Identifier: vendor 0, product 0, sources: {15}, action: 1
+       0: 543, 6, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0

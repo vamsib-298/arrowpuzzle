@@ -24,9 +24,9 @@ async function run() {
   const profile = fs.mkdtempSync(path.join(path.resolve(__dirname, '../.work'), 'chrome-ren-'));
   chrome = spawn(browser, [
     '--headless', '--disable-gpu', '--no-sandbox', '--disable-breakpad',
-    '--disable-crash-reporter', '--no-first-run', '--remote-debugging-port=0',
+    '--disable-crash-reporter', '--no-first-run', '--disable-component-update', '--remote-debugging-port=0',
     '--user-data-dir=' + profile, 'about:blank'
-  ], { stdio: 'ignore', windowsHide: true, env: { ...process.env, TMP: outDir, TEMP: outDir } });
+  ], { stdio: 'ignore', windowsHide: true, env: { ...process.env, TMP: profile, TEMP: profile } });
 
   const pf = path.join(profile, 'DevToolsActivePort');
   for (let i = 0; i < 100 && !fs.existsSync(pf); i++) await new Promise(r => setTimeout(r, 100));

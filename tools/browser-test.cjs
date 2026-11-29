@@ -4,21 +4,32 @@ const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),
 const assets=path.resolve(__dirname,'../app/src/main/assets'),out=path.resolve(__dirname,'../.work');
 fs.mkdirSync(out,{recursive:true});
 const browser=process.env.CHROME_BIN || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
-const server=http.createServer((req,res)=>{
+const {keepAlive,stopBrowser}=require('./browser-process.cjs');
+// Whole responses with Content-Length over a long-lived keep-alive socket (see browser-process.cjs).
+const server=keepAlive(http.createServer((req,res)=>{
  const name=req.url==='/'?'index.html':req.url.slice(1);
  if(!/^[a-z0-9_-]+\.(html|css|js|wav|svg)$/.test(name)){res.writeHead(404).end();return;}
- res.setHeader('Content-Type',({js:'application/javascript',html:'text/html',css:'text/css',wav:'audio/wav',svg:'image/svg+xml'})[name.split('.').at(-1)]);
- fs.createReadStream(path.join(assets,name)).pipe(res);
-});
-let chrome;
+ const body=fs.readFileSync(path.join(assets,name));
+ res.writeHead(200,{'Content-Type':({js:'application/javascript',html:'text/html',css:'text/css',wav:'audio/wav',svg:'image/svg+xml'})[name.split('.').at(-1)],'Content-Length':body.length});
+ res.end(body);
+}));
+// Chromium may still hold DevToolsActivePort open for writing when it first appears (EBUSY on Windows).
+async function readPortFile(portFile){
+ for(let i=0;;i++){
+  try{const text=fs.existsSync(portFile)?fs.readFileSync(portFile,'utf8').trim():'';if(text.includes('\n'))return text.split(/\r?\n/);}
+  catch(e){if(e.code!=='EBUSY'&&e.code!=='EPERM')throw e;}
+  if(i>=150)throw Error('DevToolsActivePort not ready');
+  await new Promise(r=>setTimeout(r,100));
+ }
+}
+let chrome,socket,profile;
+const shutdown=()=>stopBrowser(chrome,{socket,server,profile});
 async function run(){
  await new Promise(r=>server.listen(0,'127.0.0.1',r));
- const profile=fs.mkdtempSync(path.join(out,'chrome-test-'));
- chrome=spawn(browser,['--headless','--disable-gpu','--no-sandbox','--disable-breakpad','--disable-crash-reporter','--no-first-run','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{stdio:'ignore',windowsHide:true,env:{...process.env,TMP:out,TEMP:out}});
- const portFile=path.join(profile,'DevToolsActivePort');
- for(let i=0;i<100 && !fs.existsSync(portFile);i++)await new Promise(r=>setTimeout(r,100));
- const [port,route]=fs.readFileSync(portFile,'utf8').trim().split(/\r?\n/);
- const socket=new WebSocket('ws://127.0.0.1:'+port+route);
+ profile=fs.mkdtempSync(path.join(out,'chrome-test-'));
+ chrome=spawn(browser,['--headless','--disable-gpu','--no-sandbox','--disable-breakpad','--disable-crash-reporter','--no-first-run','--disable-component-update','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{stdio:'ignore',windowsHide:true,env:{...process.env,TMP:profile,TEMP:profile}});
+ const [port,route]=await readPortFile(path.join(profile,'DevToolsActivePort'));
+ socket=new WebSocket('ws://127.0.0.1:'+port+route);
  await new Promise((ok,fail)=>{socket.onopen=ok;socket.onerror=fail;});
  const pending=new Map(),errors=[];let serial=0;
  socket.onmessage=e=>{const msg=JSON.parse(e.data);
@@ -31,9 +42,9 @@ async function run(){
  await send('Runtime.enable');await send('Page.enable');
  await send('Emulation.setDeviceMetricsOverride',{width:390,height:800,deviceScaleFactor:1,mobile:true});
  const js=async expression=>{const r=await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text);return r.result.value;};
- async function wait(test){for(let i=0;i<80;i++){if(await js(test))return;await new Promise(r=>setTimeout(r,80));}throw Error('UI timeout '+test+' '+errors.join());}
+ async function wait(test,tries=80){for(let i=0;i<tries;i++){if(await js(test))return;await new Promise(r=>setTimeout(r,80));}throw Error('UI timeout '+test+' '+errors.join());}
  await send('Page.navigate',{url:'http://127.0.0.1:'+server.address().port+'/'});
- await wait("document.querySelectorAll('svg g').length===4");
+ await wait("document.querySelectorAll('svg g').length===4",200);
  async function click(id){await js("document.getElementById("+JSON.stringify(id)+").click()");}
  async function btn(name){await js("[...document.querySelectorAll('dialog button')].find(b=>b.textContent==="+JSON.stringify(name)+").click()");}
  async function tap(id){
@@ -43,13 +54,21 @@ async function run(){
  }
  await click('hint');assert.equal(await js("by('message').textContent.includes('clear')"),true);
  await tap(1);await tap(1);assert.equal(await js('state.lives'),2);await click('undo');assert.equal(await js('state.lives'),3);
+ // Reduced motion: a blocked arrow must stay visible and still; with motion on, the nudge plays once and is not replayed by later redraws.
+ const blockedView="(()=>{const g=document.querySelector('svg g[data-id=\"1\"]');return {opacity:getComputedStyle(g).opacity,recoil:g.classList.contains('recoil'),running:g.getAnimations().length}})()";
+ await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+ await js('act(1)');assert.deepEqual(await js(blockedView),{opacity:'1',recoil:false,running:0});await click('undo');
+ await send('Emulation.setEmulatedMedia',{features:[]});
+ await js('act(1)');assert.equal((await js(blockedView)).recoil,true);
+ await wait("!document.querySelector('svg g.recoil')");await js('render()');assert.deepEqual(await js(blockedView),{opacity:'1',recoil:false,running:0});
+ await click('undo');assert.equal(await js('state.lives'),3);
  await click('fit');assert.equal(await js('cam.z'),2);
  await tap(0);await wait('!busy');assert.equal(await js('state.live[0]'),false);
- await send('Page.reload',{});await wait("document.querySelectorAll('svg g').length===3");assert.equal(await js('cam.z'),2);
+ await send('Page.reload',{});await wait("document.querySelectorAll('svg g').length===3",200);assert.equal(await js('cam.z'),2);
  if(await js('state.paused'))await btn('Resume');
  await click('fit');await click('undo');for(let i=0;i<3;i++){await tap(1);await new Promise(r=>setTimeout(r,320));}
  await wait("document.querySelector('dialog[open] h2')?.textContent==='Out of lives'");await btn('Retry puzzle');
- await click('pause');await send('Page.reload',{});await wait("document.querySelector('dialog[open] h2')?.textContent==='Paused'");
+ await click('pause');await send('Page.reload',{});await wait("document.querySelector('dialog[open] h2')?.textContent==='Paused'",200);
  await btn('Resume');assert.equal(await js('state.paused'),false);
  while(await js("Engine.status(state)==='playing'")){await tap(await js('Engine.hint(board,state)'));await wait('!busy');}
  assert.equal(await js("by('sheetTitle').textContent"),'Board cleared');await btn('Next puzzle');
@@ -76,7 +95,7 @@ async function run(){
  // Recover the previous committed profile, including its puzzle and achievements.
  const previous=await js("JSON.parse(localStorage.getItem(storageKey+'.previous'))");
  await send('Page.addScriptToEvaluateOnNewDocument',{source:"localStorage.setItem('arrow-atlas-1','broken json')"});await send('Page.reload',{});
- await wait("document.querySelectorAll('svg g').length>0 && document.getElementById('message').textContent.includes('recovered')");
+ await wait("document.querySelectorAll('svg g').length>0 && document.getElementById('message').textContent.includes('recovered')",200);
  assert.equal(await js('index'),previous.sessions[previous.mode].index);
  assert.deepEqual(await js('book.wins'),previous.wins);
  if(await js('state.paused'))await btn('Resume');
@@ -101,7 +120,7 @@ async function run(){
  await btn('Done');
  assert.deepEqual(errors,[]);console.log('PASS Chromium UI: hint, double tap, undo, zoom, loss, retry, paused reload, progression, themes, Zen, Daily, adaptive Endless, silhouette, editor rejection and play, three viewport widths, gesture cancellation, pinch and previous-save recovery');
 }
-run().catch(e=>{console.error(e);process.exitCode=1;}).finally(()=>{chrome?.kill();server.close();});
+run().catch(e=>{console.error(e);process.exitCode=1;}).finally(shutdown);
 
 
 

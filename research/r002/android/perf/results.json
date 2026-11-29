@@ -1,0 +1,1003 @@
+{
+  "generated": "2026-11-28T13:28:44.603Z",
+  "meta": {
+    "started": "2026-11-28T13:17:07.093Z",
+    "finished": "2026-11-28T13:28:44.087Z",
+    "pid": "21406",
+    "changes": [
+      "svc power stayon usb (was stay_on_while_plugged_in=15)",
+      "restored stay_on_while_plugged_in=15"
+    ],
+    "modeBefore": null,
+    "displayMode": "  DisplayDeviceInfo{\"Built-in Screen\": uniqueId=\"local:4633128672291735932\", 1080 x 2340, modeId 1, renderFrameRate 120.00001, hasArrSupport false, frameRateCategoryRate FrameRateCategoryRate {normal=60.0, high=90.0}, supportedRefreshRates [120.00001, 60.000004, 40.0, 30.000002, 24.000002, 20.0], defaultModeId 1, userPreferredModeId -1, supportedModes [{id=1, parentModeId=-1, sfModeId=0, flags=, width=1080, height=2340, fps=120.00001, vsync=120.00001, alternativeRefreshRates=[60.0], supportedHdrTypes=[2, 3, 4]}, {id=2, parentModeId=-1, sfModeId=1, flags=, width=1080, height=2340, fps=60.0, vsync=60.0, alternativeRefreshRates=[120.00001], supportedHdrTypes=[2, 3, 4]}], colorMode 0, supportedColorModes [0, 7, 9], hdrCapabilities HdrCapabilities{mSupportedHdrTypes=[2, 3, 4], mMaxLuminance=450.0, mMaxAverageLuminance=120.0, mMinLuminance=5.0E-4}, isForceSdr false, allmSupported false, gameContentTypeSupported false, density 450, 403.411 x 401.594 dpi, appVsyncOff 0, presDeadline 9333333, cutout DisplayCutout{insets=Rect(0, 80 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(511, 22 - 569, 80), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=1080 displayHeight=2340 physicalDisplayWidth=1080 physicalDisplayHeight=2340 density={2.8125} cutoutSpec={M 0,0 M 0,7.822222222222222‬‬ a 10.31111111111111‬,10.31111111111111‬ 0 1,0 0,20.62222222222222‬ a 10.31111111111111‬,10.31111111111111‬ 0 1,0 0,-20.62222222222222‬ Z @dp} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={1.0}}} sideOverrides={}}, touch INTERNAL, rotation 0, type INTERNAL, address StablePhysical{id=4633128672291735932, port=124}, deviceProductInfo DeviceProductInfo{name=samsung lcd  , manufacturerPnpId=SAM, productId=0, modelYear=null, manufactureDate=ManufactureDate{week=16, year=2020}, connectionToSinkType=1, edidStructureMetadata=EdidStructureMetadata{version=0, revision=0}, videoInputType=0}, state ON, committedState ON, frameRateOverride , brightnessMinimum 0.0, brightnessMaximum 2.0, brightnessDefault 0.5019608, brightnessDim 0.043137256, hdrSdrRatio NaN, roundedCorners RoundedCorners{[RoundedCorner{position=TopLeft, radius=113, center=Point(113, 113)}, RoundedCorner{position=TopRight, radius=113, center=Point(967, 113)}, RoundedCorner{position=BottomRight, radius=113, center=Point(967, 2227)}, RoundedCorner{position=BottomLeft, radius=113, center=Point(113, 2227)}]}, FLAG_ALLOWED_TO_BE_DEFAULT_DISPLAY, FLAG_ROTATES_WITH_CONTENT, FLAG_SECURE, FLAG_SUPPORTS_PROTECTED_BUFFERS, FLAG_TRUSTED, installOrientation 0, displayShape DisplayShape{type=2, displayWidth=1080, displayHeight=2340, physicalPixelDisplaySizeRatio=1.0, rotation=0, offsetX=0, offsetY=0, scale=1.0}}\r\n    mActiveModeId=1\r\n    mActiveRenderFrameRate=120.00001\r\n    mBaseDisplayInfo=DisplayInfo{\"Built-in Screen\", displayId 0, displayGroupId 0, FLAG_SECURE, FLAG_SUPPORTS_PROTECTED_BUFFERS, FLAG_TRUSTED, FLAG_ALLOWS_CONTENT_MODE_SWITCH, real 1080 x 2340, largest app 1080 x 2340, smallest app 1080 x 2340, appVsyncOff 0, presDeadline 9333333, mode 1, renderFrameRate 120.00001, hasArrSupport false, frameRateCategoryRate FrameRateCategoryRate {normal=60.0, high=90.0}, supportedRefreshRates [120.00001, 60.000004, 40.0, 30.000002, 24.000002, 20.0], frameRateVelocityMapping [], defaultMode 1, REFRESH_RATE_MODE_SEAMLESS, userPreferredModeId -1, supportedModes [{id=1, parentModeId=-1, sfModeId=0, flags=, width=1080, height=2340, fps=120.00001, vsync=120.00001, alternativeRefreshRates=[60.0], supportedHdrTypes=[2, 3, 4]}, {id=2, parentModeId=-1, sfModeId=1, flags=, width=1080, height=2340, fps=60.0, vsync=60.0, alternativeRefreshRates=[120.00001], supportedHdrTypes=[2, 3, 4]}], hdrCapabilities HdrCapabilities{mSupportedHdrTypes=[2, 3, 4], mMaxLuminance=450.0, mMaxAverageLuminance=120.0, mMinLuminance=5.0E-4}, isForceSdr false, userDisabledHdrTypes [], minimalPostProcessingSupported false, rotation 0, state ON, committedState ON, type INTERNAL, uniqueId \"local:4633128672291735932\", app 1080 x 2340, density 450 (403.411 x 401.594) dpi, layerStack 0, colorMode 0, supportedColorModes [0, 7, 9], address StablePhysical{id=4633128672291735932, port=124}, deviceProductInfo DeviceProductInfo{name=samsung lcd  , manufacturerPnpId=SAM, productId=0, modelYear=null, manufactureDate=ManufactureDate{week=16, year=2020}, connectionToSinkType=1, edidStructureMetadata=EdidStructureMetadata{version=0, revision=0}, videoInputType=0}, removeMode 0, refreshRateOverride 0.0, brightnessMinimum 0.0, brightnessMaximum 2.0, brightnessDefault 0.5019608, brightnessDim 0.043137256, installOrientation ROTATION_0, layoutLimitedRefreshRate null, hdrSdrRatio not_available, thermalRefreshRateThrottling {}, thermalBrightnessThrottlingDataId default, canHostTasks true}\r\n    mOverrideDisplayInfo=DisplayInfo{\"Built-in Screen\", displayId 0, displayGroupId 0, FLAG_SECURE, FLAG_SUPPORTS_PROTECTED_BUFFERS, FLAG_TRUSTED, FLAG_ALLOWS_CONTENT_MODE_SWITCH, real 1080 x 2340, largest app 2340 x 2340, smallest app 1080 x 1080, appVsyncOff 0, presDeadline 9333333, mode 1, renderFrameRate 120.00001, hasArrSupport false, frameRateCategoryRate FrameRateCategoryRate {normal=60.0, high=90.0}, supportedRefreshRates [120.00001, 60.000004, 40.0, 30.000002, 24.000002, 20.0], frameRateVelocityMapping [], defaultMode 1, REFRESH_RATE_MODE_SEAMLESS, userPreferredModeId -1, supportedModes [{id=1, parentModeId=-1, sfModeId=0, flags=, width=1080, height=2340, fps=120.00001, vsync=120.00001, alternativeRefreshRates=[60.0], supportedHdrTypes=[2, 3, 4]}, {id=2, parentModeId=-1, sfModeId=1, flags=, width=1080, height=2340, fps=60.0, vsync=60.0, alternativeRefreshRates=[120.00001], supportedHdrTypes=[2, 3, 4]}], hdrCapabilities HdrCapabilities{mSupportedHdrTypes=[2, 3, 4], mMaxLuminance=450.0, mMaxAverageLuminance=120.0, mMinLuminance=5.0E-4}, isForceSdr false, userDisabledHdrTypes [], minimalPostProcessingSupported false, rotation 0, state ON, committedState ON, type INTERNAL, uniqueId \"local:4633128672291735932\", app 1080 x 2340, density 450 (403.411 x 401.594) dpi, layerStack 0, colorMode 0, supportedColorModes [0, 7, 9], address StablePhysical{id=4633128672291735932, port=124}, deviceProductInfo DeviceProductInfo{name=samsung lcd  , manufacturerPnpId=SAM, productId=0, modelYear=null, manufactureDate=ManufactureDate{week=16, year=2020}, connectionToSinkType=1, edidStructureMetadata=EdidStructureMetadata{version=0, revision=0}, videoInputType=0}, removeMode 0, refreshRateOverride 0.0, brightnessMinimum 0.0, brightnessMaximum 2.0, brightnessDefault 0.5019608, brightnessDim 0.043137256, installOrientation ROTATION_0, layoutLimitedRefreshRate null, hdrSdrRatio not_available, thermalRefreshRateThrottling {}, thermalBrightnessThrottlingDataId default, canHostTasks true}\r\n",
+    "keyguard": "    mShowingDream=false mDreamingLockscreen=false\r\n    isKeyguardShowing=false\r\n"
+  },
+  "coldStart": {
+    "runs": [
+      {
+        "i": 0,
+        "LaunchState": "COLD",
+        "TotalTime": 665,
+        "WaitTime": 671
+      },
+      {
+        "i": 1,
+        "LaunchState": "COLD",
+        "TotalTime": 619,
+        "WaitTime": 622
+      },
+      {
+        "i": 2,
+        "LaunchState": "COLD",
+        "TotalTime": 668,
+        "WaitTime": 671
+      },
+      {
+        "i": 3,
+        "LaunchState": "COLD",
+        "TotalTime": 616,
+        "WaitTime": 619
+      },
+      {
+        "i": 4,
+        "LaunchState": "COLD",
+        "TotalTime": 619,
+        "WaitTime": 626
+      }
+    ],
+    "TotalTime": {
+      "n": 5,
+      "p50": 619,
+      "p90": 668,
+      "p95": 668,
+      "p99": 668,
+      "max": 668,
+      "mean": 637.4
+    },
+    "WaitTime": {
+      "n": 5,
+      "p50": 626,
+      "p90": 671,
+      "p95": 671,
+      "p99": 671,
+      "max": 671,
+      "mean": 641.8
+    }
+  },
+  "framestats": {
+    "note": "HWUI framestats of the app window (UI thread + RenderThread incl. the WebView draw functor). Polled after every tap and de-duplicated by IntendedVsync; frames older than the 120-frame ring between polls are lost. Frame time = FrameCompleted - IntendedVsync.",
+    "framesTotalRows": 831,
+    "framesValid": 831,
+    "flaggedSkipped": 0,
+    "spanSec": 60.87,
+    "frameTimeMs": {
+      "n": 831,
+      "p50": 13.13,
+      "p90": 30.2,
+      "p95": 36.54,
+      "p99": 49.24,
+      "max": 62.64,
+      "mean": 17.08
+    },
+    "pctOver8_33": 93.26,
+    "pctOver16_7": 34.66,
+    "over33ms": 59,
+    "missedOwnFrameDeadline": 92,
+    "pctMissedOwnFrameDeadline": 11.07,
+    "frameIntervalMs": {
+      "n": 831,
+      "p50": 8.34,
+      "p90": 8.35,
+      "p95": 8.36,
+      "p99": 8.4,
+      "max": 8.56,
+      "mean": 8.34
+    },
+    "deadlineBudgetMs": {
+      "n": 831,
+      "p50": 24.95,
+      "p90": 33.22,
+      "p95": 33.33,
+      "p99": 41.72,
+      "max": 66.67,
+      "mean": 24.59
+    },
+    "uiThreadMs_IntendedVsyncToSyncQueued": {
+      "n": 831,
+      "p50": 3.24,
+      "p90": 9.06,
+      "p95": 11.63,
+      "p99": 23.18,
+      "max": 48.05,
+      "mean": 4.63
+    },
+    "renderThreadMs_SyncStartToFrameCompleted": {
+      "n": 831,
+      "p50": 9.2,
+      "p90": 12.6,
+      "p95": 15.32,
+      "p99": 34.42,
+      "max": 58.48,
+      "mean": 9.96
+    },
+    "gpuMs_IssueDrawToGpuCompleted": {
+      "n": 831,
+      "p50": 9.08,
+      "p90": 12.18,
+      "p95": 15.05,
+      "p99": 33.81,
+      "max": 58.43,
+      "mean": 9.78
+    },
+    "inputFrames": 35,
+    "inputProxyMs_HandleInputStartToFrameCompleted": {
+      "n": 35,
+      "p50": 31.65,
+      "p90": 44.5,
+      "p95": 49.49,
+      "p99": 60.32,
+      "max": 60.32,
+      "mean": 30.21
+    }
+  },
+  "play60": {
+    "gfxinfo": {
+      "totalFrames": 831,
+      "janky": 86,
+      "jankyPct": 10.35,
+      "jankyLegacy": 516,
+      "p50": 12,
+      "p90": 21,
+      "p95": 29,
+      "p99": 40,
+      "missedVsync": 12,
+      "highInputLatency": 1465,
+      "slowUi": 51,
+      "slowBitmap": 0,
+      "slowDraw": 85,
+      "deadlineMissed": 86,
+      "gpuP50": 4,
+      "gpuP90": 6,
+      "gpuP95": 7,
+      "gpuP99": 8,
+      "histogram": {
+        "frames": 831,
+        "overBucket9ms": 689,
+        "overBucket17ms": 153,
+        "overBucket34ms": 22,
+        "maxBucketMs": 61
+      }
+    },
+    "meminfo": {
+      "totalPssKiB": 179493,
+      "totalRssKiB": 315042,
+      "javaHeapKiB": 26516,
+      "nativeHeapKiB": 33496,
+      "graphicsKiB": 61634,
+      "codeKiB": 16816,
+      "webViews": 1,
+      "views": 7
+    },
+    "driver": {
+      "wallMs": 60834,
+      "taps": 33,
+      "uiDumps": 9,
+      "boardsCleared": 1,
+      "panels": [
+        "Next puzzle"
+      ]
+    },
+    "cpu": {
+      "appTicks": 1433,
+      "wallSec": 61.3,
+      "appCpuPctOfOneCore": 23.38,
+      "note": "CLK_TCK assumed 100"
+    },
+    "topThreadsRaw": [
+      "800%cpu 4%user 4%nice 19%sys 767%idle 0%iow 4%irq 4%sirq 0%host",
+      "21714 u0_a427 16 -4 39G 279M 198M S 0.0 3.7 0:00.00 mali-compiler studio.arrowpuzzle.game",
+      "21530 u0_a427 20 0 39G 279M 198M S 0.0 3.7 0:00.29 binder:21406_4 studio.arrowpuzzle.game",
+      "21502 u0_a427 20 0 39G 279M 198M S 0.0 3.7 0:00.11 binder:21406_3 studio.arrowpuzzle.game",
+      "21500 u0_a427 20 0 39G 279M 198M S 0.0 3.7 0:00.00 ThreadPoolSingl studio.arrowpuzzle.game",
+      "21494 u0_a427 20 0 39G 279M 198M S 0.0 3.7 0:00.00 SurfaceSyncGrou studio.arrowpuzzle.game",
+      "21490 u0_a427 20 0 39G 279M 198M S 0.0 3.7 0:00.00 ThreadPoolSingl studio.arrowpuzzle.game",
+      "21492 u0_a427 20 0 39G 279M 198M S 0.0 3.7 0:00.00 CameraAvailabil studio.arrowpuzzle.game",
+      "21482 u0_a427 18 -2 39G 279M 198M S 0.0 3.7 0:00.00 hwuiTask1 studio.arrowpuzzle.game",
+      "21480 u0_a427 20 0 39G 279M 198M S 0.0 3.7 0:00.00 ProtoLogBackgro studio.arrowpuzzle.game",
+      "21481 u0_a427 18 -2 39G 279M 198M S 0.0 3.7 0:00.00 hwuiTask0 studio.arrowpuzzle.game",
+      "21478 u0_a427 20 0 39G 279M 198M S 0.0 3.7 0:00.00 SAFE_BROWSING_A studio.arrowpuzzle.game"
+    ]
+  },
+  "sustained": [
+    {
+      "minute": 0,
+      "tag": "s00",
+      "gfx": {
+        "totalFrames": 831,
+        "janky": 86,
+        "jankyPct": 10.35,
+        "jankyLegacy": 516,
+        "p50": 12,
+        "p90": 21,
+        "p95": 29,
+        "p99": 40,
+        "missedVsync": 12,
+        "highInputLatency": 1465,
+        "slowUi": 51,
+        "slowBitmap": 0,
+        "slowDraw": 85,
+        "deadlineMissed": 86,
+        "gpuP50": 4,
+        "gpuP90": 6,
+        "gpuP95": 7,
+        "gpuP99": 8,
+        "histogram": {
+          "frames": 831,
+          "overBucket9ms": 689,
+          "overBucket17ms": 153,
+          "overBucket34ms": 22,
+          "maxBucketMs": 61
+        }
+      },
+      "mem": {
+        "totalPssKiB": 132786,
+        "totalRssKiB": 271754,
+        "javaHeapKiB": 9912,
+        "nativeHeapKiB": 33152,
+        "graphicsKiB": 29718,
+        "codeKiB": 16788,
+        "webViews": 1,
+        "views": 7
+      },
+      "thermal": {
+        "status": 0,
+        "temps": {
+          "AP": 35.6,
+          "BAT": 34.2,
+          "MAINBATRAW": 34.2,
+          "PA": 35.7,
+          "SKIN": 34.7,
+          "SUBBAT": 0,
+          "USB": 34.4
+        }
+      },
+      "batteryC": 34.2,
+      "threads": 60,
+      "rssKiB": 257484,
+      "cpuMaxFreqKHz": [
+        2002000,
+        2400000
+      ]
+    },
+    {
+      "minute": 1,
+      "tag": "s01",
+      "gfx": {
+        "totalFrames": 1133,
+        "janky": 93,
+        "jankyPct": 8.21,
+        "jankyLegacy": 650,
+        "p50": 12,
+        "p90": 19,
+        "p95": 23,
+        "p99": 32,
+        "missedVsync": 13,
+        "highInputLatency": 2046,
+        "slowUi": 48,
+        "slowBitmap": 0,
+        "slowDraw": 92,
+        "deadlineMissed": 93,
+        "gpuP50": 4,
+        "gpuP90": 7,
+        "gpuP95": 8,
+        "gpuP99": 8,
+        "histogram": {
+          "frames": 1133,
+          "overBucket9ms": 978,
+          "overBucket17ms": 157,
+          "overBucket34ms": 7,
+          "maxBucketMs": 53
+        }
+      },
+      "mem": {
+        "totalPssKiB": 171185,
+        "totalRssKiB": 310298,
+        "javaHeapKiB": 23208,
+        "nativeHeapKiB": 33836,
+        "graphicsKiB": 53486,
+        "codeKiB": 17000,
+        "webViews": 1,
+        "views": 7
+      },
+      "thermal": {
+        "status": 0,
+        "temps": {
+          "AP": 36.5,
+          "BAT": 34.2,
+          "MAINBATRAW": 34.3,
+          "PA": 35.8,
+          "SKIN": 34.8,
+          "SUBBAT": 0,
+          "USB": 34.5
+        }
+      },
+      "batteryC": 34.3,
+      "taps": 38,
+      "threads": 60,
+      "rssKiB": 293188,
+      "appCpuPctOfOneCore": 32.27,
+      "sandboxedRendererCpuSec": [
+        {
+          "pid": 21442,
+          "name": "com.google.android.webview:sandboxed_process0:org.chromium.c",
+          "deltaSec": 11
+        }
+      ],
+      "cpuMaxFreqKHz": [
+        2002000,
+        2400000
+      ]
+    },
+    {
+      "minute": 2,
+      "tag": "s02",
+      "gfx": {
+        "totalFrames": 758,
+        "janky": 103,
+        "jankyPct": 13.59,
+        "jankyLegacy": 444,
+        "p50": 11,
+        "p90": 20,
+        "p95": 25,
+        "p99": 44,
+        "missedVsync": 6,
+        "highInputLatency": 1285,
+        "slowUi": 42,
+        "slowBitmap": 0,
+        "slowDraw": 101,
+        "deadlineMissed": 103,
+        "gpuP50": 4,
+        "gpuP90": 7,
+        "gpuP95": 7,
+        "gpuP99": 8,
+        "histogram": {
+          "frames": 758,
+          "overBucket9ms": 639,
+          "overBucket17ms": 119,
+          "overBucket34ms": 16,
+          "maxBucketMs": 48
+        }
+      },
+      "mem": {
+        "totalPssKiB": 164820,
+        "totalRssKiB": 303994,
+        "javaHeapKiB": 19480,
+        "nativeHeapKiB": 33836,
+        "graphicsKiB": 51130,
+        "codeKiB": 17004,
+        "webViews": 1,
+        "views": 7
+      },
+      "thermal": {
+        "status": 0,
+        "temps": {
+          "AP": 35.9,
+          "BAT": 34.2,
+          "MAINBATRAW": 34.2,
+          "PA": 35.7,
+          "SKIN": 34.7,
+          "SUBBAT": 0,
+          "USB": 34.4
+        }
+      },
+      "batteryC": 34.2,
+      "taps": 31,
+      "threads": 61,
+      "rssKiB": 259956,
+      "appCpuPctOfOneCore": 20.83,
+      "sandboxedRendererCpuSec": [
+        {
+          "pid": 21442,
+          "name": "com.google.android.webview:sandboxed_process0:org.chromium.c",
+          "deltaSec": 7
+        }
+      ],
+      "cpuMaxFreqKHz": [
+        2002000,
+        2400000
+      ]
+    },
+    {
+      "minute": 3,
+      "tag": "s03",
+      "gfx": {
+        "totalFrames": 570,
+        "janky": 44,
+        "jankyPct": 7.72,
+        "jankyLegacy": 362,
+        "p50": 12,
+        "p90": 22,
+        "p95": 30,
+        "p99": 42,
+        "missedVsync": 1,
+        "highInputLatency": 1048,
+        "slowUi": 22,
+        "slowBitmap": 0,
+        "slowDraw": 43,
+        "deadlineMissed": 44,
+        "gpuP50": 4,
+        "gpuP90": 7,
+        "gpuP95": 8,
+        "gpuP99": 9,
+        "histogram": {
+          "frames": 570,
+          "overBucket9ms": 523,
+          "overBucket17ms": 103,
+          "overBucket34ms": 20,
+          "maxBucketMs": 46
+        }
+      },
+      "mem": {
+        "totalPssKiB": 162816,
+        "totalRssKiB": 301990,
+        "javaHeapKiB": 16608,
+        "nativeHeapKiB": 34124,
+        "graphicsKiB": 51578,
+        "codeKiB": 17004,
+        "webViews": 1,
+        "views": 7
+      },
+      "thermal": {
+        "status": 0,
+        "temps": {
+          "AP": 35.3,
+          "BAT": 34.2,
+          "MAINBATRAW": 34.3,
+          "PA": 35.2,
+          "SKIN": 34.5,
+          "SUBBAT": 0,
+          "USB": 34.5
+        }
+      },
+      "batteryC": 34.2,
+      "taps": 23,
+      "threads": 61,
+      "rssKiB": 259828,
+      "appCpuPctOfOneCore": 15.74,
+      "sandboxedRendererCpuSec": [
+        {
+          "pid": 21442,
+          "name": "com.google.android.webview:sandboxed_process0:org.chromium.c",
+          "deltaSec": 6
+        }
+      ],
+      "cpuMaxFreqKHz": [
+        2002000,
+        2400000
+      ]
+    },
+    {
+      "minute": 4,
+      "tag": "s04",
+      "gfx": {
+        "totalFrames": 848,
+        "janky": 60,
+        "jankyPct": 7.08,
+        "jankyLegacy": 305,
+        "p50": 11,
+        "p90": 17,
+        "p95": 22,
+        "p99": 42,
+        "missedVsync": 3,
+        "highInputLatency": 1489,
+        "slowUi": 23,
+        "slowBitmap": 0,
+        "slowDraw": 59,
+        "deadlineMissed": 60,
+        "gpuP50": 4,
+        "gpuP90": 7,
+        "gpuP95": 7,
+        "gpuP99": 8,
+        "histogram": {
+          "frames": 848,
+          "overBucket9ms": 519,
+          "overBucket17ms": 82,
+          "overBucket34ms": 18,
+          "maxBucketMs": 61
+        }
+      },
+      "mem": {
+        "totalPssKiB": 160777,
+        "totalRssKiB": 299994,
+        "javaHeapKiB": 19928,
+        "nativeHeapKiB": 34344,
+        "graphicsKiB": 46018,
+        "codeKiB": 17032,
+        "webViews": 1,
+        "views": 7
+      },
+      "thermal": {
+        "status": 0,
+        "temps": {
+          "AP": 36.1,
+          "BAT": 34.4,
+          "MAINBATRAW": 34.3,
+          "PA": 35.5,
+          "SKIN": 34.7,
+          "SUBBAT": 0,
+          "USB": 34.4
+        }
+      },
+      "batteryC": 34.2,
+      "taps": 23,
+      "threads": 61,
+      "rssKiB": 260528,
+      "appCpuPctOfOneCore": 20.3,
+      "sandboxedRendererCpuSec": [
+        {
+          "pid": 21442,
+          "name": "com.google.android.webview:sandboxed_process0:org.chromium.c",
+          "deltaSec": 8
+        }
+      ],
+      "cpuMaxFreqKHz": [
+        2002000,
+        2400000
+      ]
+    },
+    {
+      "minute": 5,
+      "tag": "s05",
+      "gfx": {
+        "totalFrames": 1045,
+        "janky": 99,
+        "jankyPct": 9.47,
+        "jankyLegacy": 429,
+        "p50": 11,
+        "p90": 17,
+        "p95": 21,
+        "p99": 36,
+        "missedVsync": 5,
+        "highInputLatency": 1787,
+        "slowUi": 30,
+        "slowBitmap": 0,
+        "slowDraw": 82,
+        "deadlineMissed": 99,
+        "gpuP50": 4,
+        "gpuP90": 6,
+        "gpuP95": 7,
+        "gpuP99": 8,
+        "histogram": {
+          "frames": 1045,
+          "overBucket9ms": 586,
+          "overBucket17ms": 98,
+          "overBucket34ms": 12,
+          "maxBucketMs": 48
+        }
+      },
+      "mem": {
+        "totalPssKiB": 175158,
+        "totalRssKiB": 314910,
+        "javaHeapKiB": 22056,
+        "nativeHeapKiB": 34984,
+        "graphicsKiB": 57970,
+        "codeKiB": 16688,
+        "webViews": 1,
+        "views": 7
+      },
+      "thermal": {
+        "status": 0,
+        "temps": {
+          "AP": 36.5,
+          "BAT": 34.3,
+          "MAINBATRAW": 34.3,
+          "PA": 35.8,
+          "SKIN": 34.8,
+          "SUBBAT": 0,
+          "USB": 34.5
+        }
+      },
+      "batteryC": 34.2,
+      "taps": 32,
+      "threads": 61,
+      "rssKiB": 281340,
+      "appCpuPctOfOneCore": 26.49,
+      "sandboxedRendererCpuSec": [
+        {
+          "pid": 21442,
+          "name": "com.google.android.webview:sandboxed_process0:org.chromium.c",
+          "deltaSec": 9
+        }
+      ],
+      "cpuMaxFreqKHz": [
+        2002000,
+        2400000
+      ]
+    },
+    {
+      "minute": 6,
+      "tag": "s06",
+      "gfx": {
+        "totalFrames": 1123,
+        "janky": 119,
+        "jankyPct": 10.6,
+        "jankyLegacy": 394,
+        "p50": 11,
+        "p90": 19,
+        "p95": 24,
+        "p99": 36,
+        "missedVsync": 12,
+        "highInputLatency": 1912,
+        "slowUi": 51,
+        "slowBitmap": 0,
+        "slowDraw": 108,
+        "deadlineMissed": 119,
+        "gpuP50": 4,
+        "gpuP90": 7,
+        "gpuP95": 7,
+        "gpuP99": 9,
+        "histogram": {
+          "frames": 1123,
+          "overBucket9ms": 629,
+          "overBucket17ms": 132,
+          "overBucket34ms": 18,
+          "maxBucketMs": 69
+        }
+      },
+      "mem": {
+        "totalPssKiB": 153728,
+        "totalRssKiB": 293562,
+        "javaHeapKiB": 23368,
+        "nativeHeapKiB": 35012,
+        "graphicsKiB": 35198,
+        "codeKiB": 16584,
+        "webViews": 1,
+        "views": 7
+      },
+      "thermal": {
+        "status": 0,
+        "temps": {
+          "AP": 36.7,
+          "BAT": 34.3,
+          "MAINBATRAW": 34.3,
+          "PA": 36.2,
+          "SKIN": 34.9,
+          "SUBBAT": 0,
+          "USB": 34.5
+        }
+      },
+      "batteryC": 34.3,
+      "taps": 36,
+      "threads": 61,
+      "rssKiB": 268176,
+      "appCpuPctOfOneCore": 27.25,
+      "sandboxedRendererCpuSec": [
+        {
+          "pid": 21442,
+          "name": "com.google.android.webview:sandboxed_process0:org.chromium.c",
+          "deltaSec": 10
+        }
+      ],
+      "cpuMaxFreqKHz": [
+        2002000,
+        2400000
+      ]
+    },
+    {
+      "minute": 7,
+      "tag": "s07",
+      "gfx": {
+        "totalFrames": 319,
+        "janky": 42,
+        "jankyPct": 13.17,
+        "jankyLegacy": 160,
+        "p50": 11,
+        "p90": 22,
+        "p95": 25,
+        "p99": 32,
+        "missedVsync": 4,
+        "highInputLatency": 557,
+        "slowUi": 19,
+        "slowBitmap": 0,
+        "slowDraw": 42,
+        "deadlineMissed": 42,
+        "gpuP50": 4,
+        "gpuP90": 7,
+        "gpuP95": 8,
+        "gpuP99": 8,
+        "histogram": {
+          "frames": 319,
+          "overBucket9ms": 299,
+          "overBucket17ms": 54,
+          "overBucket34ms": 0,
+          "maxBucketMs": 34
+        }
+      },
+      "mem": {
+        "totalPssKiB": 149669,
+        "totalRssKiB": 289506,
+        "javaHeapKiB": 14112,
+        "nativeHeapKiB": 34880,
+        "graphicsKiB": 40862,
+        "codeKiB": 16584,
+        "webViews": 1,
+        "views": 7
+      },
+      "thermal": {
+        "status": 0,
+        "temps": {
+          "AP": 35.5,
+          "BAT": 34.2,
+          "MAINBATRAW": 34.3,
+          "PA": 35.4,
+          "SKIN": 34.6,
+          "SUBBAT": 0,
+          "USB": 34.3
+        }
+      },
+      "batteryC": 34.2,
+      "taps": 25,
+      "threads": 61,
+      "rssKiB": 267388,
+      "appCpuPctOfOneCore": 10.2,
+      "sandboxedRendererCpuSec": [
+        {
+          "pid": 3236,
+          "name": "com.google.android.webview:sandboxed_process0:org.chromium.c",
+          "deltaSec": 1
+        },
+        {
+          "pid": 21442,
+          "name": "com.google.android.webview:sandboxed_process0:org.chromium.c",
+          "deltaSec": 3
+        }
+      ],
+      "cpuMaxFreqKHz": [
+        2002000,
+        2400000
+      ]
+    },
+    {
+      "minute": 8,
+      "tag": "s08",
+      "gfx": {
+        "totalFrames": 333,
+        "janky": 49,
+        "jankyPct": 14.71,
+        "jankyLegacy": 173,
+        "p50": 11,
+        "p90": 23,
+        "p95": 25,
+        "p99": 30,
+        "missedVsync": 4,
+        "highInputLatency": 570,
+        "slowUi": 29,
+        "slowBitmap": 0,
+        "slowDraw": 49,
+        "deadlineMissed": 49,
+        "gpuP50": 3,
+        "gpuP90": 6,
+        "gpuP95": 6,
+        "gpuP99": 7,
+        "histogram": {
+          "frames": 333,
+          "overBucket9ms": 235,
+          "overBucket17ms": 76,
+          "overBucket34ms": 2,
+          "maxBucketMs": 36
+        }
+      },
+      "mem": {
+        "totalPssKiB": 145940,
+        "totalRssKiB": 285802,
+        "javaHeapKiB": 14324,
+        "nativeHeapKiB": 34960,
+        "graphicsKiB": 37002,
+        "codeKiB": 16612,
+        "webViews": 1,
+        "views": 7
+      },
+      "thermal": {
+        "status": 0,
+        "temps": {
+          "AP": 36.2,
+          "BAT": 34.3,
+          "MAINBATRAW": 34.2,
+          "PA": 35.6,
+          "SKIN": 34.7,
+          "SUBBAT": 0,
+          "USB": 34.3
+        }
+      },
+      "batteryC": 34.3,
+      "taps": 26,
+      "threads": 61,
+      "rssKiB": 267036,
+      "appCpuPctOfOneCore": 10.84,
+      "sandboxedRendererCpuSec": [
+        {
+          "pid": 21442,
+          "name": "com.google.android.webview:sandboxed_process0:org.chromium.c",
+          "deltaSec": 4
+        }
+      ],
+      "cpuMaxFreqKHz": [
+        2002000,
+        2400000
+      ]
+    },
+    {
+      "minute": 9,
+      "tag": "s09",
+      "gfx": {
+        "totalFrames": 342,
+        "janky": 45,
+        "jankyPct": 13.16,
+        "jankyLegacy": 140,
+        "p50": 11,
+        "p90": 22,
+        "p95": 26,
+        "p99": 32,
+        "missedVsync": 2,
+        "highInputLatency": 596,
+        "slowUi": 30,
+        "slowBitmap": 0,
+        "slowDraw": 45,
+        "deadlineMissed": 45,
+        "gpuP50": 5,
+        "gpuP90": 7,
+        "gpuP95": 8,
+        "gpuP99": 8,
+        "histogram": {
+          "frames": 342,
+          "overBucket9ms": 319,
+          "overBucket17ms": 60,
+          "overBucket34ms": 0,
+          "maxBucketMs": 34
+        }
+      },
+      "mem": {
+        "totalPssKiB": 144391,
+        "totalRssKiB": 284258,
+        "javaHeapKiB": 14452,
+        "nativeHeapKiB": 35084,
+        "graphicsKiB": 34946,
+        "codeKiB": 16612,
+        "webViews": 1,
+        "views": 7
+      },
+      "thermal": {
+        "status": 0,
+        "temps": {
+          "AP": 35.5,
+          "BAT": 34.2,
+          "MAINBATRAW": 34.2,
+          "PA": 35.3,
+          "SKIN": 34.5,
+          "SUBBAT": 0,
+          "USB": 34.3
+        }
+      },
+      "batteryC": 34.2,
+      "taps": 26,
+      "threads": 61,
+      "rssKiB": 268084,
+      "appCpuPctOfOneCore": 10.55,
+      "sandboxedRendererCpuSec": [
+        {
+          "pid": 21442,
+          "name": "com.google.android.webview:sandboxed_process0:org.chromium.c",
+          "deltaSec": 3
+        }
+      ],
+      "cpuMaxFreqKHz": [
+        2002000,
+        2400000
+      ]
+    }
+  ],
+  "sustainedSummary": {
+    "minutes": 9,
+    "pssKiB": {
+      "first": 132786,
+      "last": 144391,
+      "min": 132786,
+      "max": 175158
+    },
+    "batteryC": {
+      "first": 34.2,
+      "last": 34.2,
+      "max": 34.3
+    },
+    "thermalStatus": [
+      0
+    ],
+    "jankyPctPerMin": [
+      8.21,
+      13.59,
+      7.72,
+      7.08,
+      9.47,
+      10.6,
+      13.17,
+      14.71,
+      13.16
+    ],
+    "p90PerMin": [
+      19,
+      20,
+      22,
+      17,
+      17,
+      19,
+      22,
+      23,
+      22
+    ],
+    "p99PerMin": [
+      32,
+      44,
+      42,
+      42,
+      36,
+      36,
+      32,
+      30,
+      32
+    ],
+    "framesPerMin": [
+      1133,
+      758,
+      570,
+      848,
+      1045,
+      1123,
+      319,
+      333,
+      342
+    ],
+    "appCpuPctPerMin": [
+      32.27,
+      20.83,
+      15.74,
+      20.3,
+      26.49,
+      27.25,
+      10.2,
+      10.84,
+      10.55
+    ],
+    "tapsPerMin": [
+      38,
+      31,
+      23,
+      23,
+      32,
+      36,
+      25,
+      26,
+      26
+    ],
+    "cpuMaxFreqSets": [
+      "[2002000,2400000]"
+    ]
+  },
+  "instrumentationComparison": {
+    "source": "research/r002/android/instrumentation-run1.log",
+    "rafIntervalMs": {
+      "p50": 8.3,
+      "p95": 8.5,
+      "p99": 16.7,
+      "max": 66.8,
+      "samples": 744
+    },
+    "pointerUpToNextRafMs": {
+      "p50": 11.5,
+      "p95": 18,
+      "max": 18,
+      "samples": 17
+    },
+    "appPssKiB": 204749
+  },
+  "crashBufferMentionsApp": false
+}

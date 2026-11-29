@@ -1,0 +1,58 @@
+{
+  "artifactSha256": "a0cc56a1b8d49fcc0b6795ec03a112e7319396e8ade6b5caa82ab9eaf5518abb",
+  "hint": {
+    "uses": 2,
+    "live": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "lives": 3,
+    "ray": true
+  },
+  "win": [
+    "Next puzzle",
+    "Puzzle library",
+    "Play again"
+  ],
+  "xp": 40,
+  "afterBack": {
+    "won": "won",
+    "dialog": false,
+    "visibleNext": false,
+    "xp": 40
+  },
+  "adventureSelected": [
+    [
+      "Exit ↗",
+      true
+    ],
+    [
+      "Rotate ↻",
+      true
+    ],
+    [
+      "Flip ⇄",
+      false
+    ]
+  ],
+  "timeAttack": {
+    "elapsedMs": 90629,
+    "expired": {
+      "title": "Time expired",
+      "t": 0,
+      "engine": "playing",
+      "actions": [
+        "Retry Time Attack",
+        "Switch to Classic"
+      ]
+    },
+    "retry": {
+      "t": 90,
+      "lives": 3,
+      "dialog": false
+    }
+  },
+  "pageErrors": []
+}

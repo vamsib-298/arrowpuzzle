@@ -37,4 +37,18 @@ const hitMid = T.pickIndexed(29, 25, idxClose, 17, 4, { scale: 1.0 });
 assert.equal(hitMid.id, -2);
 assert.equal(hitMid.ambiguous, true);
 
+// R002-04J: a zero-area head triangle (head == prev, or collinear corners) must not contain every point.
+const degenerateTri = T.arrowHeadTriangle([43, 15], [43, 15], 7, 5);
+assert.equal(T.triangleDistance(43, 15, ...degenerateTri), 0);
+assert.equal(T.triangleDistance(1000, -1000, ...degenerateTri), Math.hypot(957, 1015));
+assert.equal(T.triangleDistance(30, 0, [0, 0], [10, 0], [20, 0]), 10);
+assert.equal(T.triangleDistance(15, 0, [0, 0], [10, 0], [20, 0]), 0);
+const idxDegenerate = T.buildIndex([
+  { id: 20, lines: [[[15, 15], [71, 15], [71, 15]]] }, // duplicated tail point -> zero-length head direction
+  { id: 21, lines: [[[15, 43], [71, 43]]] }
+], { pad: 15, gap: 28 });
+const hitDegenerate = T.pickIndexed(40, 30, idxDegenerate, 16, 4, { scale: 1 });
+assert.equal(hitDegenerate.id, 21, 'nearest shaft (13 units) wins over a degenerate head 15 units away');
+assert.equal(hitDegenerate.distanceCss, 13);
+
 console.log(JSON.stringify({touchCases:100000,ambiguous,empty,lengthChecks:61,indexedBuckets:idx.buckets.size,headTriangleAndAmbiguityPass:true}));

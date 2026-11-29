@@ -1,0 +1,2819 @@
+{
+ "meta": {
+  "agent": "P05-REV",
+  "node": "v26.13.0",
+  "started": "2026-11-28T13:30:01.319Z",
+  "command": "node research\\r002\\puzzles\\reversible_conservation.cjs",
+  "conventions": "arr[pos]=token; tap = cyclic shift of tokens one step along the pivot ray segment; distances are tap counts",
+  "totalMs": 169448,
+  "finished": "2026-11-28T13:32:50.767Z"
+ },
+ "literatureChecked": [],
+ "variantA": [
+  {
+   "name": "rows3 (3x3, 3 row pivots k=3)",
+   "positions": 9,
+   "pivots": [
+    "00R3",
+    "01R3",
+    "02R3"
+   ],
+   "generatorCycleLengths": [
+    3,
+    3,
+    3
+   ],
+   "schreierSims": {
+    "order": "27",
+    "base": [
+     0,
+     3,
+     6
+    ],
+    "basicOrbitSizes": [
+     3,
+     3,
+     3
+    ],
+    "strongGens": 3,
+    "schreierGensSifted": 18,
+    "ms": 5
+   },
+   "structure": {
+    "movedPoints": 9,
+    "orbitSizes": [
+     3,
+     3,
+     3
+    ],
+    "allGeneratorsEven": true,
+    "label": "other"
+   },
+   "bfs": {
+    "arrangementsEnumerated": 362880,
+    "reachedFwd": 27,
+    "reachedBoth": 27,
+    "godsNumberFwdTaps": 6,
+    "godsNumberWithInverseTaps": 3,
+    "histFwd": [
+     1,
+     3,
+     6,
+     7,
+     6,
+     3,
+     1
+    ],
+    "histBoth": [
+     1,
+     6,
+     12,
+     8
+    ]
+   },
+   "orderEqualsBfs": true,
+   "membershipMismatches": 0,
+   "oddPermutationsReached": 0,
+   "ms": 4269
+  },
+  {
+   "name": "loop2x3 (rows k=3, cols k=2)",
+   "positions": 6,
+   "pivots": [
+    "00R3",
+    "01R3",
+    "00D2",
+    "10D2",
+    "20D2"
+   ],
+   "generatorCycleLengths": [
+    3,
+    3,
+    2,
+    2,
+    2
+   ],
+   "schreierSims": {
+    "order": "720",
+    "base": [
+     0,
+     3,
+     1,
+     2,
+     4
+    ],
+    "basicOrbitSizes": [
+     6,
+     5,
+     4,
+     3,
+     2
+    ],
+    "strongGens": 7,
+    "schreierGensSifted": 110,
+    "ms": 3
+   },
+   "structure": {
+    "movedPoints": 6,
+    "orbitSizes": [
+     6
+    ],
+    "allGeneratorsEven": false,
+    "label": "Sym(6)"
+   },
+   "bfs": {
+    "arrangementsEnumerated": 720,
+    "reachedFwd": 720,
+    "reachedBoth": 720,
+    "godsNumberFwdTaps": 7,
+    "godsNumberWithInverseTaps": 7,
+    "histFwd": [
+     1,
+     5,
+     18,
+     60,
+     156,
+     279,
+     182,
+     19
+    ],
+    "histBoth": [
+     1,
+     7,
+     31,
+     115,
+     274,
+     253,
+     36,
+     3
+    ]
+   },
+   "orderEqualsBfs": true,
+   "membershipMismatches": 0,
+   "oddPermutationsReached": 360,
+   "ms": 89
+  },
+  {
+   "name": "ring8 2 pivots k=3",
+   "positions": 8,
+   "pivots": [
+    "00R3",
+    "20D3"
+   ],
+   "generatorCycleLengths": [
+    3,
+    3
+   ],
+   "schreierSims": {
+    "order": "60",
+    "base": [
+     0,
+     2,
+     1
+    ],
+    "basicOrbitSizes": [
+     5,
+     4,
+     3
+    ],
+    "strongGens": 3,
+    "schreierGensSifted": 33,
+    "ms": 0
+   },
+   "structure": {
+    "movedPoints": 5,
+    "orbitSizes": [
+     5
+    ],
+    "allGeneratorsEven": true,
+    "label": "Alt(5)"
+   },
+   "bfs": {
+    "arrangementsEnumerated": 40320,
+    "reachedFwd": 60,
+    "reachedBoth": 60,
+    "godsNumberFwdTaps": 8,
+    "godsNumberWithInverseTaps": 6,
+    "histFwd": [
+     1,
+     2,
+     4,
+     6,
+     10,
+     15,
+     16,
+     5,
+     1
+    ],
+    "histBoth": [
+     1,
+     4,
+     8,
+     16,
+     24,
+     6,
+     1
+    ]
+   },
+   "orderEqualsBfs": true,
+   "membershipMismatches": 0,
+   "oddPermutationsReached": 0,
+   "ms": 472
+  },
+  {
+   "name": "ring8 4 corner pivots k=3",
+   "positions": 8,
+   "pivots": [
+    "00R3",
+    "20D3",
+    "22L3",
+    "02U3"
+   ],
+   "generatorCycleLengths": [
+    3,
+    3,
+    3,
+    3
+   ],
+   "schreierSims": {
+    "order": "20160",
+    "base": [
+     0,
+     2,
+     5,
+     4,
+     1,
+     3
+    ],
+    "basicOrbitSizes": [
+     8,
+     7,
+     6,
+     5,
+     4,
+     3
+    ],
+    "strongGens": 9,
+    "schreierGensSifted": 319,
+    "ms": 22
+   },
+   "structure": {
+    "movedPoints": 8,
+    "orbitSizes": [
+     8
+    ],
+    "allGeneratorsEven": true,
+    "label": "Alt(8)"
+   },
+   "bfs": {
+    "arrangementsEnumerated": 40320,
+    "reachedFwd": 20160,
+    "reachedBoth": 20160,
+    "godsNumberFwdTaps": 12,
+    "godsNumberWithInverseTaps": 9,
+    "histFwd": [
+     1,
+     4,
+     14,
+     44,
+     140,
+     424,
+     1165,
+     2779,
+     5224,
+     6269,
+     3567,
+     522,
+     7
+    ],
+    "histBoth": [
+     1,
+     8,
+     40,
+     192,
+     864,
+     3200,
+     7984,
+     7119,
+     740,
+     12
+    ]
+   },
+   "orderEqualsBfs": true,
+   "membershipMismatches": 0,
+   "oddPermutationsReached": 0,
+   "ms": 2059
+  },
+  {
+   "name": "loop3 partial (rows0,1 cols0,1 k=3)",
+   "positions": 9,
+   "pivots": [
+    "00R3",
+    "01R3",
+    "00D3",
+    "10D3"
+   ],
+   "generatorCycleLengths": [
+    3,
+    3,
+    3,
+    3
+   ],
+   "schreierSims": {
+    "order": "20160",
+    "base": [
+     0,
+     3,
+     1,
+     4,
+     2,
+     5
+    ],
+    "basicOrbitSizes": [
+     8,
+     7,
+     6,
+     5,
+     4,
+     3
+    ],
+    "strongGens": 10,
+    "schreierGensSifted": 285,
+    "ms": 7
+   },
+   "structure": {
+    "movedPoints": 8,
+    "orbitSizes": [
+     8
+    ],
+    "allGeneratorsEven": true,
+    "label": "Alt(8)"
+   },
+   "bfs": {
+    "arrangementsEnumerated": 362880,
+    "reachedFwd": 20160,
+    "reachedBoth": 20160,
+    "godsNumberFwdTaps": 12,
+    "godsNumberWithInverseTaps": 9,
+    "histFwd": [
+     1,
+     4,
+     14,
+     44,
+     140,
+     432,
+     1246,
+     3114,
+     5958,
+     6539,
+     2452,
+     210,
+     6
+    ],
+    "histBoth": [
+     1,
+     8,
+     40,
+     192,
+     864,
+     3200,
+     7984,
+     7119,
+     740,
+     12
+    ]
+   },
+   "orderEqualsBfs": true,
+   "membershipMismatches": 0,
+   "oddPermutationsReached": 0,
+   "ms": 7334
+  },
+  {
+   "name": "loop2x4 (rows k=4, cols k=2)",
+   "positions": 8,
+   "pivots": [
+    "00R4",
+    "01R4",
+    "00D2",
+    "10D2",
+    "20D2",
+    "30D2"
+   ],
+   "generatorCycleLengths": [
+    4,
+    4,
+    2,
+    2,
+    2,
+    2
+   ],
+   "schreierSims": {
+    "order": "40320",
+    "base": [
+     0,
+     4,
+     1,
+     2,
+     3,
+     5,
+     6
+    ],
+    "basicOrbitSizes": [
+     8,
+     7,
+     6,
+     5,
+     4,
+     3,
+     2
+    ],
+    "strongGens": 10,
+    "schreierGensSifted": 311,
+    "ms": 2
+   },
+   "structure": {
+    "movedPoints": 8,
+    "orbitSizes": [
+     8
+    ],
+    "allGeneratorsEven": false,
+    "label": "Sym(8)"
+   },
+   "bfs": {
+    "arrangementsEnumerated": 40320,
+    "reachedFwd": 40320,
+    "reachedBoth": 40320,
+    "godsNumberFwdTaps": 11,
+    "godsNumberWithInverseTaps": 10,
+    "histFwd": [
+     1,
+     6,
+     25,
+     100,
+     378,
+     1256,
+     3866,
+     9400,
+     13929,
+     9330,
+     1961,
+     68
+    ],
+    "histBoth": [
+     1,
+     8,
+     44,
+     208,
+     854,
+     2936,
+     8468,
+     15144,
+     10789,
+     1864,
+     4
+    ]
+   },
+   "orderEqualsBfs": true,
+   "membershipMismatches": 0,
+   "oddPermutationsReached": 20160,
+   "ms": 3714
+  },
+  {
+   "name": "plus5 (row k=5, col k=5)",
+   "positions": 9,
+   "pivots": [
+    "02R5",
+    "20D5"
+   ],
+   "generatorCycleLengths": [
+    5,
+    5
+   ],
+   "schreierSims": {
+    "order": "181440",
+    "base": [
+     2,
+     0,
+     1,
+     4,
+     3,
+     5,
+     6
+    ],
+    "basicOrbitSizes": [
+     9,
+     8,
+     7,
+     6,
+     5,
+     4,
+     3
+    ],
+    "strongGens": 10,
+    "schreierGensSifted": 397,
+    "ms": 2
+   },
+   "structure": {
+    "movedPoints": 9,
+    "orbitSizes": [
+     9
+    ],
+    "allGeneratorsEven": true,
+    "label": "Alt(9)"
+   },
+   "bfs": {
+    "arrangementsEnumerated": 362880,
+    "reachedFwd": 181440,
+    "reachedBoth": 181440,
+    "godsNumberFwdTaps": 25,
+    "godsNumberWithInverseTaps": 17,
+    "histFwd": [
+     1,
+     2,
+     4,
+     8,
+     16,
+     30,
+     58,
+     112,
+     216,
+     415,
+     798,
+     1471,
+     2658,
+     4703,
+     8079,
+     13364,
+     20938,
+     30102,
+     37114,
+     34599,
+     20237,
+     5825,
+     647,
+     35,
+     6,
+     2
+    ],
+    "histBoth": [
+     1,
+     4,
+     12,
+     32,
+     88,
+     240,
+     644,
+     1720,
+     4424,
+     10278,
+     21556,
+     38506,
+     51846,
+     40213,
+     11104,
+     713,
+     57,
+     2
+    ]
+   },
+   "orderEqualsBfs": true,
+   "membershipMismatches": 0,
+   "oddPermutationsReached": 0,
+   "ms": 12747
+  },
+  {
+   "name": "loop3 (3x3 Loopover-style, k=3)",
+   "positions": 9,
+   "pivots": [
+    "00R3",
+    "01R3",
+    "02R3",
+    "00D3",
+    "10D3",
+    "20D3"
+   ],
+   "generatorCycleLengths": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "schreierSims": {
+    "order": "181440",
+    "base": [
+     0,
+     3,
+     6,
+     1,
+     2,
+     5,
+     4
+    ],
+    "basicOrbitSizes": [
+     9,
+     8,
+     7,
+     6,
+     5,
+     4,
+     3
+    ],
+    "strongGens": 9,
+    "schreierGensSifted": 280,
+    "ms": 15
+   },
+   "structure": {
+    "movedPoints": 9,
+    "orbitSizes": [
+     9
+    ],
+    "allGeneratorsEven": true,
+    "label": "Alt(9)"
+   },
+   "bfs": {
+    "arrangementsEnumerated": 362880,
+    "reachedFwd": 181440,
+    "reachedBoth": 181440,
+    "godsNumberFwdTaps": 12,
+    "godsNumberWithInverseTaps": 8,
+    "histFwd": [
+     1,
+     6,
+     30,
+     140,
+     648,
+     2853,
+     11499,
+     37377,
+     74262,
+     49445,
+     5163,
+     15,
+     1
+    ],
+    "histBoth": [
+     1,
+     12,
+     96,
+     736,
+     5208,
+     28674,
+     89497,
+     54741,
+     2475
+    ]
+   },
+   "orderEqualsBfs": true,
+   "membershipMismatches": 0,
+   "oddPermutationsReached": 0,
+   "ms": 29897
+  }
+ ],
+ "variantA_big": [
+  {
+   "name": "loop4 (4x4 Loopover-style, k=4)",
+   "positions": 16,
+   "generatorCycleLengths": [
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "order": "20922789888000",
+   "orderDigits": 14,
+   "structure": {
+    "movedPoints": 16,
+    "orbitSizes": [
+     16
+    ],
+    "allGeneratorsEven": false,
+    "label": "Sym(16)"
+   },
+   "baseLength": 15,
+   "strongGens": 20,
+   "schreierGensSifted": 2679,
+   "randomElementsSelfMember": "200/200",
+   "ms": 135
+  },
+  {
+   "name": "loop5 (5x5 Loopover-style, k=5)",
+   "positions": 25,
+   "generatorCycleLengths": [
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5
+   ],
+   "order": "7755605021665492992000000",
+   "orderDigits": 25,
+   "structure": {
+    "movedPoints": 25,
+    "orbitSizes": [
+     25
+    ],
+    "allGeneratorsEven": true,
+    "label": "Alt(25)"
+   },
+   "baseLength": 23,
+   "strongGens": 35,
+   "schreierGensSifted": 15196,
+   "randomElementsSelfMember": "200/200",
+   "ms": 1319
+  },
+  {
+   "name": "loop6 (6x6 Loopover-style, k=6)",
+   "positions": 36,
+   "generatorCycleLengths": [
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6
+   ],
+   "order": "371993326789901217467999448150835200000000",
+   "orderDigits": 42,
+   "structure": {
+    "movedPoints": 36,
+    "orbitSizes": [
+     36
+    ],
+    "allGeneratorsEven": false,
+    "label": "Sym(36)"
+   },
+   "baseLength": 35,
+   "strongGens": 52,
+   "schreierGensSifted": 69871,
+   "randomElementsSelfMember": "200/200",
+   "ms": 10035
+  },
+  {
+   "name": "ring16 (5x5 border, 4 corner pivots k=5)",
+   "positions": 16,
+   "generatorCycleLengths": [
+    5,
+    5,
+    5,
+    5
+   ],
+   "order": "10461394944000",
+   "orderDigits": 14,
+   "structure": {
+    "movedPoints": 16,
+    "orbitSizes": [
+     16
+    ],
+    "allGeneratorsEven": true,
+    "label": "Alt(16)"
+   },
+   "baseLength": 14,
+   "strongGens": 22,
+   "schreierGensSifted": 4836,
+   "randomElementsSelfMember": "200/200",
+   "ms": 254
+  },
+  {
+   "name": "loop4 rows-only (k=4)",
+   "positions": 16,
+   "generatorCycleLengths": [
+    4,
+    4,
+    4,
+    4
+   ],
+   "order": "256",
+   "orderDigits": 3,
+   "structure": {
+    "movedPoints": 16,
+    "orbitSizes": [
+     4,
+     4,
+     4,
+     4
+    ],
+    "allGeneratorsEven": false,
+    "label": "other"
+   },
+   "baseLength": 4,
+   "strongGens": 4,
+   "schreierGensSifted": 40,
+   "randomElementsSelfMember": "200/200",
+   "ms": 2
+  },
+  {
+   "name": "4x4 short rays (k=3 pivots at x=0 rows, y=0 cols)",
+   "positions": 16,
+   "generatorCycleLengths": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "order": "1632960",
+   "orderDigits": 7,
+   "structure": {
+    "movedPoints": 15,
+    "orbitSizes": [
+     9,
+     3,
+     3
+    ],
+    "allGeneratorsEven": true,
+    "label": "other"
+   },
+   "baseLength": 9,
+   "strongGens": 11,
+   "schreierGensSifted": 408,
+   "randomElementsSelfMember": "200/200",
+   "ms": 6
+  }
+ ],
+ "colouredA": [
+  {
+   "instance": "loop3 (3x3 Loopover-style, k=3)",
+   "target": "abcbcacab",
+   "note": "Latin-square colouring (x+y) mod 3",
+   "colouringsOfMultiset": 1680,
+   "reachable": 1680,
+   "godsNumberFwdTaps": 7,
+   "godsNumberWithInverseTaps": 5,
+   "histFwd": [
+    1,
+    6,
+    30,
+    139,
+    462,
+    753,
+    277,
+    12
+   ],
+   "solverRuleApplicable": true,
+   "solverAgree": 1680,
+   "solverDisagree": 0,
+   "solverUndecided": 0,
+   "ms": 572
+  },
+  {
+   "instance": "ring8 4 corner pivots k=3",
+   "target": "aabbccdd",
+   "note": "4 colours x 2",
+   "colouringsOfMultiset": 2520,
+   "reachable": 2520,
+   "godsNumberFwdTaps": 10,
+   "godsNumberWithInverseTaps": 8,
+   "histFwd": [
+    1,
+    4,
+    14,
+    44,
+    125,
+    311,
+    604,
+    788,
+    516,
+    105,
+    8
+   ],
+   "solverRuleApplicable": true,
+   "solverAgree": 2520,
+   "solverDisagree": 0,
+   "solverUndecided": 0,
+   "ms": 261
+  },
+  {
+   "instance": "loop2x3 (rows k=3, cols k=2)",
+   "target": "abcabc",
+   "note": "3 colours x 2",
+   "colouringsOfMultiset": 90,
+   "reachable": 90,
+   "godsNumberFwdTaps": 5,
+   "godsNumberWithInverseTaps": 5,
+   "histFwd": [
+    1,
+    2,
+    9,
+    20,
+    37,
+    21
+   ],
+   "solverRuleApplicable": true,
+   "solverAgree": 90,
+   "solverDisagree": 0,
+   "solverUndecided": 0,
+   "ms": 3
+  },
+  {
+   "instance": "rows3 (3x3, 3 row pivots k=3)",
+   "target": "aabbbcccc",
+   "note": "rows only (three disjoint 3-cycles; abelian)",
+   "colouringsOfMultiset": 1260,
+   "reachable": 9,
+   "godsNumberFwdTaps": 4,
+   "godsNumberWithInverseTaps": 2,
+   "histFwd": [
+    1,
+    2,
+    3,
+    2,
+    1
+   ],
+   "solverRuleApplicable": true,
+   "solverAgree": 1260,
+   "solverDisagree": 0,
+   "solverUndecided": 0,
+   "ms": 66
+  },
+  {
+   "instance": "loop2x4 (rows k=4, cols k=2)",
+   "target": "aabbccdd",
+   "note": "4 colours x 2",
+   "colouringsOfMultiset": 2520,
+   "reachable": 2520,
+   "godsNumberFwdTaps": 8,
+   "godsNumberWithInverseTaps": 8,
+   "histFwd": [
+    1,
+    6,
+    25,
+    92,
+    288,
+    682,
+    924,
+    476,
+    26
+   ],
+   "solverRuleApplicable": true,
+   "solverAgree": 2520,
+   "solverDisagree": 0,
+   "solverUndecided": 0,
+   "ms": 653
+  },
+  {
+   "instance": "plus5 (row k=5, col k=5)",
+   "target": "aabbcccdd",
+   "note": "4 colours",
+   "colouringsOfMultiset": 7560,
+   "reachable": 7560,
+   "godsNumberFwdTaps": 18,
+   "godsNumberWithInverseTaps": 11,
+   "histFwd": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    30,
+    58,
+    104,
+    198,
+    363,
+    609,
+    909,
+    1158,
+    1390,
+    1315,
+    872,
+    433,
+    86,
+    4
+   ],
+   "solverRuleApplicable": true,
+   "solverAgree": 7560,
+   "solverDisagree": 0,
+   "solverUndecided": 0,
+   "ms": 1541
+  },
+  {
+   "instance": "loop3 (3x3 Loopover-style, k=3)",
+   "target": "abcdefghi",
+   "note": "all distinct (labelled): parity matters",
+   "colouringsOfMultiset": 362880,
+   "reachable": 181440,
+   "godsNumberFwdTaps": 12,
+   "godsNumberWithInverseTaps": 8,
+   "histFwd": [
+    1,
+    6,
+    30,
+    140,
+    648,
+    2853,
+    11499,
+    37377,
+    74262,
+    49445,
+    5163,
+    15,
+    1
+   ],
+   "solverRuleApplicable": true,
+   "solverAgree": 362880,
+   "solverDisagree": 0,
+   "solverUndecided": 0,
+   "ms": 42862
+  }
+ ],
+ "scrambleA": {
+  "loop3_labelled": {
+   "samplesPerL": 2000,
+   "seed": 7,
+   "uniformMean": 7.93,
+   "godsNumber": 12,
+   "rows": [
+    {
+     "L": 1,
+     "mean": 2,
+     "zero": 0,
+     "max": 2,
+     "hist": [
+      0,
+      0,
+      2000
+     ]
+    },
+    {
+     "L": 2,
+     "mean": 3.503,
+     "zero": 0,
+     "max": 4,
+     "hist": [
+      0,
+      331,
+      0,
+      0,
+      1669
+     ]
+    },
+    {
+     "L": 3,
+     "mean": 4.809,
+     "zero": 74,
+     "max": 6,
+     "hist": [
+      74,
+      0,
+      0,
+      646,
+      0,
+      0,
+      1280
+     ]
+    },
+    {
+     "L": 4,
+     "mean": 6.16,
+     "zero": 0,
+     "max": 8,
+     "hist": [
+      0,
+      0,
+      192,
+      0,
+      0,
+      827,
+      23,
+      0,
+      958
+     ]
+    },
+    {
+     "L": 5,
+     "mean": 6.907,
+     "zero": 0,
+     "max": 10,
+     "hist": [
+      0,
+      34,
+      0,
+      0,
+      367,
+      25,
+      0,
+      1044,
+      119,
+      183,
+      228
+     ]
+    },
+    {
+     "L": 6,
+     "mean": 7.17,
+     "zero": 6,
+     "max": 12,
+     "hist": [
+      6,
+      0,
+      0,
+      142,
+      4,
+      0,
+      725,
+      182,
+      237,
+      672,
+      27,
+      0,
+      5
+     ]
+    },
+    {
+     "L": 8,
+     "mean": 7.596,
+     "zero": 0,
+     "max": 10,
+     "hist": [
+      0,
+      12,
+      0,
+      0,
+      144,
+      35,
+      24,
+      740,
+      476,
+      392,
+      177
+     ]
+    },
+    {
+     "L": 10,
+     "mean": 7.777,
+     "zero": 0,
+     "max": 11,
+     "hist": [
+      0,
+      0,
+      14,
+      2,
+      2,
+      159,
+      92,
+      263,
+      977,
+      410,
+      73,
+      8
+     ]
+    },
+    {
+     "L": 12,
+     "mean": 7.854,
+     "zero": 1,
+     "max": 12,
+     "hist": [
+      1,
+      0,
+      0,
+      11,
+      4,
+      18,
+      245,
+      352,
+      725,
+      608,
+      35,
+      0,
+      1
+     ]
+    },
+    {
+     "L": 16,
+     "mean": 7.907,
+     "zero": 0,
+     "max": 10,
+     "hist": [
+      0,
+      0,
+      2,
+      0,
+      5,
+      62,
+      115,
+      369,
+      882,
+      498,
+      67
+     ]
+    },
+    {
+     "L": 20,
+     "mean": 7.884,
+     "zero": 0,
+     "max": 10,
+     "hist": [
+      0,
+      1,
+      1,
+      4,
+      15,
+      38,
+      112,
+      447,
+      796,
+      526,
+      60
+     ]
+    },
+    {
+     "L": 30,
+     "mean": 7.905,
+     "zero": 0,
+     "max": 10,
+     "hist": [
+      0,
+      0,
+      0,
+      2,
+      6,
+      40,
+      130,
+      409,
+      827,
+      538,
+      48
+     ]
+    },
+    {
+     "L": 50,
+     "mean": 7.896,
+     "zero": 0,
+     "max": 10,
+     "hist": [
+      0,
+      0,
+      0,
+      3,
+      10,
+      29,
+      125,
+      442,
+      819,
+      517,
+      55
+     ]
+    }
+   ]
+  },
+  "loop3_latin_colours": {
+   "samplesPerL": 2000,
+   "seed": 8,
+   "uniformMean": 4.668,
+   "godsNumber": 7,
+   "rows": [
+    {
+     "L": 1,
+     "mean": 2,
+     "zero": 0,
+     "max": 2,
+     "hist": [
+      0,
+      0,
+      2000
+     ]
+    },
+    {
+     "L": 2,
+     "mean": 3.034,
+     "zero": 0,
+     "max": 4,
+     "hist": [
+      0,
+      300,
+      0,
+      1031,
+      669
+     ]
+    },
+    {
+     "L": 3,
+     "mean": 3.857,
+     "zero": 50,
+     "max": 6,
+     "hist": [
+      50,
+      0,
+      141,
+      686,
+      354,
+      657,
+      112
+     ]
+    },
+    {
+     "L": 4,
+     "mean": 4.224,
+     "zero": 0,
+     "max": 6,
+     "hist": [
+      0,
+      25,
+      182,
+      137,
+      649,
+      989,
+      18
+     ]
+    },
+    {
+     "L": 5,
+     "mean": 4.117,
+     "zero": 8,
+     "max": 6,
+     "hist": [
+      8,
+      44,
+      44,
+      307,
+      958,
+      486,
+      153
+     ]
+    },
+    {
+     "L": 6,
+     "mean": 4.26,
+     "zero": 9,
+     "max": 7,
+     "hist": [
+      9,
+      11,
+      57,
+      445,
+      501,
+      810,
+      164,
+      3
+     ]
+    },
+    {
+     "L": 8,
+     "mean": 4.393,
+     "zero": 4,
+     "max": 7,
+     "hist": [
+      4,
+      35,
+      43,
+      239,
+      719,
+      696,
+      257,
+      7
+     ]
+    },
+    {
+     "L": 10,
+     "mean": 4.5,
+     "zero": 3,
+     "max": 7,
+     "hist": [
+      3,
+      11,
+      76,
+      199,
+      607,
+      828,
+      261,
+      15
+     ]
+    },
+    {
+     "L": 12,
+     "mean": 4.564,
+     "zero": 3,
+     "max": 7,
+     "hist": [
+      3,
+      6,
+      62,
+      222,
+      523,
+      877,
+      293,
+      14
+     ]
+    },
+    {
+     "L": 16,
+     "mean": 4.651,
+     "zero": 1,
+     "max": 7,
+     "hist": [
+      1,
+      5,
+      52,
+      159,
+      556,
+      881,
+      336,
+      10
+     ]
+    },
+    {
+     "L": 20,
+     "mean": 4.64,
+     "zero": 1,
+     "max": 7,
+     "hist": [
+      1,
+      7,
+      38,
+      179,
+      567,
+      870,
+      324,
+      14
+     ]
+    },
+    {
+     "L": 30,
+     "mean": 4.702,
+     "zero": 1,
+     "max": 7,
+     "hist": [
+      1,
+      5,
+      33,
+      145,
+      534,
+      947,
+      318,
+      17
+     ]
+    },
+    {
+     "L": 50,
+     "mean": 4.668,
+     "zero": 2,
+     "max": 7,
+     "hist": [
+      2,
+      3,
+      42,
+      148,
+      564,
+      910,
+      317,
+      14
+     ]
+    }
+   ]
+  }
+ },
+ "proxiesA": {
+  "loop3": {
+   "states": 181440,
+   "spearman_fwdDistance": {
+    "hamming": 0.0593,
+    "torusManhattanSum": 0.1473,
+    "transpositionDistance": -0.0184
+   },
+   "spearman_bothDistance": {
+    "hamming": 0.1748,
+    "torusManhattanSum": 0.3673,
+    "transpositionDistance": 0.0624
+   },
+   "admissibleLowerBound_bothTaps": "ceil(torusManhattanSum/3) (one tap moves 3 tokens by 1 torus step)",
+   "lowerBoundViolations": 0
+  }
+ },
+ "variantBC": [
+  {
+   "shape": "3x3",
+   "tokens": 9,
+   "seed": 9001,
+   "heads": "URDLULLLR",
+   "C": {
+    "reachable": 8,
+    "canReturnToSolved": 8,
+    "trapStates": 0,
+    "moveCollisions": 0,
+    "godsNumberFwdTaps": 4,
+    "hist": [
+     1,
+     2,
+     2,
+     2,
+     1
+    ],
+    "inverseLawChecks": 16,
+    "inverseLawViolations": 0,
+    "envelopeOrder": "362880"
+   },
+   "B": {
+    "reachable": 4264,
+    "canReturnToSolved": 16,
+    "trapStates": 4248,
+    "trapFraction": 0.9962,
+    "moveCollisions": 1912,
+    "envelopeOrder": "362880"
+   },
+   "ms": 102
+  },
+  {
+   "shape": "3x3",
+   "tokens": 9,
+   "seed": 9002,
+   "heads": "URDUUULDL",
+   "C": {
+    "reachable": 137472,
+    "canReturnToSolved": 137472,
+    "trapStates": 0,
+    "moveCollisions": 0,
+    "godsNumberFwdTaps": 32,
+    "hist": [
+     1,
+     2,
+     3,
+     5,
+     6,
+     8,
+     12,
+     19,
+     40,
+     89,
+     184,
+     355,
+     643,
+     1155,
+     2072,
+     3573,
+     5813,
+     8874,
+     12594,
+     16205,
+     18462,
+     18479,
+     16182,
+     12637,
+     8936,
+     5589,
+     3059,
+     1492,
+     667,
+     243,
+     60,
+     11,
+     2
+    ],
+    "inverseLawChecks": 555552,
+    "inverseLawViolations": 0,
+    "envelopeOrder": "362880"
+   },
+   "B": {
+    "reachable": 346560,
+    "canReturnToSolved": 109248,
+    "trapStates": 237312,
+    "trapFraction": 0.6848,
+    "moveCollisions": 438816,
+    "envelopeOrder": "362880"
+   },
+   "ms": 12989
+  },
+  {
+   "shape": "3x3",
+   "tokens": 9,
+   "seed": 9003,
+   "heads": "DLDURUUUR",
+   "C": {
+    "reachable": 24,
+    "canReturnToSolved": 24,
+    "trapStates": 0,
+    "moveCollisions": 0,
+    "godsNumberFwdTaps": 5,
+    "hist": [
+     1,
+     4,
+     7,
+     7,
+     4,
+     1
+    ],
+    "inverseLawChecks": 92,
+    "inverseLawViolations": 0,
+    "envelopeOrder": "362880"
+   },
+   "B": {
+    "reachable": 2442,
+    "canReturnToSolved": 8,
+    "trapStates": 2434,
+    "trapFraction": 0.9967,
+    "moveCollisions": 1706,
+    "envelopeOrder": "362880"
+   },
+   "ms": 191
+  },
+  {
+   "shape": "3x3",
+   "tokens": 9,
+   "seed": 9004,
+   "heads": "LRLURRLRU",
+   "C": {
+    "reachable": 408,
+    "canReturnToSolved": 408,
+    "trapStates": 0,
+    "moveCollisions": 0,
+    "godsNumberFwdTaps": 21,
+    "hist": [
+     1,
+     2,
+     3,
+     6,
+     9,
+     11,
+     14,
+     19,
+     25,
+     28,
+     29,
+     31,
+     31,
+     30,
+     29,
+     31,
+     35,
+     30,
+     19,
+     13,
+     9,
+     3
+    ],
+    "inverseLawChecks": 1296,
+    "inverseLawViolations": 0,
+    "envelopeOrder": "362880"
+   },
+   "B": {
+    "reachable": 15624,
+    "canReturnToSolved": 720,
+    "trapStates": 14904,
+    "trapFraction": 0.9539,
+    "moveCollisions": 15168,
+    "envelopeOrder": "362880"
+   },
+   "ms": 257
+  },
+  {
+   "shape": "3x3",
+   "tokens": 9,
+   "seed": 9005,
+   "heads": "RLLUDRURR",
+   "C": {
+    "reachable": 32,
+    "canReturnToSolved": 32,
+    "trapStates": 0,
+    "moveCollisions": 0,
+    "godsNumberFwdTaps": 7,
+    "hist": [
+     1,
+     3,
+     5,
+     6,
+     6,
+     6,
+     4,
+     1
+    ],
+    "inverseLawChecks": 80,
+    "inverseLawViolations": 0,
+    "envelopeOrder": "362880"
+   },
+   "B": {
+    "reachable": 13440,
+    "canReturnToSolved": 1728,
+    "trapStates": 11712,
+    "trapFraction": 0.8714,
+    "moveCollisions": 6528,
+    "envelopeOrder": "362880"
+   },
+   "ms": 431
+  },
+  {
+   "shape": "3x3",
+   "tokens": 9,
+   "seed": 9006,
+   "heads": "RLULLRDDR",
+   "C": {
+    "reachable": 3,
+    "canReturnToSolved": 3,
+    "trapStates": 0,
+    "moveCollisions": 0,
+    "godsNumberFwdTaps": 2,
+    "hist": [
+     1,
+     1,
+     1
+    ],
+    "inverseLawChecks": 4,
+    "inverseLawViolations": 0,
+    "envelopeOrder": "362880"
+   },
+   "B": {
+    "reachable": 10,
+    "canReturnToSolved": 4,
+    "trapStates": 6,
+    "trapFraction": 0.6,
+    "moveCollisions": 2,
+    "envelopeOrder": "362880"
+   },
+   "ms": 114
+  },
+  {
+   "shape": "plus5",
+   "tokens": 9,
+   "seed": 9001,
+   "heads": "URDLULLLR",
+   "C": {
+    "reachable": 96,
+    "canReturnToSolved": 96,
+    "trapStates": 0,
+    "moveCollisions": 0,
+    "godsNumberFwdTaps": 7,
+    "hist": [
+     1,
+     3,
+     7,
+     16,
+     23,
+     26,
+     17,
+     3
+    ],
+    "inverseLawChecks": 240,
+    "inverseLawViolations": 0,
+    "envelopeOrder": "362880"
+   },
+   "B": {
+    "reachable": 2160,
+    "canReturnToSolved": 288,
+    "trapStates": 1872,
+    "trapFraction": 0.8667,
+    "moveCollisions": 1296,
+    "envelopeOrder": "362880"
+   },
+   "ms": 119
+  },
+  {
+   "shape": "plus5",
+   "tokens": 9,
+   "seed": 9002,
+   "heads": "URDUUULDL",
+   "C": {
+    "reachable": 16,
+    "canReturnToSolved": 16,
+    "trapStates": 0,
+    "moveCollisions": 0,
+    "godsNumberFwdTaps": 7,
+    "hist": [
+     1,
+     2,
+     2,
+     3,
+     3,
+     2,
+     2,
+     1
+    ],
+    "inverseLawChecks": 32,
+    "inverseLawViolations": 0,
+    "envelopeOrder": "362880"
+   },
+   "B": {
+    "reachable": 6376,
+    "canReturnToSolved": 4,
+    "trapStates": 6372,
+    "trapFraction": 0.9994,
+    "moveCollisions": 2816,
+    "envelopeOrder": "362880"
+   },
+   "ms": 219
+  },
+  {
+   "shape": "plus5",
+   "tokens": 9,
+   "seed": 9003,
+   "heads": "DLDURUUUR",
+   "C": {
+    "reachable": 40,
+    "canReturnToSolved": 40,
+    "trapStates": 0,
+    "moveCollisions": 0,
+    "godsNumberFwdTaps": 6,
+    "hist": [
+     1,
+     3,
+     6,
+     9,
+     11,
+     8,
+     2
+    ],
+    "inverseLawChecks": 96,
+    "inverseLawViolations": 0,
+    "envelopeOrder": "362880"
+   },
+   "B": {
+    "reachable": 2414,
+    "canReturnToSolved": 2,
+    "trapStates": 2412,
+    "trapFraction": 0.9992,
+    "moveCollisions": 1670,
+    "envelopeOrder": "362880"
+   },
+   "ms": 31
+  },
+  {
+   "shape": "plus5",
+   "tokens": 9,
+   "seed": 9004,
+   "heads": "LRLURRLRU",
+   "C": {
+    "reachable": 35712,
+    "canReturnToSolved": 35712,
+    "trapStates": 0,
+    "moveCollisions": 0,
+    "godsNumberFwdTaps": 14,
+    "hist": [
+     1,
+     3,
+     8,
+     28,
+     101,
+     362,
+     1193,
+     3438,
+     7599,
+     10694,
+     8300,
+     3314,
+     602,
+     64,
+     5
+    ],
+    "inverseLawChecks": 146592,
+    "inverseLawViolations": 0,
+    "envelopeOrder": "362880"
+   },
+   "B": {
+    "reachable": 362880,
+    "canReturnToSolved": 71136,
+    "trapStates": 291744,
+    "trapFraction": 0.804,
+    "moveCollisions": 234720,
+    "envelopeOrder": "362880"
+   },
+   "ms": 21194
+  },
+  {
+   "shape": "plus5",
+   "tokens": 9,
+   "seed": 9005,
+   "heads": "RLLUDRURR",
+   "C": {
+    "reachable": 2,
+    "canReturnToSolved": 2,
+    "trapStates": 0,
+    "moveCollisions": 0,
+    "godsNumberFwdTaps": 1,
+    "hist": [
+     1,
+     1
+    ],
+    "inverseLawChecks": 2,
+    "inverseLawViolations": 0,
+    "envelopeOrder": "362880"
+   },
+   "B": {
+    "reachable": 38,
+    "canReturnToSolved": 1,
+    "trapStates": 37,
+    "trapFraction": 0.9737,
+    "moveCollisions": 5,
+    "envelopeOrder": "362880"
+   },
+   "ms": 54
+  },
+  {
+   "shape": "plus5",
+   "tokens": 9,
+   "seed": 9006,
+   "heads": "RLULLRDDR",
+   "C": {
+    "reachable": 2,
+    "canReturnToSolved": 2,
+    "trapStates": 0,
+    "moveCollisions": 0,
+    "godsNumberFwdTaps": 1,
+    "hist": [
+     1,
+     1
+    ],
+    "inverseLawChecks": 2,
+    "inverseLawViolations": 0,
+    "envelopeOrder": "362880"
+   },
+   "B": {
+    "reachable": 136,
+    "canReturnToSolved": 4,
+    "trapStates": 132,
+    "trapFraction": 0.9706,
+    "moveCollisions": 28,
+    "envelopeOrder": "362880"
+   },
+   "ms": 54
+  },
+  {
+   "shape": "ring3x3",
+   "tokens": 8,
+   "seed": 8001,
+   "heads": "RLDDLRLL",
+   "C": {
+    "reachable": 216,
+    "canReturnToSolved": 216,
+    "trapStates": 0,
+    "moveCollisions": 0,
+    "godsNumberFwdTaps": 16,
+    "hist": [
+     1,
+     4,
+     8,
+     11,
+     13,
+     16,
+     20,
+     22,
+     20,
+     16,
+     14,
+     16,
+     19,
+     18,
+     12,
+     5,
+     1
+    ],
+    "inverseLawChecks": 666,
+    "inverseLawViolations": 0,
+    "envelopeOrder": "40320"
+   },
+   "B": {
+    "reachable": 3480,
+    "canReturnToSolved": 216,
+    "trapStates": 3264,
+    "trapFraction": 0.9379,
+    "moveCollisions": 1812,
+    "envelopeOrder": "40320"
+   },
+   "ms": 266
+  },
+  {
+   "shape": "ring3x3",
+   "tokens": 8,
+   "seed": 8002,
+   "heads": "LDDRURDD",
+   "C": {
+    "reachable": 18,
+    "canReturnToSolved": 18,
+    "trapStates": 0,
+    "moveCollisions": 0,
+    "godsNumberFwdTaps": 6,
+    "hist": [
+     1,
+     2,
+     3,
+     4,
+     4,
+     3,
+     1
+    ],
+    "inverseLawChecks": 42,
+    "inverseLawViolations": 0,
+    "envelopeOrder": "40320"
+   },
+   "B": {
+    "reachable": 1034,
+    "canReturnToSolved": 4,
+    "trapStates": 1030,
+    "trapFraction": 0.9961,
+    "moveCollisions": 166,
+    "envelopeOrder": "40320"
+   },
+   "ms": 75
+  },
+  {
+   "shape": "ring3x3",
+   "tokens": 8,
+   "seed": 8003,
+   "heads": "DDRLDLRR",
+   "C": {
+    "reachable": 2,
+    "canReturnToSolved": 2,
+    "trapStates": 0,
+    "moveCollisions": 0,
+    "godsNumberFwdTaps": 1,
+    "hist": [
+     1,
+     1
+    ],
+    "inverseLawChecks": 2,
+    "inverseLawViolations": 0,
+    "envelopeOrder": "40320"
+   },
+   "B": {
+    "reachable": 18,
+    "canReturnToSolved": 2,
+    "trapStates": 16,
+    "trapFraction": 0.8889,
+    "moveCollisions": 0,
+    "envelopeOrder": "40320"
+   },
+   "ms": 33
+  },
+  {
+   "shape": "ring3x3",
+   "tokens": 8,
+   "seed": 8004,
+   "heads": "RRRDRRDU",
+   "C": {
+    "reachable": 12,
+    "canReturnToSolved": 12,
+    "trapStates": 0,
+    "moveCollisions": 0,
+    "godsNumberFwdTaps": 4,
+    "hist": [
+     1,
+     3,
+     4,
+     3,
+     1
+    ],
+    "inverseLawChecks": 30,
+    "inverseLawViolations": 0,
+    "envelopeOrder": "40320"
+   },
+   "B": {
+    "reachable": 1188,
+    "canReturnToSolved": 6,
+    "trapStates": 1182,
+    "trapFraction": 0.9949,
+    "moveCollisions": 216,
+    "envelopeOrder": "40320"
+   },
+   "ms": 103
+  },
+  {
+   "shape": "ring3x3",
+   "tokens": 8,
+   "seed": 8005,
+   "heads": "UDRRRULU",
+   "C": {
+    "reachable": 20,
+    "canReturnToSolved": 20,
+    "trapStates": 0,
+    "moveCollisions": 0,
+    "godsNumberFwdTaps": 6,
+    "hist": [
+     1,
+     2,
+     2,
+     4,
+     6,
+     4,
+     1
+    ],
+    "inverseLawChecks": 50,
+    "inverseLawViolations": 0,
+    "envelopeOrder": "40320"
+   },
+   "B": {
+    "reachable": 30816,
+    "canReturnToSolved": 6048,
+    "trapStates": 24768,
+    "trapFraction": 0.8037,
+    "moveCollisions": 14832,
+    "envelopeOrder": "40320"
+   },
+   "ms": 2069
+  },
+  {
+   "shape": "ring3x3",
+   "tokens": 8,
+   "seed": 8006,
+   "heads": "UDLRDRLL",
+   "C": {
+    "reachable": 40,
+    "canReturnToSolved": 40,
+    "trapStates": 0,
+    "moveCollisions": 0,
+    "godsNumberFwdTaps": 8,
+    "hist": [
+     1,
+     3,
+     4,
+     5,
+     7,
+     8,
+     7,
+     4,
+     1
+    ],
+    "inverseLawChecks": 108,
+    "inverseLawViolations": 0,
+    "envelopeOrder": "40320"
+   },
+   "B": {
+    "reachable": 1094,
+    "canReturnToSolved": 4,
+    "trapStates": 1090,
+    "trapFraction": 0.9963,
+    "moveCollisions": 266,
+    "envelopeOrder": "40320"
+   },
+   "ms": 19
+  },
+  {
+   "shape": "2x4",
+   "tokens": 8,
+   "seed": 8001,
+   "heads": "RLDDLRLL",
+   "C": {
+    "reachable": 108,
+    "canReturnToSolved": 108,
+    "trapStates": 0,
+    "moveCollisions": 0,
+    "godsNumberFwdTaps": 7,
+    "hist": [
+     1,
+     4,
+     10,
+     19,
+     25,
+     25,
+     18,
+     6
+    ],
+    "inverseLawChecks": 432,
+    "inverseLawViolations": 0,
+    "envelopeOrder": "576"
+   },
+   "B": {
+    "reachable": 8448,
+    "canReturnToSolved": 108,
+    "trapStates": 8340,
+    "trapFraction": 0.9872,
+    "moveCollisions": 8256,
+    "envelopeOrder": "40320"
+   },
+   "ms": 251
+  },
+  {
+   "shape": "2x4",
+   "tokens": 8,
+   "seed": 8002,
+   "heads": "LDDRURDD",
+   "C": {
+    "reachable": 2,
+    "canReturnToSolved": 2,
+    "trapStates": 0,
+    "moveCollisions": 0,
+    "godsNumberFwdTaps": 1,
+    "hist": [
+     1,
+     1
+    ],
+    "inverseLawChecks": 2,
+    "inverseLawViolations": 0,
+    "envelopeOrder": "576"
+   },
+   "B": {
+    "reachable": 116,
+    "canReturnToSolved": 2,
+    "trapStates": 114,
+    "trapFraction": 0.9828,
+    "moveCollisions": 56,
+    "envelopeOrder": "40320"
+   },
+   "ms": 77
+  },
+  {
+   "shape": "2x4",
+   "tokens": 8,
+   "seed": 8003,
+   "heads": "DDRLDLRR",
+   "C": {
+    "reachable": 6,
+    "canReturnToSolved": 6,
+    "trapStates": 0,
+    "moveCollisions": 0,
+    "godsNumberFwdTaps": 3,
+    "hist": [
+     1,
+     1,
+     2,
+     2
+    ],
+    "inverseLawChecks": 10,
+    "inverseLawViolations": 0,
+    "envelopeOrder": "576"
+   },
+   "B": {
+    "reachable": 2496,
+    "canReturnToSolved": 36,
+    "trapStates": 2460,
+    "trapFraction": 0.9856,
+    "moveCollisions": 2040,
+    "envelopeOrder": "40320"
+   },
+   "ms": 343
+  },
+  {
+   "shape": "2x4",
+   "tokens": 8,
+   "seed": 8004,
+   "heads": "RRRDRRDU",
+   "C": {
+    "reachable": 36,
+    "canReturnToSolved": 36,
+    "trapStates": 0,
+    "moveCollisions": 0,
+    "godsNumberFwdTaps": 5,
+    "hist": [
+     1,
+     4,
+     9,
+     11,
+     8,
+     3
+    ],
+    "inverseLawChecks": 108,
+    "inverseLawViolations": 0,
+    "envelopeOrder": "576"
+   },
+   "B": {
+    "reachable": 9408,
+    "canReturnToSolved": 216,
+    "trapStates": 9192,
+    "trapFraction": 0.977,
+    "moveCollisions": 3144,
+    "envelopeOrder": "40320"
+   },
+   "ms": 748
+  },
+  {
+   "shape": "2x4",
+   "tokens": 8,
+   "seed": 8005,
+   "heads": "UDRRRULU",
+   "C": {
+    "reachable": 6,
+    "canReturnToSolved": 6,
+    "trapStates": 0,
+    "moveCollisions": 0,
+    "godsNumberFwdTaps": 3,
+    "hist": [
+     1,
+     2,
+     2,
+     1
+    ],
+    "inverseLawChecks": 10,
+    "inverseLawViolations": 0,
+    "envelopeOrder": "576"
+   },
+   "B": {
+    "reachable": 5900,
+    "canReturnToSolved": 8,
+    "trapStates": 5892,
+    "trapFraction": 0.9986,
+    "moveCollisions": 3484,
+    "envelopeOrder": "40320"
+   },
+   "ms": 582
+  },
+  {
+   "shape": "2x4",
+   "tokens": 8,
+   "seed": 8006,
+   "heads": "UDLRDRLL",
+   "C": {
+    "reachable": 32,
+    "canReturnToSolved": 32,
+    "trapStates": 0,
+    "moveCollisions": 0,
+    "godsNumberFwdTaps": 5,
+    "hist": [
+     1,
+     4,
+     8,
+     10,
+     7,
+     2
+    ],
+    "inverseLawChecks": 96,
+    "inverseLawViolations": 0,
+    "envelopeOrder": "576"
+   },
+   "B": {
+    "reachable": 1008,
+    "canReturnToSolved": 32,
+    "trapStates": 976,
+    "trapFraction": 0.9683,
+    "moveCollisions": 336,
+    "envelopeOrder": "40320"
+   },
+   "ms": 51
+  }
+ ],
+ "scrambleC": {
+  "shape": "3x3",
+  "seed": 9002,
+  "heads": "URDUUULDL",
+  "reachable": 137472,
+  "godsNumber": 32,
+  "uniformMean": 20.345,
+  "samplesPerL": 2000,
+  "walkSeed": 11,
+  "rows": [
+   {
+    "L": 1,
+    "mean": 1,
+    "zero": 0,
+    "max": 1,
+    "hist": [
+     0,
+     2000
+    ]
+   },
+   {
+    "L": 2,
+    "mean": 1.145,
+    "zero": 855,
+    "max": 2,
+    "hist": [
+     855,
+     0,
+     1145
+    ]
+   },
+   {
+    "L": 3,
+    "mean": 1.716,
+    "zero": 0,
+    "max": 3,
+    "hist": [
+     0,
+     1284,
+     0,
+     716
+    ]
+   },
+   {
+    "L": 4,
+    "mean": 1.879,
+    "zero": 526,
+    "max": 4,
+    "hist": [
+     526,
+     0,
+     1069,
+     0,
+     405
+    ]
+   },
+   {
+    "L": 5,
+    "mean": 2.277,
+    "zero": 0,
+    "max": 5,
+    "hist": [
+     0,
+     904,
+     0,
+     915,
+     0,
+     181
+    ]
+   },
+   {
+    "L": 6,
+    "mean": 2.437,
+    "zero": 384,
+    "max": 6,
+    "hist": [
+     384,
+     0,
+     920,
+     0,
+     571,
+     0,
+     125
+    ]
+   },
+   {
+    "L": 8,
+    "mean": 2.948,
+    "zero": 281,
+    "max": 8,
+    "hist": [
+     281,
+     0,
+     795,
+     0,
+     656,
+     0,
+     231,
+     0,
+     37
+    ]
+   },
+   {
+    "L": 10,
+    "mean": 3.416,
+    "zero": 226,
+    "max": 10,
+    "hist": [
+     226,
+     0,
+     714,
+     0,
+     618,
+     0,
+     316,
+     0,
+     112,
+     0,
+     14
+    ]
+   },
+   {
+    "L": 12,
+    "mean": 3.785,
+    "zero": 185,
+    "max": 12,
+    "hist": [
+     185,
+     0,
+     644,
+     0,
+     636,
+     0,
+     343,
+     0,
+     129,
+     0,
+     54,
+     0,
+     9
+    ]
+   },
+   {
+    "L": 16,
+    "mean": 4.509,
+    "zero": 153,
+    "max": 14,
+    "hist": [
+     153,
+     0,
+     519,
+     0,
+     567,
+     0,
+     390,
+     0,
+     219,
+     0,
+     106,
+     0,
+     42,
+     0,
+     4
+    ]
+   },
+   {
+    "L": 20,
+    "mean": 5.394,
+    "zero": 124,
+    "max": 18,
+    "hist": [
+     124,
+     0,
+     443,
+     0,
+     470,
+     0,
+     352,
+     0,
+     274,
+     0,
+     206,
+     0,
+     96,
+     0,
+     30,
+     0,
+     2,
+     0,
+     3
+    ]
+   },
+   {
+    "L": 30,
+    "mean": 7.305,
+    "zero": 80,
+    "max": 22,
+    "hist": [
+     80,
+     0,
+     281,
+     0,
+     311,
+     0,
+     332,
+     0,
+     283,
+     0,
+     285,
+     0,
+     235,
+     0,
+     126,
+     0,
+     49,
+     0,
+     16,
+     0,
+     1,
+     0,
+     1
+    ]
+   },
+   {
+    "L": 50,
+    "mean": 10.658,
+    "zero": 39,
+    "max": 24,
+    "hist": [
+     39,
+     0,
+     136,
+     0,
+     171,
+     0,
+     175,
+     0,
+     191,
+     0,
+     264,
+     0,
+     295,
+     0,
+     289,
+     0,
+     259,
+     0,
+     119,
+     0,
+     49,
+     0,
+     11,
+     0,
+     2
+    ]
+   }
+  ]
+ },
+ "fredkin": [
+  {
+   "name": "all Fredkin gates, 3 wires",
+   "wires": 3,
+   "degree": 8,
+   "generators": 3,
+   "order": "6",
+   "orbitSizes": [
+    1,
+    1,
+    1,
+    3,
+    1,
+    1
+   ],
+   "orbitWeights": [
+    [
+     0
+    ],
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     1
+    ],
+    [
+     3
+    ]
+   ],
+   "hammingWeightConserved": true,
+   "allGeneratorsEven": false
+  },
+  {
+   "name": "all Fredkin gates, 4 wires",
+   "wires": 4,
+   "degree": 16,
+   "generators": 12,
+   "order": "8640",
+   "orbitSizes": [
+    1,
+    1,
+    1,
+    6,
+    1,
+    4,
+    1,
+    1
+   ],
+   "orbitWeights": [
+    [
+     0
+    ],
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     1
+    ],
+    [
+     3
+    ],
+    [
+     1
+    ],
+    [
+     4
+    ]
+   ],
+   "hammingWeightConserved": true,
+   "allGeneratorsEven": true
+  },
+  {
+   "name": "all Fredkin gates, 5 wires",
+   "wires": 5,
+   "degree": 32,
+   "generators": 30,
+   "order": "395045683200000",
+   "orbitSizes": [
+    1,
+    1,
+    1,
+    10,
+    1,
+    10,
+    1,
+    5,
+    1,
+    1
+   ],
+   "orbitWeights": [
+    [
+     0
+    ],
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     1
+    ],
+    [
+     3
+    ],
+    [
+     1
+    ],
+    [
+     4
+    ],
+    [
+     1
+    ],
+    [
+     5
+    ]
+   ],
+   "hammingWeightConserved": true,
+   "allGeneratorsEven": true
+  },
+  {
+   "name": "Toffoli+CNOT+NOT, 3 wires",
+   "wires": 3,
+   "degree": 8,
+   "generators": 9,
+   "order": "40320",
+   "orbitSizes": [
+    8
+   ],
+   "orbitWeights": [
+    [
+     0,
+     1,
+     2,
+     3
+    ]
+   ],
+   "hammingWeightConserved": false,
+   "allGeneratorsEven": false
+  },
+  {
+   "name": "Toffoli+CNOT+NOT, 4 wires",
+   "wires": 4,
+   "degree": 16,
+   "generators": 28,
+   "order": "10461394944000",
+   "orbitSizes": [
+    16
+   ],
+   "orbitWeights": [
+    [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   ],
+   "hammingWeightConserved": false,
+   "allGeneratorsEven": true
+  }
+ ],
+ "uniformSampling": {
+  "instance": "loop3",
+  "samples": 20000,
+  "seed": 99,
+  "exactDistanceDistribution": [
+   0,
+   0,
+   0.0002,
+   0.0008,
+   0.0036,
+   0.0157,
+   0.0634,
+   0.206,
+   0.4093,
+   0.2725,
+   0.0285,
+   0.0001,
+   0
+  ],
+  "sampledDistanceDistribution": [
+   0,
+   0.0001,
+   0.0001,
+   0.0008,
+   0.0032,
+   0.0158,
+   0.0638,
+   0.204,
+   0.414,
+   0.2687,
+   0.0295,
+   0.0001
+  ],
+  "totalVariation": 0.0063
+ }
+}

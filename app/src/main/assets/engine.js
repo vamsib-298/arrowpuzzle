@@ -103,10 +103,29 @@ const Engine = (() => {
   function status(s) { return !s.live.includes(true)?'won':s.lives===0?'lost':s.paused?'paused':'playing'; }
   function explainHint(board,s) {
     if(status(s)!=='playing') return {id:-1,unlocks:[],reason:'No active move available.'};
-    let best=-1, score=-1, bestUnlocks=[];
+    const n=board.arrows.length;
+    // Compute longest remaining directed dependent chain height per live arrow in O(A + E).
+    const indeg=new Int32Array(n), topo=new Int32Array(n), remHeight=new Int32Array(n);
+    for(let u=0;u<n;u++) if(s.live[u]) for(const v of board.unlocks[u]) if(s.live[v]) indeg[v]++;
+    let head=0, tail=0;
+    for(let u=0;u<n;u++) if(s.live[u] && indeg[u]===0) topo[tail++]=u;
+    while(head<tail){
+      const u=topo[head++];
+      for(const v of board.unlocks[u]) if(s.live[v] && --indeg[v]===0) topo[tail++]=v;
+    }
+    for(let i=tail-1;i>=0;i--){
+      const u=topo[i];
+      let h=1;
+      for(const v of board.unlocks[u]) if(s.live[v] && remHeight[v]+1>h) h=remHeight[v]+1;
+      remHeight[u]=h;
+    }
+    let best=-1, score=-1, bestHeight=-1, bestUnlocks=[];
     for(const [id,alive] of s.live.entries()) if(alive && board.blockers[id].every(b=>!s.live[b])) {
       const unlocks=board.unlocks[id].filter(next=>s.live[next] && board.blockers[next].every(b=>b===id || !s.live[b]));
-      if(unlocks.length>score){score=unlocks.length;best=id;bestUnlocks=unlocks;}
+      const h=remHeight[id];
+      if(unlocks.length>score || (unlocks.length===score && h>bestHeight)){
+        score=unlocks.length;bestHeight=h;best=id;bestUnlocks=unlocks;
+      }
     }
     if(best<0) return {id:-1,unlocks:[],reason:'No clear arrow remains.'};
     const reason=bestUnlocks.length
@@ -295,7 +314,8 @@ const Engine = (() => {
       return true;
     }
     function undo(id) {
-      if (id < 0 || id >= count || live[id]) return false;
+      // live[id] is undefined for non-index ids (undefined, NaN, 1.5), which must be rejected, not thrown on.
+      if (id < 0 || id >= count || live[id] !== 0) return false;
       live[id] = 1;
       if (pending[id] === 0) legalCount++;
       for (const dep of board.unlocks[id]) {
@@ -307,12 +327,12 @@ const Engine = (() => {
     function restoreFromLive(liveMask) {
       live.fill(0); legalCount = 0; pending.fill(0);
       for (let i = 0; i < count; i++) if (liveMask[i]) live[i] = 1;
+      // pending counts live blockers for dead arrows too, so later undo/remove stay exact.
       for (let i = 0; i < count; i++) {
-        if (!live[i]) continue;
         let rem = 0;
         for (const b of board.blockers[i]) if (live[b]) rem++;
         pending[i] = rem;
-        if (rem === 0) legalCount++;
+        if (live[i] && rem === 0) legalCount++;
       }
     }
     function solveRemaining() {

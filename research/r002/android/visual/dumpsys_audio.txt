@@ -1,0 +1,1581 @@
+AudioService Dumpsys
+Current time: Sat Nov 28 19:02:07 GMT+05:30 2026
+
+# IPC
+## Native audioserver lifecycle events
+11-28 03:12:32:113 AudioService()
+11-28 03:12:32:180 Controller start task complete
+
+## AudioHandler
+Message handler (watch for unhandled messages):
+  Handler (com.android.server.audio.AudioService$AudioHandler) {8442711} @ 440003710
+    Looper (AudioService, tid 228) {8417e08}
+      (MessageQueue is using DeliQueue implementation)
+      (Total messages: 0, polling=true, quitting=false)
+
+
+# Stream activity
+## PlaybackActivityMonitor
+  playback listeners:
+ PlayMonitorClient:S uid:1000 pid:23763
+ PlayMonitorClient:S uid:1000 pid:23763
+ PlayMonitorClient:S uid:1000 pid:23763
+ PlayMonitorClient:S uid:10053 pid:24655
+ PlayMonitorClient:S uid:1002 pid:24588
+ PlayMonitorClient:S uid:1000 pid:26066
+ PlayMonitorClient:S uid:1000 pid:17666
+ PlayMonitorClient:S uid:10250 pid:24751
+
+
+
+  players:
+  AudioPlaybackConfiguration piid:3152935 deviceIds:[] type:android.media.SoundPool u/pid:1000/23763 state:idle attr:AudioAttributes: usage=USAGE_ASSISTANCE_SONIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null sessionId:0 mutedState:none  FormatInfo{isSpatialized=false, channelMask=0x0, sampleRate=0}
+  AudioPlaybackConfiguration piid:3152943 deviceIds:[] type:android.media.SoundPool u/pid:1000/23763 state:idle attr:AudioAttributes: usage=USAGE_VOICE_COMMUNICATION content=CONTENT_TYPE_SPEECH flags=0x800(FLAG_MUTE_HAPTIC)  tags=stv_call_connection bundle=null sessionId:0 mutedState:none  FormatInfo{isSpatialized=false, channelMask=0x0, sampleRate=0}
+  AudioPlaybackConfiguration piid:3152951 deviceIds:[] type:android.media.SoundPool u/pid:10053/24655 state:idle attr:AudioAttributes: usage=USAGE_ASSISTANCE_SONIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null sessionId:0 mutedState:none  FormatInfo{isSpatialized=false, channelMask=0x0, sampleRate=0}
+  AudioPlaybackConfiguration piid:3152959 deviceIds:[] type:android.media.SoundPool u/pid:10053/24655 state:idle attr:AudioAttributes: usage=USAGE_ASSISTANCE_SONIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null sessionId:0 mutedState:none  FormatInfo{isSpatialized=false, channelMask=0x0, sampleRate=0}
+  AudioPlaybackConfiguration piid:3152967 deviceIds:[] type:android.media.SoundPool u/pid:1002/24588 state:idle attr:AudioAttributes: usage=USAGE_VOICE_COMMUNICATION content=CONTENT_TYPE_SPEECH flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null sessionId:0 mutedState:none  FormatInfo{isSpatialized=false, channelMask=0x0, sampleRate=0}
+  AudioPlaybackConfiguration piid:3152975 deviceIds:[] type:android.media.SoundPool u/pid:1000/23763 state:idle attr:AudioAttributes: usage=USAGE_ASSISTANCE_SONIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x801(FLAG_AUDIBILITY_ENFORCED+FLAG_MUTE_HAPTIC)  tags=VIRTUAL_VIB_SOUND bundle=null sessionId:0 mutedState:none  FormatInfo{isSpatialized=false, channelMask=0x0, sampleRate=0}
+  AudioPlaybackConfiguration piid:3153183 deviceIds:[] type:android.media.SoundPool u/pid:10204/30064 state:idle attr:AudioAttributes: usage=USAGE_ASSISTANCE_SONIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800(FLAG_MUTE_HAPTIC)  tags=stv_keyboard bundle=null sessionId:0 mutedState:none  FormatInfo{isSpatialized=false, channelMask=0x0, sampleRate=0}
+  AudioPlaybackConfiguration piid:3153191 deviceIds:[] type:android.media.SoundPool u/pid:10204/30064 state:idle attr:AudioAttributes: usage=USAGE_ASSISTANCE_ACCESSIBILITY content=CONTENT_TYPE_SONIFICATION flags=0x800(FLAG_MUTE_HAPTIC)  tags=stv_keyboard bundle=null sessionId:0 mutedState:none  FormatInfo{isSpatialized=false, channelMask=0x0, sampleRate=0}
+  AudioPlaybackConfiguration piid:3157551 deviceIds:[] type:android.media.SoundPool u/pid:10357/20008 state:idle attr:AudioAttributes: usage=USAGE_ASSISTANCE_SONIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null sessionId:0 mutedState:none  FormatInfo{isSpatialized=false, channelMask=0x0, sampleRate=0}
+  AudioPlaybackConfiguration piid:3157575 deviceIds:[3] type:AAudio u/pid:10427/21406 state:started attr:AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_UNKNOWN source=DEFAULT flags=0x0 tags= bundle=null sessionId:-1 mutedState:none  FormatInfo{isSpatialized=false, channelMask=0x0, sampleRate=0}
+
+  ducked players piids:
+
+  faded out players piids:
+
+  muted player piids due to call/ring:
+
+  banned uids:
+
+
+  muted players (piids) awaiting device connection:
+
+
+
+### Playback activity
+11-28 17:50:39:586 player piid:3157415 event:stopped
+11-28 17:50:39:618 releasing player piid:3157415, uid:10053
+11-28 17:50:40:178 player piid:3157399 event:muted updated source:clientVolume 
+11-28 17:50:40:196 player piid:3157399 event:paused
+11-28 17:50:40:221 player piid:3157407 event:stopped
+11-28 17:50:40:222 releasing player piid:3157407, uid:10384
+11-28 17:50:40:225 player piid:3157399 event:stopped
+11-28 17:50:40:227 releasing player piid:3157399, uid:10384
+11-28 17:52:57:134 releasing player piid:3157215, uid:0
+11-28 17:56:24:579 new player piid:3157423 uid/pid:10357/12975 package:com.linkedin.android type:android.media.SoundPool attr:AudioAttributes: usage=USAGE_ASSISTANCE_SONIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null session:0
+11-28 18:22:22:828 new player piid:3157431 uid/pid:10053/24655 package:com.samsung.android.app.aodservice type:android.media.MediaPlayer attr:AudioAttributes: usage=USAGE_UNKNOWN content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null session:3156961
+11-28 18:22:22:828 player piid:3157431 new AudioAttributes:AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null
+11-28 18:22:23:362 player piid:3157431 event:started
+11-28 18:22:23:439 port updated portId:[872] mapped to player piid:3157431
+11-28 18:22:23:451 player piid:3157431 event:muted updated source:none 
+11-28 18:22:23:467 player piid:3157431 event:device updated deviceIds:[3]
+11-28 18:22:23:470 player piid:3157431 format update:FormatInfo{isSpatialized=false, channelMask=0x3, sampleRate=44100}
+11-28 18:22:25:061 player piid:3157431 event:stopped
+11-28 18:22:25:072 releasing player piid:3157431, uid:10053
+11-28 18:28:13:777 new player piid:3157447 uid/pid:1000/23763 package:com.sec.android.app.servicemodeapp type:android.media.MediaPlayer attr:AudioAttributes: usage=USAGE_UNKNOWN content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null session:3156985
+11-28 18:28:13:829 releasing player piid:3157447, uid:1000
+11-28 18:28:13:875 new player piid:3157455 uid/pid:1000/23763 package:com.sec.android.app.servicemodeapp type:android.media.MediaPlayer attr:AudioAttributes: usage=USAGE_UNKNOWN content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null session:3156993
+11-28 18:28:13:894 releasing player piid:3157455, uid:1000
+11-28 18:28:13:901 new player piid:3157463 uid/pid:1000/23763 package:com.sec.android.app.servicemodeapp type:android.media.MediaPlayer attr:AudioAttributes: usage=USAGE_UNKNOWN content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null session:3157001
+11-28 18:28:13:916 releasing player piid:3157463, uid:1000
+11-28 18:28:13:990 new player piid:3157471 uid/pid:1000/23763 package:com.sec.android.app.servicemodeapp type:android.media.MediaPlayer attr:AudioAttributes: usage=USAGE_UNKNOWN content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null session:3157009
+11-28 18:28:14:010 releasing player piid:3157471, uid:1000
+11-28 18:28:14:029 new player piid:3157479 uid/pid:1000/23763 package:com.sec.android.app.servicemodeapp type:android.media.MediaPlayer attr:AudioAttributes: usage=USAGE_UNKNOWN content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null session:3157017
+11-28 18:28:14:049 releasing player piid:3157479, uid:1000
+11-28 18:28:14:058 new player piid:3157487 uid/pid:1000/23763 package:com.sec.android.app.servicemodeapp type:android.media.MediaPlayer attr:AudioAttributes: usage=USAGE_UNKNOWN content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null session:3157025
+11-28 18:28:14:068 releasing player piid:3157487, uid:1000
+11-28 18:28:14:091 new player piid:3157495 uid/pid:10053/24655 package:com.samsung.android.app.aodservice type:android.media.MediaPlayer attr:AudioAttributes: usage=USAGE_UNKNOWN content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null session:3157033
+11-28 18:28:14:222 player piid:3157495 new AudioAttributes:AudioAttributes: usage=USAGE_NOTIFICATION_RINGTONE content=CONTENT_TYPE_SONIFICATION flags=0x800(FLAG_MUTE_HAPTIC)  tags=AUDIO_STREAM_RING bundle=null
+11-28 18:28:14:502 player piid:3157495 event:started
+11-28 18:28:15:072 port updated portId:[877] mapped to player piid:3157495
+11-28 18:28:15:156 player piid:3157495 event:muted updated source:none 
+11-28 18:28:15:163 player piid:3157495 format update:FormatInfo{isSpatialized=false, channelMask=0x3, sampleRate=44100}
+11-28 18:28:15:231 player piid:3157495 event:device updated deviceIds:[3]
+11-28 18:28:15:755 releasing player piid:3157423, uid:0
+11-28 18:28:40:449 releasing player piid:3157495, uid:10053
+11-28 18:34:53:900 new player piid:3157503 uid/pid:10053/24655 package:com.samsung.android.app.aodservice type:android.media.MediaPlayer attr:AudioAttributes: usage=USAGE_UNKNOWN content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null session:3157049
+11-28 18:34:53:903 player piid:3157503 new AudioAttributes:AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null
+11-28 18:34:54:438 player piid:3157503 event:started
+11-28 18:34:54:486 port updated portId:[878] mapped to player piid:3157503
+11-28 18:34:54:493 player piid:3157503 event:muted updated source:none 
+11-28 18:34:54:499 player piid:3157503 format update:FormatInfo{isSpatialized=false, channelMask=0x3, sampleRate=44100}
+11-28 18:34:54:511 player piid:3157503 event:device updated deviceIds:[3]
+11-28 18:34:57:460 player piid:3157503 event:stopped
+11-28 18:34:57:475 releasing player piid:3157503, uid:10053
+11-28 18:36:37:147 player piid:3153183 event:started
+11-28 18:36:38:050 player piid:3153183 event:started
+11-28 18:36:38:942 player piid:3153183 event:started
+11-28 18:36:39:072 player piid:3153183 event:started
+11-28 18:37:31:293 player piid:3153183 event:started
+11-28 18:37:31:793 player piid:3153183 event:started
+11-28 18:37:32:119 player piid:3153183 event:started
+11-28 18:37:32:226 player piid:3153183 event:started
+11-28 18:37:32:351 player piid:3153183 event:started
+11-28 18:37:32:454 player piid:3153183 event:started
+11-28 18:37:32:593 player piid:3153183 event:started
+11-28 18:37:32:667 player piid:3153183 event:started
+11-28 18:37:34:812 player piid:3153183 event:started
+11-28 18:37:35:160 player piid:3153183 event:started
+11-28 18:37:36:276 player piid:3153183 event:started
+11-28 18:37:36:643 player piid:3153183 event:started
+11-28 18:37:37:144 player piid:3153183 event:started
+11-28 18:37:37:320 player piid:3153183 event:started
+11-28 18:37:37:677 player piid:3153183 event:started
+11-28 18:38:43:318 new player piid:3157519 uid/pid:10427/18332 package:studio.arrowpuzzle.game type:AAudio attr:AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_UNKNOWN source=DEFAULT flags=0x0 tags= bundle=null session:-1
+11-28 18:38:43:395 player piid:3157519 event:device updated deviceIds:[3]
+11-28 18:38:43:398 player piid:3157519 event:started
+11-28 18:38:43:400 port updated portId:[888] mapped to player piid:3157519
+11-28 18:40:05:689 player piid:3157519 event:stopped
+11-28 18:40:07:227 releasing player piid:3157519, uid:0
+11-28 18:40:07:394 releasing player piid:3156895, uid:0
+11-28 18:40:07:395 releasing player piid:3156911, uid:0
+11-28 18:40:09:456 new player piid:3157535 uid/pid:10427/19739 package:studio.arrowpuzzle.game type:AAudio attr:AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_UNKNOWN source=DEFAULT flags=0x0 tags= bundle=null session:-1
+11-28 18:40:09:480 player piid:3157535 event:device updated deviceIds:[3]
+11-28 18:40:09:481 player piid:3157535 event:started
+11-28 18:40:09:483 port updated portId:[895] mapped to player piid:3157535
+11-28 18:40:18:108 new player piid:3157551 uid/pid:10357/20008 package:com.linkedin.android type:android.media.SoundPool attr:AudioAttributes: usage=USAGE_ASSISTANCE_SONIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null session:0
+11-28 18:40:26:115 player piid:3153183 event:started
+11-28 18:40:26:312 player piid:3153183 event:started
+11-28 18:40:26:463 player piid:3153183 event:started
+11-28 18:40:27:445 player piid:3153183 event:started
+11-28 18:41:20:983 player piid:3157535 event:stopped
+11-28 18:41:26:090 releasing player piid:3157535, uid:10427
+11-28 18:54:32:492 new player piid:3157559 uid/pid:10053/24655 package:com.samsung.android.app.aodservice type:android.media.MediaPlayer attr:AudioAttributes: usage=USAGE_UNKNOWN content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null session:3157169
+11-28 18:54:32:494 player piid:3157559 new AudioAttributes:AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null
+11-28 18:54:33:066 player piid:3157559 event:started
+11-28 18:54:33:104 port updated portId:[900] mapped to player piid:3157559
+11-28 18:54:33:109 player piid:3157559 event:muted updated source:none 
+11-28 18:54:33:208 player piid:3157559 format update:FormatInfo{isSpatialized=false, channelMask=0x3, sampleRate=44100}
+11-28 18:54:33:212 player piid:3157559 event:device updated deviceIds:[3]
+11-28 18:54:35:081 player piid:3157559 event:stopped
+11-28 18:54:35:082 releasing player piid:3157559, uid:10053
+11-28 18:59:24:633 new player piid:3157575 uid/pid:10427/21406 package:studio.arrowpuzzle.game type:AAudio attr:AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_UNKNOWN source=DEFAULT flags=0x0 tags= bundle=null session:-1
+11-28 18:59:24:755 player piid:3157575 event:device updated deviceIds:[3]
+11-28 18:59:24:760 player piid:3157575 event:started
+11-28 18:59:24:775 port updated portId:[906] mapped to player piid:3157575
+
+
+  allowed capture policies:
+  uid: 10373 policy: 2
+## RecordActivityMonitor
+riid 3157591; active? true
+  session:3157233 -- source client=SEC_BARGEIN_DRIVING, dev=1ch 16000Hz ENCODING_PCM_16BIT -- uid:1000 -- patch:913 -- pack:com.sec.android.app.servicemodeapp -- format client=1ch 16000Hz ENCODING_PCM_16BIT, dev=1ch 16000Hz ENCODING_PCM_16BIT -- silenced:false -- effects client=, dev=
+
+
+### Recording Activity
+11-28 17:08:04:400 rec stop riid:3156823 uid:1000 session:3156425 src:SEC_2MIC_SVOICE_NORMAL not silenced pack:com.samsung.android.svcagent
+11-28 17:08:05:223 rec start riid:3156831 uid:1000 session:3156433 src:SEC_2MIC_SVOICE_NORMAL not silenced pack:com.samsung.android.svcagent
+11-28 17:08:05:344 rec stop riid:3156831 uid:1000 session:3156433 src:SEC_2MIC_SVOICE_NORMAL not silenced pack:com.samsung.android.svcagent
+11-28 17:13:17:053 rec update riid:3156855 uid:1000 session:3156449 src:SEC_BARGEIN_DRIVING not silenced pack:com.samsung.android.svcagent
+11-28 17:13:18:495 rec stop riid:3156855 uid:1000 session:3156449 src:SEC_BARGEIN_DRIVING not silenced pack:com.samsung.android.svcagent
+11-28 17:14:39:749 rec update riid:3156863 uid:1000 session:3156457 src:SEC_2MIC_SVOICE_NORMAL not silenced pack:com.samsung.android.svcagent
+11-28 17:14:40:134 rec stop riid:3156863 uid:1000 session:3156457 src:SEC_2MIC_SVOICE_NORMAL not silenced pack:com.samsung.android.svcagent
+11-28 17:15:15:195 rec update riid:3156879 uid:1000 session:3156505 src:SEC_BARGEIN_DRIVING not silenced pack:com.samsung.android.svcagent
+11-28 17:15:26:206 rec stop riid:3156879 uid:1000 session:3156505 src:SEC_BARGEIN_DRIVING not silenced pack:com.samsung.android.svcagent
+11-28 17:15:27:466 rec update riid:3156903 uid:1000 session:3156529 src:SEC_BARGEIN_DRIVING not silenced pack:com.samsung.android.svcagent
+11-28 17:16:07:419 rec stop riid:3156903 uid:1000 session:3156529 src:SEC_BARGEIN_DRIVING not silenced pack:com.samsung.android.svcagent
+11-28 17:22:38:555 rec start riid:3156943 uid:1000 session:3156697 src:SEC_BARGEIN_DRIVING not silenced pack:com.samsung.android.svcagent
+11-28 17:22:42:578 rec stop riid:3156943 uid:1000 session:3156697 src:SEC_BARGEIN_DRIVING not silenced pack:com.samsung.android.svcagent
+11-28 17:28:30:850 rec start riid:3156967 uid:1000 session:3156737 src:SEC_BARGEIN_DRIVING not silenced pack:com.samsung.android.svcagent
+11-28 17:29:14:291 rec stop riid:3156967 uid:1000 session:3156737 src:SEC_BARGEIN_DRIVING not silenced pack:com.samsung.android.svcagent
+11-28 17:30:01:519 rec update riid:3157023 uid:1000 session:3156745 src:SEC_BARGEIN_DRIVING not silenced pack:com.samsung.android.svcagent
+11-28 17:32:11:602 rec stop riid:3157023 uid:1000 session:3156745 src:SEC_BARGEIN_DRIVING not silenced pack:com.samsung.android.svcagent
+11-28 17:33:15:788 rec start riid:3157047 uid:1000 session:3156777 src:SEC_BARGEIN_DRIVING not silenced pack:com.samsung.android.svcagent
+11-28 17:33:24:083 rec stop riid:3157047 uid:1000 session:3156777 src:SEC_BARGEIN_DRIVING not silenced pack:com.samsung.android.svcagent
+11-28 17:33:28:069 rec start riid:3157071 uid:1000 session:3156801 src:SEC_BARGEIN_DRIVING not silenced pack:com.samsung.android.svcagent
+11-28 17:33:42:427 rec stop riid:3157071 uid:1000 session:3156801 src:SEC_BARGEIN_DRIVING not silenced pack:com.samsung.android.svcagent
+11-28 17:33:44:600 rec update riid:3157095 uid:1000 session:3156809 src:SEC_BARGEIN_DRIVING not silenced pack:com.samsung.android.svcagent
+11-28 17:34:16:260 rec stop riid:3157095 uid:1000 session:3156809 src:SEC_BARGEIN_DRIVING not silenced pack:com.samsung.android.svcagent
+11-28 17:36:57:950 rec start riid:3157135 uid:1000 session:3156817 src:SEC_BARGEIN_DRIVING not silenced pack:com.samsung.android.svcagent
+11-28 17:38:23:085 rec stop riid:3157135 uid:1000 session:3156817 src:SEC_BARGEIN_DRIVING not silenced pack:com.samsung.android.svcagent
+11-28 17:38:31:036 rec start riid:3157159 uid:1000 session:3156825 src:SEC_BARGEIN_DRIVING not silenced pack:com.samsung.android.svcagent
+11-28 17:38:47:306 rec stop riid:3157159 uid:1000 session:3156825 src:SEC_BARGEIN_DRIVING not silenced pack:com.samsung.android.svcagent
+11-28 17:38:52:195 rec start riid:3157175 uid:1000 session:3156833 src:SEC_BARGEIN_DRIVING not silenced pack:com.samsung.android.svcagent
+11-28 17:39:13:746 rec stop riid:3157175 uid:1000 session:3156833 src:SEC_BARGEIN_DRIVING not silenced pack:com.samsung.android.svcagent
+11-28 17:39:14:795 rec update riid:3157183 uid:1000 session:3156841 src:SEC_BARGEIN_DRIVING not silenced pack:com.samsung.android.svcagent
+11-28 17:41:02:610 rec stop riid:3157183 uid:1000 session:3156841 src:SEC_BARGEIN_DRIVING not silenced pack:com.samsung.android.svcagent
+11-28 17:41:23:341 rec update riid:3157247 uid:1000 session:3156905 src:SEC_2MIC_SVOICE_NORMAL not silenced pack:com.samsung.android.svcagent
+11-28 17:41:23:872 rec stop riid:3157247 uid:1000 session:3156905 src:SEC_2MIC_SVOICE_NORMAL not silenced pack:com.samsung.android.svcagent
+11-28 17:41:47:620 rec start riid:3157271 uid:1000 session:3156921 src:SEC_BARGEIN_DRIVING not silenced pack:com.samsung.android.svcagent
+11-28 17:45:40:400 rec stop riid:3157271 uid:1000 session:3156921 src:SEC_BARGEIN_DRIVING not silenced pack:com.samsung.android.svcagent
+11-28 17:45:41:443 rec update riid:3157343 uid:1000 session:3156945 src:SEC_BARGEIN_DRIVING not silenced pack:com.samsung.android.svcagent
+11-28 17:50:41:485 rec stop riid:3157343 uid:1000 session:3156945 src:SEC_BARGEIN_DRIVING not silenced pack:com.samsung.android.svcagent
+11-28 18:22:24:458 rec start riid:3157439 uid:1000 session:3156969 src:SEC_BARGEIN_DRIVING not silenced pack:com.sec.android.app.servicemodeapp
+11-28 18:22:27:175 rec stop riid:3157439 uid:1000 session:3156969 src:SEC_BARGEIN_DRIVING not silenced pack:com.sec.android.app.servicemodeapp
+11-28 18:34:55:521 rec start riid:3157511 uid:1000 session:3157057 src:SEC_BARGEIN_DRIVING not silenced pack:com.sec.android.app.servicemodeapp
+11-28 18:34:59:536 rec stop riid:3157511 uid:1000 session:3157057 src:SEC_BARGEIN_DRIVING not silenced pack:com.sec.android.app.servicemodeapp
+11-28 18:38:44:497 rec start riid:3157527 uid:1000 session:3157137 src:SEC_BARGEIN_DRIVING not silenced pack:com.sec.android.app.servicemodeapp
+11-28 18:40:07:780 rec stop riid:3157527 uid:1000 session:3157137 src:SEC_BARGEIN_DRIVING not silenced pack:com.sec.android.app.servicemodeapp
+11-28 18:40:10:579 rec update riid:3157543 uid:1000 session:3157161 src:SEC_BARGEIN_DRIVING not silenced pack:com.sec.android.app.servicemodeapp
+11-28 18:41:23:046 rec stop riid:3157543 uid:1000 session:3157161 src:SEC_BARGEIN_DRIVING not silenced pack:com.sec.android.app.servicemodeapp
+11-28 18:54:34:136 rec update riid:3157567 uid:1000 session:3157177 src:SEC_BARGEIN_DRIVING not silenced pack:com.sec.android.app.servicemodeapp
+11-28 18:54:37:137 rec stop riid:3157567 uid:1000 session:3157177 src:SEC_BARGEIN_DRIVING not silenced pack:com.sec.android.app.servicemodeapp
+11-28 18:59:25:862 rec update riid:3157583 uid:1000 session:3157225 src:SEC_BARGEIN_DRIVING not silenced pack:com.sec.android.app.servicemodeapp
+11-28 19:02:04:664 rec stop riid:3157583 uid:1000 session:3157225 src:SEC_BARGEIN_DRIVING not silenced pack:com.sec.android.app.servicemodeapp
+11-28 19:02:05:738 rec start riid:3157591 uid:1000 session:3157233 src:SEC_BARGEIN_DRIVING not silenced pack:com.sec.android.app.servicemodeapp
+
+  mHardeningOverride=0
+## Hardening enforcement
+11-28 07:05:08:653 AudioHardening focus request for req 4 would be ignored for com.samsung.android.bixby.agent (10064), android.media.AudioManager@7dc0102com.samsung.phoebus.audio.env.AudioManagerWrapper$InnerThread$1@a873a13, level: partial usage: 16 exemption: 2
+11-28 07:05:09:646 AudioHardening focus request for req 4 would be ignored for com.samsung.android.bixby.agent (10064), android.media.AudioManager@7dc0102com.samsung.phoebus.audio.env.AudioManagerWrapper$InnerThread$1@a873a13, level: partial usage: 16 exemption: 2
+11-28 07:05:47:531 AudioHardening focus request for req 4 would be ignored for com.samsung.android.bixby.agent (10064), android.media.AudioManager@7dc0102com.samsung.phoebus.audio.env.AudioManagerWrapper$InnerThread$1@a873a13, level: partial usage: 16 exemption: 2
+11-28 07:16:12:837 AudioHardening focus request for req 4 would be ignored for com.samsung.android.bixby.agent (10064), android.media.AudioManager@7dc0102com.samsung.phoebus.audio.env.AudioManagerWrapper$InnerThread$1@a873a13, level: partial usage: 16 exemption: 2
+11-28 07:16:21:392 AudioHardening focus request for req 4 would be ignored for com.samsung.android.bixby.agent (10064), android.media.AudioManager@7dc0102com.samsung.phoebus.audio.env.AudioManagerWrapper$InnerThread$1@a873a13, level: partial usage: 16 exemption: 2
+11-28 07:16:22:222 AudioHardening focus request for req 4 would be ignored for com.samsung.android.bixby.agent (10064), android.media.AudioManager@7dc0102com.samsung.phoebus.audio.env.AudioManagerWrapper$InnerThread$1@a873a13, level: partial usage: 16 exemption: 2
+11-28 07:17:00:849 AudioHardening focus request for req 4 would be ignored for com.samsung.android.bixby.agent (10064), android.media.AudioManager@7dc0102com.samsung.phoebus.audio.env.AudioManagerWrapper$InnerThread$1@a873a13, level: partial usage: 16 exemption: 2
+11-28 07:30:23:527 AudioHardening focus request for req 4 would be ignored for com.samsung.android.bixby.agent (10064), android.media.AudioManager@7dc0102com.samsung.phoebus.audio.env.AudioManagerWrapper$InnerThread$1@a873a13, level: partial usage: 16 exemption: 2
+11-28 07:45:08:532 AudioHardening focus request for req 4 would be ignored for com.samsung.android.bixby.agent (10064), android.media.AudioManager@7dc0102com.samsung.phoebus.audio.env.AudioManagerWrapper$InnerThread$1@a873a13, level: partial usage: 16 exemption: 2
+11-28 08:08:01:258 AudioHardening focus request for req 4 would be ignored for com.samsung.android.bixby.agent (10064), android.media.AudioManager@7dc0102com.samsung.phoebus.audio.env.AudioManagerWrapper$InnerThread$1@a873a13, level: partial usage: 16 exemption: 2
+11-28 08:11:06:668 AudioHardening focus request for req 4 would be ignored for com.samsung.android.bixby.agent (10064), android.media.AudioManager@7dc0102com.samsung.phoebus.audio.env.AudioManagerWrapper$InnerThread$1@a873a13, level: partial usage: 16 exemption: 2
+11-28 11:59:35:273 AudioHardening focus request for req 4 would be ignored for com.samsung.android.bixby.agent (10064), android.media.AudioManager@843a157com.samsung.phoebus.audio.env.AudioManagerWrapper$InnerThread$1@3e6444, level: partial usage: 16 exemption: 2
+11-28 11:59:36:162 AudioHardening focus request for req 4 would be ignored for com.samsung.android.bixby.agent (10064), android.media.AudioManager@843a157com.samsung.phoebus.audio.env.AudioManagerWrapper$InnerThread$1@3e6444, level: partial usage: 16 exemption: 2
+11-28 12:08:05:803 AudioHardening focus request for req 4 would be ignored for com.samsung.android.bixby.agent (10064), android.media.AudioManager@843a157com.samsung.phoebus.audio.env.AudioManagerWrapper$InnerThread$1@3e6444, level: partial usage: 16 exemption: 2
+11-28 12:27:12:539 AudioHardening focus request for req 4 would be ignored for com.samsung.android.bixby.agent (10064), android.media.AudioManager@843a157com.samsung.phoebus.audio.env.AudioManagerWrapper$InnerThread$1@3e6444, level: partial usage: 16 exemption: 2
+11-28 12:29:00:957 AudioHardening focus request for req 4 would be ignored for com.samsung.android.bixby.agent (10064), android.media.AudioManager@843a157com.samsung.phoebus.audio.env.AudioManagerWrapper$InnerThread$1@3e6444, level: partial usage: 16 exemption: 2
+11-28 12:46:20:003 AudioHardening focus request for req 4 would be ignored for com.samsung.android.bixby.agent (10064), android.media.AudioManager@843a157com.samsung.phoebus.audio.env.AudioManagerWrapper$InnerThread$1@3e6444, level: partial usage: 16 exemption: 2
+11-28 12:46:21:186 AudioHardening focus request for req 4 would be ignored for com.samsung.android.bixby.agent (10064), android.media.AudioManager@843a157com.samsung.phoebus.audio.env.AudioManagerWrapper$InnerThread$1@3e6444, level: partial usage: 16 exemption: 2
+11-28 13:29:12:265 AudioHardening focus request for req 4 would be ignored for com.samsung.android.bixby.agent (10064), android.media.AudioManager@843a157com.samsung.phoebus.audio.env.AudioManagerWrapper$InnerThread$1@3e6444, level: partial usage: 16 exemption: 2
+11-28 13:44:14:222 AudioHardening focus request for req 4 would be ignored for com.samsung.android.bixby.agent (10064), android.media.AudioManager@843a157com.samsung.phoebus.audio.env.AudioManagerWrapper$InnerThread$1@3e6444, level: partial usage: 16 exemption: 2
+11-28 14:06:25:193 AudioHardening focus request for req 4 would be ignored for com.samsung.android.bixby.agent (10064), android.media.AudioManager@843a157com.samsung.phoebus.audio.env.AudioManagerWrapper$InnerThread$1@3e6444, level: partial usage: 16 exemption: 2
+11-28 14:33:44:669 AudioHardening focus request for req 4 would be ignored for com.samsung.android.bixby.agent (10064), android.media.AudioManager@843a157com.samsung.phoebus.audio.env.AudioManagerWrapper$InnerThread$1@3e6444, level: partial usage: 16 exemption: 2
+11-28 14:33:45:710 AudioHardening focus request for req 4 would be ignored for com.samsung.android.bixby.agent (10064), android.media.AudioManager@843a157com.samsung.phoebus.audio.env.AudioManagerWrapper$InnerThread$1@3e6444, level: partial usage: 16 exemption: 2
+11-28 14:34:28:334 AudioHardening focus request for req 4 would be ignored for com.samsung.android.bixby.agent (10064), android.media.AudioManager@843a157com.samsung.phoebus.audio.env.AudioManagerWrapper$InnerThread$1@3e6444, level: partial usage: 16 exemption: 2
+11-28 14:34:29:970 AudioHardening focus request for req 4 would be ignored for com.samsung.android.bixby.agent (10064), android.media.AudioManager@843a157com.samsung.phoebus.audio.env.AudioManagerWrapper$InnerThread$1@3e6444, level: partial usage: 16 exemption: 2
+11-28 15:20:25:896 AudioHardening focus request for req 4 would be ignored for com.samsung.android.bixby.agent (10064), android.media.AudioManager@97b7fc2com.samsung.phoebus.audio.env.AudioManagerWrapper$InnerThread$1@c8eb1d3, level: partial usage: 16 exemption: 2
+11-28 16:08:29:463 AudioHardening focus request for req 4 would be ignored for com.samsung.android.bixby.agent (10064), android.media.AudioManager@7dc0102com.samsung.phoebus.audio.env.AudioManagerWrapper$InnerThread$1@a873a13, level: partial usage: 16 exemption: 2
+11-28 17:14:39:707 AudioHardening focus request for req 4 would be ignored for com.samsung.android.bixby.agent (10064), android.media.AudioManager@7dc0102com.samsung.phoebus.audio.env.AudioManagerWrapper$InnerThread$1@a873a13, level: partial usage: 16 exemption: 2
+
+## MediaFocusControl
+  has focus policy:false
+
+Audio Focus stack entries (last is top of stack):
+
+MultiFocusStack:
+size:2
+device:2
+------------------------------
+device = 0
+  source:android.os.BinderProxy@1120076 -- pack: studio.arrowpuzzle.game -- client: android.media.AudioManager@7fb99studio.arrowpuzzle.game.MainActivity$$ExternalSyntheticLambda0@364ee5e -- gain: GAIN_TRANSIENT_MAY_DUCK -- flags:  -- loss: none -- notified: true -- limbofalse -- uid: 10427 -- attr: AudioAttributes: usage=USAGE_GAME content=CONTENT_TYPE_SONIFICATION flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null -- device: 0 -- sdk:36
+------------------------------
+device = 2
+------------------------------
+
+
+No external focus policy
+
+
+
+ Notify on duck:  true
+
+
+focus commands as seen by MediaFocusControl
+11-28 17:36:56:626 focus owner: android.media.AudioManager@84797aarko@e794d88 in uid: 10268 pack: com.google.android.youtube code: -2 event: handleLoss
+11-28 17:38:22:457 abandonAudioFocus() from uid/pid 10384/5009 clientId=android.media.AudioManager@34a337ccom.x.audiofocus.d@2fe405 callingPack=com.twitter.android
+11-28 17:38:22:458 focus owner: android.media.AudioManager@84797aarko@e794d88 in uid: 10268 pack: com.google.android.youtube code: 1 event: handleGain
+11-28 17:38:22:458 focus owner: android.media.AudioManager@84797aarko@e794d88 in uid: 10268 pack: com.google.android.youtube code: 1 event: handleGain
+11-28 17:38:22:458 focus owner: android.media.AudioManager@84797aarko@e794d88 in uid: 10268 pack: com.google.android.youtube code: 1 event: handleGain
+11-28 17:38:29:805 requestAudioFocus() from uid/pid 10384/5009 AA=USAGE_MEDIA/CONTENT_TYPE_UNKNOWN clientId=android.media.AudioManager@34a337ccom.x.audiofocus.d@2fe405 callingPack=com.twitter.android req=2 flags=0x0 sdk=36
+11-28 17:38:29:806 focus owner: android.media.AudioManager@84797aarko@e794d88 in uid: 10268 pack: com.google.android.youtube code: -2 event: handleLoss
+11-28 17:38:46:739 abandonAudioFocus() from uid/pid 10384/5009 clientId=android.media.AudioManager@34a337ccom.x.audiofocus.d@2fe405 callingPack=com.twitter.android
+11-28 17:38:46:739 focus owner: android.media.AudioManager@84797aarko@e794d88 in uid: 10268 pack: com.google.android.youtube code: 1 event: handleGain
+11-28 17:38:46:739 focus owner: android.media.AudioManager@84797aarko@e794d88 in uid: 10268 pack: com.google.android.youtube code: 1 event: handleGain
+11-28 17:38:46:740 focus owner: android.media.AudioManager@84797aarko@e794d88 in uid: 10268 pack: com.google.android.youtube code: 1 event: handleGain
+11-28 17:38:50:944 requestAudioFocus() from uid/pid 10384/5009 AA=USAGE_MEDIA/CONTENT_TYPE_UNKNOWN clientId=android.media.AudioManager@34a337ccom.x.audiofocus.d@2fe405 callingPack=com.twitter.android req=2 flags=0x0 sdk=36
+11-28 17:38:50:945 focus owner: android.media.AudioManager@84797aarko@e794d88 in uid: 10268 pack: com.google.android.youtube code: -2 event: handleLoss
+11-28 17:39:24:183 requestAudioFocus() from uid/pid 10053/24655 AA=USAGE_NOTIFICATION/CONTENT_TYPE_SONIFICATION clientId=android.media.AudioManager@e339bc6 callingPack=com.android.systemui req=3 flags=0x0 sdk=37
+11-28 17:39:27:735 abandonAudioFocus() from uid/pid 10053/24655 clientId=android.media.AudioManager@e339bc6 callingPack=com.android.systemui
+11-28 17:39:27:736 focus owner: android.media.AudioManager@84797aarko@e794d88 in uid: 10268 pack: com.google.android.youtube code: 1 event: handleGain
+11-28 17:39:27:736 focus owner: android.media.AudioManager@84797aarko@e794d88 in uid: 10268 pack: com.google.android.youtube code: 1 event: handleGain
+11-28 17:41:04:918 abandonAudioFocus() from uid/pid 10384/5009 clientId=android.media.AudioManager@34a337ccom.x.audiofocus.d@2fe405 callingPack=com.twitter.android
+11-28 17:41:04:919 focus owner: android.media.AudioManager@84797aarko@e794d88 in uid: 10268 pack: com.google.android.youtube code: 1 event: handleGain
+11-28 17:41:04:919 focus owner: android.media.AudioManager@84797aarko@e794d88 in uid: 10268 pack: com.google.android.youtube code: 1 event: handleGain
+11-28 17:41:04:919 focus owner: android.media.AudioManager@84797aarko@e794d88 in uid: 10268 pack: com.google.android.youtube code: 1 event: handleGain
+11-28 17:41:45:970 requestAudioFocus() from uid/pid 10384/5009 AA=USAGE_MEDIA/CONTENT_TYPE_UNKNOWN clientId=android.media.AudioManager@34a337ccom.x.audiofocus.d@2fe405 callingPack=com.twitter.android req=2 flags=0x0 sdk=36
+11-28 17:41:45:971 focus owner: android.media.AudioManager@84797aarko@e794d88 in uid: 10268 pack: com.google.android.youtube code: -2 event: handleLoss
+11-28 17:50:37:507 requestAudioFocus() from uid/pid 10053/24655 AA=USAGE_NOTIFICATION/CONTENT_TYPE_SONIFICATION clientId=android.media.AudioManager@cd6c2df callingPack=com.android.systemui req=3 flags=0x0 sdk=37
+11-28 17:50:39:584 abandonAudioFocus() from uid/pid 10053/24655 clientId=android.media.AudioManager@cd6c2df callingPack=com.android.systemui
+11-28 17:50:39:585 focus owner: android.media.AudioManager@84797aarko@e794d88 in uid: 10268 pack: com.google.android.youtube code: 1 event: handleGain
+11-28 17:50:39:585 focus owner: android.media.AudioManager@84797aarko@e794d88 in uid: 10268 pack: com.google.android.youtube code: 1 event: handleGain
+11-28 17:50:41:949 abandonAudioFocus() from uid/pid 10384/5009 clientId=android.media.AudioManager@34a337ccom.x.audiofocus.d@2fe405 callingPack=com.twitter.android
+11-28 17:50:41:950 focus owner: android.media.AudioManager@84797aarko@e794d88 in uid: 10268 pack: com.google.android.youtube code: 1 event: handleGain
+11-28 17:50:41:950 focus owner: android.media.AudioManager@84797aarko@e794d88 in uid: 10268 pack: com.google.android.youtube code: 1 event: handleGain
+11-28 17:50:41:950 focus owner: android.media.AudioManager@84797aarko@e794d88 in uid: 10268 pack: com.google.android.youtube code: 1 event: handleGain
+11-28 18:22:22:859 requestAudioFocus() from uid/pid 10053/24655 AA=USAGE_NOTIFICATION/CONTENT_TYPE_SONIFICATION clientId=android.media.AudioManager@a2ca549 callingPack=com.android.systemui req=3 flags=0x0 sdk=37
+11-28 18:22:25:062 abandonAudioFocus() from uid/pid 10053/24655 clientId=android.media.AudioManager@a2ca549 callingPack=com.android.systemui
+11-28 18:28:13:935 requestAudioFocus() from uid/pid 1000/23763 AA=USAGE_NOTIFICATION_RINGTONE/CONTENT_TYPE_SONIFICATION clientId=android.media.AudioManager@130cfbb callingPack=com.android.server.telecom req=2 flags=0x4 sdk=37
+11-28 18:28:13:935 focus owner: android.media.AudioManager@84797aarko@e794d88 in uid: 10268 pack: com.google.android.youtube code: -2 event: handleLoss
+11-28 18:28:41:197 abandonAudioFocus() from uid/pid 1000/23763 clientId=android.media.AudioManager@130cfbb callingPack=com.android.server.telecom
+11-28 18:28:41:198 focus owner: android.media.AudioManager@84797aarko@e794d88 in uid: 10268 pack: com.google.android.youtube code: 1 event: handleGain
+11-28 18:28:41:200 focus owner: android.media.AudioManager@84797aarko@e794d88 in uid: 10268 pack: com.google.android.youtube code: 1 event: handleGain
+11-28 18:28:41:200 focus owner: android.media.AudioManager@130cfbb in uid: 1000 pack: com.android.server.telecom code: 1 event: handleGain no listener
+11-28 18:28:41:203 focus owner: android.media.AudioManager@84797aarko@e794d88 in uid: 10268 pack: com.google.android.youtube code: 1 event: handleGain
+11-28 18:34:53:934 requestAudioFocus() from uid/pid 10053/24655 AA=USAGE_NOTIFICATION/CONTENT_TYPE_SONIFICATION clientId=android.media.AudioManager@fb9466f callingPack=com.android.systemui req=3 flags=0x0 sdk=37
+11-28 18:34:57:461 abandonAudioFocus() from uid/pid 10053/24655 clientId=android.media.AudioManager@fb9466f callingPack=com.android.systemui
+11-28 18:39:15:998 requestAudioFocus() from uid/pid 10427/18332 AA=USAGE_GAME/CONTENT_TYPE_SONIFICATION clientId=android.media.AudioManager@c0dfd59studio.arrowpuzzle.game.MainActivity$$ExternalSyntheticLambda0@fc2d1e callingPack=studio.arrowpuzzle.game req=3 flags=0x0 sdk=36
+11-28 18:40:05:608 abandonAudioFocus() from uid/pid 10427/18332 clientId=android.media.AudioManager@c0dfd59studio.arrowpuzzle.game.MainActivity$$ExternalSyntheticLambda0@fc2d1e callingPack=studio.arrowpuzzle.game
+11-28 18:40:07:323 focus owner: android.media.AudioManager@84797aarko@e794d88 in uid: 10268 pack: com.google.android.youtube event:  died
+11-28 18:40:10:380 requestAudioFocus() from uid/pid 10427/19739 AA=USAGE_GAME/CONTENT_TYPE_SONIFICATION clientId=android.media.AudioManager@d5def73studio.arrowpuzzle.game.MainActivity$$ExternalSyntheticLambda0@5e62e30 callingPack=studio.arrowpuzzle.game req=3 flags=0x0 sdk=36
+11-28 18:47:13:269 focus owner: android.media.AudioManager@d5def73studio.arrowpuzzle.game.MainActivity$$ExternalSyntheticLambda0@5e62e30 in uid: 10427 pack: studio.arrowpuzzle.game event:  died
+11-28 18:54:32:564 requestAudioFocus() from uid/pid 10053/24655 AA=USAGE_NOTIFICATION/CONTENT_TYPE_SONIFICATION clientId=android.media.AudioManager@c363c9f callingPack=com.android.systemui req=3 flags=0x0 sdk=37
+11-28 18:54:35:098 abandonAudioFocus() from uid/pid 10053/24655 clientId=android.media.AudioManager@c363c9f callingPack=com.android.systemui
+11-28 18:59:24:503 requestAudioFocus() from uid/pid 10427/21406 AA=USAGE_GAME/CONTENT_TYPE_SONIFICATION clientId=android.media.AudioManager@7fb99studio.arrowpuzzle.game.MainActivity$$ExternalSyntheticLambda0@364ee5e callingPack=studio.arrowpuzzle.game req=3 flags=0x0 sdk=36
+Multi Audio Focus enabled :true
+------------------------------
+AudioFocus isolation - Uid to active focus request:
+<Flag disabled>
+
+mIgnoredAudioFocusUid:-1
+
+No additional audio focus environments.
+
+# Routing
+## AudioDeviceBroker
+  Message handler (watch for unhandled messages):
+    Handler (com.android.server.audio.AudioDeviceBroker$BrokerHandler) {2125677} @ 440003719
+      Looper (AudioDeviceBroker, tid 224) {4b268b1}
+        (MessageQueue is using DeliQueue implementation)
+        (Total messages: 0, polling=true, quitting=false)
+
+    BECOMING_NOISY_INTENT_DEVICES_SET=
+ 0x400 0x800 0x8000000 0x80 0x200 0x100 0x2000 0x4000 0x4000000 0x20000000 0x20000001 0x20000 0x20000002 0x4 0x20000004 0x8
+    Preferred devices for strategy:
+
+    Non-default devices for strategy:
+
+    Connected devices:
+      [DeviceInfo: type:0x2 (speaker) name:speaker addr: identity addr: codec: 0 group:-1 peer addr: peer identity addr: disabled modes: {}]
+
+    APM Connected device:
+
+    Preferred devices for capture preset:
+
+    Applied devices roles for strategies (from API):
+
+    Applied devices roles for strategies (internal):
+
+    Applied devices roles for presets (from API):
+
+    Applied devices roles for presets (internal:
+
+devices:
+
+	type: 2 internal type: 0x2 addr:  bt audio type: AUDIO_DEVICE_CATEGORY_UNKNOWN enabled: true HT: false HTenabled: false
+
+	type: 4 internal type: 0x8 addr:  bt audio type: AUDIO_DEVICE_CATEGORY_UNKNOWN enabled: true HT: false HTenabled: false
+
+	type: 7 internal type: 0x10 addr: XX:XX:XX:XX:84:D5 bt audio type: AUDIO_DEVICE_CATEGORY_CARKIT enabled: false HT: false HTenabled: false
+
+	type: 8 internal type: 0x80 addr: XX:XX:XX:XX:84:D5 bt audio type: AUDIO_DEVICE_CATEGORY_CARKIT enabled: false HT: false HTenabled: false
+
+	type: 7 internal type: 0x10 addr: XX:XX:XX:XX:9F:6C bt audio type: AUDIO_DEVICE_CATEGORY_UNKNOWN enabled: false HT: false HTenabled: false
+
+	type: 7 internal type: 0x20 addr: XX:XX:XX:XX:11:22 bt audio type: AUDIO_DEVICE_CATEGORY_UNKNOWN enabled: false HT: false HTenabled: false
+
+	type: 8 internal type: 0x80 addr: XX:XX:XX:XX:11:22 bt audio type: AUDIO_DEVICE_CATEGORY_UNKNOWN enabled: true HT: false HTenabled: false
+
+	type: 7 internal type: 0x20 addr: XX:XX:XX:XX:99:A2 bt audio type: AUDIO_DEVICE_CATEGORY_UNKNOWN enabled: false HT: false HTenabled: false
+
+	type: 8 internal type: 0x80 addr: XX:XX:XX:XX:99:A2 bt audio type: AUDIO_DEVICE_CATEGORY_UNKNOWN enabled: true HT: false HTenabled: false
+
+  RouteSelectionStack:
+    Mode owner token: null
+    Clients (top of stack first):
+
+  Computed Preferred communication device: null
+
+  Applied Preferred communication device: null
+  Active communication device: AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[]
+  mCommunicationStrategyId: 1
+  mAccessibilityStrategyId: 7
+
+  mAudioModeOwner: AudioDeviceBroker$AudioModeInfo[mMode=0, mPid=0, mUid=0, mToken=null]
+
+  mScoManagedByAudio: false
+
+  Bluetooth SCO on, requested: false, applied: false
+
+  Bluetooth A2DP suspended, requested ext: false, requested int: false, applied false
+
+  Bluetooth LE Audio suspended, requested ext: false, requested int: false, applied false
+
+  mBluetoothHeadset: android.bluetooth.BluetoothHeadset@603c35e
+  mBluetoothHeadsetDevice: null
+  mScoAudioState: SCO_STATE_INACTIVE
+  mSupportsBleHearingAids: false
+
+  mHearingAid: android.bluetooth.BluetoothHearingAid@3a0945b
+
+  mLeAudio: android.bluetooth.BluetoothLeAudio@5011e35
+  mA2dp: android.bluetooth.BluetoothA2dp@dd5033f
+  mLeAudioPeripheral: null
+  mAvrcpAbsVolSupported: false
+
+## Audio mode: 
+- Requested mode = MODE_NORMAL
+- Actual mode = MODE_NORMAL
+- Mode owner: 
+   None
+- Mode owner stack: 
+   Empty
+
+## Routing events
+### Phone state changes
+11-28 09:37:13:386 setMode(MODE_IN_CALL) from package=com.android.server.telecom pid=23763 selected mode=MODE_IN_CALL by pid=23763
+11-28 09:37:35:399 setMode(MODE_NORMAL) from package=com.android.server.telecom pid=23763 selected mode=MODE_NORMAL by pid=0
+11-28 10:11:11:005 setMode(MODE_IN_CALL) from package=com.android.server.telecom pid=23763 selected mode=MODE_IN_CALL by pid=23763
+11-28 10:30:25:755 setMode(MODE_NORMAL) from package=com.android.server.telecom pid=23763 selected mode=MODE_NORMAL by pid=0
+11-28 16:36:11:975 setMode(MODE_IN_CALL) from package=com.android.server.telecom pid=23763 selected mode=MODE_IN_CALL by pid=23763
+11-28 16:37:31:631 setMode(MODE_NORMAL) from package=com.android.server.telecom pid=23763 selected mode=MODE_NORMAL by pid=0
+11-28 16:39:59:648 setMode(MODE_IN_CALL) from package=com.android.server.telecom pid=23763 selected mode=MODE_IN_CALL by pid=23763
+11-28 16:40:53:954 setMode(MODE_NORMAL) from package=com.android.server.telecom pid=23763 selected mode=MODE_NORMAL by pid=0
+11-28 16:41:06:468 setMode(MODE_IN_CALL) from package=com.android.server.telecom pid=23763 selected mode=MODE_IN_CALL by pid=23763
+11-28 17:13:16:865 setMode(MODE_NORMAL) from package=com.android.server.telecom pid=23763 selected mode=MODE_NORMAL by pid=0
+11-28 18:28:14:323 setMode(MODE_RINGTONE) from package=com.android.server.telecom pid=23763 selected mode=MODE_RINGTONE by pid=23763
+11-28 18:28:40:685 setMode(MODE_NORMAL) from package=com.android.server.telecom pid=23763 selected mode=MODE_NORMAL by pid=0
+
+### Device connections
+11-28 03:12:39:351 BT profile service: connecting A2DP profile
+11-28 03:12:39:352 BT profile A2DP connected to proxy android.bluetooth.BluetoothA2dp@dd5033f
+11-28 03:12:39:352 BT profile service: connecting HEARING_AID profile
+11-28 03:12:39:353 BT profile HEARING_AID connected to proxy android.bluetooth.BluetoothHearingAid@3a0945b
+11-28 03:12:39:357 BT profile service: connecting LE_AUDIO profile
+11-28 03:12:39:359 BT profile LE_AUDIO connected to proxy android.bluetooth.BluetoothLeAudio@5011e35
+11-28 03:12:39:371 BT profile service: connecting HEADSET profile
+11-28 03:12:39:371 BT profile HEADSET connected to proxy android.bluetooth.BluetoothHeadset@603c35e
+11-28 09:37:13:540 setCommunicationRouteForClient for uid: 1000 device: AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[] isPrivileged: true from API: setCommunicationDevice() from u/pid:1000/23763
+11-28 09:37:13:541 removeClient: null -> []
+11-28 09:37:13:541 addClient: [RouteClient: 1000(com.android.server.telecom) mDevice: Optional[AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[]] mIsPrivileged: true mStreamActive: true mDisabled: false] -> [1000(telec)|ear_|a|e:]
+11-28 09:37:13:541 updateCommunicationRoute, preferredCommunicationDevice: AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[] eventSource: setCommunicationDevice() from u/pid:1000/23763
+11-28 09:37:13:698 setCommunicationRouteForClient for uid: 1000 device: AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[] isPrivileged: true from API: setCommunicationDevice() from u/pid:1000/23763
+11-28 09:37:13:699 removeClient: [RouteClient: 1000(com.android.server.telecom) mDevice: Optional[AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[]] mIsPrivileged: true mStreamActive: true mDisabled: false] -> []
+11-28 09:37:13:699 client replacement: [RouteClient: 1000(com.android.server.telecom) mDevice: Optional[AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[]] mIsPrivileged: true mStreamActive: true mDisabled: false]
+11-28 09:37:13:699 addClient: [RouteClient: 1000(com.android.server.telecom) mDevice: Optional[AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[]] mIsPrivileged: true mStreamActive: true mDisabled: false] -> [1000(telec)|ear_|a|e:]
+11-28 09:37:13:699 updateCommunicationRoute, preferredCommunicationDevice: AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[] eventSource: setCommunicationDevice() from u/pid:1000/23763
+11-28 09:37:13:708 setCommunicationRouteForClient for uid: 1000 device: AudioDeviceAttributes: role:output type:speaker addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}] descriptors:[] isPrivileged: true from API: setCommunicationDevice() from u/pid:1000/23763
+11-28 09:37:13:708 removeClient: [RouteClient: 1000(com.android.server.telecom) mDevice: Optional[AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[]] mIsPrivileged: true mStreamActive: true mDisabled: false] -> []
+11-28 09:37:13:708 client replacement: [RouteClient: 1000(com.android.server.telecom) mDevice: Optional[AudioDeviceAttributes: role:output type:speaker addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}] descriptors:[]] mIsPrivileged: true mStreamActive: true mDisabled: false]
+11-28 09:37:13:728 addClient: [RouteClient: 1000(com.android.server.telecom) mDevice: Optional[AudioDeviceAttributes: role:output type:speaker addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}] descriptors:[]] mIsPrivileged: true mStreamActive: true mDisabled: false] -> [1000(telec)|spe_|a|e:]
+11-28 09:37:13:728 updateCommunicationRoute, preferredCommunicationDevice: AudioDeviceAttributes: role:output type:speaker addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}] descriptors:[] eventSource: setCommunicationDevice() from u/pid:1000/23763
+11-28 09:37:14:059 Dispatch onCommunicationDeviceChanged: AudioDeviceInfo: type: speaker addr:  id: 3
+11-28 09:37:14:070 setModeOwnerToken: android.os.Binder@a379a20 -> [1000(telec)|spe_|a|e:o]
+11-28 09:37:14:071 setCommunicationRouteForClient for uid: 1000 device: AudioDeviceAttributes: role:output type:speaker addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}] descriptors:[] isPrivileged: true from API: setNewModeOwner
+11-28 09:37:14:071 removeClient: [RouteClient: 1000(com.android.server.telecom) mDevice: Optional[AudioDeviceAttributes: role:output type:speaker addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}] descriptors:[]] mIsPrivileged: true mStreamActive: true mDisabled: false] -> []
+11-28 09:37:14:071 client replacement: [RouteClient: 1000(com.android.server.telecom) mDevice: Optional[AudioDeviceAttributes: role:output type:speaker addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}] descriptors:[]] mIsPrivileged: true mStreamActive: true mDisabled: false]
+11-28 09:37:14:071 addClient: [RouteClient: 1000(com.android.server.telecom) mDevice: Optional[AudioDeviceAttributes: role:output type:speaker addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}] descriptors:[]] mIsPrivileged: true mStreamActive: true mDisabled: false] -> [1000(telec)|spe_|a|e:o]
+11-28 09:37:14:071 updateCommunicationRoute, preferredCommunicationDevice: AudioDeviceAttributes: role:output type:speaker addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}] descriptors:[] eventSource: setNewModeOwner
+11-28 09:37:35:547 setCommunicationRouteForClient for uid: 1000 device: null isPrivileged: true from API: clearCommunicationDevice() from u/pid:1000/23763
+11-28 09:37:35:548 removeClient: [RouteClient: 1000(com.android.server.telecom) mDevice: Optional[AudioDeviceAttributes: role:output type:speaker addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}] descriptors:[]] mIsPrivileged: true mStreamActive: true mDisabled: false] -> []
+11-28 09:37:35:548 updateCommunicationRoute, preferredCommunicationDevice: null eventSource: clearCommunicationDevice() from u/pid:1000/23763
+11-28 09:37:36:000 Dispatch onCommunicationDeviceChanged: AudioDeviceInfo: type: earpiece addr:  id: 2
+11-28 09:37:36:008 setModeOwnerToken: null -> []
+11-28 09:37:36:008 stopBluetoothSco: setNewModeOwner
+11-28 09:37:36:012 updateCommunicationRoute, preferredCommunicationDevice: null eventSource: setNewModeOwner
+11-28 10:11:11:135 setCommunicationRouteForClient for uid: 1000 device: AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[] isPrivileged: true from API: setCommunicationDevice() from u/pid:1000/23763
+11-28 10:11:11:144 removeClient: null -> []
+11-28 10:11:11:144 addClient: [RouteClient: 1000(com.android.server.telecom) mDevice: Optional[AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[]] mIsPrivileged: true mStreamActive: true mDisabled: false] -> [1000(telec)|ear_|a|e:]
+11-28 10:11:11:144 updateCommunicationRoute, preferredCommunicationDevice: AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[] eventSource: setCommunicationDevice() from u/pid:1000/23763
+11-28 10:11:11:362 setModeOwnerToken: android.os.Binder@a379a20 -> [1000(telec)|ear_|a|e:o]
+11-28 10:11:11:363 setCommunicationRouteForClient for uid: 1000 device: AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[] isPrivileged: true from API: setNewModeOwner
+11-28 10:11:11:363 removeClient: [RouteClient: 1000(com.android.server.telecom) mDevice: Optional[AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[]] mIsPrivileged: true mStreamActive: true mDisabled: false] -> []
+11-28 10:11:11:363 client replacement: [RouteClient: 1000(com.android.server.telecom) mDevice: Optional[AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[]] mIsPrivileged: true mStreamActive: true mDisabled: false]
+11-28 10:11:11:363 addClient: [RouteClient: 1000(com.android.server.telecom) mDevice: Optional[AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[]] mIsPrivileged: true mStreamActive: true mDisabled: false] -> [1000(telec)|ear_|a|e:o]
+11-28 10:11:11:364 updateCommunicationRoute, preferredCommunicationDevice: AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[] eventSource: setNewModeOwner
+11-28 10:11:20:081 setCommunicationRouteForClient for uid: 1000 device: AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[] isPrivileged: true from API: setCommunicationDevice() from u/pid:1000/23763
+11-28 10:11:20:081 removeClient: [RouteClient: 1000(com.android.server.telecom) mDevice: Optional[AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[]] mIsPrivileged: true mStreamActive: true mDisabled: false] -> []
+11-28 10:11:20:081 client replacement: [RouteClient: 1000(com.android.server.telecom) mDevice: Optional[AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[]] mIsPrivileged: true mStreamActive: true mDisabled: false]
+11-28 10:11:20:082 addClient: [RouteClient: 1000(com.android.server.telecom) mDevice: Optional[AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[]] mIsPrivileged: true mStreamActive: true mDisabled: false] -> [1000(telec)|ear_|a|e:o]
+11-28 10:11:20:082 updateCommunicationRoute, preferredCommunicationDevice: AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[] eventSource: setCommunicationDevice() from u/pid:1000/23763
+11-28 10:11:23:701 setCommunicationRouteForClient for uid: 1000 device: AudioDeviceAttributes: role:output type:speaker addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}] descriptors:[] isPrivileged: true from API: setCommunicationDevice() from u/pid:1000/23763
+11-28 10:11:23:701 removeClient: [RouteClient: 1000(com.android.server.telecom) mDevice: Optional[AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[]] mIsPrivileged: true mStreamActive: true mDisabled: false] -> []
+11-28 10:11:23:702 client replacement: [RouteClient: 1000(com.android.server.telecom) mDevice: Optional[AudioDeviceAttributes: role:output type:speaker addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}] descriptors:[]] mIsPrivileged: true mStreamActive: true mDisabled: false]
+11-28 10:11:23:702 addClient: [RouteClient: 1000(com.android.server.telecom) mDevice: Optional[AudioDeviceAttributes: role:output type:speaker addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}] descriptors:[]] mIsPrivileged: true mStreamActive: true mDisabled: false] -> [1000(telec)|spe_|a|e:o]
+11-28 10:11:23:703 updateCommunicationRoute, preferredCommunicationDevice: AudioDeviceAttributes: role:output type:speaker addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}] descriptors:[] eventSource: setCommunicationDevice() from u/pid:1000/23763
+11-28 10:11:23:977 Dispatch onCommunicationDeviceChanged: AudioDeviceInfo: type: speaker addr:  id: 3
+11-28 10:12:47:087 setCommunicationRouteForClient for uid: 1000 device: AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[] isPrivileged: true from API: setCommunicationDevice() from u/pid:1000/23763
+11-28 10:12:47:088 removeClient: [RouteClient: 1000(com.android.server.telecom) mDevice: Optional[AudioDeviceAttributes: role:output type:speaker addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}] descriptors:[]] mIsPrivileged: true mStreamActive: true mDisabled: false] -> []
+11-28 10:12:47:088 client replacement: [RouteClient: 1000(com.android.server.telecom) mDevice: Optional[AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[]] mIsPrivileged: true mStreamActive: true mDisabled: false]
+11-28 10:12:47:089 addClient: [RouteClient: 1000(com.android.server.telecom) mDevice: Optional[AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[]] mIsPrivileged: true mStreamActive: true mDisabled: false] -> [1000(telec)|ear_|a|e:o]
+11-28 10:12:47:090 updateCommunicationRoute, preferredCommunicationDevice: AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[] eventSource: setCommunicationDevice() from u/pid:1000/23763
+11-28 10:12:47:342 Dispatch onCommunicationDeviceChanged: AudioDeviceInfo: type: earpiece addr:  id: 2
+11-28 10:13:22:032 setCommunicationRouteForClient for uid: 1000 device: AudioDeviceAttributes: role:output type:speaker addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}] descriptors:[] isPrivileged: true from API: setCommunicationDevice() from u/pid:1000/23763
+11-28 10:13:22:033 removeClient: [RouteClient: 1000(com.android.server.telecom) mDevice: Optional[AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[]] mIsPrivileged: true mStreamActive: true mDisabled: false] -> []
+11-28 10:13:22:036 client replacement: [RouteClient: 1000(com.android.server.telecom) mDevice: Optional[AudioDeviceAttributes: role:output type:speaker addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}] descriptors:[]] mIsPrivileged: true mStreamActive: true mDisabled: false]
+11-28 10:13:22:036 addClient: [RouteClient: 1000(com.android.server.telecom) mDevice: Optional[AudioDeviceAttributes: role:output type:speaker addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}] descriptors:[]] mIsPrivileged: true mStreamActive: true mDisabled: false] -> [1000(telec)|spe_|a|e:o]
+11-28 10:13:22:042 updateCommunicationRoute, preferredCommunicationDevice: AudioDeviceAttributes: role:output type:speaker addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}] descriptors:[] eventSource: setCommunicationDevice() from u/pid:1000/23763
+11-28 10:13:22:313 Dispatch onCommunicationDeviceChanged: AudioDeviceInfo: type: speaker addr:  id: 3
+11-28 10:26:13:043 setCommunicationRouteForClient for uid: 1000 device: AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[] isPrivileged: true from API: setCommunicationDevice() from u/pid:1000/23763
+11-28 10:26:13:044 removeClient: [RouteClient: 1000(com.android.server.telecom) mDevice: Optional[AudioDeviceAttributes: role:output type:speaker addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}] descriptors:[]] mIsPrivileged: true mStreamActive: true mDisabled: false] -> []
+11-28 10:26:13:044 client replacement: [RouteClient: 1000(com.android.server.telecom) mDevice: Optional[AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[]] mIsPrivileged: true mStreamActive: true mDisabled: false]
+11-28 10:26:13:044 addClient: [RouteClient: 1000(com.android.server.telecom) mDevice: Optional[AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[]] mIsPrivileged: true mStreamActive: true mDisabled: false] -> [1000(telec)|ear_|a|e:o]
+11-28 10:26:13:044 updateCommunicationRoute, preferredCommunicationDevice: AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[] eventSource: setCommunicationDevice() from u/pid:1000/23763
+11-28 10:26:13:262 Dispatch onCommunicationDeviceChanged: AudioDeviceInfo: type: earpiece addr:  id: 2
+11-28 10:30:25:958 setCommunicationRouteForClient for uid: 1000 device: null isPrivileged: true from API: clearCommunicationDevice() from u/pid:1000/23763
+11-28 10:30:25:959 removeClient: [RouteClient: 1000(com.android.server.telecom) mDevice: Optional[AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[]] mIsPrivileged: true mStreamActive: true mDisabled: false] -> []
+11-28 10:30:25:959 updateCommunicationRoute, preferredCommunicationDevice: null eventSource: clearCommunicationDevice() from u/pid:1000/23763
+11-28 10:30:26:333 setModeOwnerToken: null -> []
+11-28 10:30:26:333 stopBluetoothSco: setNewModeOwner
+11-28 10:30:26:336 updateCommunicationRoute, preferredCommunicationDevice: null eventSource: setNewModeOwner
+11-28 16:36:12:111 setCommunicationRouteForClient for uid: 1000 device: AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[] isPrivileged: true from API: setCommunicationDevice() from u/pid:1000/23763
+11-28 16:36:12:112 removeClient: null -> []
+11-28 16:36:12:120 addClient: [RouteClient: 1000(com.android.server.telecom) mDevice: Optional[AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[]] mIsPrivileged: true mStreamActive: true mDisabled: false] -> [1000(telec)|ear_|a|e:]
+11-28 16:36:12:120 updateCommunicationRoute, preferredCommunicationDevice: AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[] eventSource: setCommunicationDevice() from u/pid:1000/23763
+11-28 16:36:12:309 setModeOwnerToken: android.os.Binder@a379a20 -> [1000(telec)|ear_|a|e:o]
+11-28 16:36:12:309 setCommunicationRouteForClient for uid: 1000 device: AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[] isPrivileged: true from API: setNewModeOwner
+11-28 16:36:12:309 removeClient: [RouteClient: 1000(com.android.server.telecom) mDevice: Optional[AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[]] mIsPrivileged: true mStreamActive: true mDisabled: false] -> []
+11-28 16:36:12:311 client replacement: [RouteClient: 1000(com.android.server.telecom) mDevice: Optional[AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[]] mIsPrivileged: true mStreamActive: true mDisabled: false]
+11-28 16:36:12:311 addClient: [RouteClient: 1000(com.android.server.telecom) mDevice: Optional[AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[]] mIsPrivileged: true mStreamActive: true mDisabled: false] -> [1000(telec)|ear_|a|e:o]
+11-28 16:36:12:311 updateCommunicationRoute, preferredCommunicationDevice: AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[] eventSource: setNewModeOwner
+11-28 16:36:25:663 setCommunicationRouteForClient for uid: 1000 device: AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[] isPrivileged: true from API: setCommunicationDevice() from u/pid:1000/23763
+11-28 16:36:25:664 removeClient: [RouteClient: 1000(com.android.server.telecom) mDevice: Optional[AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[]] mIsPrivileged: true mStreamActive: true mDisabled: false] -> []
+11-28 16:36:25:664 client replacement: [RouteClient: 1000(com.android.server.telecom) mDevice: Optional[AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[]] mIsPrivileged: true mStreamActive: true mDisabled: false]
+11-28 16:36:25:666 addClient: [RouteClient: 1000(com.android.server.telecom) mDevice: Optional[AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[]] mIsPrivileged: true mStreamActive: true mDisabled: false] -> [1000(telec)|ear_|a|e:o]
+11-28 16:36:25:667 updateCommunicationRoute, preferredCommunicationDevice: AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[] eventSource: setCommunicationDevice() from u/pid:1000/23763
+11-28 16:36:27:390 setCommunicationRouteForClient for uid: 1000 device: AudioDeviceAttributes: role:output type:speaker addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}] descriptors:[] isPrivileged: true from API: setCommunicationDevice() from u/pid:1000/23763
+11-28 16:36:27:391 removeClient: [RouteClient: 1000(com.android.server.telecom) mDevice: Optional[AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[]] mIsPrivileged: true mStreamActive: true mDisabled: false] -> []
+11-28 16:36:27:391 client replacement: [RouteClient: 1000(com.android.server.telecom) mDevice: Optional[AudioDeviceAttributes: role:output type:speaker addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}] descriptors:[]] mIsPrivileged: true mStreamActive: true mDisabled: false]
+11-28 16:36:27:392 addClient: [RouteClient: 1000(com.android.server.telecom) mDevice: Optional[AudioDeviceAttributes: role:output type:speaker addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}] descriptors:[]] mIsPrivileged: true mStreamActive: true mDisabled: false] -> [1000(telec)|spe_|a|e:o]
+11-28 16:36:27:392 updateCommunicationRoute, preferredCommunicationDevice: AudioDeviceAttributes: role:output type:speaker addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}] descriptors:[] eventSource: setCommunicationDevice() from u/pid:1000/23763
+11-28 16:36:27:649 Dispatch onCommunicationDeviceChanged: AudioDeviceInfo: type: speaker addr:  id: 3
+11-28 16:37:31:845 setCommunicationRouteForClient for uid: 1000 device: null isPrivileged: true from API: clearCommunicationDevice() from u/pid:1000/23763
+11-28 16:37:31:845 removeClient: [RouteClient: 1000(com.android.server.telecom) mDevice: Optional[AudioDeviceAttributes: role:output type:speaker addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}] descriptors:[]] mIsPrivileged: true mStreamActive: true mDisabled: false] -> []
+11-28 16:37:31:845 updateCommunicationRoute, preferredCommunicationDevice: null eventSource: clearCommunicationDevice() from u/pid:1000/23763
+11-28 16:37:32:284 Dispatch onCommunicationDeviceChanged: AudioDeviceInfo: type: earpiece addr:  id: 2
+11-28 16:37:32:301 setModeOwnerToken: null -> []
+11-28 16:37:32:301 stopBluetoothSco: setNewModeOwner
+11-28 16:37:32:302 updateCommunicationRoute, preferredCommunicationDevice: null eventSource: setNewModeOwner
+11-28 16:39:59:778 setCommunicationRouteForClient for uid: 1000 device: AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[] isPrivileged: true from API: setCommunicationDevice() from u/pid:1000/23763
+11-28 16:39:59:778 removeClient: null -> []
+11-28 16:39:59:778 addClient: [RouteClient: 1000(com.android.server.telecom) mDevice: Optional[AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[]] mIsPrivileged: true mStreamActive: true mDisabled: false] -> [1000(telec)|ear_|a|e:]
+11-28 16:39:59:779 updateCommunicationRoute, preferredCommunicationDevice: AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[] eventSource: setCommunicationDevice() from u/pid:1000/23763
+11-28 16:40:00:017 setModeOwnerToken: android.os.Binder@a379a20 -> [1000(telec)|ear_|a|e:o]
+11-28 16:40:00:018 setCommunicationRouteForClient for uid: 1000 device: AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[] isPrivileged: true from API: setNewModeOwner
+11-28 16:40:00:019 removeClient: [RouteClient: 1000(com.android.server.telecom) mDevice: Optional[AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[]] mIsPrivileged: true mStreamActive: true mDisabled: false] -> []
+11-28 16:40:00:020 client replacement: [RouteClient: 1000(com.android.server.telecom) mDevice: Optional[AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[]] mIsPrivileged: true mStreamActive: true mDisabled: false]
+11-28 16:40:00:020 addClient: [RouteClient: 1000(com.android.server.telecom) mDevice: Optional[AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[]] mIsPrivileged: true mStreamActive: true mDisabled: false] -> [1000(telec)|ear_|a|e:o]
+11-28 16:40:00:020 updateCommunicationRoute, preferredCommunicationDevice: AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[] eventSource: setNewModeOwner
+11-28 16:40:00:807 setCommunicationRouteForClient for uid: 1000 device: AudioDeviceAttributes: role:output type:speaker addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}] descriptors:[] isPrivileged: true from API: setCommunicationDevice() from u/pid:1000/23763
+11-28 16:40:00:807 removeClient: [RouteClient: 1000(com.android.server.telecom) mDevice: Optional[AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[]] mIsPrivileged: true mStreamActive: true mDisabled: false] -> []
+11-28 16:40:00:807 client replacement: [RouteClient: 1000(com.android.server.telecom) mDevice: Optional[AudioDeviceAttributes: role:output type:speaker addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}] descriptors:[]] mIsPrivileged: true mStreamActive: true mDisabled: false]
+11-28 16:40:00:807 addClient: [RouteClient: 1000(com.android.server.telecom) mDevice: Optional[AudioDeviceAttributes: role:output type:speaker addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}] descriptors:[]] mIsPrivileged: true mStreamActive: true mDisabled: false] -> [1000(telec)|spe_|a|e:o]
+11-28 16:40:00:807 updateCommunicationRoute, preferredCommunicationDevice: AudioDeviceAttributes: role:output type:speaker addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}] descriptors:[] eventSource: setCommunicationDevice() from u/pid:1000/23763
+11-28 16:40:01:038 Dispatch onCommunicationDeviceChanged: AudioDeviceInfo: type: speaker addr:  id: 3
+11-28 16:40:03:145 setCommunicationRouteForClient for uid: 1000 device: AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[] isPrivileged: true from API: setCommunicationDevice() from u/pid:1000/23763
+11-28 16:40:03:146 removeClient: [RouteClient: 1000(com.android.server.telecom) mDevice: Optional[AudioDeviceAttributes: role:output type:speaker addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}] descriptors:[]] mIsPrivileged: true mStreamActive: true mDisabled: false] -> []
+11-28 16:40:03:147 client replacement: [RouteClient: 1000(com.android.server.telecom) mDevice: Optional[AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[]] mIsPrivileged: true mStreamActive: true mDisabled: false]
+11-28 16:40:03:147 addClient: [RouteClient: 1000(com.android.server.telecom) mDevice: Optional[AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[]] mIsPrivileged: true mStreamActive: true mDisabled: false] -> [1000(telec)|ear_|a|e:o]
+11-28 16:40:03:148 updateCommunicationRoute, preferredCommunicationDevice: AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[] eventSource: setCommunicationDevice() from u/pid:1000/23763
+11-28 16:40:03:502 Dispatch onCommunicationDeviceChanged: AudioDeviceInfo: type: earpiece addr:  id: 2
+11-28 16:40:03:751 setCommunicationRouteForClient for uid: 1000 device: AudioDeviceAttributes: role:output type:speaker addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}] descriptors:[] isPrivileged: true from API: setCommunicationDevice() from u/pid:1000/23763
+11-28 16:40:03:751 removeClient: [RouteClient: 1000(com.android.server.telecom) mDevice: Optional[AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[]] mIsPrivileged: true mStreamActive: true mDisabled: false] -> []
+11-28 16:40:03:752 client replacement: [RouteClient: 1000(com.android.server.telecom) mDevice: Optional[AudioDeviceAttributes: role:output type:speaker addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}] descriptors:[]] mIsPrivileged: true mStreamActive: true mDisabled: false]
+11-28 16:40:03:752 addClient: [RouteClient: 1000(com.android.server.telecom) mDevice: Optional[AudioDeviceAttributes: role:output type:speaker addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}] descriptors:[]] mIsPrivileged: true mStreamActive: true mDisabled: false] -> [1000(telec)|spe_|a|e:o]
+11-28 16:40:03:753 updateCommunicationRoute, preferredCommunicationDevice: AudioDeviceAttributes: role:output type:speaker addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}] descriptors:[] eventSource: setCommunicationDevice() from u/pid:1000/23763
+11-28 16:40:04:099 Dispatch onCommunicationDeviceChanged: AudioDeviceInfo: type: speaker addr:  id: 3
+11-28 16:40:04:230 setCommunicationRouteForClient for uid: 1000 device: AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[] isPrivileged: true from API: setCommunicationDevice() from u/pid:1000/23763
+11-28 16:40:04:231 removeClient: [RouteClient: 1000(com.android.server.telecom) mDevice: Optional[AudioDeviceAttributes: role:output type:speaker addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}] descriptors:[]] mIsPrivileged: true mStreamActive: true mDisabled: false] -> []
+11-28 16:40:04:231 client replacement: [RouteClient: 1000(com.android.server.telecom) mDevice: Optional[AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[]] mIsPrivileged: true mStreamActive: true mDisabled: false]
+11-28 16:40:04:232 addClient: [RouteClient: 1000(com.android.server.telecom) mDevice: Optional[AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[]] mIsPrivileged: true mStreamActive: true mDisabled: false] -> [1000(telec)|ear_|a|e:o]
+11-28 16:40:04:232 updateCommunicationRoute, preferredCommunicationDevice: AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[] eventSource: setCommunicationDevice() from u/pid:1000/23763
+11-28 16:40:04:572 Dispatch onCommunicationDeviceChanged: AudioDeviceInfo: type: earpiece addr:  id: 2
+11-28 16:40:08:374 setCommunicationRouteForClient for uid: 1000 device: AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[] isPrivileged: true from API: setCommunicationDevice() from u/pid:1000/23763
+11-28 16:40:08:374 removeClient: [RouteClient: 1000(com.android.server.telecom) mDevice: Optional[AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[]] mIsPrivileged: true mStreamActive: true mDisabled: false] -> []
+11-28 16:40:08:374 client replacement: [RouteClient: 1000(com.android.server.telecom) mDevice: Optional[AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[]] mIsPrivileged: true mStreamActive: true mDisabled: false]
+11-28 16:40:08:374 addClient: [RouteClient: 1000(com.android.server.telecom) mDevice: Optional[AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[]] mIsPrivileged: true mStreamActive: true mDisabled: false] -> [1000(telec)|ear_|a|e:o]
+11-28 16:40:08:375 updateCommunicationRoute, preferredCommunicationDevice: AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[] eventSource: setCommunicationDevice() from u/pid:1000/23763
+11-28 16:40:33:043 setCommunicationRouteForClient for uid: 1000 device: AudioDeviceAttributes: role:output type:speaker addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}] descriptors:[] isPrivileged: true from API: setCommunicationDevice() from u/pid:1000/23763
+11-28 16:40:33:046 removeClient: [RouteClient: 1000(com.android.server.telecom) mDevice: Optional[AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[]] mIsPrivileged: true mStreamActive: true mDisabled: false] -> []
+11-28 16:40:33:047 client replacement: [RouteClient: 1000(com.android.server.telecom) mDevice: Optional[AudioDeviceAttributes: role:output type:speaker addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}] descriptors:[]] mIsPrivileged: true mStreamActive: true mDisabled: false]
+11-28 16:40:33:050 addClient: [RouteClient: 1000(com.android.server.telecom) mDevice: Optional[AudioDeviceAttributes: role:output type:speaker addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}] descriptors:[]] mIsPrivileged: true mStreamActive: true mDisabled: false] -> [1000(telec)|spe_|a|e:o]
+11-28 16:40:33:052 updateCommunicationRoute, preferredCommunicationDevice: AudioDeviceAttributes: role:output type:speaker addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}] descriptors:[] eventSource: setCommunicationDevice() from u/pid:1000/23763
+11-28 16:40:33:316 Dispatch onCommunicationDeviceChanged: AudioDeviceInfo: type: speaker addr:  id: 3
+11-28 16:40:54:098 setCommunicationRouteForClient for uid: 1000 device: null isPrivileged: true from API: clearCommunicationDevice() from u/pid:1000/23763
+11-28 16:40:54:098 removeClient: [RouteClient: 1000(com.android.server.telecom) mDevice: Optional[AudioDeviceAttributes: role:output type:speaker addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}] descriptors:[]] mIsPrivileged: true mStreamActive: true mDisabled: false] -> []
+11-28 16:40:54:099 updateCommunicationRoute, preferredCommunicationDevice: null eventSource: clearCommunicationDevice() from u/pid:1000/23763
+11-28 16:40:54:512 Dispatch onCommunicationDeviceChanged: AudioDeviceInfo: type: earpiece addr:  id: 2
+11-28 16:40:54:556 setModeOwnerToken: null -> []
+11-28 16:40:54:556 stopBluetoothSco: setNewModeOwner
+11-28 16:40:54:556 updateCommunicationRoute, preferredCommunicationDevice: null eventSource: setNewModeOwner
+11-28 16:41:06:576 setCommunicationRouteForClient for uid: 1000 device: AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[] isPrivileged: true from API: setCommunicationDevice() from u/pid:1000/23763
+11-28 16:41:06:576 removeClient: null -> []
+11-28 16:41:06:577 addClient: [RouteClient: 1000(com.android.server.telecom) mDevice: Optional[AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[]] mIsPrivileged: true mStreamActive: true mDisabled: false] -> [1000(telec)|ear_|a|e:]
+11-28 16:41:06:577 updateCommunicationRoute, preferredCommunicationDevice: AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[] eventSource: setCommunicationDevice() from u/pid:1000/23763
+11-28 16:41:06:756 setModeOwnerToken: android.os.Binder@a379a20 -> [1000(telec)|ear_|a|e:o]
+11-28 16:41:06:756 setCommunicationRouteForClient for uid: 1000 device: AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[] isPrivileged: true from API: setNewModeOwner
+11-28 16:41:06:756 removeClient: [RouteClient: 1000(com.android.server.telecom) mDevice: Optional[AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[]] mIsPrivileged: true mStreamActive: true mDisabled: false] -> []
+11-28 16:41:06:756 client replacement: [RouteClient: 1000(com.android.server.telecom) mDevice: Optional[AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[]] mIsPrivileged: true mStreamActive: true mDisabled: false]
+11-28 16:41:06:756 addClient: [RouteClient: 1000(com.android.server.telecom) mDevice: Optional[AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[]] mIsPrivileged: true mStreamActive: true mDisabled: false] -> [1000(telec)|ear_|a|e:o]
+11-28 16:41:06:756 updateCommunicationRoute, preferredCommunicationDevice: AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[] eventSource: setNewModeOwner
+11-28 16:41:13:852 setCommunicationRouteForClient for uid: 1000 device: AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[] isPrivileged: true from API: setCommunicationDevice() from u/pid:1000/23763
+11-28 16:41:13:852 removeClient: [RouteClient: 1000(com.android.server.telecom) mDevice: Optional[AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[]] mIsPrivileged: true mStreamActive: true mDisabled: false] -> []
+11-28 16:41:13:852 client replacement: [RouteClient: 1000(com.android.server.telecom) mDevice: Optional[AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[]] mIsPrivileged: true mStreamActive: true mDisabled: false]
+11-28 16:41:13:852 addClient: [RouteClient: 1000(com.android.server.telecom) mDevice: Optional[AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[]] mIsPrivileged: true mStreamActive: true mDisabled: false] -> [1000(telec)|ear_|a|e:o]
+11-28 16:41:13:852 updateCommunicationRoute, preferredCommunicationDevice: AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[] eventSource: setCommunicationDevice() from u/pid:1000/23763
+11-28 17:03:45:134 setCommunicationRouteForClient for uid: 1000 device: AudioDeviceAttributes: role:output type:speaker addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}] descriptors:[] isPrivileged: true from API: setCommunicationDevice() from u/pid:1000/23763
+11-28 17:03:45:135 removeClient: [RouteClient: 1000(com.android.server.telecom) mDevice: Optional[AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[]] mIsPrivileged: true mStreamActive: true mDisabled: false] -> []
+11-28 17:03:45:135 client replacement: [RouteClient: 1000(com.android.server.telecom) mDevice: Optional[AudioDeviceAttributes: role:output type:speaker addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}] descriptors:[]] mIsPrivileged: true mStreamActive: true mDisabled: false]
+11-28 17:03:45:135 addClient: [RouteClient: 1000(com.android.server.telecom) mDevice: Optional[AudioDeviceAttributes: role:output type:speaker addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}] descriptors:[]] mIsPrivileged: true mStreamActive: true mDisabled: false] -> [1000(telec)|spe_|a|e:o]
+11-28 17:03:45:135 updateCommunicationRoute, preferredCommunicationDevice: AudioDeviceAttributes: role:output type:speaker addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}] descriptors:[] eventSource: setCommunicationDevice() from u/pid:1000/23763
+11-28 17:03:45:404 Dispatch onCommunicationDeviceChanged: AudioDeviceInfo: type: speaker addr:  id: 3
+11-28 17:13:17:095 setCommunicationRouteForClient for uid: 1000 device: null isPrivileged: true from API: clearCommunicationDevice() from u/pid:1000/23763
+11-28 17:13:17:096 removeClient: [RouteClient: 1000(com.android.server.telecom) mDevice: Optional[AudioDeviceAttributes: role:output type:speaker addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}, {ENCODING_PCM_FLOAT, sampling rates=[48000], channel masks=0x0C, encapsulation type=0}] descriptors:[]] mIsPrivileged: true mStreamActive: true mDisabled: false] -> []
+11-28 17:13:17:096 updateCommunicationRoute, preferredCommunicationDevice: null eventSource: clearCommunicationDevice() from u/pid:1000/23763
+11-28 17:13:17:618 Dispatch onCommunicationDeviceChanged: AudioDeviceInfo: type: earpiece addr:  id: 2
+11-28 17:13:17:621 setModeOwnerToken: null -> []
+11-28 17:13:17:621 stopBluetoothSco: setNewModeOwner
+11-28 17:13:17:623 updateCommunicationRoute, preferredCommunicationDevice: null eventSource: setNewModeOwner
+11-28 18:28:14:488 setCommunicationRouteForClient for uid: 1000 device: AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[] isPrivileged: true from API: setCommunicationDevice() from u/pid:1000/23763
+11-28 18:28:14:489 removeClient: null -> []
+11-28 18:28:14:491 addClient: [RouteClient: 1000(com.android.server.telecom) mDevice: Optional[AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[]] mIsPrivileged: true mStreamActive: true mDisabled: false] -> [1000(telec)|ear_|a|e:]
+11-28 18:28:14:492 updateCommunicationRoute, preferredCommunicationDevice: AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[] eventSource: setCommunicationDevice() from u/pid:1000/23763
+11-28 18:28:14:550 setModeOwnerToken: android.os.Binder@a379a20 -> [1000(telec)|ear_|a|e:o]
+11-28 18:28:40:866 setCommunicationRouteForClient for uid: 1000 device: null isPrivileged: true from API: clearCommunicationDevice() from u/pid:1000/23763
+11-28 18:28:40:867 removeClient: [RouteClient: 1000(com.android.server.telecom) mDevice: Optional[AudioDeviceAttributes: role:output type:earpiece addr: name:SM-A546E profiles:[{ENCODING_PCM_16BIT, sampling rates=[48000], channel masks=0x04, encapsulation type=0}] descriptors:[]] mIsPrivileged: true mStreamActive: true mDisabled: false] -> []
+11-28 18:28:40:867 updateCommunicationRoute, preferredCommunicationDevice: null eventSource: clearCommunicationDevice() from u/pid:1000/23763
+11-28 18:28:41:153 setModeOwnerToken: null -> []
+11-28 18:28:41:153 stopBluetoothSco: setNewModeOwner
+11-28 18:28:41:176 updateCommunicationRoute, preferredCommunicationDevice: null eventSource: setNewModeOwner
+
+### Force Uses
+11-28 16:40:08:380 setForceUse(FOR_VIBRATE_RINGING, FORCE_NONE) due to updateStreamMuteFromRingerMode() from u/pid:1000/23763
+11-28 16:40:33:347 setForceUse(FOR_VIBRATE_RINGING, FORCE_NONE) due to updateStreamMuteFromRingerMode() from u/pid:1000/23763
+11-28 16:40:54:515 setForceUse(FOR_VIBRATE_RINGING, FORCE_NONE) due to updateStreamMuteFromRingerMode() from u/pid:1000/23763
+11-28 16:40:54:637 setForceUse(FOR_VIBRATE_RINGING, FORCE_NONE) due to updateStreamMuteFromRingerMode() from u/pid:1000/23763
+11-28 16:40:54:639 setForceUse(FOR_VIBRATE_RINGING, FORCE_NONE) due to updateStreamMuteFromRingerMode() from u/pid:1000/23763
+11-28 16:41:06:771 setForceUse(FOR_VIBRATE_RINGING, FORCE_NONE) due to updateStreamMuteFromRingerMode() from u/pid:1000/23763
+11-28 16:41:06:821 setForceUse(FOR_VIBRATE_RINGING, FORCE_NONE) due to updateStreamMuteFromRingerMode() from u/pid:1000/23763
+11-28 16:41:06:856 setForceUse(FOR_VIBRATE_RINGING, FORCE_NONE) due to updateStreamMuteFromRingerMode() from u/pid:1000/23763
+11-28 16:41:13:855 setForceUse(FOR_VIBRATE_RINGING, FORCE_NONE) due to updateStreamMuteFromRingerMode() from u/pid:1000/23763
+11-28 17:03:45:432 setForceUse(FOR_VIBRATE_RINGING, FORCE_NONE) due to updateStreamMuteFromRingerMode() from u/pid:1000/23763
+11-28 17:13:17:634 setForceUse(FOR_VIBRATE_RINGING, FORCE_NONE) due to updateStreamMuteFromRingerMode() from u/pid:1000/23763
+11-28 17:13:17:774 setForceUse(FOR_VIBRATE_RINGING, FORCE_NONE) due to updateStreamMuteFromRingerMode() from u/pid:1000/23763
+11-28 17:13:17:774 setForceUse(FOR_VIBRATE_RINGING, FORCE_NONE) due to updateStreamMuteFromRingerMode() from u/pid:1000/23763
+11-28 17:15:02:228 setForceUse(FOR_VIBRATE_RINGING, FORCE_NONE) due to updateStreamMuteFromRingerMode() from u/pid:1000/23763
+11-28 17:15:02:700 setForceUse(FOR_VIBRATE_RINGING, FORCE_NONE) due to updateStreamMuteFromRingerMode() from u/pid:1000/23763
+11-28 18:28:14:590 setForceUse(FOR_VIBRATE_RINGING, FORCE_NONE) due to updateStreamMuteFromRingerMode() from u/pid:1000/23763
+11-28 18:28:14:687 setForceUse(FOR_VIBRATE_RINGING, FORCE_NONE) due to updateStreamMuteFromRingerMode() from u/pid:1000/23763
+11-28 18:28:41:320 setForceUse(FOR_VIBRATE_RINGING, FORCE_NONE) due to updateStreamMuteFromRingerMode() from u/pid:1000/23763
+11-28 18:28:41:354 setForceUse(FOR_VIBRATE_RINGING, FORCE_NONE) due to updateStreamMuteFromRingerMode() from u/pid:1000/23763
+11-28 18:28:41:354 setForceUse(FOR_VIBRATE_RINGING, FORCE_NONE) due to updateStreamMuteFromRingerMode() from u/pid:1000/23763
+
+
+# Volume state
+
+Stream volumes (device: index)
+- STREAM_VOICE_CALL:
+   Muted: false
+   Muted Internally: false
+   Min: 1
+   Max: 15
+   streamVolume:15
+   Current: 1 (earpiece): 15, 2 (speaker): 5, 10 (bt_sco): 7, 20 (bt_sco_hs): 8, 4000000 (usb_headset): 9, 20000000 (ble_headset): 9, 40000000 (default): 9
+   Devices: earpiece(1)
+   Volume Group: AUDIO_STREAM_VOICE_CALL
+
+
+- STREAM_SYSTEM:
+   Muted: false
+   Muted Internally: false
+   Min: 0
+   Max: 15
+   streamVolume:15
+   Current: 1 (earpiece): 15, 2 (speaker): 15, 80 (bt_a2dp): 15, 100 (bt_a2dp_hp): 6, 200 (bt_a2dp_spk): 6, 4000000 (usb_headset): 15, 40000000 (default): 6
+   Devices: speaker(2)
+   Volume Group: AUDIO_STREAM_SYSTEM
+
+
+- STREAM_RING:
+   Muted: false
+   Muted Internally: false
+   Min: 0
+   Max: 15
+   streamVolume:15
+   Current: 1 (earpiece): 15, 2 (speaker): 15, 10 (bt_sco): 1, 20 (bt_sco_hs): 11, 80 (bt_a2dp): 15, 4000 (usb_device): 15, 4000000 (usb_headset): 15, 40000000 (default): 11
+   Devices: speaker(2)
+   Volume Group: AUDIO_STREAM_RING
+
+
+- STREAM_MUSIC:
+   Muted: false
+   Muted Internally: false
+   Min: 0
+   Max: 15
+   streamVolume:15
+   Current: 1 (earpiece): 15\150, 2 (speaker): 15\150, 4 (headset): 8\80, 8 (headphone): 8\80, 80 (bt_a2dp): 10\100, 4000 (usb_device): 15\150, 8000 (remote_submix): 7\70, 4000000 (usb_headset): 5\50, 8000000 (hearing_aid_out): 8\80, 20000000 (ble_headset): 7\70, 20000002 (ble_broadcast): 7\70, 40000000 (default): 7\70
+   Devices: speaker(2)
+   Volume Group: AUDIO_STREAM_MUSIC
+
+
+- STREAM_ALARM:
+   Muted: false
+   Muted Internally: false
+   Min: 1
+   Max: 15
+   streamVolume:12
+   Current: 1 (earpiece): 12, 2 (speaker): 12, 40000000 (default): 11
+   Devices: speaker(2)
+   Volume Group: AUDIO_STREAM_ALARM
+
+
+- STREAM_NOTIFICATION:
+   Muted: false
+   Muted Internally: false
+   Min: 0
+   Max: 15
+   streamVolume:15
+   Current: 1 (earpiece): 15, 2 (speaker): 15, 80 (bt_a2dp): 15, 4000000 (usb_headset): 15, 40000000 (default): 11
+   Devices: speaker(2)
+   Volume Group: AUDIO_STREAM_NOTIFICATION
+
+
+- STREAM_SYSTEM_ENFORCED:
+   Muted: false
+   Muted Internally: false
+   Min: 0
+   Max: 15
+   streamVolume:14
+   Current: 1 (earpiece): 14, 2 (speaker): 14, 40000000 (default): 14
+   Devices: speaker(2)
+   Volume Group: AUDIO_STREAM_ENFORCED_AUDIBLE
+
+
+- STREAM_DTMF (aliased to: STREAM_RING):
+   Muted: false
+   Muted Internally: false
+   Min: 0
+   Max: 15
+   streamVolume:15
+   Current: 1 (earpiece): 15, 2 (speaker): 15, 10 (bt_sco): 1, 20 (bt_sco_hs): 11, 80 (bt_a2dp): 15, 4000 (usb_device): 15, 4000000 (usb_headset): 15, 20000000 (ble_headset): 11, 40000000 (default): 11
+   Devices: speaker(2)
+   Volume Group: AUDIO_STREAM_DTMF
+
+
+- STREAM_TTS (aliased to: STREAM_MUSIC):
+   Muted: false
+   Muted Internally: false
+   Min: 0
+   Max: 15
+   streamVolume:15
+   Current: 1 (earpiece): 15, 2 (speaker): 15, 4 (headset): 8, 8 (headphone): 8, 80 (bt_a2dp): 10, 4000 (usb_device): 15, 8000 (remote_submix): 7, 4000000 (usb_headset): 5, 8000000 (hearing_aid_out): 8, 20000000 (ble_headset): 7, 20000002 (ble_broadcast): 7, 40000000 (default): 7
+   Devices: speaker(2)
+   Volume Group: AUDIO_STREAM_TTS
+
+
+- STREAM_ACCESSIBILITY (aliased to: STREAM_MUSIC):
+   Muted: false
+   Muted Internally: false
+   Min: 1
+   Max: 15
+   streamVolume:15
+   Current: 1 (earpiece): 15, 2 (speaker): 15, 4 (headset): 9, 8 (headphone): 9, 80 (bt_a2dp): 10, 4000 (usb_device): 15, 8000 (remote_submix): 8, 4000000 (usb_headset): 6, 8000000 (hearing_aid_out): 9, 20000000 (ble_headset): 8, 20000002 (ble_broadcast): 8, 40000000 (default): 8
+   Devices: speaker(2)
+   Volume Group: AUDIO_STREAM_ACCESSIBILITY
+
+
+- STREAM_ASSISTANT:
+   Muted: false
+   Muted Internally: false
+   Min: 0
+   Max: 15
+   streamVolume:12
+   Current: 1 (earpiece): 12, 2 (speaker): 12, 80 (bt_a2dp): 15, 4000 (usb_device): 15, 4000000 (usb_headset): 15, 40000000 (default): 7
+   Devices: speaker(2)
+   Volume Group: AUDIO_STREAM_ASSISTANT
+
+
+
+- mute affected streams = 0x86f
+
+- user mutable streams = 0x82e
+
+Volume Groups (device: index)
+- VOLUME GROUP AUDIO_STREAM_ACCESSIBILITY:
+   Muted: false
+   Min: 1
+   Max: 15
+   Current: 1 (earpiece): 5, 2 (speaker): 15, 4 (headset): 9, 8 (headphone): 9, 80 (bt_a2dp): 10, 4000 (usb_device): 15, 8000 (remote_submix): 8, 4000000 (usb_headset): 6, 8000000 (hearing_aid_out): 9, 20000000 (ble_headset): 8, 20000002 (ble_broadcast): 8, 40000000 (default): 8
+   Devices: speaker
+   Streams: STREAM_ACCESSIBILITY 
+- VOLUME GROUP AUDIO_STREAM_ALARM:
+   Muted: false
+   Min: 1
+   Max: 15
+   Current: 1 (earpiece): 12, 2 (speaker): 12, 40000000 (default): 11
+   Devices: speaker
+   Streams: STREAM_ALARM 
+- VOLUME GROUP AUDIO_STREAM_DTMF:
+   Muted: false
+   Min: 0
+   Max: 15
+   Current: 1 (earpiece): 15, 2 (speaker): 15, 10 (bt_sco): 1, 20 (bt_sco_hs): 11, 80 (bt_a2dp): 15, 4000 (usb_device): 15, 4000000 (usb_headset): 15, 20000000 (ble_headset): 10, 40000000 (default): 11
+   Devices: speaker
+   Streams: STREAM_DTMF 
+- VOLUME GROUP AUDIO_STREAM_ENFORCED_AUDIBLE:
+   Muted: false
+   Min: 0
+   Max: 15
+   Current: 2 (speaker): 14, 40000000 (default): 14
+   Devices: speaker
+   Streams: STREAM_SYSTEM_ENFORCED 
+- VOLUME GROUP AUDIO_STREAM_MUSIC:
+   Muted: false
+   Min: 0
+   Max: 15
+   Current: 1 (earpiece): 0, 2 (speaker): 15, 4 (headset): 8, 8 (headphone): 8, 80 (bt_a2dp): 10, 4000 (usb_device): 15, 8000 (remote_submix): 7, 4000000 (usb_headset): 5, 8000000 (hearing_aid_out): 8, 20000000 (ble_headset): 7, 20000002 (ble_broadcast): 7, 40000000 (default): 7
+   Devices: speaker
+   Streams: STREAM_MUSIC 
+- VOLUME GROUP AUDIO_STREAM_NOTIFICATION:
+   Muted: false
+   Min: 0
+   Max: 15
+   Current: 1 (earpiece): 15, 2 (speaker): 15, 80 (bt_a2dp): 15, 4000000 (usb_headset): 15, 40000000 (default): 11
+   Devices: speaker
+   Streams: STREAM_NOTIFICATION 
+- VOLUME GROUP AUDIO_STREAM_RING:
+   Muted: false
+   Min: 0
+   Max: 15
+   Current: 1 (earpiece): 15, 2 (speaker): 15, 10 (bt_sco): 1, 20 (bt_sco_hs): 11, 80 (bt_a2dp): 15, 4000 (usb_device): 15, 4000000 (usb_headset): 15, 40000000 (default): 11
+   Devices: speaker
+   Streams: STREAM_RING 
+- VOLUME GROUP AUDIO_STREAM_SYSTEM:
+   Muted: false
+   Min: 0
+   Max: 15
+   Current: 1 (earpiece): 15, 2 (speaker): 15, 80 (bt_a2dp): 15, 100 (bt_a2dp_hp): 6, 200 (bt_a2dp_spk): 6, 4000000 (usb_headset): 15, 40000000 (default): 6
+   Devices: speaker
+   Streams: STREAM_SYSTEM 
+- VOLUME GROUP AUDIO_STREAM_TTS:
+   Muted: false
+   Min: 0
+   Max: 15
+   Current: 1 (earpiece): 0, 2 (speaker): 15, 4 (headset): 8, 8 (headphone): 8, 80 (bt_a2dp): 10, 4000 (usb_device): 15, 8000 (remote_submix): 7, 4000000 (usb_headset): 5, 8000000 (hearing_aid_out): 8, 20000000 (ble_headset): 7, 20000002 (ble_broadcast): 7, 40000000 (default): 7
+   Devices: speaker
+   Streams: STREAM_TTS 
+- VOLUME GROUP AUDIO_STREAM_VOICE_CALL:
+   Muted: false
+   Min: 1
+   Max: 15
+   Current: 1 (earpiece): 15, 2 (speaker): 5, 10 (bt_sco): 7, 20 (bt_sco_hs): 8, 4000000 (usb_headset): 9, 20000000 (ble_headset): 9, 40000000 (default): 9
+   Devices: earpiece
+   Streams: STREAM_VOICE_CALL 
+- VOLUME GROUP AUDIO_STREAM_ASSISTANT:
+   Muted: false
+   Min: 0
+   Max: 15
+   Current: 1 (earpiece): 12, 2 (speaker): 12, 80 (bt_a2dp): 15, 4000 (usb_device): 15, 4000000 (usb_headset): 15, 40000000 (default): 7
+   Devices: speaker
+   Streams: STREAM_ASSISTANT 
+- VOLUME GROUP AUDIO_STREAM_CALL_ASSISTANT:
+   Muted: false
+   Min: 0
+   Max: 15
+   Current: 40000000 (default): 7
+   Devices: speaker
+   Streams: UNKNOWN_STREAM_14 
+
+Ringer mode: 
+- mode (internal) = NORMAL
+- mode (external) = NORMAL
+- zen mode:ZEN_MODE_OFF
+- ringer mode affected streams = 0x126 (STREAM_SYSTEM,STREAM_RING,STREAM_NOTIFICATION,STREAM_DTMF)
+- ringer mode muted streams = 0x0
+- delegate = SamsungRingerModeDelegate
+
+## Volume events
+### Volume changes
+11-28 14:46:01:147 adjustStreamVolume(stream:STREAM_MUSIC dir:ADJUST_LOWER flags:0x1) from com.instagram.android
+11-28 14:46:01:474 adjustStreamVolume(stream:STREAM_MUSIC dir:ADJUST_LOWER flags:0x1) from com.instagram.android
+11-28 14:46:02:036 adjustStreamVolume(stream:STREAM_MUSIC dir:ADJUST_LOWER flags:0x1) from com.instagram.android
+11-28 15:16:09:527 adjustStreamVolume(stream:STREAM_MUSIC dir:ADJUST_RAISE flags:0x1) from com.instagram.android
+11-28 15:16:13:631 adjustStreamVolume(stream:STREAM_MUSIC dir:ADJUST_LOWER flags:0x1) from com.instagram.android
+11-28 15:19:25:356 adjustSuggestedStreamVolume(sugg:USE_DEFAULT_STREAM_TYPE dir:ADJUST_RAISE flags:0x1011) from android/android uid:1000
+11-28 15:19:26:765 adjustSuggestedStreamVolume(sugg:USE_DEFAULT_STREAM_TYPE dir:ADJUST_LOWER flags:0x1011) from android/android uid:1000
+11-28 15:19:27:019 adjustSuggestedStreamVolume(sugg:USE_DEFAULT_STREAM_TYPE dir:ADJUST_LOWER flags:0x1011) from android/android uid:1000
+11-28 15:19:27:063 adjustSuggestedStreamVolume(sugg:USE_DEFAULT_STREAM_TYPE dir:ADJUST_LOWER flags:0x1011) from android/android uid:1000
+11-28 15:19:27:114 adjustSuggestedStreamVolume(sugg:USE_DEFAULT_STREAM_TYPE dir:ADJUST_LOWER flags:0x1011) from android/android uid:1000
+11-28 15:19:27:166 adjustSuggestedStreamVolume(sugg:USE_DEFAULT_STREAM_TYPE dir:ADJUST_LOWER flags:0x1011) from android/android uid:1000
+11-28 15:19:28:078 adjustSuggestedStreamVolume(sugg:USE_DEFAULT_STREAM_TYPE dir:ADJUST_RAISE flags:0x1011) from android/android uid:1000
+11-28 15:19:28:556 adjustSuggestedStreamVolume(sugg:USE_DEFAULT_STREAM_TYPE dir:ADJUST_RAISE flags:0x1011) from android/android uid:1000
+11-28 15:19:51:396 adjustSuggestedStreamVolume(sugg:STREAM_MUSIC dir:ADJUST_RAISE flags:0x10) from com.whatsapp/com.whatsapp uid:10360
+11-28 15:19:51:674 adjustSuggestedStreamVolume(sugg:STREAM_MUSIC dir:ADJUST_RAISE flags:0x10) from com.whatsapp/com.whatsapp uid:10360
+11-28 15:19:59:415 adjustSuggestedStreamVolume(sugg:STREAM_MUSIC dir:ADJUST_RAISE flags:0x10) from com.whatsapp/com.whatsapp uid:10360
+11-28 15:20:11:232 adjustSuggestedStreamVolume(sugg:STREAM_MUSIC dir:ADJUST_LOWER flags:0x10) from com.whatsapp/com.whatsapp uid:10360
+11-28 15:20:11:803 adjustSuggestedStreamVolume(sugg:STREAM_MUSIC dir:ADJUST_LOWER flags:0x10) from com.whatsapp/com.whatsapp uid:10360
+11-28 15:20:18:982 adjustSuggestedStreamVolume(sugg:STREAM_MUSIC dir:ADJUST_RAISE flags:0x10) from com.whatsapp/com.whatsapp uid:10360
+11-28 15:20:19:234 adjustSuggestedStreamVolume(sugg:STREAM_MUSIC dir:ADJUST_RAISE flags:0x10) from com.whatsapp/com.whatsapp uid:10360
+11-28 15:20:19:286 adjustSuggestedStreamVolume(sugg:STREAM_MUSIC dir:ADJUST_RAISE flags:0x10) from com.whatsapp/com.whatsapp uid:10360
+11-28 15:50:13:035 adjustSuggestedStreamVolume(sugg:STREAM_MUSIC dir:ADJUST_LOWER flags:0x1011) from android/android uid:1000
+11-28 15:50:13:436 adjustSuggestedStreamVolume(sugg:STREAM_MUSIC dir:ADJUST_LOWER flags:0x1011) from android/android uid:1000
+11-28 16:24:47:334 adjustStreamVolume(stream:STREAM_MUSIC dir:ADJUST_RAISE flags:0x0) from com.instagram.android
+11-28 16:24:47:873 adjustStreamVolume(stream:STREAM_MUSIC dir:ADJUST_RAISE flags:0x0) from com.instagram.android
+11-28 16:24:48:180 adjustStreamVolume(stream:STREAM_MUSIC dir:ADJUST_RAISE flags:0x0) from com.instagram.android
+11-28 16:36:30:351 adjustSuggestedStreamVolume(sugg:USE_DEFAULT_STREAM_TYPE dir:ADJUST_LOWER flags:0x1011) from android/android uid:1000
+11-28 16:40:24:921 adjustSuggestedStreamVolume(sugg:USE_DEFAULT_STREAM_TYPE dir:ADJUST_RAISE flags:0x1011) from android/android uid:1000
+11-28 16:40:25:169 adjustSuggestedStreamVolume(sugg:USE_DEFAULT_STREAM_TYPE dir:ADJUST_RAISE flags:0x1011) from android/android uid:1000
+11-28 16:41:22:569 adjustSuggestedStreamVolume(sugg:USE_DEFAULT_STREAM_TYPE dir:ADJUST_RAISE flags:0x1011) from android/android uid:1000
+11-28 16:41:32:653 adjustSuggestedStreamVolume(sugg:USE_DEFAULT_STREAM_TYPE dir:ADJUST_RAISE flags:0x1011) from android/android uid:1000
+11-28 16:43:28:548 adjustSuggestedStreamVolume(sugg:USE_DEFAULT_STREAM_TYPE dir:ADJUST_LOWER flags:0x1011) from android/android uid:1000
+11-28 16:43:28:798 adjustSuggestedStreamVolume(sugg:USE_DEFAULT_STREAM_TYPE dir:ADJUST_LOWER flags:0x1011) from android/android uid:1000
+11-28 16:43:30:178 setStreamVolume(stream:STREAM_VOICE_CALL index:10 flags:0x0 oldIndex:11) from com.android.systemui
+11-28 16:43:30:212 setStreamVolume(stream:STREAM_VOICE_CALL index:8 flags:0x0 oldIndex:10) from com.android.systemui
+11-28 16:43:30:225 setStreamVolume(stream:STREAM_VOICE_CALL index:7 flags:0x0 oldIndex:8) from com.android.systemui
+11-28 16:43:30:275 setStreamVolume(stream:STREAM_VOICE_CALL index:6 flags:0x0 oldIndex:7) from com.android.systemui
+11-28 16:43:30:434 setStreamVolume(stream:STREAM_VOICE_CALL index:7 flags:0x0 oldIndex:6) from com.android.systemui
+11-28 16:43:30:584 setStreamVolume(stream:STREAM_VOICE_CALL index:8 flags:0x0 oldIndex:7) from com.android.systemui
+11-28 16:43:32:986 setStreamVolume(stream:STREAM_VOICE_CALL index:9 flags:0x0 oldIndex:8) from com.android.systemui
+11-28 16:43:33:111 setStreamVolume(stream:STREAM_VOICE_CALL index:10 flags:0x0 oldIndex:9) from com.android.systemui
+11-28 16:43:46:432 adjustSuggestedStreamVolume(sugg:USE_DEFAULT_STREAM_TYPE dir:ADJUST_LOWER flags:0x1011) from android/android uid:1000
+11-28 16:43:46:730 adjustSuggestedStreamVolume(sugg:USE_DEFAULT_STREAM_TYPE dir:ADJUST_LOWER flags:0x1011) from android/android uid:1000
+11-28 16:45:30:415 adjustSuggestedStreamVolume(sugg:USE_DEFAULT_STREAM_TYPE dir:ADJUST_RAISE flags:0x1011) from android/android uid:1000
+11-28 16:45:31:150 adjustSuggestedStreamVolume(sugg:USE_DEFAULT_STREAM_TYPE dir:ADJUST_RAISE flags:0x1011) from android/android uid:1000
+11-28 16:48:52:525 adjustSuggestedStreamVolume(sugg:USE_DEFAULT_STREAM_TYPE dir:ADJUST_RAISE flags:0x1011) from android/android uid:1000
+11-28 16:49:02:271 adjustSuggestedStreamVolume(sugg:USE_DEFAULT_STREAM_TYPE dir:ADJUST_RAISE flags:0x1011) from android/android uid:1000
+11-28 16:49:02:526 adjustSuggestedStreamVolume(sugg:USE_DEFAULT_STREAM_TYPE dir:ADJUST_RAISE flags:0x1011) from android/android uid:1000
+11-28 16:50:07:559 adjustSuggestedStreamVolume(sugg:USE_DEFAULT_STREAM_TYPE dir:ADJUST_RAISE flags:0x1011) from android/android uid:1000
+11-28 16:56:30:083 adjustSuggestedStreamVolume(sugg:USE_DEFAULT_STREAM_TYPE dir:ADJUST_RAISE flags:0x1011) from android/android uid:1000
+11-28 16:56:32:844 adjustSuggestedStreamVolume(sugg:USE_DEFAULT_STREAM_TYPE dir:ADJUST_RAISE flags:0x1011) from android/android uid:1000
+11-28 16:59:26:936 adjustSuggestedStreamVolume(sugg:USE_DEFAULT_STREAM_TYPE dir:ADJUST_LOWER flags:0x1011) from android/android uid:1000
+11-28 17:03:17:473 adjustSuggestedStreamVolume(sugg:USE_DEFAULT_STREAM_TYPE dir:ADJUST_RAISE flags:0x1011) from android/android uid:1000
+11-28 17:03:17:721 adjustSuggestedStreamVolume(sugg:USE_DEFAULT_STREAM_TYPE dir:ADJUST_RAISE flags:0x1011) from android/android uid:1000
+11-28 17:03:47:159 adjustSuggestedStreamVolume(sugg:USE_DEFAULT_STREAM_TYPE dir:ADJUST_RAISE flags:0x1011) from android/android uid:1000
+11-28 17:03:47:605 adjustSuggestedStreamVolume(sugg:USE_DEFAULT_STREAM_TYPE dir:ADJUST_RAISE flags:0x1011) from android/android uid:1000
+11-28 17:09:34:548 adjustSuggestedStreamVolume(sugg:USE_DEFAULT_STREAM_TYPE dir:ADJUST_LOWER flags:0x1011) from android/android uid:1000
+11-28 17:09:34:848 adjustSuggestedStreamVolume(sugg:USE_DEFAULT_STREAM_TYPE dir:ADJUST_LOWER flags:0x1011) from android/android uid:1000
+11-28 17:09:36:076 adjustSuggestedStreamVolume(sugg:USE_DEFAULT_STREAM_TYPE dir:ADJUST_RAISE flags:0x1011) from android/android uid:1000
+11-28 17:11:34:337 adjustSuggestedStreamVolume(sugg:USE_DEFAULT_STREAM_TYPE dir:ADJUST_RAISE flags:0x1011) from android/android uid:1000
+11-28 17:15:02:249 setRingerMode internal to 0, caller=com.android.systemui, delegateModified=0
+11-28 17:15:02:799 setRingerMode internal to 2, caller=com.android.systemui, delegateModified=2
+11-28 17:15:08:344 setStreamVolume(stream:STREAM_MUSIC index:83 flags:0x100000 oldIndex:-1) from com.android.systemui.setFineVolume
+11-28 17:15:08:362 setStreamVolume(stream:STREAM_MUSIC index:103 flags:0x100000 oldIndex:-1) from com.android.systemui.setFineVolume
+11-28 17:15:08:543 setStreamVolume(stream:STREAM_MUSIC index:150 flags:0x100000 oldIndex:-1) from com.android.systemui.setFineVolume
+11-28 17:15:08:645 setStreamVolume(stream:STREAM_MUSIC index:150 flags:0x100000 oldIndex:-1) from com.android.systemui.setFineVolume
+11-28 17:15:08:653 setStreamVolume(stream:STREAM_MUSIC index:150 flags:0x100000 oldIndex:-1) from com.android.systemui.setFineVolume
+11-28 17:15:19:120 adjustStreamVolume(stream:STREAM_MUSIC dir:ADJUST_LOWER flags:0x1) from com.instagram.android
+11-28 17:15:19:375 adjustStreamVolume(stream:STREAM_MUSIC dir:ADJUST_LOWER flags:0x1) from com.instagram.android
+11-28 17:15:19:903 adjustStreamVolume(stream:STREAM_MUSIC dir:ADJUST_LOWER flags:0x1) from com.instagram.android
+11-28 17:15:21:972 adjustStreamVolume(stream:STREAM_MUSIC dir:ADJUST_LOWER flags:0x1) from com.instagram.android
+11-28 17:15:22:258 adjustStreamVolume(stream:STREAM_MUSIC dir:ADJUST_LOWER flags:0x1) from com.instagram.android
+11-28 17:31:28:840 adjustStreamVolumeForUid(stream:STREAM_MUSIC dir:ADJUST_RAISE flags:0x1001) from android uid:1000
+11-28 17:37:39:868 adjustSuggestedStreamVolume(sugg:STREAM_MUSIC dir:ADJUST_LOWER flags:0x1011) from android/android uid:1000
+11-28 17:37:40:166 adjustSuggestedStreamVolume(sugg:STREAM_MUSIC dir:ADJUST_LOWER flags:0x1011) from android/android uid:1000
+11-28 17:37:41:771 adjustSuggestedStreamVolume(sugg:STREAM_MUSIC dir:ADJUST_LOWER flags:0x1011) from android/android uid:1000
+11-28 17:37:43:659 setStreamVolume(stream:STREAM_MUSIC index:72 flags:0x100000 oldIndex:-1) from com.android.systemui.setFineVolume
+11-28 17:37:43:705 setStreamVolume(stream:STREAM_MUSIC index:62 flags:0x100000 oldIndex:-1) from com.android.systemui.setFineVolume
+11-28 17:37:43:712 setStreamVolume(stream:STREAM_MUSIC index:60 flags:0x100000 oldIndex:-1) from com.android.systemui.setFineVolume
+11-28 17:37:43:762 setStreamVolume(stream:STREAM_MUSIC index:49 flags:0x100000 oldIndex:-1) from com.android.systemui.setFineVolume
+11-28 17:37:43:766 setStreamVolume(stream:STREAM_MUSIC index:48 flags:0x100000 oldIndex:-1) from com.android.systemui.setFineVolume
+11-28 17:37:43:816 setStreamVolume(stream:STREAM_MUSIC index:45 flags:0x100000 oldIndex:-1) from com.android.systemui.setFineVolume
+11-28 18:39:20:933 adjustSuggestedStreamVolume(sugg:USE_DEFAULT_STREAM_TYPE dir:ADJUST_RAISE flags:0x1011) from android/android uid:1000
+11-28 18:39:21:174 adjustSuggestedStreamVolume(sugg:USE_DEFAULT_STREAM_TYPE dir:ADJUST_RAISE flags:0x1011) from android/android uid:1000
+11-28 18:39:21:222 adjustSuggestedStreamVolume(sugg:USE_DEFAULT_STREAM_TYPE dir:ADJUST_RAISE flags:0x1011) from android/android uid:1000
+11-28 18:39:21:274 adjustSuggestedStreamVolume(sugg:USE_DEFAULT_STREAM_TYPE dir:ADJUST_RAISE flags:0x1011) from android/android uid:1000
+11-28 18:39:21:323 adjustSuggestedStreamVolume(sugg:USE_DEFAULT_STREAM_TYPE dir:ADJUST_RAISE flags:0x1011) from android/android uid:1000
+11-28 18:39:21:374 adjustSuggestedStreamVolume(sugg:USE_DEFAULT_STREAM_TYPE dir:ADJUST_RAISE flags:0x1011) from android/android uid:1000
+11-28 18:39:21:426 adjustSuggestedStreamVolume(sugg:USE_DEFAULT_STREAM_TYPE dir:ADJUST_RAISE flags:0x1011) from android/android uid:1000
+11-28 18:39:21:478 adjustSuggestedStreamVolume(sugg:USE_DEFAULT_STREAM_TYPE dir:ADJUST_RAISE flags:0x1011) from android/android uid:1000
+11-28 18:39:21:528 adjustSuggestedStreamVolume(sugg:USE_DEFAULT_STREAM_TYPE dir:ADJUST_RAISE flags:0x1011) from android/android uid:1000
+11-28 18:39:21:578 adjustSuggestedStreamVolume(sugg:USE_DEFAULT_STREAM_TYPE dir:ADJUST_RAISE flags:0x1011) from android/android uid:1000
+11-28 18:39:21:628 adjustSuggestedStreamVolume(sugg:USE_DEFAULT_STREAM_TYPE dir:ADJUST_RAISE flags:0x1011) from android/android uid:1000
+11-28 18:39:21:680 adjustSuggestedStreamVolume(sugg:USE_DEFAULT_STREAM_TYPE dir:ADJUST_RAISE flags:0x1011) from android/android uid:1000
+11-28 18:39:21:730 adjustSuggestedStreamVolume(sugg:USE_DEFAULT_STREAM_TYPE dir:ADJUST_RAISE flags:0x1011) from android/android uid:1000
+11-28 18:39:21:782 adjustSuggestedStreamVolume(sugg:USE_DEFAULT_STREAM_TYPE dir:ADJUST_RAISE flags:0x1011) from android/android uid:1000
+11-28 18:39:21:832 adjustSuggestedStreamVolume(sugg:USE_DEFAULT_STREAM_TYPE dir:ADJUST_RAISE flags:0x1011) from android/android uid:1000
+11-28 18:39:21:884 adjustSuggestedStreamVolume(sugg:USE_DEFAULT_STREAM_TYPE dir:ADJUST_RAISE flags:0x1011) from android/android uid:1000
+11-28 18:39:21:933 adjustSuggestedStreamVolume(sugg:USE_DEFAULT_STREAM_TYPE dir:ADJUST_RAISE flags:0x1011) from android/android uid:1000
+11-28 18:39:21:984 adjustSuggestedStreamVolume(sugg:USE_DEFAULT_STREAM_TYPE dir:ADJUST_RAISE flags:0x1011) from android/android uid:1000
+
+### Mute commands
+11-28 16:40:03:505 RingerZenMutedStreams 0x26 from updateStreamMuteFromRingerMode
+11-28 16:40:04:112 RingerZenMutedStreams 0x26 from updateStreamMuteFromRingerMode
+11-28 16:40:04:579 RingerZenMutedStreams 0x26 from updateStreamMuteFromRingerMode
+11-28 16:40:08:379 RingerZenMutedStreams 0x26 from updateStreamMuteFromRingerMode
+11-28 16:40:33:322 RingerZenMutedStreams 0x26 from updateStreamMuteFromRingerMode
+11-28 16:40:54:037 STREAM_DTMF muting by updateStreamMuteFromRingerMode
+11-28 16:40:54:078 RingerZenMutedStreams 0x126 from updateStreamMuteFromRingerMode
+11-28 16:40:54:554 RingerZenMutedStreams 0x126 from updateStreamMuteFromRingerMode
+11-28 16:40:54:567 RingerZenMutedStreams 0x126 from updateStreamMuteFromRingerMode
+11-28 16:41:06:565 STREAM_DTMF unmuting by updateStreamMuteFromRingerMode
+11-28 16:41:06:569 RingerZenMutedStreams 0x26 from updateStreamMuteFromRingerMode
+11-28 16:41:06:754 RingerZenMutedStreams 0x26 from updateStreamMuteFromRingerMode
+11-28 16:41:06:772 RingerZenMutedStreams 0x26 from updateStreamMuteFromRingerMode
+11-28 16:41:13:854 RingerZenMutedStreams 0x26 from updateStreamMuteFromRingerMode
+11-28 17:03:45:412 RingerZenMutedStreams 0x26 from updateStreamMuteFromRingerMode
+11-28 17:13:17:082 STREAM_DTMF muting by updateStreamMuteFromRingerMode
+11-28 17:13:17:090 RingerZenMutedStreams 0x126 from updateStreamMuteFromRingerMode
+11-28 17:13:17:618 RingerZenMutedStreams 0x126 from updateStreamMuteFromRingerMode
+11-28 17:13:17:630 RingerZenMutedStreams 0x126 from updateStreamMuteFromRingerMode
+11-28 17:15:02:222 RingerZenMutedStreams 0x126 from updateStreamMuteFromRingerMode
+11-28 17:15:02:698 STREAM_DTMF unmuting by updateStreamMuteFromRingerMode
+11-28 17:15:02:700 STREAM_NOTIFICATION unmuting by updateStreamMuteFromRingerMode
+11-28 17:15:02:711 STREAM_RING unmuting by updateStreamMuteFromRingerMode
+11-28 17:15:02:736 STREAM_SYSTEM unmuting by updateStreamMuteFromRingerMode
+11-28 17:15:02:737 RingerZenMutedStreams 0x0 from updateStreamMuteFromRingerMode
+11-28 18:28:14:480 RingerZenMutedStreams 0x0 from updateStreamMuteFromRingerMode
+11-28 18:28:14:548 RingerZenMutedStreams 0x0 from updateStreamMuteFromRingerMode
+11-28 18:28:40:843 RingerZenMutedStreams 0x0 from updateStreamMuteFromRingerMode
+11-28 18:28:41:151 RingerZenMutedStreams 0x0 from updateStreamMuteFromRingerMode
+11-28 18:28:41:186 RingerZenMutedStreams 0x0 from updateStreamMuteFromRingerMode
+
+## Absolute Vol
+  absolute volume devices=
+  adjust-only absolute volume devices=
+Absolute volume devices with their volume driving streams:
+Device type: 0x8000000, driving stream 3
+Device type: 0x10, driving stream 0
+Device type: 0x20, driving stream 0
+Device type: 0x40, driving stream 0
+Device type: 0x20000000, driving stream 3
+Device type: 0x20000001, driving stream 3
+Device type: 0x20000002, driving stream 3
+Device type: 0x20000004, driving stream 3
+  pre-scale for bluetooth absolute volume = disabled
+
+## SoundDoseHelper
+  mEnableCsd=false
+  mSafeMediaVolumeState=SAFE_MEDIA_VOLUME_DISABLED
+  mSafeMediaVolumeIndex=90
+  mSafeMediaVolumeIndex[4]=90
+  mSafeMediaVolumeIndex[8]=90
+  mSafeMediaVolumeIndex[128]=90
+  mSafeMediaVolumeIndex[256]=90
+  mSafeMediaVolumeIndex[16384]=90
+  mSafeMediaVolumeIndex[67108864]=90
+  mSafeMediaVolumeIndex[134217728]=90
+  mSafeMediaVolumeIndex[536870912]=90
+  mSafeMediaVolumeIndex[536870914]=90
+  mSafeMediaVolumeDbfs=-37.0
+  mMusicActiveMs=0
+  mMcc=405
+  mPendingVolumeCommand=null
+
+CSD updates
+
+
+  SEC_AUDIO_SAFE_MEDIA_VOLUME=false
+  SEC_AUDIO_SAFE_VOLUME_COUNTRY=false
+  mIsVolumeEffectOn=false
+
+Ear shock level history
+
+## Loudness alignment
+
+Registered clients:
+
+
+Loudness updates
+11-28 07:56:38:837 Loudness client with pid 21434 died
+11-28 08:26:55:122 Loudness client with pid 12534 died
+11-28 08:26:55:339 Loudness client with pid 1286 died
+11-28 08:26:57:361 Loudness client with pid 32441 died
+11-28 09:00:44:850 Loudness client with pid 16081 died
+11-28 10:56:27:407 Loudness client with pid 11039 died
+11-28 10:57:56:347 Loudness client with pid 21468 died
+11-28 11:29:52:571 Loudness client with pid 31122 died
+11-28 11:53:55:338 Loudness client with pid 1504 died
+11-28 15:03:13:054 Loudness client with pid 7280 died
+11-28 16:24:39:007 Loudness client with pid 20422 died
+11-28 16:24:39:076 Loudness client with pid 21634 died
+11-28 17:40:03:531 Stop loudness updates for piid 3157063 for client pid -1
+11-28 17:40:03:531 Stop loudness updates for piid 3157143 for client pid -1
+11-28 17:40:03:531 Stop loudness updates for piid 3157087 for client pid -1
+11-28 17:40:03:531 Stop loudness updates for piid 3157119 for client pid -1
+11-28 17:40:03:531 Stop loudness updates for piid 3157167 for client pid -1
+11-28 17:40:03:531 Stop loudness updates for piid 3157199 for client pid -1
+11-28 17:41:03:291 Stop loudness updates for piid 3157223 for client pid -1
+11-28 17:41:03:291 Stop loudness updates for piid 3157239 for client pid -1
+11-28 17:42:40:380 Stop loudness updates for piid 3157207 for client pid -1
+11-28 17:42:40:380 Stop loudness updates for piid 3157255 for client pid -1
+11-28 17:42:40:380 Stop loudness updates for piid 3157287 for client pid -1
+11-28 17:42:40:380 Stop loudness updates for piid 3157279 for client pid -1
+11-28 17:44:01:939 Stop loudness updates for piid 3157319 for client pid -1
+11-28 17:44:01:939 Stop loudness updates for piid 3157263 for client pid -1
+11-28 17:44:01:939 Stop loudness updates for piid 3157311 for client pid -1
+11-28 17:44:01:939 Stop loudness updates for piid 3157327 for client pid -1
+11-28 18:40:07:254 Loudness client with pid 5009 died
+11-28 18:40:07:321 Loudness client with pid 5999 died
+
+
+# Misc state
+  mUseVolumeGroupAliases=false
+  mVolumeController=VolumeController(android.os.BinderProxy@d841929,mVisible=false)
+  sIndependentA11yVolume=false
+  mCameraSoundForced=false
+  mHasVibrator=true
+  mVolumePolicy=VolumePolicy[volumeDownToEnterSilent=false,volumeUpToExitSilent=true,doNotDisturbWhenSilent=true,vibrateToSilentDebounce=400]
+  mAvrcpAbsVolSupported=false
+  mBtScoOnByApp=false
+  mIsSingleVolume=false
+  mUseFixedVolume=false
+  mNotifAliasRing=false
+  mFixedVolumeDevices=
+  mFullVolumeDevices=0x40000,0x40001,0x80000
+  mMainType=0x0
+  mBluetoothName=null
+  mExtVolumeController=null
+  mHdmiAudioSystemClient=null
+  mHdmiPlaybackClient=null
+  mHdmiTvClient=null
+  mHdmiSystemAudioSupported=false
+  mHdmiCecVolumeControlEnabled=false
+  mIsCallScreeningModeSupported=true
+  mic mute FromSwitch=false FromRestrictions=false FromApi=false from system=false
+  mMasterMute=false
+  supportsBluetoothVariableLatency=false
+  isBluetoothVariableLatencyEnabled=true
+
+## Tracked uids
+  No accessibility service Uids.
+  Assistant service UIDs:
+  - 10251
+
+# Audio Policies
+Audio policies:
+## Dynamic policy events
+
+
+# SoundEffects
+  Message handler (watch for unhandled messages):
+  Handler (com.android.server.audio.SoundEffectsHelper$SfxHandler) {f3142e4} @ 440003751
+    Looper (AS.SfxWorker, tid 227) {ab3234d}
+      (MessageQueue is using DeliQueue implementation)
+      (Total messages: 0, polling=true, quitting=false)
+  Default attenuation (dB): -6
+Sound Effects Loading
+11-28 03:12:35:041 effects loading started
+11-28 03:12:35:070 effect Effect_Tick.ogg loaded
+11-28 03:12:35:070 effect TW_Touch.ogg loaded
+11-28 03:12:35:077 effect KeypressInvalid_1.ogg loaded
+11-28 03:12:35:082 effect TW_SIP.ogg loaded
+11-28 03:12:35:088 effect TW_Silent_mode_off.ogg loaded
+11-28 03:12:35:093 effect S_HW_Touch.ogg loaded
+11-28 03:12:35:096 effect Timepicker_scroll.ogg loaded
+11-28 03:12:35:100 effect picker_fast.ogg loaded
+11-28 03:12:35:104 effect picker_slow.ogg loaded
+11-28 03:12:35:110 effect Detach.ogg loaded
+11-28 03:12:35:111 effects loading completed
+11-28 03:12:37:211 effects unloading started
+11-28 03:12:37:211 effects unloading completed
+11-28 03:12:37:221 effects loading started
+11-28 03:12:37:269 effect Effect_Tick.ogg loaded
+11-28 03:12:37:271 effect TW_Touch.ogg loaded
+11-28 03:12:37:291 effect TW_SIP.ogg loaded
+11-28 03:12:37:291 effect KeypressInvalid_1.ogg loaded
+11-28 03:12:37:298 effect S_HW_Touch.ogg loaded
+11-28 03:12:37:309 effect TW_Silent_mode_off.ogg loaded
+11-28 03:12:37:320 effect Timepicker_scroll.ogg loaded
+11-28 03:12:37:337 effect picker_slow.ogg loaded
+11-28 03:12:37:337 effect picker_fast.ogg loaded
+11-28 03:12:37:391 effect Detach.ogg loaded
+11-28 03:12:37:407 effects loading completed
+
+
+# Spatial audio
+mHasSpatializerEffect:true (effect present)
+isSpatializerEnabled:false (routing dependent)
+SpatializerHelper:
+	mState:6
+	mSpatLevel:0
+	mCapableSpatLevel:1
+	spatialized speaker masks: 5.1 7.1.4 
+	mIsHeadTrackingSupported:false
+	supported head tracking modes:
+	mDesiredHeadTrackingMode:HEAD_TRACKING_MODE_UNSUPPORTED
+	mActualHeadTrackingMode:HEAD_TRACKING_MODE_UNSUPPORTED
+	headtracker available:false
+	sec headtracker available:false
+	global headtracker available:false
+	supports binaural:true / transaural:true
+	mSpatOutput:0
+	has FEATURE_AUDIO_SPATIAL_HEADTRACKING_LOW_LATENCY:false
+	mBinauralEnabledDefault:true
+	mTransauralEnabledDefault:true
+
+## Spatial audio events
+11-28 18:38:43:336 onRoutingUpdated: can spatialize media 5.1:true on device:AudioDeviceAttributes: role:output type:speaker addr: name: profiles:[] descriptors:[]
+11-28 18:38:43:336 setDispatchAvailableState(true) no dispatch: mState:STATE_DISABLED_AVAILABLE
+11-28 18:38:43:336 Disabling Spatial Audio since disabled for media device:AudioDeviceAttributes: role:output type:speaker addr: name: profiles:[] descriptors:[]
+11-28 18:38:43:336 Setting spatialization level to: 0
+11-28 18:38:43:336 setDispatchFeatureEnabledState(false) no dispatch: mState:STATE_DISABLED_AVAILABLE src:onRoutingUpdated
+11-28 18:40:05:705 onRoutingUpdated: can spatialize media 5.1:true on device:AudioDeviceAttributes: role:output type:speaker addr: name: profiles:[] descriptors:[]
+11-28 18:40:05:705 setDispatchAvailableState(true) no dispatch: mState:STATE_DISABLED_AVAILABLE
+11-28 18:40:05:705 Disabling Spatial Audio since disabled for media device:AudioDeviceAttributes: role:output type:speaker addr: name: profiles:[] descriptors:[]
+11-28 18:40:05:705 Setting spatialization level to: 0
+11-28 18:40:05:705 setDispatchFeatureEnabledState(false) no dispatch: mState:STATE_DISABLED_AVAILABLE src:onRoutingUpdated
+11-28 18:40:09:476 onRoutingUpdated: can spatialize media 5.1:true on device:AudioDeviceAttributes: role:output type:speaker addr: name: profiles:[] descriptors:[]
+11-28 18:40:09:477 setDispatchAvailableState(true) no dispatch: mState:STATE_DISABLED_AVAILABLE
+11-28 18:40:09:477 Disabling Spatial Audio since disabled for media device:AudioDeviceAttributes: role:output type:speaker addr: name: profiles:[] descriptors:[]
+11-28 18:40:09:477 Setting spatialization level to: 0
+11-28 18:40:09:477 setDispatchFeatureEnabledState(false) no dispatch: mState:STATE_DISABLED_AVAILABLE src:onRoutingUpdated
+11-28 18:41:20:982 onRoutingUpdated: can spatialize media 5.1:true on device:AudioDeviceAttributes: role:output type:speaker addr: name: profiles:[] descriptors:[]
+11-28 18:41:20:982 setDispatchAvailableState(true) no dispatch: mState:STATE_DISABLED_AVAILABLE
+11-28 18:41:20:982 Disabling Spatial Audio since disabled for media device:AudioDeviceAttributes: role:output type:speaker addr: name: profiles:[] descriptors:[]
+11-28 18:41:20:982 Setting spatialization level to: 0
+11-28 18:41:20:982 setDispatchFeatureEnabledState(false) no dispatch: mState:STATE_DISABLED_AVAILABLE src:onRoutingUpdated
+11-28 18:41:20:983 onRoutingUpdated: can spatialize media 5.1:true on device:AudioDeviceAttributes: role:output type:speaker addr: name: profiles:[] descriptors:[]
+11-28 18:41:20:983 setDispatchAvailableState(true) no dispatch: mState:STATE_DISABLED_AVAILABLE
+11-28 18:41:20:983 Disabling Spatial Audio since disabled for media device:AudioDeviceAttributes: role:output type:speaker addr: name: profiles:[] descriptors:[]
+11-28 18:41:20:983 Setting spatialization level to: 0
+11-28 18:41:20:983 setDispatchFeatureEnabledState(false) no dispatch: mState:STATE_DISABLED_AVAILABLE src:onRoutingUpdated
+11-28 18:59:24:669 onRoutingUpdated: can spatialize media 5.1:true on device:AudioDeviceAttributes: role:output type:speaker addr: name: profiles:[] descriptors:[]
+11-28 18:59:24:670 setDispatchAvailableState(true) no dispatch: mState:STATE_DISABLED_AVAILABLE
+11-28 18:59:24:670 Disabling Spatial Audio since disabled for media device:AudioDeviceAttributes: role:output type:speaker addr: name: profiles:[] descriptors:[]
+11-28 18:59:24:670 Setting spatialization level to: 0
+11-28 18:59:24:670 setDispatchFeatureEnabledState(false) no dispatch: mState:STATE_DISABLED_AVAILABLE src:onRoutingUpdated
+
+
+# Flags
+	android.media.audio.assistant_volume_control:true
+	android.media.audio.autoPublicVolumeApiHardening:true
+	android.media.audio.dapInjectionStarveManagement:true
+	android.media.audio.featureSpatialAudioHeadtrackingLowLatency:true
+	android.media.audio.focusFreezeTestApi:true
+	com.android.media.audio.disablePrescaleAbsoluteVolume:true
+	android.media.audio.ringtoneUserUriCheck:false
+	android.media.audio.roForegroundAudioControl:true
+	android.media.audio.scoManagedByAudio:true
+	com.android.media.audio.absVolumeStreamAlwaysMax - reverted
+	com.android.media.audio.audioStreamBtScoCleanup:true
+	com.android.media.audio.equalScoHaVcIndexRange:true
+	com.android.media.audio.equalScoLeaVcIndexRange:true
+	com.android.media.audio.ringMyCar:true
+	com.android.media.audio.streamAssistantNotAliasedToMusic:true
+	android.media.audio.manageAssistantAudioPermission:true
+	android.media.audio.Flags.concurrentAudioRecordBypassPermission:true
+	com.android.media.audio.optimizeBtDeviceSwitch:true
+	android.media.audio.unifyAbsoluteVolumeManagement:true
+	android.media.audio.Flags.registerVolumeCallbackApiHardening:true
+	android.media.audiopolicy.Flags.multi_zone_audio:false
+	com.android.media.audio.Flags.stereoSpatializationBinauralTransaural:true
+	android.media.audio.Flags.bleHearingAidDevice:true
+	android.media.audio.Flags.blePeripheralDevices:true
+
+# Native state caching
+Supported System Usages
+	USAGE_CALL_ASSISTANT
+	USAGE_NOTIFICATION_VIBRATION
+	USAGE_RINGTONE_VIBRATION
+- AUDIO PRODUCT STRATEGIES:
+  
+    Name: STRATEGY_MEDIA Id: 0
+    Legacy Stream Type: 3 Volume Group Id: 5
+    -AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null
+    -AudioAttributes: usage=USAGE_GAME content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null
+    -AudioAttributes: usage=USAGE_ASSISTANCE_NAVIGATION_GUIDANCE content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null
+    -AudioAttributes: usage=USAGE_UNKNOWN content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null    
+    Legacy Stream Type: 1 Volume Group Id: 10
+    -AudioAttributes: usage=USAGE_ASSISTANCE_SONIFICATION content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null    
+  
+    Name: STRATEGY_PHONE Id: 1
+    Legacy Stream Type: 0 Volume Group Id: 12
+    -AudioAttributes: usage=USAGE_VOICE_COMMUNICATION content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null    
+  
+    Name: STRATEGY_SONIFICATION Id: 2
+    Legacy Stream Type: 2 Volume Group Id: 9
+    -AudioAttributes: usage=USAGE_NOTIFICATION_RINGTONE content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null    
+    Legacy Stream Type: 4 Volume Group Id: 2
+    -AudioAttributes: usage=USAGE_ALARM content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null    
+  
+    Name: STRATEGY_SONIFICATION_RESPECTFUL Id: 3
+    Legacy Stream Type: 5 Volume Group Id: 6
+    -AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null
+    -AudioAttributes: usage=USAGE_NOTIFICATION_EVENT content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null    
+  
+    Name: STRATEGY_DTMF Id: 4
+    Legacy Stream Type: 8 Volume Group Id: 3
+    -AudioAttributes: usage=USAGE_VOICE_COMMUNICATION_SIGNALLING content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null    
+  
+    Name: STRATEGY_ENFORCED_AUDIBLE Id: 5
+    Legacy Stream Type: 7 Volume Group Id: 4
+    -AudioAttributes: usage=USAGE_UNKNOWN content=CONTENT_TYPE_UNKNOWN flags=0x801(FLAG_AUDIBILITY_ENFORCED+FLAG_MUTE_HAPTIC)  tags= bundle=null    
+  
+    Name: STRATEGY_TRANSMITTED_THROUGH_SPEAKER Id: 6
+    Legacy Stream Type: 9 Volume Group Id: 11
+    -AudioAttributes: usage=USAGE_UNKNOWN content=CONTENT_TYPE_UNKNOWN flags=0x808(FLAG_BEACON+FLAG_MUTE_HAPTIC)  tags= bundle=null
+    -AudioAttributes: usage=USAGE_UNKNOWN content=CONTENT_TYPE_ULTRASOUND flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null
+    -AudioAttributes: usage=USAGE_SPEAKER_CLEANUP content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null
+    -AudioAttributes: usage=USAGE_NOTIFICATION_VIBRATION content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null
+    -AudioAttributes: usage=USAGE_RINGTONE_VIBRATION content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null    
+  
+    Name: STRATEGY_ACCESSIBILITY Id: 7
+    Legacy Stream Type: 10 Volume Group Id: 1
+    -AudioAttributes: usage=USAGE_ASSISTANCE_ACCESSIBILITY content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null    
+  
+    Name: STRATEGY_CALL_ASSISTANT Id: 9
+    Legacy Stream Type: 14 Volume Group Id: 14
+    -AudioAttributes: usage=USAGE_CALL_ASSISTANT content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null    
+  
+    Name: STRATEGY_ASSISTANT Id: 11
+    Legacy Stream Type: 11 Volume Group Id: 13
+    -AudioAttributes: usage=USAGE_ASSISTANT content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null    
+
+- AUDIO VOLUME GROUPS:
+  
+    Name: AUDIO_STREAM_ACCESSIBILITY Id: 1
+        Supported Audio Attributes:
+            -AudioAttributes: usage=USAGE_ASSISTANCE_ACCESSIBILITY content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null
+        Supported Legacy Stream Types: { 10 }
+  
+    Name: AUDIO_STREAM_ALARM Id: 2
+        Supported Audio Attributes:
+            -AudioAttributes: usage=USAGE_ALARM content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null
+        Supported Legacy Stream Types: { 4 }
+  
+    Name: AUDIO_STREAM_DTMF Id: 3
+        Supported Audio Attributes:
+            -AudioAttributes: usage=USAGE_VOICE_COMMUNICATION_SIGNALLING content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null
+        Supported Legacy Stream Types: { 8 }
+  
+    Name: AUDIO_STREAM_ENFORCED_AUDIBLE Id: 4
+        Supported Audio Attributes:
+            -AudioAttributes: usage=USAGE_UNKNOWN content=CONTENT_TYPE_UNKNOWN flags=0x801(FLAG_AUDIBILITY_ENFORCED+FLAG_MUTE_HAPTIC)  tags= bundle=null
+        Supported Legacy Stream Types: { 7 }
+  
+    Name: AUDIO_STREAM_MUSIC Id: 5
+        Supported Audio Attributes:
+            -AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null
+            -AudioAttributes: usage=USAGE_GAME content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null
+            -AudioAttributes: usage=USAGE_ASSISTANCE_NAVIGATION_GUIDANCE content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null
+            -AudioAttributes: usage=USAGE_UNKNOWN content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null
+        Supported Legacy Stream Types: { 3 }
+  
+    Name: AUDIO_STREAM_NOTIFICATION Id: 6
+        Supported Audio Attributes:
+            -AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null
+            -AudioAttributes: usage=USAGE_NOTIFICATION_EVENT content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null
+        Supported Legacy Stream Types: { 5 }
+  
+    Name: AUDIO_STREAM_RING Id: 9
+        Supported Audio Attributes:
+            -AudioAttributes: usage=USAGE_NOTIFICATION_RINGTONE content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null
+        Supported Legacy Stream Types: { 2 }
+  
+    Name: AUDIO_STREAM_SYSTEM Id: 10
+        Supported Audio Attributes:
+            -AudioAttributes: usage=USAGE_ASSISTANCE_SONIFICATION content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null
+        Supported Legacy Stream Types: { 1 }
+  
+    Name: AUDIO_STREAM_TTS Id: 11
+        Supported Audio Attributes:
+            -AudioAttributes: usage=USAGE_UNKNOWN content=CONTENT_TYPE_UNKNOWN flags=0x808(FLAG_BEACON+FLAG_MUTE_HAPTIC)  tags= bundle=null
+            -AudioAttributes: usage=USAGE_UNKNOWN content=CONTENT_TYPE_ULTRASOUND flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null
+            -AudioAttributes: usage=USAGE_SPEAKER_CLEANUP content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null
+            -AudioAttributes: usage=USAGE_NOTIFICATION_VIBRATION content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null
+            -AudioAttributes: usage=USAGE_RINGTONE_VIBRATION content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null
+        Supported Legacy Stream Types: { 9 }
+  
+    Name: AUDIO_STREAM_VOICE_CALL Id: 12
+        Supported Audio Attributes:
+            -AudioAttributes: usage=USAGE_VOICE_COMMUNICATION content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null
+        Supported Legacy Stream Types: { 0 }
+  
+    Name: AUDIO_STREAM_ASSISTANT Id: 13
+        Supported Audio Attributes:
+            -AudioAttributes: usage=USAGE_ASSISTANT content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null
+        Supported Legacy Stream Types: { 11 }
+  
+    Name: AUDIO_STREAM_CALL_ASSISTANT Id: 14
+        Supported Audio Attributes:
+            -AudioAttributes: usage=USAGE_CALL_ASSISTANT content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null
+        Supported Legacy Stream Types: { 14 }
+
+
+
+
+mUserIdToZoneMap:
+
+AudioSystemAdapter:
+ last cache clear time: 11-28 18:59:24:654
+ mDevicesForAttrCache:
+	AudioAttributes: usage=USAGE_ASSISTANCE_SONIFICATION content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null forVolume: true stream: STREAM_SYSTEM(1)
+		AudioDeviceAttributes: role:output type:speaker addr: name: profiles:[] descriptors:[]
+	AudioAttributes: usage=USAGE_UNKNOWN content=CONTENT_TYPE_UNKNOWN flags=0x801(FLAG_AUDIBILITY_ENFORCED+FLAG_MUTE_HAPTIC)  tags= bundle=null forVolume: true stream: STREAM_SYSTEM(1)
+		AudioDeviceAttributes: role:output type:speaker addr: name: profiles:[] descriptors:[]
+	AudioAttributes: usage=USAGE_ASSISTANCE_ACCESSIBILITY content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null forVolume: true stream: STREAM_ACCESSIBILITY(10)
+		AudioDeviceAttributes: role:output type:speaker addr: name: profiles:[] descriptors:[]
+	AudioAttributes: usage=USAGE_NOTIFICATION_RINGTONE content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null forVolume: true stream: STREAM_RING(2)
+		AudioDeviceAttributes: role:output type:speaker addr: name: profiles:[] descriptors:[]
+	AudioAttributes: usage=USAGE_ALARM content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null forVolume: true stream: STREAM_ALARM(4)
+		AudioDeviceAttributes: role:output type:speaker addr: name: profiles:[] descriptors:[]
+	AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null forVolume: true stream: STREAM_NOTIFICATION(5)
+		AudioDeviceAttributes: role:output type:speaker addr: name: profiles:[] descriptors:[]
+	AudioAttributes: usage=USAGE_VOICE_COMMUNICATION content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null forVolume: true stream: STREAM_VOICE_CALL(0)
+		AudioDeviceAttributes: role:output type:earpiece addr: name: profiles:[] descriptors:[]
+	AudioAttributes: usage=USAGE_VOICE_COMMUNICATION_SIGNALLING content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null forVolume: true stream: STREAM_DTMF(8)
+		AudioDeviceAttributes: role:output type:speaker addr: name: profiles:[] descriptors:[]
+	AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null forVolume: true stream: STREAM_MUSIC(3)
+		AudioDeviceAttributes: role:output type:speaker addr: name: profiles:[] descriptors:[]
+	AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null forVolume: false stream: STREAM_MUSIC(3)
+		AudioDeviceAttributes: role:output type:speaker addr: name: profiles:[] descriptors:[]
+	AudioAttributes: usage=USAGE_UNKNOWN content=CONTENT_TYPE_UNKNOWN flags=0x808(FLAG_BEACON+FLAG_MUTE_HAPTIC)  tags= bundle=null forVolume: true stream: STREAM_MUSIC(3)
+		AudioDeviceAttributes: role:output type:speaker addr: name: profiles:[] descriptors:[]
+	AudioAttributes: usage=USAGE_ASSISTANT content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null forVolume: true stream: STREAM_ASSISTANT(11)
+		AudioDeviceAttributes: role:output type:speaker addr: name: profiles:[] descriptors:[]
+Ringer mode change history
+11-28 17:15:02:249 setRingerMode(mode:0 external:false) from com.android.systemui
+11-28 17:15:02:798 setRingerMode(mode:2 external:false) from com.android.systemui
+setMicrophoneMute use (logged after setMicrophoneMute() is executed)
+setMasterMute (logged when command received by AudioService)
+Using Audio
+11-28 18:28:40:286 uid: 10053 is using audio
+11-28 18:34:57:121 uid: 10053 is using audio
+11-28 18:38:48:124 uid: 10427 is using audio
+11-28 18:38:54:148 uid: 10427 is using audio
+11-28 18:39:00:161 uid: 10427 is using audio
+11-28 18:39:06:179 uid: 10427 is using audio
+11-28 18:39:12:197 uid: 10427 is using audio
+11-28 18:39:18:211 uid: 10427 is using audio
+11-28 18:39:24:232 uid: 10427 is using audio
+11-28 18:39:30:251 uid: 10427 is using audio
+11-28 18:39:36:265 uid: 10427 is using audio
+11-28 18:39:42:279 uid: 10427 is using audio
+11-28 18:39:48:296 uid: 10427 is using audio
+11-28 18:39:54:316 uid: 10427 is using audio
+11-28 18:40:00:331 uid: 10427 is using audio
+11-28 18:40:04:852 uid: 10427 is using audio
+11-28 18:40:12:356 uid: 10427 is using audio
+11-28 18:40:17:956 uid: 10427 is using audio
+11-28 18:40:18:364 uid: 10427 is using audio
+11-28 18:40:24:378 uid: 10427 is using audio
+11-28 18:40:30:398 uid: 10427 is using audio
+11-28 18:40:36:420 uid: 10427 is using audio
+11-28 18:40:42:440 uid: 10427 is using audio
+11-28 18:40:48:456 uid: 10427 is using audio
+11-28 18:40:54:477 uid: 10427 is using audio
+11-28 18:41:00:499 uid: 10427 is using audio
+11-28 18:41:06:520 uid: 10427 is using audio
+11-28 18:41:12:538 uid: 10427 is using audio
+11-28 18:41:18:556 uid: 10427 is using audio
+11-28 18:54:35:076 uid: 10053 is using audio
+App Volume
+11-28 03:13:12:383 uid:10349,volume:0,package:com.samsung.android.soundassistant
+11-28 03:13:12:389 uid:1001,volume:100,package:com.samsung.android.soundassistant
+11-28 03:13:12:389 uid:10269,volume:100,package:com.samsung.android.soundassistant
+11-28 03:13:12:390 uid:10346,volume:74,package:com.samsung.android.soundassistant
+11-28 03:13:12:390 uid:10264,volume:0,package:com.samsung.android.soundassistant
+11-28 03:13:12:390 uid:10137,volume:100,package:com.samsung.android.soundassistant
+11-28 03:13:12:390 uid:10268,volume:100,package:com.samsung.android.soundassistant
+11-28 03:13:12:391 uid:10367,volume:100,package:com.samsung.android.soundassistant
+11-28 03:13:12:391 uid:10316,volume:43,package:com.samsung.android.soundassistant
+11-28 03:13:12:391 uid:10121,volume:100,package:com.samsung.android.soundassistant
+11-28 03:13:12:391 uid:10373,volume:100,package:com.samsung.android.soundassistant
+11-28 03:13:12:392 uid:10308,volume:100,package:com.samsung.android.soundassistant
+11-28 03:13:12:392 uid:10325,volume:100,package:com.samsung.android.soundassistant
+11-28 03:13:12:392 uid:10312,volume:100,package:com.samsung.android.soundassistant
+Ringtone change history
+Volume controller history
+
+Audio Setting:
+  mNbQualityMode=0
+  mScreenCall=false
+  mMasterMono=0
+  mMainBalance=0.0
+  mAdaptSoundEnabled=1
+  mUpscalerEnabled=0
+  mIsPttCallVolumeEnabled=false
+  CPUBoostValueForVoIP=0
+  mAllSoundMute=0
+  mKaraokeListenbackEnabled=0
+  mVolumeMonitorEnabled=false
+  AudioHqmHelper.ResetCount=0
+  mIsSupportDisplayVolumeControl=false
+  mIsDLNAEnabled=false
+  isTalkBackEnabled=false
+  mAdjustMediaVolumeOnly=true
+  mMuteMediaByVibrateOrSilentMode=true
+  mIsVolumeStepEnabled=false
+  mAdvancedVolumeSteps=null
+  mMediaVolumeStepIndex=10
+  mMediaVolumeSteps=null
+  mHeadsetOnlyStream=49
+  mIgnoreDuckingByNavigation=true
+  mIgnoreDuckingByAllApps=false
+  mRingtoneHeadsetOnlyForced=false
+  SEC_AUDIO_SUPPORT_DUAL_SPEAKER=true
+  mVolumeLimitOn=false
+  mVolumeLimitValue=9
+  OneUIVersion=9.0
+  SEC_AUDIO_SUPPORT_ACH_RINGTONE=false
+
+MultiSound, size:4, isEnabled:false
+  uid = 10264(com.android.chrome), device=0x0, name= 0x0, volume=0
+  uid = 10346(com.sbi.lotusintouch), device=0x0, name= 0x0, volume=74
+  uid = 10316(com.android.settings.supervision.overlay), device=0x0, name= 0x0, volume=43
+  uid = 10349(com.dhan.live), device=0x0, name= 0x0, volume=0
+  Current Default Device: 0x2 : speaker
+  Pin Device (IgnoreConnection): 0x0 : 0x0
+  Pin Apps: Chrome, YONO SBI, com.android.settings.supervision.overlay, Dhan
+  isInUseNotificationSettingEnabled=true
+  mLastPostedOngoingNotificationDevice=0x0 : 0x0
+  IN_USE_NOTIFICATION_HOLD_AFTER_AUDIO_MS=20000
+  ONGOING_NOTIFY_MIN_INTERVAL_MS=3000
+  mLastPinnedMultisoundAudioActiveElapsedMs=0
+  mLastOngoingNotifyElapsedRealtimeMs=0
+  mInUseNotificationShownForBtSession=false
+  mSuppressInUseNotificationUntilBtReconnect=false
+  isBluetoothAudioDeviceConnected=false
+  SEC_AUDIO_MULTI_SOUND=true
+  mPreventOverheatState=mUid: -1, state: false, volume: 1.0, mCureDevice: 0
+  Dual App : 
+App Casting history
+
+MicModeManager dump:
+  mMicModeType:TYPE_2MIC_VOICE
+  mCallMicMode:MODE_FOCUS_ON_VOICE
+  mVoipCallMicMode:MODE_STANDARD
+Mic mode history
+11-28 09:37:13:082 updateMicModeSettings is enabled true, effect:1, com.android.server.telecom
+11-28 09:37:35:039 updateMicModeSettings is enabled false, effect:0, com.android.server.telecom
+11-28 10:11:10:500 updateMicModeSettings is enabled true, effect:1, com.android.server.telecom
+11-28 10:30:25:252 updateMicModeSettings is enabled false, effect:0, com.android.server.telecom
+11-28 16:36:11:395 updateMicModeSettings is enabled true, effect:1, com.android.server.telecom
+11-28 16:37:31:319 updateMicModeSettings is enabled false, effect:0, com.android.server.telecom
+11-28 16:39:59:256 updateMicModeSettings is enabled true, effect:1, com.android.server.telecom
+11-28 16:40:53:645 updateMicModeSettings is enabled false, effect:0, com.android.server.telecom
+11-28 16:41:05:938 updateMicModeSettings is enabled true, effect:1, com.android.server.telecom
+11-28 17:13:16:494 updateMicModeSettings is enabled false, effect:0, com.android.server.telecom
+
+
+SEC_AUDIO_DUAL_A2DP_VOLUME=true
+  A2dp Devices: 
+  AvrcpAbsoluteVolumeSupported
+  Stored AvrcpAbsoluteVolumeSupported
+main fine volume : -1
+  Active device: null
+  Dual Sound: false
+Dual A2dp Event history
+
+Dual A2dp Volume history
+
+Device Aliases:
+- earpiece:
+  Alias: speaker 
+  Exclude Streams: 0 8 
+- speaker:
+  Alias: earpiece 
+  Exclude Streams: 0 8 
+- bt_a2dp:
+  Alias: ble_headset ble_broadcast 
+  Exclude Streams: 0 1 2 4 5 6 7 8 9 10 11 
+- ble_headset:
+  Alias: bt_a2dp ble_broadcast 
+  Exclude Streams: 0 1 2 4 5 6 7 8 9 10 11 
+- ble_broadcast:
+  Alias: ble_headset bt_a2dp 
+  Exclude Streams: 0 1 2 4 5 6 7 8 9 10 11 
+
+SCPM history
+11-28 03:13:42:177 Register, result=1, code=20000000, msg=
+
+  SCPM App List version = 2026060217
+
+Factory test parameters history
+
+  Last Loopback on = 
+  Current Loopback state = off
+SCO prevention history
+  mIsLeBroadCasting=false
+
+BLE broadcast app setParameters histories
+
+BLE broadcast app uids =

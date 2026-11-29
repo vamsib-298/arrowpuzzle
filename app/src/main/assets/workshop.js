@@ -223,6 +223,7 @@ const Workshop = (() => {
     if (worker || typeof Worker === 'undefined') return worker;
     try {
       worker = new Worker('worker.js');
+      const owner = worker;
       worker.onmessage = e => {
         const msg = e.data;
         if (!msg || !inflight.has(msg.requestId)) return;
@@ -230,8 +231,16 @@ const Workshop = (() => {
         inflight.delete(msg.requestId);
         clearTimeout(entry.timer);
         if (msg.status === 'ok' && msg.paths) {
+          let board;
+          try {
+            board = E.compile(msg.n, msg.paths);
+            if (!E.verifyOrder(board, msg.solution)) throw Error('Invalid worker witness');
+          } catch (error) {
+            consecutiveFailures++;
+            entry.resolve({ requestId: msg.requestId, status: 'invalid', error: error.message, board: null });
+            return;
+          }
           consecutiveFailures = 0;
-          const board = E.compile(msg.n, msg.paths);
           const payload = { ...msg, board, stale: msg.requestId < activeReqId };
           if (prefetchCache.size >= MAX_PREFETCH) prefetchCache.delete(prefetchCache.keys().next().value);
           prefetchCache.set(entry.cacheKey, payload);
@@ -241,24 +250,46 @@ const Workshop = (() => {
           entry.resolve({ ...msg, board: null, stale: msg.requestId < activeReqId });
         }
       };
-      worker.onerror = () => { worker = null; };
-    } catch {
+      worker.onerror = e => {
+        if (worker !== owner) return;
+        for (const [id, entry] of inflight) {
+          if (entry.worker !== owner) continue;
+          clearTimeout(entry.timer);
+          inflight.delete(id);
+          consecutiveFailures++;
+          entry.resolve({ requestId: id, status: 'error', error: e.message, board: null });
+        }
+        worker.terminate();
+        worker = null;
+      };
+    } catch (error) {
+      console.warn('Generation worker unavailable:', error.message);
       worker = null;
     }
     return worker;
   }
 
-  function requestAsync(seed, config = {}, { timeoutMs = 2500, isActive = true } = {}) {
+  function requestAsync(seed, config = {}, { timeoutMs = 2500, isActive = true, signal } = {}) {
     const reqId = ++seqReq;
+    if (signal?.aborted) return Promise.resolve({ requestId: reqId, status: 'cancelled', board: null, stale: true });
     if (isActive) activeReqId = reqId;
-    const key = `${seed}|${config.width || config.n || 10}|${config.count || 10}|${config.template || 'auto'}|${config.mask || 'rectangle'}`;
+    const key = G.cacheKey(seed, config);
     if (prefetchCache.has(key)) {
       return Promise.resolve({ ...prefetchCache.get(key), requestId: reqId, fromCache: true, stale: reqId < activeReqId });
     }
+    const request = runRequest(reqId, seed, config, key, timeoutMs);
+    if (!signal) return request;
+    const cancel = () => cancelAsync(reqId);
+    signal.addEventListener('abort', cancel, { once: true });
+    return request.finally(() => signal.removeEventListener('abort', cancel));
+  }
+
+  function runRequest(reqId, seed, config, key, timeoutMs) {
     const w = ensureWorker();
     if (!w) {
       return new Promise(resolve => {
         const timer = setTimeout(() => {
+          inflight.delete(reqId);
           try {
             const b = G.generateBoard(seed, config);
             if (!b) { consecutiveFailures++; resolve({ requestId: reqId, status: 'exhausted', board: null, stale: reqId < activeReqId }); return; }
@@ -274,29 +305,28 @@ const Workshop = (() => {
             resolve({ requestId: reqId, status: 'error', error: err.message, board: null, stale: reqId < activeReqId });
           }
         }, 0);
-        inflight.set(reqId, { resolve, timer, cacheKey: key });
+        inflight.set(reqId, { resolve, timer, cacheKey: key, worker: w });
       });
     }
     return new Promise(resolve => {
       const timer = setTimeout(() => {
         if (!inflight.has(reqId)) return;
-        inflight.delete(reqId);
-        w.postMessage({ type: 'cancel', requestId: reqId });
         consecutiveFailures++;
-        resolve({ requestId: reqId, status: 'timeout', board: null, stale: reqId < activeReqId });
+        cancelAsync(reqId, 'timeout');
       }, timeoutMs);
       inflight.set(reqId, { resolve, timer, cacheKey: key });
-      w.postMessage({ type: 'generate', requestId: reqId, seed, version: 2, rules: 1, config, timeoutMs });
+      w.postMessage({ type: 'generate', requestId: reqId, seed, config, timeoutMs });
     });
   }
 
-  function cancelAsync(reqId) {
+  function cancelAsync(reqId, status = 'cancelled') {
     if (inflight.has(reqId)) {
       const entry = inflight.get(reqId);
       clearTimeout(entry.timer);
       inflight.delete(reqId);
-      if (worker) worker.postMessage({ type: 'cancel', requestId: reqId });
-      entry.resolve({ requestId: reqId, status: 'cancelled', board: null, stale: true });
+      // An occupied worker cannot read a cancel message until its synchronous search ends.
+      if (worker && !inflight.size) { worker.terminate(); worker = null; }
+      entry.resolve({ requestId: reqId, status, board: null, stale: true });
     }
   }
 
