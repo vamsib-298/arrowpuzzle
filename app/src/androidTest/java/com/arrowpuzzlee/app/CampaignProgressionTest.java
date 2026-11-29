@@ -1,4 +1,4 @@
-package studio.arrowpuzzle.game;
+package com.arrowpuzzlee.app;
 
 import android.content.Context;
 import android.content.Intent;
@@ -33,7 +33,7 @@ public class CampaignProgressionTest {
     public void classicCrossesCatalogAndRestoresExactDecimalBoard() throws Exception {
         Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
         assumeTrue("Requires a disposable campaign test APK, never a player's app",
-            context.getPackageName().matches("studio\\.arrowpuzzle\\.game\\.v503probe[0-9a-f]{12}"));
+            context.getPackageName().matches("(?:studio\\.arrowpuzzle\\.game|com\\.arrowpuzzlee\\.app)\\.v503probe[0-9a-f]{12}"));
         try (ActivityScenario<MainActivity> activity = ActivityScenario.launch(new Intent(context, MainActivity.class))) {
             scenario = activity;
             ready();

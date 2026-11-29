@@ -1,4 +1,4 @@
-package studio.arrowpuzzle.game;
+package com.arrowpuzzlee.app;
 
 import android.Manifest;
 import android.app.Notification;
@@ -23,7 +23,7 @@ public final class ReminderReceiver extends BroadcastReceiver {
                 "Daily Puzzle Reminders",
                 NotificationManager.IMPORTANCE_DEFAULT
             );
-            ch.setDescription("Optional daily reminder when your new Arrow Atlas daily challenge is ready.");
+            ch.setDescription("Optional daily reminder when your new Arrow Puzzle daily challenge is ready.");
             nm.createNotificationChannel(ch);
         }
     }
@@ -49,8 +49,8 @@ public final class ReminderReceiver extends BroadcastReceiver {
 
         Notification notification = new Notification.Builder(context, CHANNEL_ID)
             .setSmallIcon(R.drawable.mark)
-            .setContentTitle("Arrow Atlas · Daily Puzzle")
-            .setContentText("Your certified daily puzzle is ready. Play anytime, offline or online.")
+            .setContentTitle("Arrow Puzzle · Daily Challenge")
+            .setContentText("Your daily logic puzzle is ready. Play anytime, offline or online.")
             .setContentIntent(contentIntent)
             .setAutoCancel(true)
             .build();

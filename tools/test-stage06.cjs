@@ -218,7 +218,13 @@ describe('Stage 06 P20 Local Backend, Competitive Validation, Ads & Storefront C
       const { sessionId } = await call('Target.attachToTarget', { targetId, flatten: true });
       const send = (m, p) => call(m, p, sessionId);
       await send('Runtime.enable'); await send('Page.enable');
-      const js = async e => { const r = await send('Runtime.evaluate', { expression: e, returnByValue: true, awaitPromise: true }); if (r.exceptionDetails) throw Error(r.exceptionDetails.text); return r.result.value; };
+      const js = async e => {
+        const r = await send('Runtime.evaluate', { expression: e, returnByValue: true, awaitPromise: true });
+        if (r.exceptionDetails) {
+          throw Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text);
+        }
+        return r.result.value;
+      };
 
       await send('Page.navigate', { url: 'http://127.0.0.1:' + server.address().port + '/' });
       for (let i = 0; i < 60 && !(await js('document.querySelectorAll("#board [role=button]").length > 0')); i++) await new Promise(r => setTimeout(r, 80));
