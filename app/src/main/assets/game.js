@@ -2,6 +2,7 @@
 const by = id => document.getElementById(id), svg = by('board'), minimap = by('minimap'), sheet = by('sheet');
 const storageKey = 'arrow-atlas-1', unit = 28, pad = 15;
 const modes = {
+  cube3d: '3D Cube',
   classic: 'Classic',
   zen: 'Zen',
   daily: 'Daily',
@@ -20,7 +21,8 @@ const defaults = {
   rulesetVersion: 2,
   generatorVersion: Generator.version,
   guestId: 'guest-local',
-  mode: 'classic',
+  mode: 'cube3d',
+  cube3dIntroduced: true,
   sessions: {},
   wins: {},
   ledger: {},
@@ -35,6 +37,7 @@ const defaults = {
   adaptive: { skill: 1.0, confidence: 0.35, tier: 1, recoveryPending: false, lastPerf: 0.5, recentFamilies: [] },
   prefs: {
     theme: 'light',
+    cubeSkin: 'auto',
     thick: false,
     assist: true,
     quiet: true,
@@ -61,6 +64,7 @@ const record = v => v !== null && typeof v === 'object' && !Array.isArray(v);
 const kernel = window.PuzzleKernel;
 
 function startGame(board, mode) {
+  if (board.isCube3D) return Cube3D.initialState(board, mode);
   if (board.rules === 2) {
     if (kernel && typeof kernel.startAdvanced === 'function') {
       const res = JSON.parse(kernel.startAdvanced(JSON.stringify(board.spec), mode));
@@ -80,6 +84,7 @@ function startGame(board, mode) {
 }
 
 function dispatchGame(board, st, cmd) {
+  if (board.isCube3D) return Cube3D.dispatch(board, st, cmd);
   if (board.rules === 2) {
     if (kernel && typeof kernel.moveAdvanced === 'function') {
       const res = JSON.parse(kernel.moveAdvanced(cmd.seq, cmd.type, Number.isInteger(cmd.id) ? cmd.id : -1));
@@ -96,6 +101,7 @@ function dispatchGame(board, st, cmd) {
 }
 
 function queryHint(board, st) {
+  if (board.isCube3D) return Cube3D.explainHint(board, st);
   if (board.rules === 2) {
     if (kernel && typeof kernel.hintAdvanced === 'function') return JSON.parse(kernel.hintAdvanced());
     return board._mechSession.hint();
@@ -163,13 +169,20 @@ function migrateBook(data) {
       recentFamilies: Array.isArray(data.adaptive.recentFamilies) ? data.adaptive.recentFamilies.filter(x => typeof x === 'string').slice(0, 3) : []
     };
   }
-  out.mode = Object.hasOwn(modes, data.mode) ? data.mode : 'classic';
+  out.cube3dIntroduced = Boolean(data.cube3dIntroduced);
+  if (!out.cube3dIntroduced) {
+    out.mode = 'cube3d';
+    out.cube3dIntroduced = true;
+  } else {
+    out.mode = Object.hasOwn(modes, data.mode) ? data.mode : 'cube3d';
+  }
   if (record(data.prefs)) {
     for (const [name, value] of Object.entries(defaults.prefs)) {
       if (typeof data.prefs[name] === typeof value) out.prefs[name] = data.prefs[name];
     }
   }
   if (!Object.hasOwn(themes, out.prefs.theme)) out.prefs.theme = 'light';
+  if (!['auto', 'snakes', 'jelly', 'trains', 'cyber', 'cables'].includes(out.prefs.cubeSkin)) out.prefs.cubeSkin = 'auto';
   if (!['normal', 'large', 'xlarge'].includes(out.prefs.fontScale)) out.prefs.fontScale = 'normal';
   if (!['unknown', 'personalized', 'non_personalized', 'denied'].includes(out.prefs.adConsent)) out.prefs.adConsent = 'unknown';
   if (data.custom) {
@@ -196,6 +209,17 @@ let combo = 0, activeVoices = 0, ambientSrc = null, masterGain = null, duckScale
 let breakthroughIds = new Set(), clearedRegions = new Set(), boardComps = [], cachedBoardKey = null, staticNodes = [], shapeCache = new Map();
 let terminalSerial = -1, hintSerial = -1;
 let campaignPrefetch = null, activeCampaignId = null;
+let cubeViewport = null, activeCubeSkin = 'snakes';
+function ensureCubeViewport() {
+  if (cubeViewport || typeof Cube3D === 'undefined') return cubeViewport;
+  const canvas = by('cubeCanvas');
+  if (!canvas) return null;
+  cubeViewport = Cube3D.createViewport(canvas, {
+    onTapPiece: id => actCube(id),
+    onZoomChange: z => { by('zoom').textContent = Math.round(z * 100) + '%'; }
+  });
+  return cubeViewport;
+}
 let highestQuarter = 0, pendingFinale = false, clearConfetti = null, stopChime = null;
 function cancelCelebration() {
   clearConfetti?.(); clearConfetti = null;
@@ -322,7 +346,7 @@ function save() {
 }
 
 function unlimited() { return ['zen', 'flow'].includes(book.mode); }
-function stream() { return ['endless', 'flow', 'expert', 'art', 'timeattack', 'mastermind'].includes(book.mode); }
+function stream() { return ['cube3d', 'endless', 'flow', 'expert', 'art', 'timeattack', 'mastermind'].includes(book.mode); }
 function campaignMode() { return book.mode === 'classic' || book.mode === 'zen'; }
 function studioSeed(offset) {
   return ((campaignMode() && index >= Campaign.packaged ? Campaign.describe(index).seed : index) + offset) >>> 0;
@@ -367,6 +391,9 @@ function getBoard(warm) {
   }
   const level = LEVELS[index % LEVELS.length];
   const backup = Engine.compile(level.n, level.paths);
+  if (book.mode === 'cube3d') {
+    return Cube3D.getLevel(index, book.prefs.cubeSkin || 'auto');
+  }
   if (book.mode === 'custom') {
     return book.custom.rules === 2 ? wrapRules2(book.custom) : Engine.compile(book.custom.n, book.custom.paths);
   }
@@ -470,14 +497,15 @@ function load(override, carry) {
     } catch { revisionOk = false; damaged = true; board = getBoard(warm); }
   } else {
     board = getBoard(warm);
-    if (override === undefined && saved?.index === index) {
+    if (!board.isCube3D && override === undefined && saved?.index === index) {
       try {
         board = ProfileJournal.resolveBoard(saved, board, compilePinned, spec => wrapRules2(Workshop.decode(JSON.stringify(spec))));
       } catch { revisionOk = false; damaged = true; }
     }
   }
-  boardComps = board.rules === 2 ? [] : Engine.components(board).filter(g => g.length >= 2);
-  activeDna = board.rules === 2 ? null : PuzzleDNA.extract(board);
+  activeCubeSkin = board.isCube3D ? board.themeId : 'snakes';
+  boardComps = (board.isCube3D || board.rules === 2) ? [] : Engine.components(board).filter(g => g.length >= 2);
+  activeDna = (board.isCube3D || board.rules === 2) ? null : PuzzleDNA.extract(board);
   state = startGame(board, unlimited() ? 'zen' : book.mode);
   cam = { z: 1, x: 0, y: 0 };
   mark = -1;
@@ -507,6 +535,7 @@ function load(override, carry) {
       damaged = true;
     }
   }
+  if (board.isCube3D) ensureCubeViewport()?.setBoard(board, state, { themeId: activeCubeSkin, resetCamera: true });
   bound();
   if (damaged) { viewMessage = 'We recovered this puzzle after a damaged save.'; damaged = false; }
   save();
@@ -519,7 +548,15 @@ function load(override, carry) {
 function stopMotion() {
   cancelCelebration();
   cancelAnimationFrame(raf);
-  for (const f of flights.values()) f.ghost?.remove();
+  for (const f of flights.values()) {
+    f.shadow?.remove();
+    f.headShadow?.remove();
+    f.side?.remove();
+    f.headSide?.remove();
+    f.head?.remove();
+    f.spec?.remove();
+    f.ghost?.remove();
+  }
   flights.clear();
   busy = false;
   raf = 0;
@@ -543,18 +580,20 @@ function updateMinimap() {
   const vx = (sp - len) / 2 + cam.x, vy = (sp - len) / 2 + cam.y;
   minimap.setAttribute('viewBox', `0 0 ${sp} ${sp}`);
   minimap.replaceChildren();
-  let d = '';
+  const pal = activePalette(), cols = getBoardColors();
+  const buckets = new Map();
   for (let id = 0; id < board.arrows.length; id++) {
     if (!state.live[id]) continue;
     const pts = arrowVisualPts(id);
-    d += 'M' + pts[0][0].toFixed(1) + ',' + pts[0][1].toFixed(1);
-    for (let i = 1; i < pts.length; i++) d += ' L' + pts[i][0].toFixed(1) + ',' + pts[i][1].toFixed(1);
-    d += ' ';
+    let seg = 'M' + pts[0][0].toFixed(1) + ',' + pts[0][1].toFixed(1);
+    for (let i = 1; i < pts.length; i++) seg += ' L' + pts[i][0].toFixed(1) + ',' + pts[i][1].toFixed(1);
+    const c = pal[cols[id] % pal.length].top;
+    buckets.set(c, (buckets.get(c) || '') + seg + ' ');
   }
-  minimap.append(
-    svgEl('path', { d, class: 'mm-arrow' }),
-    svgEl('rect', { x: vx, y: vy, width: len, height: len, class: 'mm-vp' })
-  );
+  for (const [stroke, d] of buckets.entries()) {
+    minimap.append(svgEl('path', { d, class: 'mm-arrow', style: 'stroke:' + stroke }));
+  }
+  minimap.append(svgEl('rect', { x: vx, y: vy, width: len, height: len, class: 'mm-vp' }));
 }
 function panFromMinimap(e) {
   const rect = minimap.getBoundingClientRect();
@@ -586,14 +625,104 @@ function updateCamera() {
     drawBoard(true);
   }
 }
+const ARROW_PALETTES = {
+  light: [
+    { top: '#dc2646', mid: '#b01a35', side: '#7f1126', hi: '#ffe4e9' },
+    { top: '#2563eb', mid: '#1d4ed8', side: '#16358f', hi: '#dbeafe' },
+    { top: '#0d8a7e', mid: '#0a6c63', side: '#074842', hi: '#ccfbf1' },
+    { top: '#b85d06', mid: '#924805', side: '#663103', hi: '#fef3c7' },
+    { top: '#7c3aed', mid: '#6228c4', side: '#431a8d', hi: '#ede9fe' },
+    { top: '#15803d', mid: '#11632f', side: '#0a431f', hi: '#dcfce7' },
+    { top: '#be1884', mid: '#971268', side: '#690b47', hi: '#fce7f3' },
+    { top: '#d9480f', mid: '#ac370a', side: '#762305', hi: '#ffedd5' }
+  ],
+  dark: [
+    { top: '#22d3ee', mid: '#0ea5c0', side: '#0a6b7d', hi: '#ecfeff' },
+    { top: '#ff6b8b', mid: '#d64566', side: '#91223d', hi: '#ffe4ea' },
+    { top: '#fbbf24', mid: '#d1920c', side: '#8c5d04', hi: '#fef9c3' },
+    { top: '#34d399', mid: '#1aa673', side: '#0c6b49', hi: '#d1fae5' },
+    { top: '#b794f4', mid: '#8b62d9', side: '#583799', hi: '#ede9fe' },
+    { top: '#fb923c', mid: '#d46a1a', side: '#8f4109', hi: '#ffedd5' },
+    { top: '#60a5fa', mid: '#3678d9', side: '#1f4d99', hi: '#dbeafe' },
+    { top: '#f472b6', mid: '#cc468b', side: '#8a2359', hi: '#fce7f3' }
+  ]
+};
+let boardColors = [], boardColorsKey = '';
+function activePalette() {
+  return ['night', 'neon'].includes(book?.prefs?.theme) ? ARROW_PALETTES.dark : ARROW_PALETTES.light;
+}
+function getBoardColors() {
+  const bKey = boardSignature(board);
+  if (boardColorsKey === bKey && boardColors.length === board.arrows.length) return boardColors;
+  boardColorsKey = bKey;
+  const n = board.n, m = board.arrows.length, palLen = ARROW_PALETTES.light.length;
+  const occ = new Map();
+  for (let id = 0; id < m; id++) {
+    for (const c of board.arrows[id]) occ.set(c, id);
+  }
+  const adj = Array.from({ length: m }, () => new Set());
+  for (let id = 0; id < m; id++) {
+    for (const b of (board.blockers?.[id] || [])) { adj[id].add(b); adj[b]?.add(id); }
+    for (const u of (board.unlocks?.[id] || [])) { adj[id].add(u); adj[u]?.add(id); }
+    for (const c of board.arrows[id]) {
+      const r = Math.floor(c / n), col = c % n;
+      for (const nb of [col > 0 ? c - 1 : -1, col + 1 < n ? c + 1 : -1, r > 0 ? c - n : -1, r + 1 < n ? c + n : -1]) {
+        if (nb < 0) continue;
+        const other = occ.get(nb);
+        if (other !== undefined && other !== id) { adj[id].add(other); adj[other].add(id); }
+      }
+    }
+  }
+  const colors = new Array(m).fill(-1);
+  const seed = (index * 5 + n) % palLen;
+  for (let id = 0; id < m; id++) {
+    const used = new Set();
+    for (const nb of adj[id]) if (colors[nb] >= 0) used.add(colors[nb]);
+    let chosen = (id * 3 + seed) % palLen;
+    for (let k = 0; k < palLen; k++) {
+      const cand = (chosen + k) % palLen;
+      if (!used.has(cand)) { chosen = cand; break; }
+    }
+    colors[id] = chosen;
+  }
+  boardColors = colors;
+  return colors;
+}
+function arrowPalette(id) {
+  const pal = activePalette(), cols = getBoardColors();
+  return pal[(cols[id] ?? id) % pal.length];
+}
+
 function point(c) { return [pad + (c % board.n) * unit, pad + Math.floor(c / board.n) * unit]; }
 function head(p) {
   const h = p.at(-1), a = p.at(-2), dx = h[0] - a[0], dy = h[1] - a[1], len = Math.hypot(dx, dy) || 1;
   const vx = dx / len, vy = dy / len;
-  return [[h[0] - vx * 7 - vy * 5, h[1] - vy * 7 + vx * 5], h, [h[0] - vx * 7 + vy * 5, h[1] - vy * 7 - vx * 5]];
+  return [[h[0] - vx * 7.6 - vy * 5.4, h[1] - vy * 7.6 + vx * 5.4], h, [h[0] - vx * 7.6 + vy * 5.4, h[1] - vy * 7.6 - vx * 5.4]];
 }
-function path(p) { return 'M' + p.map(v => v.join(',')).join(' L'); }
-function shape(p) { return Touch.roundedPolyline(p, 7.5) + ' ' + path(head(p)); }
+function headDartPts(p) {
+  const h = p.at(-1), a = p.at(-2), dx = h[0] - a[0], dy = h[1] - a[1], len = Math.hypot(dx, dy) || 1;
+  const vx = dx / len, vy = dy / len;
+  return [
+    [h[0] - vx * 8.0 - vy * 5.5, h[1] - vy * 8.0 + vx * 5.5],
+    h,
+    [h[0] - vx * 8.0 + vy * 5.5, h[1] - vy * 8.0 - vx * 5.5],
+    [h[0] - vx * 5.4, h[1] - vy * 5.4]
+  ];
+}
+function headDartD(p) {
+  const d = headDartPts(p);
+  return 'M' + d.map(v => v[0].toFixed(2) + ',' + v[1].toFixed(2)).join(' L') + ' Z';
+}
+function shaftPts(p) {
+  if (p.length < 2) return p;
+  const h = p.at(-1), a = p.at(-2), dx = h[0] - a[0], dy = h[1] - a[1], len = Math.hypot(dx, dy);
+  if (len <= 7) return p;
+  const trim = Math.min(5.2, len * 0.42);
+  return [...p.slice(0, -1), [h[0] - (dx / len) * trim, h[1] - (dy / len) * trim]];
+}
+function path(p) { return 'M' + p.map(v => v[0].toFixed(2) + ',' + v[1].toFixed(2)).join(' L'); }
+function shape(p) { return Touch.roundedPolyline(shaftPts(p), 7.5) + ' ' + path(head(p)); }
+function specShape(p) { return Touch.roundedPolyline(shaftPts(p), 7.5); }
 function svgEl(name, attrs) { const e = document.createElementNS('http://www.w3.org/2000/svg', name); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); return e; }
 
 function arrowVisualPts(id) {
@@ -624,34 +753,65 @@ function ensureStaticGrid() {
   cachedBoardKey = bKey;
   svg.replaceChildren();
   staticNodes = [];
+  const slabPad = Math.min(11, pad * 0.72), sx = pad - slabPad, sy = pad - slabPad;
+  const sw = (board.n - 1) * unit + slabPad * 2, rx = Math.min(14, unit * 0.5);
+  const slabShadow = svgEl('rect', { x: sx + 1.5, y: sy + 6, width: sw, height: sw, rx, class: 'board-slab-shadow', 'aria-hidden': 'true' });
+  const slabSide = svgEl('rect', { x: sx, y: sy + 4, width: sw, height: sw, rx, class: 'board-slab-side', 'aria-hidden': 'true' });
+  const slabFace = svgEl('rect', { x: sx, y: sy, width: sw, height: sw, rx, class: 'board-slab-face', 'aria-hidden': 'true' });
+  const slabWell = svgEl('rect', { x: sx + 1.5, y: sy + 1.5, width: sw - 3, height: sw - 3, rx: Math.max(4, rx - 1.5), class: 'board-well', 'aria-hidden': 'true' });
+  svg.append(slabShadow, slabSide, slabFace, slabWell);
+  staticNodes.push(slabShadow, slabSide, slabFace, slabWell);
+
   const maskSet = board.rules === 2 && board.spec.mask ? new Set(board.spec.mask) : null;
-  let dotD = '';
+  if (board.n <= 18 && !maskSet) {
+    let tileD = '';
+    const x0 = pad - unit * 0.5, x1 = pad + (board.n - 0.5) * unit;
+    for (let i = 1; i < board.n; i++) {
+      const p = pad + (i - 0.5) * unit;
+      tileD += `M${x0.toFixed(1)},${p.toFixed(1)} H${x1.toFixed(1)} M${p.toFixed(1)},${x0.toFixed(1)} V${x1.toFixed(1)} `;
+    }
+    if (tileD) {
+      const tileGrid = svgEl('path', { d: tileD, class: 'tile-grid', 'aria-hidden': 'true' });
+      svg.append(tileGrid);
+      staticNodes.push(tileGrid);
+    }
+  }
+  let dotD = '', hiD = '';
+  const hiSockets = board.n <= 28;
   for (let c = 0; c < board.n * board.n; c++) {
     if (maskSet && !maskSet.has(c)) continue;
     const [cx, cy] = point(c);
     dotD += 'M' + cx.toFixed(1) + ',' + cy.toFixed(1) + ' h0.01 ';
+    if (hiSockets) hiD += 'M' + cx.toFixed(1) + ',' + (cy + 0.9).toFixed(1) + ' h0.01 ';
   }
-  const dots = svgEl('path', { d: dotD, class: 'dot-grid', 'stroke-width': 2.2, 'aria-hidden': 'true' });
+  if (hiSockets) {
+    const dotsHi = svgEl('path', { d: hiD, class: 'dot-grid-hi', 'stroke-width': 2.6, 'aria-hidden': 'true' });
+    svg.append(dotsHi);
+    staticNodes.push(dotsHi);
+  }
+  const dots = svgEl('path', { d: dotD, class: 'dot-grid', 'stroke-width': 2.5, 'aria-hidden': 'true' });
   svg.append(dots);
   staticNodes.push(dots);
   if (board.rules === 2) {
     for (const [pi, pair] of (board.spec.portals || []).entries()) {
       for (const c of pair) {
         const [cx, cy] = point(c);
+        const well = svgEl('circle', { cx, cy: cy + 0.8, r: 7.4, class: 'portal-well' });
         const ring = svgEl('circle', { cx, cy, r: 7, class: 'portal-ring' });
         const t = svgEl('text', { x: cx, y: cy, class: 'glyph' });
         t.textContent = String.fromCharCode(65 + pi);
-        svg.append(ring, t);
-        staticNodes.push(ring, t);
+        svg.append(well, ring, t);
+        staticNodes.push(well, ring, t);
       }
     }
     for (const [c, keyId] of (board.spec.gates || [])) {
       const [cx, cy] = point(c);
+      const side = svgEl('rect', { x: cx - 6, y: cy - 3.5, width: 12, height: 12, rx: 3, class: 'gate-side' });
       const box = svgEl('rect', { x: cx - 6, y: cy - 6, width: 12, height: 12, rx: 3, class: 'gate-box' });
       const t = svgEl('text', { x: cx, y: cy, class: 'glyph' });
       t.textContent = 'G' + (keyId + 1);
-      svg.append(box, t);
-      staticNodes.push(box, t);
+      svg.append(side, box, t);
+      staticNodes.push(side, box, t);
     }
   }
 }
@@ -669,7 +829,17 @@ function getArrowGeom(id) {
     if (px > maxX) maxX = px;
     if (py > maxY) maxY = py;
   }
-  const entry = { pts, d: shape(pts), midPt: pts[Math.floor(pts.length / 2)], minX: minX - unit, minY: minY - unit, maxX: maxX + unit, maxY: maxY + unit };
+  const entry = {
+    pts,
+    d: shape(pts),
+    headD: headDartD(pts),
+    specD: specShape(pts),
+    midPt: pts[Math.floor(pts.length / 2)],
+    minX: minX - unit,
+    minY: minY - unit,
+    maxX: maxX + unit,
+    maxY: maxY + unit
+  };
   shapeCache.set(key, entry);
   return entry;
 }
@@ -681,7 +851,9 @@ function drawBoard(skipCamUpdate = false) {
   touchIndexKey = '';
   ensureStaticGrid();
   for (const el of [...svg.querySelectorAll('g[role=button], .ray-guide')]) el.remove();
-  const sw = book.prefs.thick ? 4.8 : 3.5;
+  const sw = book.prefs.thick ? 5.1 : 3.9;
+  const extrudeY = book.prefs.thick ? 3.5 : 2.9;
+  const fast3D = board.n >= 32;
 
   if (hintRay >= 0 && state.live[hintRay]) {
     const pts = getArrowGeom(hintRay).pts, h = pts.at(-1), a = pts.at(-2);
@@ -704,14 +876,21 @@ function drawBoard(skipCamUpdate = false) {
       return;
     }
     drawn++;
-    const g = svgEl('g', { role: 'button', tabindex: 0, 'aria-label': label(id), 'data-id': id });
+    const col = arrowPalette(id);
+    const g = svgEl('g', {
+      role: 'button',
+      tabindex: 0,
+      'aria-label': label(id),
+      'data-id': id,
+      style: `--arrow-top:${col.top};--arrow-mid:${col.mid};--arrow-side:${col.side};--arrow-hi:${col.hi}`
+    });
     const isLocked = board.rules === 2 && (board.spec.locks || []).some(([a, k]) => a === id && state.live[k]);
     let cls = 'ink';
-    if (id === mark) cls += ' signal';
-    else if (id === previewId) cls += ' preview';
-    else if (id === selectedMech) cls += ' selected';
+    if (id === mark) { cls += ' signal'; g.classList.add('is-signal'); }
+    else if (id === previewId) { cls += ' preview'; g.classList.add('is-preview'); }
+    else if (id === selectedMech) { cls += ' selected'; g.classList.add('is-selected'); }
     else if (breakthroughIds.has(id)) cls += ' breakthrough';
-    if (isLocked) cls += ' locked';
+    if (isLocked) { cls += ' locked'; g.classList.add('is-locked'); }
     if (id === recoilId) {
       g.classList.add('recoil');
       g.style.setProperty('--rx', recoilDelta[0] + 'px');
@@ -719,7 +898,51 @@ function drawBoard(skipCamUpdate = false) {
       // The nudge plays once; later redraws (pan culling, long-press, settings) must not replay it.
       g.addEventListener('animationend', () => { if (recoilId === id) recoilId = -1; g.classList.remove('recoil'); }, { once: true });
     }
+
+    const shTf = `translate(1.3, ${(extrudeY + 1.9).toFixed(2)})`;
+    const sdTf = `translate(0.55, ${extrudeY.toFixed(2)})`;
+    g.append(svgEl('path', {
+      d: geom.d,
+      class: 'arrow-shadow',
+      'stroke-width': sw + 1.2,
+      transform: shTf
+    }));
+    g.append(svgEl('path', {
+      d: geom.headD,
+      class: 'arrow-head-shadow',
+      'stroke-width': 1.2,
+      transform: shTf
+    }));
+    g.append(svgEl('path', {
+      d: geom.d,
+      class: 'arrow-side',
+      'stroke-width': sw + 0.5,
+      transform: sdTf
+    }));
+    g.append(svgEl('path', {
+      d: geom.headD,
+      class: 'arrow-head-side',
+      'stroke-width': 1.2,
+      transform: sdTf
+    }));
+    if (!fast3D) {
+      g.append(svgEl('path', {
+        d: geom.d,
+        class: 'arrow-mid',
+        'stroke-width': sw + 0.25,
+        transform: `translate(0.28, ${(extrudeY * 0.5).toFixed(2)})`
+      }));
+    }
+    g.append(svgEl('path', { d: geom.headD, class: 'arrow-head', 'stroke-width': 1.2 }));
     g.append(svgEl('path', { d: geom.d, class: cls, 'stroke-width': sw }));
+    if (!fast3D && !isLocked) {
+      g.append(svgEl('path', {
+        d: geom.specD,
+        class: 'arrow-spec',
+        'stroke-width': (sw * 0.28).toFixed(2),
+        transform: 'translate(-0.4, -0.95)'
+      }));
+    }
 
     let badge = '';
     if (id === mark) badge = '!';
@@ -746,6 +969,11 @@ function drawBoard(skipCamUpdate = false) {
 
 function updateMetaBadge() {
   const pill = by('metaBadge');
+  if (book.mode === 'cube3d') {
+    const th = Cube3D.THEMES.find(t => t.id === activeCubeSkin) || Cube3D.THEMES[0];
+    pill.textContent = th.badge;
+    return;
+  }
   if (book.mode === 'timeattack') { pill.textContent = timeLeft + 's'; return; }
   if (book.mode === 'expert') { pill.textContent = 'Expert · ' + board.n + '×' + board.n; return; }
   if (book.mode === 'art' && activeShapeName) { pill.textContent = activeShapeName; return; }
@@ -760,7 +988,10 @@ function render() {
   if (window.DeviceFeedback?.setThemeMode) DeviceFeedback.setThemeMode(!['night', 'neon'].includes(book.prefs.theme));
   updateAmbient();
   const mode = book.mode, remaining = state.live.filter(Boolean).length;
-  by('title').textContent = mode === 'daily' ? 'Daily puzzle'
+  const isCube = Boolean(board?.isCube3D);
+  const cubeTh = isCube ? (Cube3D.THEMES.find(t => t.id === activeCubeSkin) || Cube3D.THEMES[0]) : null;
+  by('title').textContent = isCube ? ('Lvl ' + (index + 1) + ' · ' + cubeTh.title)
+    : mode === 'daily' ? 'Daily puzzle'
     : mode === 'custom' ? book.custom.name
     : mode === 'adventure' ? board.name
     : 'Puzzle ' + Campaign.level(index).padStart(2, '0');
@@ -768,16 +999,27 @@ function render() {
   updateMetaBadge();
   by('lives').textContent = unlimited() ? '∞  Unlimited' : ('♥ '.repeat(state.lives) + '♡ '.repeat(3 - state.lives)).trim();
   by('lives').setAttribute('aria-label', unlimited() ? 'Unlimited lives' : state.lives + ' lives');
-  by('remaining').textContent = remaining + ' of ' + board.arrows.length + ' arrows left';
-  by('fill').parentElement.setAttribute('aria-valuenow', Math.floor(100 * (board.arrows.length - remaining) / board.arrows.length));
-  by('fill').style.width = (100 * (1 - remaining / board.arrows.length)) + '%';
+  const totalCount = isCube ? board.pieces.length : board.arrows.length;
+  by('remaining').textContent = remaining + ' of ' + totalCount + (isCube ? ' left on cube' : ' arrows left');
+  by('fill').parentElement.setAttribute('aria-valuenow', Math.floor(100 * (totalCount - remaining) / totalCount));
+  by('fill').style.width = (100 * (1 - remaining / totalCount)) + '%';
 
   const mechBar = by('mechActions');
-  const showMech = board.rules === 2 && selectedMech >= 0 && state.live[selectedMech];
+  const showMech = !isCube && board.rules === 2 && selectedMech >= 0 && state.live[selectedMech];
   mechBar.hidden = !showMech;
   if (showMech) {
     by('mechRotate').disabled = !(board.spec.rotating || []).includes(selectedMech);
     by('mechReverse').disabled = !(board.spec.reversible || []).includes(selectedMech);
+  }
+
+  const skinStrip = by('cubeSkins');
+  if (skinStrip) {
+    skinStrip.hidden = !isCube;
+    if (isCube) {
+      for (const btn of skinStrip.querySelectorAll('button[data-skin]')) {
+        btn.classList.toggle('active', btn.dataset.skin === activeCubeSkin);
+      }
+    }
   }
 
   const lesson = [
@@ -786,9 +1028,25 @@ function render() {
     'Use Hint to find a clear arrow. Tap Hint again to see why.'
   ];
   const role = campaignMode() ? LEVELS[index]?.role : 'standard';
-  by('message').textContent = viewMessage || (role === 'tutorial' ? lesson[index] : role === 'milestone' ? 'Milestone puzzle. Trace the dependency chain carefully.' : 'Find a clear exit.');
+  by('message').textContent = viewMessage || (isCube ? cubeTh.hint : role === 'tutorial' ? lesson[index] : role === 'milestone' ? 'Milestone puzzle. Trace the dependency chain carefully.' : 'Find a clear exit.');
   by('undo').disabled = !state.history.length;
-  drawBoard();
+
+  if (isCube) {
+    svg.hidden = true;
+    svg.style.display = 'none';
+    if (minimap) { minimap.hidden = true; minimap.style.display = 'none'; }
+    const vp = ensureCubeViewport();
+    if (vp) {
+      vp.show(true);
+      vp.updateState(state, { themeId: activeCubeSkin, mark, hint: hintRay });
+      by('zoom').textContent = Math.round(vp.getZoom() * 100) + '%';
+    }
+  } else {
+    cubeViewport?.show(false);
+    svg.hidden = false;
+    svg.style.display = 'block';
+    drawBoard();
+  }
 }
 
 const WAV_MAP = {
@@ -897,6 +1155,28 @@ function sound(kind) {
       o.onended = () => { activeVoices = Math.max(0, activeVoices - 1); };
     };
     const scaleStep = book.mode === 'flow' ? Math.pow(1.06, Math.min(8, combo)) : 1;
+    if (board?.isCube3D && (kind === 'removed' || kind === 'breakthrough' || kind === 'blocked')) {
+      if (kind === 'blocked') {
+        if (activeCubeSkin === 'cables') playTone(160, 95, 0.09, 0.045);
+        else if (activeCubeSkin === 'jelly') playTone(260, 150, 0.16, 0.045);
+        else playTone(185, 120, 0.14, 0.04);
+      } else if (activeCubeSkin === 'jelly') {
+        playTone(340, 740, 0.14, 0.04);
+        playTone(620, 880, 0.10, 0.03, 0.04);
+      } else if (activeCubeSkin === 'trains') {
+        playTone(587, 587, 0.09, 0.035, 0);
+        playTone(880, 940, 0.14, 0.035, 0.06);
+      } else if (activeCubeSkin === 'cyber') {
+        playTone(220, 880, 0.16, 0.035, 0);
+        playTone(660, 330, 0.14, 0.025, 0.04);
+      } else if (activeCubeSkin === 'cables') {
+        playTone(920, 420, 0.055, 0.04, 0);
+        playTone(680, 260, 0.05, 0.035, 0.04);
+      } else {
+        playTone(390, 650, 0.15, 0.038);
+      }
+      return;
+    }
     if (kind === 'removed') playTone(440 * scaleStep, 600 * scaleStep, 0.13, 0.035);
     else if (kind === 'breakthrough') { playTone(520, 680, 0.12, 0.04, 0); playTone(780, 960, 0.14, 0.03, 0.05); }
     else if (kind === 'blocked') playTone(185, 130, 0.14, 0.04);
@@ -921,6 +1201,12 @@ function startFlight(id, pts) {
   // Prevent visual intersection if a new escaping arrow crosses an in-flight ghost's cells.
   for (const [fid, f] of flights.entries()) {
     if ([...f.cells].some(c => myCells.has(c))) {
+      f.shadow?.remove();
+      f.headShadow?.remove();
+      f.side?.remove();
+      f.headSide?.remove();
+      f.head?.remove();
+      f.spec?.remove();
       f.ghost?.remove();
       flights.delete(fid);
     }
@@ -928,11 +1214,21 @@ function startFlight(id, pts) {
   const h = pts.at(-1), a = pts.at(-2);
   const distance = span() * 2 + unit * pts.length;
   const extended = [...pts, [h[0] + (h[0] - a[0]) * distance / unit, h[1] + (h[1] - a[1]) * distance / unit]];
-  const ghost = svgEl('path', { class: 'ink', 'stroke-width': book.prefs.thick ? 4.8 : 3.5, 'pointer-events': 'none', 'aria-hidden': 'true' });
+  const col = arrowPalette(id);
+  const sw = book.prefs.thick ? 5.1 : 3.9;
+  const extrudeY = book.prefs.thick ? 3.5 : 2.9;
+  const styleVar = `--arrow-top:${col.top};--arrow-mid:${col.mid};--arrow-side:${col.side};--arrow-hi:${col.hi}`;
+  const shadow = svgEl('path', { class: 'arrow-shadow', 'stroke-width': sw + 1.2, 'pointer-events': 'none', 'aria-hidden': 'true' });
+  const headShadow = svgEl('path', { class: 'arrow-head-shadow', 'stroke-width': 1.2, 'pointer-events': 'none', 'aria-hidden': 'true' });
+  const side = svgEl('path', { class: 'arrow-side', style: styleVar, 'stroke-width': sw + 0.5, 'pointer-events': 'none', 'aria-hidden': 'true' });
+  const headSide = svgEl('path', { class: 'arrow-head-side', style: styleVar, 'stroke-width': 1.2, 'pointer-events': 'none', 'aria-hidden': 'true' });
+  const headEl = svgEl('path', { class: 'arrow-head', style: styleVar, 'stroke-width': 1.2, 'pointer-events': 'none', 'aria-hidden': 'true' });
+  const ghost = svgEl('path', { class: 'ink', style: styleVar, 'stroke-width': sw, 'pointer-events': 'none', 'aria-hidden': 'true' });
+  const spec = svgEl('path', { class: 'arrow-spec', style: styleVar, 'stroke-width': (sw * 0.28).toFixed(2), 'pointer-events': 'none', 'aria-hidden': 'true' });
   const travel = Touch.prepareTravel(extended);
-  svg.append(ghost);
+  svg.append(shadow, headShadow, side, headSide, headEl, ghost, spec);
   const start = performance.now();
-  flights.set(id, { ghost, start, distance, travel, cells: myCells });
+  flights.set(id, { shadow, headShadow, side, headSide, head: headEl, ghost, spec, start, distance, travel, extrudeY, cells: myCells });
   busy = true;
   if (!raf) {
     const tick = now => {
@@ -941,8 +1237,34 @@ function startFlight(id, pts) {
         // Quartic 2u^3 - u^4: starts at rest with zero acceleration (no start jolt) and ends at speed 2 with zero acceleration.
         // It is the minimum-jerk polynomial for those endpoint conditions (research/r002/r002_06_motion.cjs).
         const ease = frac * frac * frac * (2 - frac);
-        f.ghost.setAttribute('d', shape(f.travel(f.distance * ease)));
+        const cur = f.travel(f.distance * ease);
+        const curHead = headDartD(cur);
+        const curD = shape(cur);
+        const lift = Math.sin(Math.min(1, frac * 2.4) * Math.PI * 0.5) * 3.4;
+        const shTf = `translate(${(1.4 + lift * 0.35).toFixed(2)}, ${(f.extrudeY + 2.2 + lift * 0.85).toFixed(2)})`;
+        const sdTf = `translate(0.55, ${(f.extrudeY - lift).toFixed(2)})`;
+        const bodyTf = `translate(0, ${(-lift).toFixed(2)})`;
+        f.shadow.setAttribute('d', curD);
+        f.shadow.setAttribute('transform', shTf);
+        f.headShadow.setAttribute('d', curHead);
+        f.headShadow.setAttribute('transform', shTf);
+        f.side.setAttribute('d', curD);
+        f.side.setAttribute('transform', sdTf);
+        f.headSide.setAttribute('d', curHead);
+        f.headSide.setAttribute('transform', sdTf);
+        f.head.setAttribute('d', curHead);
+        f.head.setAttribute('transform', bodyTf);
+        f.ghost.setAttribute('d', curD);
+        f.ghost.setAttribute('transform', bodyTf);
+        f.spec.setAttribute('d', specShape(cur));
+        f.spec.setAttribute('transform', `translate(-0.4, ${(-0.95 - lift).toFixed(2)})`);
         if (frac >= 1) {
+          f.shadow.remove();
+          f.headShadow.remove();
+          f.side.remove();
+          f.headSide.remove();
+          f.head.remove();
+          f.spec.remove();
           f.ghost.remove();
           flights.delete(fid);
         }
@@ -959,7 +1281,51 @@ function startFlight(id, pts) {
   }
 }
 
+function actCube(id) {
+  if (!board?.isCube3D || sheet.open || Engine.status(state) !== 'playing') return;
+  const r = command('attempt', id);
+  if (r.event === 'ignored') return;
+  hintRay = -1;
+  hintSerial = -1;
+  mark = r.blocker >= 0 ? r.blocker : -1;
+  const vp = ensureCubeViewport();
+  if (r.event === 'blocked') {
+    combo = 0;
+    if (book.prefs.analytics) book.mastery.mistakes++;
+    viewMessage = r.blocker >= 0
+      ? 'Blocked! Spin the cube or trace piece ' + (r.blocker + 1) + ' (dashed outline).'
+      : 'Path is blocked!';
+    if (motionAllowed()) vp?.triggerRecoil(id);
+    sound('blocked');
+  } else if (r.event === 'removed') {
+    combo++;
+    const freed = board.unlocks[id].filter(u => state.live[u] && board.blockers[u].every(b => !state.live[b]));
+    viewMessage = freed.length >= 2
+      ? 'Breakthrough! Unblocked ' + freed.length + ' paths across the cube!'
+      : 'Nice! Piece ' + (id + 1) + ' cleared.';
+    const isWin = Engine.status(state) === 'won';
+    const reached = Celebration.quarter(state.live);
+    if (reached > highestQuarter) {
+      highestQuarter = reached;
+      viewMessage = (reached * 25) + '% cleared. ' + viewMessage;
+      celebrateQuarter(reached);
+    } else if (!isWin) {
+      sound(freed.length >= 2 ? 'breakthrough' : 'removed');
+    }
+    if (motionAllowed()) vp?.triggerFlight(id);
+  }
+  save();
+  render();
+  if (r.event === 'removed') {
+    if (Engine.status(state) === 'won') setTimeout(() => terminal(), motionAllowed() ? 380 : 0);
+    else terminal();
+  } else {
+    terminal();
+  }
+}
+
 function act(id, actionType = 'attempt') {
+  if (board?.isCube3D) { actCube(id); return; }
   if (sheet.open || Engine.status(state) !== 'playing' || flights.has(id)) return;
   if (board.rules === 2 && actionType === 'attempt' && ((board.spec.rotating || []).includes(id) || (board.spec.reversible || []).includes(id)) && selectedMech !== id) {
     selectedMech = id;
@@ -1040,7 +1406,7 @@ function act(id, actionType = 'attempt') {
 function close() { if (sheet.open) sheet.close(); }
 function panel(title, description, actions, extra) {
   lastTap = null;
-  if (busy) { stopMotion(); drawBoard(); }
+  if (busy) { stopMotion(); if (!board?.isCube3D) drawBoard(); }
   close();
   const target = by('sheetContent');
   target.replaceChildren();
@@ -1082,9 +1448,11 @@ function terminal(forceShow = false) {
     stopTimer();
     panel('Board cleared', book.mode === 'daily'
       ? 'Daily challenge complete for ' + sessionKey.slice(6) + ' (' + book.dailyDates.length + ' total days).'
+      : board.isCube3D
+      ? 'All ' + board.pieces.length + ' pieces cleared across all 6 faces!'
       : 'All ' + board.arrows.length + ' arrows found their exit.',
       [
-        ...(book.mode !== 'daily' && (campaignMode() || index < limitIndex()) ? [['Next puzzle', () => {
+        ...(book.mode !== 'daily' && (campaignMode() || book.mode === 'cube3d' || index < limitIndex()) ? [['Next puzzle', () => {
           if (index === completedIndex && sessionKey === completedKey && Engine.status(state) === 'won') load(Campaign.next(index));
         }]] : []),
         ['Puzzle library', () => library()],
@@ -1093,6 +1461,12 @@ function terminal(forceShow = false) {
       target => {
         if (firstShow && pendingFinale && motionAllowed() && !document.hidden) clearConfetti = Celebration.burst(target, 4);
         pendingFinale = false;
+        if (firstShow) {
+          const lvl = index + 1;
+          if (lvl === 3 || lvl === 5 || lvl === 10 || lvl === 20 || (lvl > 20 && lvl % 10 === 0)) {
+            window.ArrowReviewBridge?.onLevelCleared?.(lvl);
+          }
+        }
       });
   } else if (st === 'lost') {
     stopTimer();
@@ -1130,7 +1504,7 @@ function library(error) {
       let targetIndex;
       try { targetIndex = Campaign.fromLevel(input.value.trim()); }
       catch (err) { library(err.message); return; }
-      if (!campaignMode()) book.mode = 'classic';
+      if (!campaignMode() && book.mode !== 'cube3d') book.mode = 'classic';
       load(targetIndex);
     }],
     ['Back', () => terminal(true)]
@@ -1156,6 +1530,17 @@ function settings() {
     fontSel.value = book.prefs.fontScale;
     fontSel.onchange = () => { book.prefs.fontScale = fontSel.value; persist(); render(); };
     row('Text size', fontSel);
+
+    const skinSel = document.createElement('select');
+    for (const [v, name] of [['auto', 'Auto (Levels 1-5)'], ['snakes', '3D Snakes'], ['jelly', 'Squishy Jelly'], ['trains', 'Bullet Trains'], ['cyber', 'Cyber Flux'], ['cables', 'Fidget Plugs']]) skinSel.add(new Option(name, v));
+    skinSel.value = book.prefs.cubeSkin || 'auto';
+    skinSel.onchange = () => {
+      book.prefs.cubeSkin = skinSel.value;
+      if (board?.isCube3D) activeCubeSkin = skinSel.value === 'auto' ? board.themeId : skinSel.value;
+      persist();
+      render();
+    };
+    row('3D Cube Style', skinSel);
 
     if (sandboxAllowed) {
       const consentSel = document.createElement('select');
@@ -1397,7 +1782,13 @@ function openStudio(tab = 'editor') {
       runBuild();
     } else if (tab === 'solver') {
       const infoP = document.createElement('p');
-      if (board.rules === 2) {
+      if (board.isCube3D) {
+        const res = Cube3D.solveBoard(board);
+        infoP.textContent = '3D Cube Solver: ' + (res.solved ? 'SOLVED' : 'UNSOLVED') + ' (' + res.order.length + ' pieces across 6 faces)';
+        const pre = document.createElement('textarea'); pre.rows = 7; pre.readOnly = true;
+        pre.value = JSON.stringify({ theme: board.themeId, n: board.n, order: res.order }, null, 2);
+        target.append(infoP, pre);
+      } else if (board.rules === 2) {
         const res = Mechanics.solveAStar(board.mech, 20000);
         infoP.textContent = 'Rules v2 Solver: ' + res.status + ' (' + res.actions.length + ' steps, ' + res.visited + ' visited states)';
         const pre = document.createElement('textarea'); pre.rows = 7; pre.readOnly = true;
@@ -1427,7 +1818,7 @@ function openStudio(tab = 'editor') {
       });
       target.append(list);
     } else if (tab === 'replay') {
-      const inv = board.rules === 2 ? [] : Engine.checkInvariants(board, state);
+      const inv = (board.isCube3D || board.rules === 2) ? [] : Engine.checkInvariants(board, state);
       const p = document.createElement('p');
       p.textContent = 'Recorded commands: ' + cmdLog.length + ' · Live invariants: ' + (inv.length ? inv.join('; ') : 'PASS');
       const pre = document.createElement('textarea'); pre.rows = 5; pre.readOnly = true;
@@ -1533,6 +1924,7 @@ by('mechEscape').onclick = () => { if (selectedMech >= 0) act(selectedMech, 'esc
 by('mechRotate').onclick = () => { if (selectedMech >= 0) act(selectedMech, 'rotate'); };
 by('mechReverse').onclick = () => { if (selectedMech >= 0) act(selectedMech, 'reverse'); };
 by('mode').onclick = () => panel('Choose a mode', 'Each mode keeps its own progress.', [
+  ['3D Cube · 6-sided worlds', () => { book.mode = 'cube3d'; load(); }],
   ['Classic · three lives', () => { book.mode = 'classic'; load(); }],
   ['Zen · unlimited lives', () => { book.mode = 'zen'; load(); }],
   ['Daily · same board all day (UTC)', () => { book.mode = 'daily'; load(); }],
@@ -1541,6 +1933,17 @@ by('mode').onclick = () => panel('Choose a mode', 'Each mode keeps its own progr
   ['Puzzle workshop', workshop],
   ['Back', terminal]
 ]);
+
+for (const btn of document.querySelectorAll('#cubeSkins button[data-skin]')) {
+  btn.onclick = () => {
+    if (!board?.isCube3D) return;
+    activeCubeSkin = btn.dataset.skin;
+    const cubeTh = Cube3D.THEMES.find(t => t.id === activeCubeSkin) || Cube3D.THEMES[0];
+    viewMessage = cubeTh.title + ' active! ' + cubeTh.hint;
+    render();
+    sound('tap');
+  };
+}
 
 by('hint').onclick = () => {
   if (sheet.open || Engine.status(state) !== 'playing') return;
@@ -1551,6 +1954,15 @@ by('hint').onclick = () => {
     hintSerial = state.serial;
     boardHints++;
     if (book.prefs.analytics) book.mastery.hintsUsed++;
+  }
+  if (board.isCube3D) {
+    viewMessage = h.reason;
+    mark = -1;
+    hintRay = id;
+    ensureCubeViewport()?.focusFace(h.face);
+    render();
+    sound('hint');
+    return;
   }
   if (board.rules === 2) {
     viewMessage = h.type === 'rotate' ? 'Hint: Select arrow ' + (id + 1) + ' and rotate it ↻.'
@@ -1568,7 +1980,18 @@ by('hint').onclick = () => {
   sound('hint');
 };
 
-by('fit').onclick = () => { cam = cam.z === 1 ? { z: 2, x: 0, y: 0 } : { z: 1, x: 0, y: 0 }; updateCamera(); save(); };
+by('fit').onclick = () => {
+  if (board?.isCube3D) {
+    const vp = ensureCubeViewport();
+    if (!vp) return;
+    const nz = vp.getZoom() > 1.15 ? 1.0 : 1.42;
+    vp.setZoom(nz);
+    vp.resetView();
+    by('zoom').textContent = Math.round(nz * 100) + '%';
+    return;
+  }
+  cam = cam.z === 1 ? { z: 2, x: 0, y: 0 } : { z: 1, x: 0, y: 0 }; updateCamera(); save();
+};
 
 // Keyboard board navigation shortcuts for accessibility (TalkBack / hardware keyboards)
 document.addEventListener('keydown', e => {
@@ -1618,8 +2041,11 @@ function setPreview(id) {
   if (previewId === id) return;
   previewId = id;
   for (const el of svg.querySelectorAll('g[role=button] path.ink')) {
-    const gId = Number(el.parentNode?.dataset?.id ?? -1);
-    el.classList.toggle('preview', gId === id);
+    const g = el.parentNode;
+    const gId = Number(g?.dataset?.id ?? -1);
+    const active = gId === id;
+    el.classList.toggle('preview', active);
+    g?.classList?.toggle('is-preview', active);
   }
 }
 

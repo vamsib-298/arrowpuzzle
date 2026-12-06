@@ -56,6 +56,13 @@ public final class MainActivity extends Activity {
         notifyPageAudioFocus(focusChange);
     };
 
+    private final class ReviewBridge {
+        @JavascriptInterface
+        public void onLevelCleared(int levelNumber) {
+            runOnUiThread(() -> AppReviewHelper.recordPositiveActionAndTryReview(MainActivity.this));
+        }
+    }
+
     private void notifyPageAudioFocus(int focusChange) {
         final String jsCall = "window.atlasAudioFocus && atlasAudioFocus(" + focusChange + ")";
         runOnUiThread(() -> {
@@ -74,11 +81,12 @@ public final class MainActivity extends Activity {
         audioManager = (AudioManager) getSystemService(Context.AUDIO_SERVICE);
         vibratorSupported = detectVibrator();
         ReminderReceiver.ensureChannel(this);
+        AppReviewHelper.recordAppOpen(this);
 
         rootContainer = new FrameLayout(this);
-        rootContainer.setBackgroundColor(0xfff6f4eb);
+        rootContainer.setBackgroundColor(0xffffffff);
         web = new WebView(this);
-        web.setBackgroundColor(0xfff6f4eb);
+        web.setBackgroundColor(0xffffffff);
         rootContainer.addView(web, new FrameLayout.LayoutParams(
             FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
         rootContainer.setOnApplyWindowInsetsListener((view, insets) -> {
@@ -105,6 +113,7 @@ public final class MainActivity extends Activity {
         settings.setMediaPlaybackRequiresUserGesture(false);
         web.addJavascriptInterface(new Feedback(), "DeviceFeedback");
         web.addJavascriptInterface(new PuzzleBridge(), "PuzzleKernel");
+        web.addJavascriptInterface(new ReviewBridge(), "ArrowReviewBridge");
         web.setWebViewClient(new WebViewClient() {
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
@@ -156,7 +165,7 @@ public final class MainActivity extends Activity {
     @SuppressWarnings("deprecation")
     private void applyStatusBarAppearance(boolean lightBackground) {
         lastLightBg = lightBackground;
-        int bg = lightBackground ? 0xfff6f4eb : 0xff101319;
+        int bg = lightBackground ? 0xffffffff : 0xff101319;
         if (rootContainer != null) rootContainer.setBackgroundColor(bg);
         if (web != null) web.setBackgroundColor(bg);
         View decor = getWindow().getDecorView();

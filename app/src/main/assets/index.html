@@ -17,18 +17,26 @@
 </header>
 <main>
   <div class="top">
-    <button id="mode">Classic ▾</button>
+    <button id="mode">3D Cube ▾</button>
     <span id="metaBadge" class="meta-pill"></span>
     <span id="lives"></span>
   </div>
   <div class="title">
-    <h1 id="title">Puzzle 01</h1>
+    <h1 id="title">Slither Cube 3D</h1>
     <button id="library" aria-label="Puzzle library">▦</button>
   </div>
   <div id="progressTrack" class="progress"><i id="fill"></i></div>
   <div id="stage">
     <svg id="board" viewBox="0 0 100 100" role="group" aria-label="Puzzle board"></svg>
+    <canvas id="cubeCanvas" aria-label="Interactive 6-sided 3D puzzle cube" hidden></canvas>
     <svg id="minimap" viewBox="0 0 100 100" aria-label="Board overview minimap" hidden></svg>
+    <div id="cubeSkins" class="skin-strip" hidden>
+      <button type="button" data-skin="snakes">🐍 Snakes</button>
+      <button type="button" data-skin="jelly">🍡 Jelly</button>
+      <button type="button" data-skin="trains">🚆 Trains</button>
+      <button type="button" data-skin="cyber">⚡ Cyber</button>
+      <button type="button" data-skin="cables">🔌 Plugs</button>
+    </div>
     <div id="mechActions" class="mech-bar" hidden>
       <button id="mechEscape">Exit ↗</button>
       <button id="mechRotate">Rotate ↻</button>
@@ -63,6 +71,7 @@
 <script src="celebration.js"></script>
 <script src="touch.js"></script>
 <script src="services.js"></script>
+<script src="cube3d.js"></script>
 <script src="game.js"></script>
 </body>
 </html>
