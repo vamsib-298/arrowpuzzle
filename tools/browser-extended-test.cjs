@@ -7,7 +7,7 @@ const assert = require('node:assert/strict');
 const { keepAlive, stopBrowser } = require('./browser-process.cjs');
 
 const assets = path.resolve(__dirname, '../app/src/main/assets');
-const out = path.resolve(__dirname, '../docs/testing/evidence/audit001');
+const out = path.resolve(__dirname, '../docs/testing/evidence/audit003/celebrations');
 fs.mkdirSync(out, { recursive: true });
 const browser = process.env.CHROME_BIN || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 
@@ -79,7 +79,9 @@ async function run() {
   const btn = name => js('[...document.querySelectorAll("dialog button")].find(b=>b.textContent===' + JSON.stringify(name) + ').click()');
 
   await send('Page.navigate', { url: 'http://127.0.0.1:' + server.address().port + '/' });
-  await wait('document.querySelectorAll("svg g").length===4', 200);
+  await wait("typeof board !== 'undefined' && board?.isCube3D", 200);
+  await js("book.mode='classic';load(0)");
+  await wait('document.querySelectorAll("#board g[data-id]").length===4', 200);
 
   // 1. Test rapid concurrent multi-arrow escape animation (puzzle 0 arrows 0 and 2? Let's clear 0 then 2 then 3 rapidly!)
   await js('act(0); act(2);');
@@ -98,7 +100,7 @@ async function run() {
   await btn('Next puzzle');
 
   // 3. Test Adventure mode (rules 2: Rotating arrow in Chapter 4!)
-  await click('mode'); await btn('Adventure · rules 2 mechanics chapters');
+  await click('mode'); await btn('Adventure · locks, portals and more');
   assert.equal(await js('book.mode'), 'adventure');
   // Jump to Ch 4-1 (index 6 = Rotating arrow) and solve using Mechanics hint loop!
   await js('load(6)');
@@ -152,7 +154,7 @@ async function run() {
   assert.ok(await js('cam.z > 1.05 && !by("minimap").hasAttribute("hidden") && by("minimap").getBoundingClientRect().width > 20'));
   const expSerialBefore = await js('state.serial');
   const expShot = await send('Page.captureScreenshot', { format: 'png' });
-  fs.writeFileSync(path.join(__dirname, '../docs/testing/evidence/audit002/chromium-expert-minimap.png'), Buffer.from(expShot.data, 'base64'));
+  fs.writeFileSync(path.join(out, 'chromium-expert-minimap.png'), Buffer.from(expShot.data, 'base64'));
   const mmRect = await js('by("minimap").getBoundingClientRect().toJSON()');
   await send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: Math.round(mmRect.left + 8), y: Math.round(mmRect.top + 8), id: 1 }] });
   await send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
@@ -176,7 +178,7 @@ async function run() {
     source: `if(!sessionStorage.getItem('migrated')){sessionStorage.setItem('migrated','1');localStorage.removeItem('arrow-atlas-1.previous');localStorage.setItem('arrow-atlas-1', JSON.stringify({version:1,mode:'classic',sessions:{classic:{index:2,attempts:[]}},wins:{'classic/0':true,'classic/1':true},prefs:{theme:'night',thick:true,assist:true,quiet:true,haptic:false,reduced:true}}));}`
   });
   await send('Page.reload', {});
-  await wait('document.querySelectorAll("svg g").length>0', 200);
+  await wait("typeof board !== 'undefined' && board && typeof book !== 'undefined'", 200);
   assert.equal(await js('book.version'), 2);
   assert.equal(await js('book.wins["classic/0"]'), true);
   assert.equal(await js('book.wins["classic/1"]'), true);

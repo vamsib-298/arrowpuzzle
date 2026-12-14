@@ -1,22 +1,14 @@
-# Cross-Engine Parity Verification Report (Audit 003)
+# Cross-engine parity recheck
 
-## Summary
-- **Verification Date**: 2026-11-28
-- **Test Suite**: `studio.arrowpuzzle.engine.CrossEngineParityTest`
-- **Result**: **100% PASSED** (0 failures, 0 regressions)
-- **Scope**:
-  - 200 procedural and cataloged Rules 1 boards cross-tested between Kotlin JVM engine and JS runtime (`js-oracle.cjs`).
-  - 24 multi-turn Rules 2 sessions testing all 7 mechanics:
-    1. Obstacles (static barriers)
-    2. Multi-Color keys and color-gates
-    3. Bidirectional arrows (forward/reverse escape orientation)
-    4. Portals (teleportation pairs with orientation preservation)
-    5. Rotators (+90 deg CW turn on traversal)
-    6. Numbered/Layered arrows (hit count reduction before escape)
-    7. Converging paths and collision resolution
-  - Edge cases: Deadlock detection, hint suggestion agreement, undo/redo parity across 30 random steps, time attack timer pause/resume semantics, and flow unlimited mode `serial` advance.
-  - Bridge Boundary: `PuzzleBridge.java` parameter bounds validation (`size in 2..48`, `arrows 1..1152`, cell lengths, path bounds).
+14 December 2026 · source baseline 123449a with UI and isolation changes at 675ca42
 
-## Evidence
-- Engine Test Run: Gradle `:engine:test --tests studio.arrowpuzzle.engine.CrossEngineParityTest` exited code 0 in 27s.
-- Exhaustive Mechanics Test: `node tools/test-mechanics-exhaustive.cjs` validated 1,200 simulated steps with 0 divergence.
+The Gradle report for `CrossEngineParityTest.differentialParityRules1AndRules2AndInvalidPayloads` recorded one pass with no skips, errors or failures in 6.538 seconds.
+
+| Engine comparison | Boards | Commands |
+|---|---:|---:|
+| Classic | 200 | 3,600 |
+| Advanced | 24 | 480 |
+
+The run reported no mismatch. These are JVM and Node comparisons. [Systems recheck](SYSTEMS_RECHECK.md) describes the fields compared and the limits of the bridge evidence. See [Android build recheck](ANDROID_RECHECK.md) for exact commands. The XML is at `engine/build/test-results/test/TEST-studio.arrowpuzzle.engine.CrossEngineParityTest.xml`.
+
+The [test source](../../engine/src/test/kotlin/studio/arrowpuzzle/engine/CrossEngineParityTest.kt) and [JS oracle](../../tools/js-oracle.cjs) supersede the November summary. Its claims about static obstacles, multicolor keys, hit-count layers, redo and timer parity lacked corresponding evidence. Treat them as unverified. The separate JavaScript mechanics probe reported 11 chapters and 36 explored states with two dead-end branches, without establishing 1,200 cross-runtime steps.

@@ -1,5 +1,7 @@
 # ARROW ATLAS — MOBILE USABILITY & TOUCH PRECISION REPORT (`A003-02`)
 
+The December [mobile recheck](QUALITY_RECHECK.md) supersedes the historical catalog counts below. See the [new screen captures](../testing/evidence/audit003/celebrations/) for the revised controls, Cube and Classic layouts.
+
 - **Date**: 28 November 2026
 - **Scope**: Diagnostic validation (`A003-02.01`), multi-viewport rendered geometry analysis (`A003-02.02`), touch precision & preview engine (`A003-02.03`), noisy finger heatmap testing (`A003-02.04`), and 1,000-level spacing optimization (`A003-02.05` / `A003-02.06`)
 
