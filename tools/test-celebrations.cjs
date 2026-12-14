@@ -57,5 +57,21 @@ module.exports = async function testCelebrations({ js, send, tap, click, btn, wa
   assert.equal(await js("by('sheetTitle').textContent"),'Board cleared');
   assert.equal(await js("document.querySelector('.confetti')===null"),true);
   fs.writeFileSync(path.join(out,'audio-render.json'),JSON.stringify(rendered,null,2)+'\n');
+  await js(`close();book.mode='cube3d';load(0);book.prefs.reduced=false;book.prefs.quiet=false;
+    window.cubeChimes=[];const playCube=Celebration.chime;
+    Celebration.chime=(ctx,dest,step)=>{cubeChimes.push(step);return playCube(ctx,dest,step)}`);
+  const count=await js('board.pieces.length');
+  for(let i=1;i<=count;i++){
+    await js('actCube(Cube3D.explainHint(board,state).id)');
+    assert.equal(await js("by('percent').textContent"),Math.floor(i*100/count)+'%');
+  }
+  await wait("sheet.open && document.querySelector('.victory .medal')");
+  assert.deepEqual(await js('cubeChimes'),[1,2,3,4]);
+  for(const [mode,index] of [['classic',480],['classic',960],['expert',12]]){
+    await js("close();book.mode='"+mode+"';load("+index+");document.activeElement.blur()");
+    await wait("document.querySelectorAll('#board g[data-id]').length>0");
+    await capture(mode+'-'+(index+1));
+  }
+  console.log('PASS 3D Cube milestone sequence and intermediate, advanced and Expert renders');
   console.log('PASS four milestone scores, PCM output, undo suppression, restored win, restart, linked removal, mute and reduced motion');
 };

@@ -265,13 +265,25 @@ function persist() {
   }
 }
 
-const purchaseMachine = typeof AtlasServices !== 'undefined' ? AtlasServices.createPurchaseStateMachine(book) : null;
-const adAdapter = typeof AtlasServices !== 'undefined' ? AtlasServices.createAdAdapter() : null;
+function allowSandbox() {
+  try {
+    if (window.DeviceFeedback || window.PuzzleKernel) {
+      return window.DeviceFeedback?.isDebugBuild?.() === true;
+    }
+    // Only the loopback browser test harness can operate without a native bridge.
+    return ['127.0.0.1', 'localhost', '[::1]'].includes(window.location.hostname);
+  } catch {
+    return false;
+  }
+}
+const sandboxEnabled = allowSandbox() && typeof AtlasServices !== 'undefined';
+const purchaseMachine = sandboxEnabled ? AtlasServices.createPurchaseStateMachine(book) : null;
+const adAdapter = sandboxEnabled ? AtlasServices.createAdAdapter() : null;
 if (adAdapter) {
   adAdapter.setConsent(book.prefs.adConsent || 'unknown');
   adAdapter.setAdFree(Boolean(book.entitlements?.adFree));
 }
-window.AtlasRuntimeServices = { purchaseMachine, adAdapter };
+if (sandboxEnabled) window.AtlasRuntimeServices = { purchaseMachine, adAdapter };
 window.atlasReminderStatus = (granted, status) => {
   if (!granted && book.reminders.enabled) {
     book.reminders.enabled = false;
@@ -1001,7 +1013,11 @@ function render() {
   by('lives').setAttribute('aria-label', unlimited() ? 'Unlimited lives' : state.lives + ' lives');
   const totalCount = isCube ? board.pieces.length : board.arrows.length;
   by('remaining').textContent = remaining + ' of ' + totalCount + (isCube ? ' left on cube' : ' arrows left');
-  by('fill').parentElement.setAttribute('aria-valuenow', Math.floor(100 * (totalCount - remaining) / totalCount));
+  const percentage = Math.floor(100 * (totalCount - remaining) / totalCount);
+  by('progressTrack').setAttribute('aria-valuenow', percentage);
+  by('percent').textContent = percentage + '%';
+  document.body.classList.toggle('cube-mode', isCube);
+  document.body.classList.toggle('still', !motionAllowed());
   by('fill').style.width = (100 * (1 - remaining / totalCount)) + '%';
 
   const mechBar = by('mechActions');
@@ -1317,7 +1333,10 @@ function actCube(id) {
   save();
   render();
   if (r.event === 'removed') {
-    if (Engine.status(state) === 'won') setTimeout(() => terminal(), motionAllowed() ? 380 : 0);
+    if (Engine.status(state) === 'won') {
+      const finished = state;
+      setTimeout(() => { if (state === finished && !sheet.open) terminal(); }, motionAllowed() ? 380 : 0);
+    }
     else terminal();
   } else {
     terminal();
@@ -1410,6 +1429,7 @@ function panel(title, description, actions, extra) {
   close();
   const target = by('sheetContent');
   target.replaceChildren();
+  target.classList.remove('victory');
   const h = document.createElement('h2'); h.id = 'sheetTitle'; h.textContent = title; target.append(h);
   if (description) { const p = document.createElement('p'); p.textContent = description; target.append(p); }
   if (extra) extra(target);
@@ -1459,7 +1479,15 @@ function terminal(forceShow = false) {
         ['Play again', restart]
       ],
       target => {
-        if (firstShow && pendingFinale && motionAllowed() && !document.hidden) clearConfetti = Celebration.burst(target, 4);
+        target.classList.add('victory');
+        const medal = document.createElement('div');
+        medal.className = 'medal';
+        medal.textContent = '100%';
+        target.prepend(medal);
+        if (firstShow && pendingFinale && motionAllowed() && !document.hidden) {
+          medal.classList.add('arrive');
+          clearConfetti = Celebration.burst(medal, 4);
+        }
         pendingFinale = false;
         if (firstShow) {
           const lvl = index + 1;
@@ -1516,7 +1544,7 @@ function library(error) {
 const input = document.createElement('input'); input.type = 'text'; input.inputMode = 'numeric'; input.pattern = '[0-9]+';
 
 function settings() {
-  const sandboxAllowed = !window.DeviceFeedback || typeof DeviceFeedback.isDebugBuild !== 'function' || DeviceFeedback.isDebugBuild();
+  const sandboxAllowed = sandboxEnabled && allowSandbox();
   panel('Settings & Accessibility', 'Preferences and privacy settings are saved locally on this device.', [['Done', () => { render(); terminal(true); }]], target => {
     const row = (text, el) => { const l = document.createElement('label'); l.textContent = text; l.append(el); target.append(l); };
     const select = document.createElement('select');
@@ -1606,6 +1634,7 @@ function settings() {
 }
 
 function shopModal() {
+  if (!purchaseMachine || !allowSandbox()) return;
   const pm = purchaseMachine;
   const ownedNames = Object.values(book.entitlements?.owned || {}).filter(r => r.state === 'owned').map(r => r.sku);
   panel('Shop & Purchases (Local Sandbox)', 'Sandbox test double for Play Billing flows. Production purchases require Play Console merchant credentials. Active entitlements: ' + (ownedNames.length ? ownedNames.join(', ') : 'None'), [
@@ -1928,7 +1957,7 @@ by('mode').onclick = () => panel('Choose a mode', 'Each mode keeps its own progr
   ['Classic · three lives', () => { book.mode = 'classic'; load(); }],
   ['Zen · unlimited lives', () => { book.mode = 'zen'; load(); }],
   ['Daily · same board all day (UTC)', () => { book.mode = 'daily'; load(); }],
-  ['Adventure · rules 2 mechanics chapters', () => { book.mode = 'adventure'; load(); }],
+  ['Adventure · locks, portals and more', () => { book.mode = 'adventure'; load(); }],
   ...['endless', 'flow', 'expert', 'art', 'timeattack', 'mastermind'].map(m => [modes[m], () => { book.mode = m; load(); }]),
   ['Puzzle workshop', workshop],
   ['Back', terminal]

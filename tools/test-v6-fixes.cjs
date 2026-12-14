@@ -16,6 +16,9 @@ describe('V6 surgical gameplay, hint, haptic & release-isolation fixes', () => {
   it('enforces explicit-only hints, idempotent hint count, victory back recovery, haptic guard, and release sandbox hiding', async () => {
     const b = await launch({ width: 390, height: 800, scale: 1, mobile: true });
     try {
+      // The default Cube campaign has no SVG arrows. Exercise Classic explicitly.
+      await b.wait('typeof load === "function" && typeof book !== "undefined"');
+      await b.js('close(); book.mode = "classic"; load(0);');
       await b.wait('document.querySelectorAll("#board [role=button]").length === 4');
 
       // 1. Removing arrow 0 without clicking Hint must NOT highlight any arrow with .breakthrough

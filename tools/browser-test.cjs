@@ -44,13 +44,28 @@ async function run(){
  const js=async expression=>{const r=await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text);return r.result.value;};
  async function wait(test,tries=80){for(let i=0;i<tries;i++){if(await js(test))return;await new Promise(r=>setTimeout(r,80));}throw Error('UI timeout '+test+' '+errors.join());}
  await send('Page.navigate',{url:'http://127.0.0.1:'+server.address().port+'/'});
- await wait("document.querySelectorAll('svg g').length===4",200);
+ await wait("typeof board !== 'undefined' && board?.isCube3D && !document.querySelector('#cubeCanvas').hidden",200);
+ const milestones=process.argv.includes('--milestones');
+ if(milestones){
+   const outDir=path.resolve(__dirname,'../docs/testing/evidence/audit003/celebrations');
+   fs.mkdirSync(outDir,{recursive:true});
+   await js('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(true))))');
+   fs.writeFileSync(path.join(outDir,'cube.png'),Buffer.from((await send('Page.captureScreenshot',{format:'png'})).data,'base64'));
+ }
+ await js("book.mode='classic';load(0)");
+ await wait("document.querySelectorAll('#board g[data-id]').length===4",200);
  async function click(id){await js("document.getElementById("+JSON.stringify(id)+").click()");}
  async function btn(name){await js("[...document.querySelectorAll('dialog button')].find(b=>b.textContent==="+JSON.stringify(name)+").click()");}
  async function tap(id){
   const [x,y]=await js('(()=>{const p=svg.createSVGPoint();[p.x,p.y]=point(board.arrows['+id+'].at(-1));const t=p.matrixTransform(svg.getScreenCTM());return [t.x,t.y];})()');
   await send('Input.dispatchMouseEvent',{type:'mousePressed',x,y,button:'left',clickCount:1});
   await send('Input.dispatchMouseEvent',{type:'mouseReleased',x,y,button:'left',clickCount:1});
+ }
+ if(milestones || process.argv.includes('--film')){
+   const exercise = milestones ? './test-celebrations.cjs' : './film-celebrations.cjs';
+   await require(exercise)({js,send,tap,click,btn,wait});
+   assert.deepEqual(errors,[]);
+   return;
  }
  await click('hint');assert.equal(await js("by('message').textContent.includes('clear')"),true);
  await tap(1);await tap(1);assert.equal(await js('state.lives'),2);await click('undo');assert.equal(await js('state.lives'),3);
