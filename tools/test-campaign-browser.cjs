@@ -78,6 +78,7 @@ async function browserCase(p, name, kind, run) {
   await p.send('Page.navigate', { url });
   await p.wait(`location.href === ${JSON.stringify(url)} && (${ready})`);
   assert.equal(await p.js(`matchMedia('(prefers-reduced-motion: reduce)').matches && __probe.installed`), true);
+  if (await p.js('board.isCube3D')) { await press(p,id('mode')); await press(p,action('Classic')); }
   try { return await run(p); }
   finally { assert.deepEqual(p.errors.slice(previousErrors), [], 'Uncaught browser errors'); }
 }
@@ -104,7 +105,7 @@ async function enterLevel(p, number) {
   await focus(p, field);
   await p.js(`${field}.select()`);
   await p.send('Input.insertText', { text: number });
-  await press(p, action('Open puzzle'));
+  await press(p, action('Open level'));
 }
 async function library(p, number) {
   await press(p, id('library'));
@@ -128,7 +129,7 @@ async function current(p, level, mode = 'classic') {
   })`);
   const profile = JSON.parse(ui.raw);
   assert.equal(profile.schemaDigest, Journal.checksum(profile));
-  assert.equal(ui.title, 'Puzzle ' + level);
+  assert.equal(ui.title, 'Level ' + level);
   assert.equal(profile.mode, mode);
   assert.ok(ui.mode.toLowerCase().startsWith(mode));
   const session = profile.sessions[mode];
@@ -227,16 +228,16 @@ async function pinned(p) {
   assert.deepEqual(retry.ui.visible, [0, 1, 2, 3]);
   for (let i = 0; i < 3; i++) await press(p, arrow(0));
   assert.equal((await current(p, '1002')).ui.dialog, 'Out of lives');
-  await press(p, action('Continue in Zen mode'));
+  await press(p, action('Retry puzzle'));
   await reload(p);
-  const zen = await current(p, '1002', 'zen');
-  assert.equal(zen.session.boardSig, sig);
-  assert.deepEqual(zen.session.attempts, []);
-  assert.equal(zen.ui.lives, 'Unlimited lives');
-  assert.deepEqual(zen.ui.visible, [0, 1, 2, 3]);
+  const afterRetry = await current(p, '1002');
+  assert.equal(afterRetry.session.boardSig, sig);
+  assert.deepEqual(afterRetry.session.attempts, []);
+  assert.equal(afterRetry.ui.lives, '3 lives');
+  assert.deepEqual(afterRetry.ui.visible, [0, 1, 2, 3]);
   assert.deepEqual(await p.js('__probe.main'), []);
   return { candidate: candidate.hash, simulatedOldRevision: old.hash, reloadedAttempts: restored.session.attempts,
-    reloadedVisibleArrows: restored.ui.visible, reloadedLives: restored.ui.lives, retry: retry.hash, zenAfterReload: zen.hash,
+    reloadedVisibleArrows: restored.ui.visible, reloadedLives: restored.ui.lives, retry: retry.hash, retryAfterReload: afterRetry.hash,
     generator: 'Unavailable during pinned loads; Worker disabled' };
 }
 
@@ -250,7 +251,7 @@ async function exactDecimal(p) {
   for (const text of rejected) {
     await enterLevel(p, text);
     const unchanged = await current(p, '9007199254740993');
-    assert.equal(unchanged.ui.dialog, 'Puzzle library');
+    assert.equal(unchanged.ui.dialog, 'Classic levels');
     assert.equal(unchanged.hash, direct.hash);
     assert.match(await p.js(`document.querySelector('#sheet[open] p').textContent`), /whole puzzle number/i);
   }
@@ -315,7 +316,7 @@ async function stale(p) {
   assert.equal(after.ui.dialog, 'Board cleared', 'Stale Next dismissed the current victory dialog');
   await press(p, action('Next puzzle'));
   assert.equal((await current(p, '1002')).ui.dialog, null);
-  return { old: 'Puzzle 1000', currentVictoryPreserved: 'Puzzle 1001', currentNextOpened: 'Puzzle 1002' };
+  return { old: 'Level 1000', currentVictoryPreserved: 'Level 1001', currentNextOpened: 'Level 1002' };
 }
 
 async function main() {

@@ -36,8 +36,11 @@ public class CampaignProgressionTest {
             context.getPackageName().matches("(?:studio\\.arrowpuzzle\\.game|com\\.arrowpuzzlee\\.app)\\.v503probe[0-9a-f]{12}"));
         try (ActivityScenario<MainActivity> activity = ActivityScenario.launch(new Intent(context, MainActivity.class))) {
             scenario = activity;
+            await("typeof board !== 'undefined' && !!board");
+            click("#mode");
+            dialogButton("Classic");
             ready();
-            assertEquals("Puzzle 01", text("#title"));
+            assertEquals("Level 1", text("#title"));
             assertTrue(text("#mode").startsWith("Classic"));
             openPuzzle("1000");
             assertTrue(js(SAVE + ".sessions.classic.index === 999").getBoolean("v"));
@@ -105,12 +108,12 @@ public class CampaignProgressionTest {
     private void openPuzzle(String level) throws Exception {
         click("#library");
         js("document.querySelector('dialog[open] input').value = " + JSONObject.quote(level));
-        dialogButton("Open puzzle");
+        dialogButton("Open level");
         assertPuzzle(level);
     }
 
     private void assertPuzzle(String level) throws Exception {
-        assertEquals("Puzzle " + level, text("#title"));
+        assertEquals("Level " + level, text("#title"));
         assertTrue(text("#mode").startsWith("Classic"));
     }
 

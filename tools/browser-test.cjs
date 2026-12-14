@@ -52,7 +52,7 @@ async function run(){
    await js('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(true))))');
    fs.writeFileSync(path.join(outDir,'cube.png'),Buffer.from((await send('Page.captureScreenshot',{format:'png'})).data,'base64'));
  }
- await js("book.mode='classic';load(0)");
+ await click('mode'); await btn('Classic');
  await wait("document.querySelectorAll('#board g[data-id]').length===4",200);
  async function click(id){await js("document.getElementById("+JSON.stringify(id)+").click()");}
  async function btn(name){await js("[...document.querySelectorAll('dialog button')].find(b=>b.textContent==="+JSON.stringify(name)+").click()");}
@@ -60,6 +60,10 @@ async function run(){
   const [x,y]=await js('(()=>{const p=svg.createSVGPoint();[p.x,p.y]=point(board.arrows['+id+'].at(-1));const t=p.matrixTransform(svg.getScreenCTM());return [t.x,t.y];})()');
   await send('Input.dispatchMouseEvent',{type:'mousePressed',x,y,button:'left',clickCount:1});
   await send('Input.dispatchMouseEvent',{type:'mouseReleased',x,y,button:'left',clickCount:1});
+ }
+ if(process.argv.includes('--minimal')){
+   await require('./test-minimal.cjs')({js,send,tap,click,btn,wait});
+   assert.deepEqual(errors,[]); return;
  }
  if(milestones || process.argv.includes('--film')){
    const exercise = milestones ? './test-celebrations.cjs' : './film-celebrations.cjs';
@@ -89,11 +93,11 @@ async function run(){
  assert.equal(await js("by('sheetTitle').textContent"),'Board cleared');await btn('Next puzzle');
  await click('settings');await js("const sel=document.querySelector('dialog select');sel.value='night';sel.onchange()");await btn('Done');
  assert.equal(await js('document.body.dataset.theme'),'night');
- await click('mode');await btn('Zen · unlimited lives');await tap(1);assert.equal(await js('state.lives'),3);
- await click('mode');await btn('Daily · same board all day (UTC)');assert.equal(await js("by('title').textContent"),'Daily puzzle');
+ await js("book.mode='zen';load(0)");await tap(1);assert.equal(await js('state.lives'),3);
+ await js("book.mode='daily';load()");assert.equal(await js('book.mode'),'daily');await click('mode');await btn('Classic');
  await click('settings');await js("document.querySelector('dialog select').value='light';document.querySelector('dialog select').onchange()");await btn('Done');
- await click('library');await js("document.querySelector('dialog input').value=42");await btn('Open puzzle');
- await wait("by('title').textContent==='Puzzle 42'");await js("document.activeElement.blur()");
+ await click('library');await js("document.querySelector('dialog input').value=42");await btn('Open level');
+ await wait("by('title').textContent==='Level 42'");await js("document.activeElement.blur()");
  const pic=await send('Page.captureScreenshot',{format:'png'});fs.writeFileSync(path.join(out,'gameplay.png'),Buffer.from(pic.data,'base64'));
  for(const [width,height] of [[320,568],[800,1280],[800,390]]){await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:true});assert.ok(await js('document.documentElement.scrollWidth<=innerWidth'));}
  // Touch cancel, pinch and empty input must preserve the entire session.
@@ -114,15 +118,15 @@ async function run(){
  assert.equal(await js('index'),previous.sessions[previous.mode].index);
  assert.deepEqual(await js('book.wins'),previous.wins);
  if(await js('state.paused'))await btn('Resume');
- await click('mode');await btn('Endless');
+ await js("book.mode='endless';load()");
  const tier=await js('endlessTier');
  await js("book.prefs.reduced=true;for(let i=0;i<board.arrows.length;i++)act(Engine.hint(board,state))");
  await btn('Next puzzle');
  assert.equal(await js('endlessTier'),Math.min(4,tier+1));
  const nextBoard=await js('JSON.stringify(board.arrows)');
  await js('load()');assert.equal(await js('JSON.stringify(board.arrows)'),nextBoard);
- await click('mode');await btn('Silhouettes');assert.equal(await js('Workshop.valid(board)'),true);
- await click('mode');await btn('Puzzle workshop');
+ await js("book.mode='art';load()");assert.equal(await js('Workshop.valid(board)'),true);
+ await js('workshop()');
  await js("document.querySelector('textarea').value=JSON.stringify({rules:1,n:4,paths:[[0,1],[3,2]]})");
  await btn('Play this puzzle');assert.ok((await js("document.querySelector('dialog').textContent")).includes('no complete solution'));
  await js("document.querySelector('textarea').value=JSON.stringify({rules:1,n:3,name:'Turn',paths:[[0,3,4]]})");

@@ -365,7 +365,7 @@ const Cube3D = (() => {
     { level: 5, themeId: 'cables', name: 'Untangle 3D',     n: 4, count: 16, seed: 5059 }
   ];
 
-  function getLevel(index, skinOverride = 'auto') {
+  function getLevel(index, skinOverride = 'auto', legacy = false) {
     const themeOrder = THEMES.map(t => t.id);
     if (index < SHOWCASE_SPECS.length) {
       const sp = SHOWCASE_SPECS[index];
@@ -377,8 +377,12 @@ const Cube3D = (() => {
       ? skinOverride
       : themeOrder[index % themeOrder.length];
     const tInfo = THEMES.find(t => t.id === themeId) || THEMES[0];
-    const n = 4;
-    const count = Math.min(24, 15 + Math.floor((index - 4) * 1.1));
+    // Keep the introductory sequence stable. Grow the face and occupancy in stages.
+    const band = legacy || index < 20 ? 0 : index < 60 ? 1 : 2;
+    const n = 4 + band;
+    const count = band === 0 ? Math.min(24, 15 + Math.floor((index - 4) * 1.1))
+      : band === 1 ? 26 + Math.floor((index - 20) / 4)
+      : Math.min(54, 38 + Math.floor((index - 60) / 6));
     return generate(7100 + index * 97, n, count, themeId, tInfo.title);
   }
 
@@ -531,19 +535,14 @@ const Cube3D = (() => {
         if (c0.f !== c1.f) {
           const p1 = cellPoint3D(c1, n, height);
           const n1 = FACES[c1.f].N;
-          const steps = 8;
-          const eAxis = cross(n0, n1);
-          const sharedCoord = 0.5 * dot(add(p0, p1), eAxis);
-          const edgeCorner = add(scale(add(n0, n1), 1.0 + height), scale(eAxis, sharedCoord));
-          for (let s = 1; s < steps; s++) {
-            const t = s / steps, it = 1 - t;
-            const nMix = norm(lerp3(n0, n1, t));
-            const bez = [
-              it * it * p0[0] + 2 * it * t * edgeCorner[0] + t * t * p1[0],
-              it * it * p0[1] + 2 * it * t * edgeCorner[1] + t * t * p1[1],
-              it * it * p0[2] + 2 * it * t * edgeCorner[2] + t * t * p1[2]
-            ];
-            pushPt(bez, nMix);
+          // Follow the actual bevel instead of cutting through the solid corner.
+          const eAxis = cross(n0,n1);
+          const edge = scale(eAxis,0.5 * dot(add(p0,p1), eAxis));
+          const center = add(edge,scale(add(n0,n1),0.94));
+          for (let j = 0; j <= 10; j++) {
+            const angle = Math.PI * j / 20;
+            const nr = add(scale(n0,Math.cos(angle)),scale(n1,Math.sin(angle)));
+            pushPt(add(center,scale(nr,height + 0.06)),nr);
           }
           pushPt(p1, n1);
           if (i === raw.length - 2) {
@@ -585,8 +584,8 @@ const Cube3D = (() => {
     const extPts = sp.pts.slice();
     const extNormals = sp.normals.slice();
     const tail = extPts.at(-1);
-    const totalExit = 2.4;
-    const steps = 16;
+    const totalExit = 8.0;
+    const steps = 56;
     for (let s = 1; s <= steps; s++) {
       extPts.push(add(tail, scale(sp.exitDir, (s / steps) * totalExit)));
       extNormals.push(sp.headNormal);
@@ -910,6 +909,25 @@ const Cube3D = (() => {
 
     const pts = sp.pts, normals = sp.normals;
     if (pts.length < 2) return mb.finish();
+    // Thin graded contact bands lie on the face under each static piece.
+    // Keep them out of the dynamic mesh so they never travel off the cube.
+    if (sp.contact) {
+      const faceColor = hexToRgb01(theme.cubeTop);
+      const width = unitS * (theme.id === 'trains' ? 0.31 : 0.24);
+      for (let i = 1; i < pts.length; i++) {
+        const nr = normals[i];
+        if (dot(nr,normals[i-1]) < 0.9999) continue;
+        const project = p => add(p, scale(nr,1.001 - dot(p,nr)));
+        const a = project(pts[i-1]), b = project(pts[i]);
+        const side = norm(cross(nr,sub(b,a)));
+        for (const sign of [-1,1]) {
+          const v = scale(side,sign * width);
+          const taper = t => theme.id === 'snakes' ? Math.min(1, 0.36 + 1.83 * t / (pts.length - 1)) : 1;
+          mb.addQuad(a,b,add(b,scale(v,taper(i))),add(a,scale(v,taper(i-1))),nr,faceColor,[30,0,0,1.0],
+            [0,0],[0,0],[0,0],[0,0],0.58);
+        }
+      }
+    }
     const origin = pts.at(-1), N = sp.headNormal, T = sp.exitDir, B = norm(cross(N, T));
 
     if (theme.id === 'snakes') {
@@ -939,7 +957,7 @@ const Cube3D = (() => {
           let vc = mixRgb01(cTop, dorsalDark, topMark * 0.42);
           vc = mixRgb01(vc, bellyCol, bellyMix);
           const ao = Math.max(0.42, Math.min(1.0, 0.78 + sa * 0.26));
-          ring.push([ca * rx, sa * ry, [ca, sa], vc, [mat[0], mat[1], mat[2], ao], k / N_RING]);
+          ring.push([ca * rx, sa * ry - R * 0.72 * (1 - taper), [ca, sa], vc, [mat[0], mat[1], mat[2], ao], k / N_RING]);
         }
         return ring;
       }, true, true);
@@ -970,9 +988,9 @@ const Cube3D = (() => {
 
       // Realistic Glossy Amber Reptilian Eyes with Vertical Slit Pupils + Subtle Nostrils (no blocky boxes!)
       for (const sgn of [-1, 1]) {
-        const ePos = mb.toW(origin, T, B, N, hl * 0.34, sgn * hw * 0.64, hh * 0.46);
+        const ePos = mb.toW(origin, T, B, N, hl * 0.34, sgn * hw * 0.78, hh * 0.63);
         mb.addSphere(ePos, hw * 0.24, 8, 10, [0.98, 0.78, 0.18], [120, 1.15, 0.12, 1.0]);
-        const pPos = mb.toW(origin, T, B, N, hl * 0.42, sgn * hw * 0.72, hh * 0.49);
+        const pPos = mb.toW(origin, T, B, N, hl * 0.41, sgn * hw * 0.90, hh * 0.81);
         mb.addSphere(pPos, hw * 0.14, 6, 8, [0.03, 0.03, 0.04], [120, 1.1, 0, 1.0], [0.50, 0.8, 1.35], N, T, B, N);
       }
       // Subtle Crimson Forked Tongue tucked cleanly beneath snout
@@ -1184,8 +1202,8 @@ const Cube3D = (() => {
 
     void main() {
       vec3 N = normalize(vNormal);
-      if (!gl_FrontFacing) N = -N;
       vec3 V = normalize(-vViewPos);
+      if (dot(N,V) < 0.0) N = -N;
 
       vec3 col = vColor;
 
@@ -1224,7 +1242,7 @@ const Cube3D = (() => {
       float spec = pow(max(dot(N, H1), 0.0), max(2.0, vMat.x)) * vMat.y;
       float fresnel = pow(1.0 - max(dot(N, V), 0.0), 2.8);
 
-      vec3 ambient = col * (0.34 * vMat.w);
+      vec3 ambient = col * mix(vec3(0.26,0.28,0.32),vec3(0.47,0.49,0.52),N.y*0.5+0.5) * vMat.w;
       vec3 diffuse = col * (ndl1 * 0.70 + ndl2 * 0.22) * vMat.w;
       vec3 rim = mix(vec3(0.80, 0.90, 1.0), col, 0.45) * fresnel * ((uThemeMode == 1 && vMat.x > 80.0) ? 0.56 : 0.16);
       vec3 emissive = col * vMat.z;
@@ -1294,13 +1312,13 @@ const Cube3D = (() => {
     let dpr = 1, cssW = 360, cssH = 360;
     let hitCache = [];
 
-    function uploadMesh(mesh, dynamic = false) {
+    function uploadMesh(mesh, dynamic = false, reuse = null) {
       if (!gl || !mesh.idx.length) return null;
       const usage = dynamic ? gl.DYNAMIC_DRAW : gl.STATIC_DRAW;
-      const vbo = gl.createBuffer();
+      const vbo = reuse?.vbo || gl.createBuffer();
       gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
       gl.bufferData(gl.ARRAY_BUFFER, mesh.verts, usage);
-      const ibo = gl.createBuffer();
+      const ibo = reuse?.ibo || gl.createBuffer();
       gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibo);
       gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, mesh.idx, usage);
       return { vbo, ibo, count: mesh.idx.length };
@@ -1338,6 +1356,7 @@ const Cube3D = (() => {
       spines = [];
       for (let i = 0; i < board.pieces.length; i++) {
         const sp = buildSmoothSpine3D(board.pieces[i], board.n, hOff);
+        sp.contact = true;
         spines.push(sp);
         pieceGpus.push(uploadMesh(buildPieceMeshFromSpine(sp, board.n, theme, pieceColors[i], i)));
       }
@@ -1384,6 +1403,13 @@ const Cube3D = (() => {
 
     function updateState(newState, opts = {}) {
       state = newState;
+      for (const [id,fl] of flights) {
+        if (state.live[id] || state.paused) {
+          disposeMesh(fl.gpu);
+          flights.delete(id);
+          particles.length = 0;
+        }
+      }
       if (opts.themeId && opts.themeId !== theme.id) {
         theme = THEMES.find(t => t.id === opts.themeId) || theme;
         if (board) { pieceColors = assignColors(board, theme); rebuildGpuScene(); }
@@ -1404,10 +1430,10 @@ const Cube3D = (() => {
     function triggerFlight(id) {
       if (!spines[id]) return;
       const travel = prepareTravel3D(spines[id]);
-      flights.set(id, { start: performance.now(), dur: 520, travel, color: pieceColors[id], gpu: null });
+      flights.set(id, { start: null, dur: 570, travel, color: pieceColors[id], gpu: null });
       const hp = spines[id].pts.at(-1);
       const col = hexToRgb01(pieceColors[id].top);
-      const count = theme.id === 'jelly' ? 12 : 10;
+      const count = theme.id === 'jelly' ? 5 : 3;
       for (let i = 0; i < count; i++) {
         const a = (i / count) * Math.PI * 2 + Math.random() * 0.4;
         const spd = 0.8 + Math.random() * 1.4;
@@ -1514,15 +1540,15 @@ const Cube3D = (() => {
           if (!state.live[id] && !fl) continue;
 
           if (fl) {
+            fl.start ??= now;
             const f = Math.min(1, (now - fl.start) / fl.dur);
             if (f >= 1) { disposeMesh(fl.gpu); flights.delete(id); continue; }
             const ease = f * f * (2.1 - 1.1 * f);
-            const dist = ease * (fl.travel.bodyLen + 1.5);
+            const dist = ease * (fl.travel.bodyLen + 2.2);
             const waveAmp = theme.id === 'snakes' ? 0.024 : theme.id === 'jelly' ? 0.015 : 0;
             const unplugLift = theme.id === 'cables' ? Math.sin(Math.min(1, f * 4.5) * Math.PI) * 0.045 : 0;
-            const curSp = fl.travel.sample(dist, waveAmp, f * 20.0, unplugLift);
-            disposeMesh(fl.gpu);
-            fl.gpu = uploadMesh(buildPieceMeshFromSpine(curSp, board.n, theme, fl.color, id), true);
+            const curSp = fl.travel.sample(dist, waveAmp * Math.sin(f * Math.PI), f * 20.0, unplugLift);
+            fl.gpu = uploadMesh(buildPieceMeshFromSpine(curSp, board.n, theme, fl.color, id), true, fl.gpu);
             const alpha = Math.max(0, 1 - Math.max(0, f - 0.62) / 0.38);
             gl.uniform4f(locs.uAnim, 0, 0, 1, 0);
             gl.uniform3f(locs.uExitDir, 0, 0, 1);

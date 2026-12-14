@@ -22,19 +22,25 @@ const Celebration = (() => {
     oscillator.type = 'sine';
     envelope.gain.setValueAtTime(0.0001, ctx.currentTime);
     notes.forEach((midi, i) => {
-      const at = start + i * 0.093;
-      const release = i === notes.length - 1 ? 0.22 : 0.082;
-      oscillator.frequency.setValueAtTime(440 * 2 ** ((midi - 69) / 12), at);
+      const at = start + i * 0.119;
+      const release = i === notes.length - 1 ? 0.32 : 0.112;
+      oscillator.frequency.setValueAtTime(440 * 2 ** ((midi - 74) / 12), at);
       envelope.gain.setValueAtTime(0.0001, at);
-      envelope.gain.exponentialRampToValueAtTime(0.11, at + 0.009);
+      envelope.gain.exponentialRampToValueAtTime(0.074, at + 0.018);
       envelope.gain.exponentialRampToValueAtTime(0.0001, at + release);
     });
     oscillator.connect(envelope);
     envelope.connect(output);
     oscillator.onended = () => { oscillator.disconnect(); envelope.disconnect(); };
     oscillator.start(start);
-    oscillator.stop(start + (notes.length - 1) * 0.093 + 0.24);
-    return () => { envelope.disconnect(); try { oscillator.stop(); } catch {} };
+    oscillator.stop(start + (notes.length - 1) * 0.119 + 0.34);
+    return () => {
+      const now = ctx.currentTime;
+      if (envelope.gain.cancelAndHoldAtTime) envelope.gain.cancelAndHoldAtTime(now);
+      else envelope.gain.cancelScheduledValues(now);
+      envelope.gain.linearRampToValueAtTime(0,now+0.025);
+      try { oscillator.stop(now+0.03); } catch {}
+    };
   }
 
   function burst(host, step) {

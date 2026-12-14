@@ -77,7 +77,7 @@ describe('Stage 07 Replay Debugger Diff, Usability Diagnostics, & Adaptive Evalu
       await send('Page.navigate', { url: 'http://127.0.0.1:' + server.address().port + '/' });
       for (let i = 0; i < 60 && !(await js('document.querySelectorAll("#board [role=button]").length > 0')); i++) await new Promise(r => setTimeout(r, 80));
 
-      await js(`by('studioBtn').click()`);
+      await js(`book.mode='classic';load(0);openStudio('solver')`);
       await js(`[...document.querySelectorAll('dialog button')].find(b=>b.textContent==='Replay Debugger').click()`);
       await js(`[...document.querySelectorAll('dialog button')].find(b=>b.textContent==='Find First Divergence').click()`);
       const diffTxt = await js(`document.querySelectorAll('dialog textarea')[3].value`);

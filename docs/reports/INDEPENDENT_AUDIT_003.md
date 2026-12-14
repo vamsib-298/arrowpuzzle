@@ -1,5 +1,7 @@
 # Independent audit 003 · 14 December 2026
 
+> See [the simplified release recheck](MINIMAL_ANDROID.md) for the latest package hashes and player-facing changes. The results below describe the earlier build.
+
 **READY_FOR_INTERNAL_TESTING** for offline evaluation. This pass reviewed the existing product at 123449a and committed the interface and sandbox changes at 675ca42. The working tree already contained 1.0.10 versioning and revised launcher artwork. Both were used in the packages and remain outside the source commit. Do not expect a clean checkout of that commit alone to reproduce the package hashes.
 
 ## Scope and evidence

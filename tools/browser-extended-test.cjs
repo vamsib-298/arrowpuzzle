@@ -100,7 +100,7 @@ async function run() {
   await btn('Next puzzle');
 
   // 3. Test Adventure mode (rules 2: Rotating arrow in Chapter 4!)
-  await click('mode'); await btn('Adventure · locks, portals and more');
+  await js("book.mode='adventure';load()");
   assert.equal(await js('book.mode'), 'adventure');
   // Jump to Ch 4-1 (index 6 = Rotating arrow) and solve using Mechanics hint loop!
   await js('load(6)');
@@ -122,7 +122,7 @@ async function run() {
 
   // 4. Test Interactive Studio (Visual Editor, Solver Graph, Gen Lab, Replay Debugger)
   await js('close()');
-  await click('studioBtn');
+  await js("openStudio('solver')");
   await wait('document.querySelector("dialog[open]") !== null');
   const studioPic = await send('Page.captureScreenshot', { format: 'png' });
   fs.writeFileSync(path.join(out, 'chromium-studio.png'), Buffer.from(studioPic.data, 'base64'));
@@ -135,19 +135,19 @@ async function run() {
   await btn('Close');
 
   // 5. Test Achievements, Guide Tutorial, Time Attack, Mastermind, Font Scaling & Contrast Theme
-  await click('achievementsBtn');
+  await js('achievementsModal()');
   assert.ok((await js('document.querySelector("dialog").textContent')).includes('First Exit'));
   await btn('Back');
 
-  await click('guide');
+  await click('settings'); await btn('How to play');
   assert.ok((await js('document.querySelector("dialog").textContent')).includes('Clear Exits'));
   await btn('Skip tutorial');
 
-  await click('mode'); await btn('Time Attack'); assert.equal(await js('book.mode'), 'timeattack');
-  await click('mode'); await btn('Mastermind'); assert.equal(await js('book.mode'), 'mastermind');
+  await js("book.mode='timeattack';load()"); assert.equal(await js('book.mode'), 'timeattack');
+  await js("book.mode='mastermind';load()"); assert.equal(await js('book.mode'), 'mastermind');
 
   // Expert mode + Minimap overview pan isolation + Custom Text Puzzle Studio tab
-  await click('mode'); await btn('Expert');
+  await js("book.mode='expert';load()");
   assert.equal(await js('book.mode'), 'expert');
   assert.ok(await js('board.n >= 12 && by("minimap").hasAttribute("hidden")')); // Hidden at 1x to prevent arrow occlusion!
   await click('fit');
@@ -160,12 +160,12 @@ async function run() {
   await send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
   assert.equal(await js('state.serial'), expSerialBefore);
   assert.ok(await js('cam.x < 0'), 'Expected cam.x < 0, got ' + await js('JSON.stringify(cam)'));
-  await click('studioBtn');
+  await js("openStudio('solver')");
   await btn('Text Puzzle');
   await btn('Play Text Puzzle');
   assert.equal(await js('book.mode'), 'custom');
   assert.ok((await js('board.arrows.length')) >= 2);
-  await click('mode'); await btn('Classic · three lives');
+  await click('mode'); await btn('Classic');
 
   await click('settings');
   await js("const sels = document.querySelectorAll('dialog select'); sels[0].value='contrast'; sels[0].onchange(); sels[1].value='xlarge'; sels[1].onchange();");

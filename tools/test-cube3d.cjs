@@ -6,8 +6,8 @@ const { launch } = require('../research/lib/cdp.cjs');
 const Cube3D = require('../app/src/main/assets/cube3d.js');
 
 async function run() {
-  // 1. Unit-verify Cube3D topology, cross-face wrapping, and 100% solvability for Levels 1-20
-  for (let i = 0; i < 20; i++) {
+  // 1. Unit-verify Cube3D topology, cross-face wrapping, and 100% solvability for Levels 1-200
+  for (let i = 0; i < 200; i++) {
     const b = Cube3D.getLevel(i);
     assert.equal(b.isCube3D, true);
     const facesUsed = new Set(b.pieces.flatMap(p => p.cells.map(c => c.f)));
@@ -109,7 +109,7 @@ async function run() {
     assert.equal(postCount, snapLvl1.total - 1);
 
     assert.deepEqual(b.errors, []);
-    console.log('PASS Cube3D topology, solver (Levels 1-20), 6-face render, smooth drag orbit, hint focus, path-following flight, front-face picking, solve -> Next puzzle, and all 5 Gen-Z themes!');
+    console.log('PASS Cube3D topology, solver (Levels 1-200), 6-face render, smooth drag orbit, hint focus, path-following flight, front-face picking, solve -> Next puzzle, and all 5 Gen-Z themes!');
   } finally {
     await b.close();
   }

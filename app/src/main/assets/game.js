@@ -4,6 +4,7 @@ const storageKey = 'arrow-atlas-1', unit = 28, pad = 15;
 const modes = {
   cube3d: '3D Cube',
   classic: 'Classic',
+  normal: 'Normal',
   zen: 'Zen',
   daily: 'Daily',
   endless: 'Endless',
@@ -13,7 +14,7 @@ const modes = {
   adventure: 'Adventure',
   timeattack: 'Time Attack',
   mastermind: 'Mastermind',
-  custom: 'Workshop'
+  custom: 'My puzzle'
 };
 const themes = { light: 'Paper', night: 'Night', contrast: 'High contrast', neon: 'Neon', pastel: 'Pastel', nature: 'Nature' };
 const defaults = {
@@ -40,7 +41,8 @@ const defaults = {
     cubeSkin: 'auto',
     thick: false,
     assist: true,
-    quiet: true,
+    quiet: false,
+    timed: false,
     ambient: false,
     haptic: false,
     reduced: false,
@@ -189,6 +191,10 @@ function migrateBook(data) {
     try { out.custom = Workshop.decode(JSON.stringify(data.custom)); }
     catch { damaged = true; }
   }
+  if (!['classic','normal','cube3d','custom'].includes(out.mode)) {
+    if (out.mode === 'timeattack') out.prefs.timed = true;
+    out.mode = 'classic';
+  }
   if (out.mode === 'custom' && !out.custom) { out.mode = 'classic'; damaged = true; }
   return out;
 }
@@ -252,7 +258,8 @@ const pointers = new Map();
 let gesture = null, lastTap = null, endlessTier = 1, boardHints = 0, boardRetries = 0, activeShapeName = '', activeDna = null;
 
 function today() { return new Date().toISOString().slice(0, 10); }
-function key() { return book.mode === 'daily' ? 'daily/' + today() : book.mode; }
+function timed() { return book.prefs.timed || book.mode === 'timeattack'; }
+function key() { if (book.prefs.timed) return 'timed/' + book.mode; return book.mode === 'daily' ? 'daily/' + today() : book.mode; }
 function dailyIndex() { return Math.floor(Date.parse(today() + 'T00:00:00Z') / 86400000) % LEVELS.length; }
 function adventureLevels() { return Studio.ADVENTURE_CHAPTERS.flatMap((c, ci) => c.levels.map((l, li) => ({ ...l, chapter: c, chapterIdx: ci, levelIdx: li }))); }
 
@@ -326,7 +333,7 @@ function save() {
     attempts,
     cam,
     paused: state.paused,
-    timeLeft: book.mode === 'timeattack' ? timeLeft : undefined
+    timeLeft: timed() ? timeLeft : undefined
   };
   if (book.mode === 'endless') {
     book.sessions[sessionKey].tier = endlessTier;
@@ -343,7 +350,7 @@ function save() {
       if (!book.dailyDates.includes(d)) book.dailyDates.push(d);
       grantReward('daily:' + d, 40, { date: d });
     }
-    if (book.mode === 'art' && activeShapeName) {
+    if (firstWin && book.mode === 'art' && activeShapeName) {
       book.silhouettes[activeShapeName] = (book.silhouettes[activeShapeName] || 0) + 1;
       grantReward('shape:' + activeShapeName, 35, { shape: activeShapeName });
     }
@@ -359,7 +366,7 @@ function save() {
 
 function unlimited() { return ['zen', 'flow'].includes(book.mode); }
 function stream() { return ['cube3d', 'endless', 'flow', 'expert', 'art', 'timeattack', 'mastermind'].includes(book.mode); }
-function campaignMode() { return book.mode === 'classic' || book.mode === 'zen'; }
+function campaignMode() { return ['classic','normal','zen'].includes(book.mode); }
 function studioSeed(offset) {
   return ((campaignMode() && index >= Campaign.packaged ? Campaign.describe(index).seed : index) + offset) >>> 0;
 }
@@ -436,16 +443,23 @@ function getBoard(warm) {
 function stopTimer() { clearInterval(timerInterval); timerInterval = 0; }
 function startTimer() {
   stopTimer();
-  if (book.mode !== 'timeattack' || Engine.status(state) !== 'playing') return;
+  if (!timed() || Engine.status(state) !== 'playing') return;
+  if (timeLeft === 0) return;
   timerInterval = setInterval(() => {
-    if (sheet.open || state.paused || Engine.status(state) !== 'playing') return;
+    if (document.hidden || sheet.open || state.paused || Engine.status(state) !== 'playing') return;
     timeLeft = Math.max(0, timeLeft - 1);
     updateMetaBadge();
-    if (timeLeft === 0) {
-      stopTimer();
-      panel('Time expired', '90-second Time Attack finished. Try again or continue in Classic.', [['Retry Time Attack', restart], ['Switch to Classic', () => { book.mode = 'classic'; load(); }]]);
-    }
+    if (timeLeft === 0) expired();
   }, 1000);
+}
+function expired() {
+  stopTimer();
+  save();
+  panel('Time is up', 'Try this level again or play without a timer.', [
+    ['Try again', restart],
+    ['Play untimed', () => { book.prefs.timed = false; load(book.sessions[key()]?.index === index ? undefined : index); }],
+    ['Levels', () => library()]
+  ]);
 }
 
 function load(override, carry) {
@@ -515,6 +529,12 @@ function load(override, carry) {
       } catch { revisionOk = false; damaged = true; }
     }
   }
+  // Preserve the original geometry of a saved Cube when its difficulty band changes.
+  if (board.isCube3D && override === undefined && saved?.boardSig && saved.boardSig !== boardSignature(board)) {
+    const previous = Cube3D.getLevel(index, book.prefs.cubeSkin, true);
+    if (saved.boardSig === boardSignature(previous)) board = previous;
+    else { revisionOk = false; damaged = true; }
+  }
   activeCubeSkin = board.isCube3D ? board.themeId : 'snakes';
   boardComps = (board.isCube3D || board.rules === 2) ? [] : Engine.components(board).filter(g => g.length >= 2);
   activeDna = (board.isCube3D || board.rules === 2) ? null : PuzzleDNA.extract(board);
@@ -522,7 +542,7 @@ function load(override, carry) {
   cam = { z: 1, x: 0, y: 0 };
   mark = -1;
   viewMessage = '';
-  timeLeft = (override === undefined && Number.isInteger(saved?.timeLeft)) ? saved.timeLeft : 90;
+  timeLeft = (override === undefined && Number.isInteger(saved?.timeLeft) && saved.timeLeft >= 0 && saved.timeLeft <= 90) ? saved.timeLeft : 90;
   cmdLog.length = 0;
 
   if (override === undefined && saved && revisionOk) {
@@ -540,7 +560,7 @@ function load(override, carry) {
         const restoredQuarter = saved.highestQuarter;
         highestQuarter = Math.max(Celebration.quarter(state.live),
           Number.isInteger(restoredQuarter) && restoredQuarter >= 0 && restoredQuarter <= 4 ? restoredQuarter : 0);
-        if (saved.paused === true) command('pause');
+        if (saved.paused === true && !(timed() && timeLeft === 0)) command('pause');
       }
     } catch {
       state = startGame(board, unlimited() ? 'zen' : book.mode);
@@ -981,32 +1001,27 @@ function drawBoard(skipCamUpdate = false) {
 
 function updateMetaBadge() {
   const pill = by('metaBadge');
-  if (book.mode === 'cube3d') {
-    const th = Cube3D.THEMES.find(t => t.id === activeCubeSkin) || Cube3D.THEMES[0];
-    pill.textContent = th.badge;
+  if (timed()) {
+    pill.textContent = Math.floor(timeLeft / 60) + ':' + String(timeLeft % 60).padStart(2, '0');
+    pill.classList.toggle('urgent', timeLeft <= 10);
     return;
   }
-  if (book.mode === 'timeattack') { pill.textContent = timeLeft + 's'; return; }
   if (book.mode === 'expert') { pill.textContent = 'Expert · ' + board.n + '×' + board.n; return; }
   if (book.mode === 'art' && activeShapeName) { pill.textContent = activeShapeName; return; }
   if (book.mode === 'adventure' && board.chapter) { pill.textContent = board.chapter.id.toUpperCase(); return; }
-  if (book.mode === 'classic' && LEVELS[index]?.family) { pill.textContent = LEVELS[index].family; return; }
+
   pill.textContent = '';
 }
 
 function render() {
   document.documentElement.dataset.font = book.prefs.fontScale;
   document.body.dataset.theme = book.prefs.theme;
-  if (window.DeviceFeedback?.setThemeMode) DeviceFeedback.setThemeMode(!['night', 'neon'].includes(book.prefs.theme));
+  document.body.classList.toggle('mono', book.mode === 'normal');
+  if (window.DeviceFeedback?.setThemeMode) DeviceFeedback.setThemeMode(book.mode === 'normal' || !['night', 'neon'].includes(book.prefs.theme));
   updateAmbient();
   const mode = book.mode, remaining = state.live.filter(Boolean).length;
   const isCube = Boolean(board?.isCube3D);
-  const cubeTh = isCube ? (Cube3D.THEMES.find(t => t.id === activeCubeSkin) || Cube3D.THEMES[0]) : null;
-  by('title').textContent = isCube ? ('Lvl ' + (index + 1) + ' · ' + cubeTh.title)
-    : mode === 'daily' ? 'Daily puzzle'
-    : mode === 'custom' ? book.custom.name
-    : mode === 'adventure' ? board.name
-    : 'Puzzle ' + Campaign.level(index).padStart(2, '0');
+  by('title').textContent = mode === 'custom' ? board.name || book.custom.name : 'Level ' + Campaign.level(index);
   by('mode').textContent = modes[mode] + ' ▾';
   updateMetaBadge();
   by('lives').textContent = unlimited() ? '∞  Unlimited' : ('♥ '.repeat(state.lives) + '♡ '.repeat(3 - state.lives)).trim();
@@ -1028,23 +1043,13 @@ function render() {
     by('mechReverse').disabled = !(board.spec.reversible || []).includes(selectedMech);
   }
 
-  const skinStrip = by('cubeSkins');
-  if (skinStrip) {
-    skinStrip.hidden = !isCube;
-    if (isCube) {
-      for (const btn of skinStrip.querySelectorAll('button[data-skin]')) {
-        btn.classList.toggle('active', btn.dataset.skin === activeCubeSkin);
-      }
-    }
-  }
-
   const lesson = [
     'Tap an arrow with a clear path beyond its tip.',
     'Trace the last segment to see which way an arrow leaves.',
     'Use Hint to find a clear arrow. Tap Hint again to see why.'
   ];
   const role = campaignMode() ? LEVELS[index]?.role : 'standard';
-  by('message').textContent = viewMessage || (isCube ? cubeTh.hint : role === 'tutorial' ? lesson[index] : role === 'milestone' ? 'Milestone puzzle. Trace the dependency chain carefully.' : 'Find a clear exit.');
+  by('message').textContent = viewMessage || (isCube ? 'Drag to turn. Tap a piece with a clear exit.' : role === 'tutorial' ? lesson[index] : role === 'milestone' ? 'Milestone puzzle. Trace the dependency chain carefully.' : 'Find a clear exit.');
   by('undo').disabled = !state.history.length;
 
   if (isCube) {
@@ -1066,11 +1071,6 @@ function render() {
 }
 
 const WAV_MAP = {
-  tap: 'sfx_tap.wav',
-  removed: 'sfx_escape.wav',
-  blocked: 'sfx_blocked.wav',
-  breakthrough: 'sfx_breakthrough.wav',
-  won: 'sfx_won.wav',
   ambient: 'ambient_calm.wav'
 };
 
@@ -1137,65 +1137,31 @@ function sound(kind) {
       else DeviceFeedback.tap();
     }
   }
-  if (book.prefs.quiet || activeVoices >= 4) return;
+  if (book.prefs.quiet || document.hidden || activeVoices >= 4) return;
   if (window.DeviceFeedback?.requestAudioFocus) DeviceFeedback.requestAudioFocus();
   try {
     const ctx = ensureAudio();
     ctx.resume().catch(() => {});
-    Object.keys(WAV_MAP).forEach(preloadWav);
-    const wavBuf = wavCache.get(kind);
-    if (wavBuf) {
-      activeVoices++;
-      const src = ctx.createBufferSource();
-      src.buffer = wavBuf;
-      const g = ctx.createGain();
-      g.gain.value = 0.75;
-      src.playbackRate.value = (kind === 'removed' && book.mode === 'flow') ? Math.pow(1.06, Math.min(8, combo)) : 1;
-      src.connect(g); g.connect(masterGain);
-      src.onended = () => { activeVoices = Math.max(0, activeVoices - 1); };
-      src.start();
-      return;
-    }
     const t = ctx.currentTime;
     const playTone = (freqStart, freqEnd, dur, gainPeak, delay = 0) => {
       activeVoices++;
       const o = ctx.createOscillator(), g = ctx.createGain();
-      o.type = kind === 'blocked' ? 'triangle' : 'sine';
+      o.type = 'sine';
       o.frequency.setValueAtTime(freqStart, t + delay);
       o.frequency.exponentialRampToValueAtTime(Math.max(40, freqEnd), t + delay + dur);
-      g.gain.setValueAtTime(0.001, t + delay);
+      g.gain.setValueAtTime(0, t + delay);
       g.gain.linearRampToValueAtTime(gainPeak, t + delay + 0.015);
-      g.gain.exponentialRampToValueAtTime(0.001, t + delay + dur);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + delay + dur);
+      g.gain.linearRampToValueAtTime(0, t + delay + dur + 0.015);
       o.connect(g); g.connect(masterGain || ctx.destination);
       o.start(t + delay); o.stop(t + delay + dur + 0.02);
       o.onended = () => { activeVoices = Math.max(0, activeVoices - 1); };
     };
-    const scaleStep = book.mode === 'flow' ? Math.pow(1.06, Math.min(8, combo)) : 1;
-    if (board?.isCube3D && (kind === 'removed' || kind === 'breakthrough' || kind === 'blocked')) {
-      if (kind === 'blocked') {
-        if (activeCubeSkin === 'cables') playTone(160, 95, 0.09, 0.045);
-        else if (activeCubeSkin === 'jelly') playTone(260, 150, 0.16, 0.045);
-        else playTone(185, 120, 0.14, 0.04);
-      } else if (activeCubeSkin === 'jelly') {
-        playTone(340, 740, 0.14, 0.04);
-        playTone(620, 880, 0.10, 0.03, 0.04);
-      } else if (activeCubeSkin === 'trains') {
-        playTone(587, 587, 0.09, 0.035, 0);
-        playTone(880, 940, 0.14, 0.035, 0.06);
-      } else if (activeCubeSkin === 'cyber') {
-        playTone(220, 880, 0.16, 0.035, 0);
-        playTone(660, 330, 0.14, 0.025, 0.04);
-      } else if (activeCubeSkin === 'cables') {
-        playTone(920, 420, 0.055, 0.04, 0);
-        playTone(680, 260, 0.05, 0.035, 0.04);
-      } else {
-        playTone(390, 650, 0.15, 0.038);
-      }
-      return;
-    }
-    if (kind === 'removed') playTone(440 * scaleStep, 600 * scaleStep, 0.13, 0.035);
-    else if (kind === 'breakthrough') { playTone(520, 680, 0.12, 0.04, 0); playTone(780, 960, 0.14, 0.03, 0.05); }
-    else if (kind === 'blocked') playTone(185, 130, 0.14, 0.04);
+    if (kind === 'removed' || kind === 'breakthrough') {
+      const root = [293.66,329.63,392,440,493.88][Math.max(0,combo-1) % 5];
+      playTone(root * 0.94, root, 0.21, 0.044);
+      if (kind === 'breakthrough' && activeVoices < 4) playTone(root * 1.48, root * 1.5, 0.25, 0.022, 0.055);
+    } else if (kind === 'blocked') playTone(196, 146.83, 0.17, 0.032);
     else if (kind === 'hint') playTone(600, 740, 0.12, 0.03);
     else if (kind === 'won') { playTone(523, 523, 0.12, 0.035, 0); playTone(659, 659, 0.12, 0.035, 0.09); playTone(784, 987, 0.22, 0.04, 0.18); }
     else playTone(380, 420, 0.08, 0.02);
@@ -1212,24 +1178,20 @@ function command(type, id) {
 }
 
 function startFlight(id, pts) {
-  const rayCells = board.rules === 2 ? [] : Engine.ray(board.n, board.arrows[id]);
-  const myCells = new Set([...board.arrows[id], ...rayCells]);
-  // Prevent visual intersection if a new escaping arrow crosses an in-flight ghost's cells.
-  for (const [fid, f] of flights.entries()) {
-    if ([...f.cells].some(c => myCells.has(c))) {
-      f.shadow?.remove();
-      f.headShadow?.remove();
-      f.side?.remove();
-      f.headSide?.remove();
-      f.head?.remove();
-      f.spec?.remove();
-      f.ghost?.remove();
-      flights.delete(fid);
-    }
-  }
+
+
+  // Slide each tail through the entire path and beyond the visible viewport.
+  // Crossings must not delete an earlier flight partway through its exit.
   const h = pts.at(-1), a = pts.at(-2);
-  const distance = span() * 2 + unit * pts.length;
-  const extended = [...pts, [h[0] + (h[0] - a[0]) * distance / unit, h[1] + (h[1] - a[1]) * distance / unit]];
+  const len = Math.hypot(h[0]-a[0], h[1]-a[1]) || 1;
+  const dx = (h[0]-a[0])/len, dy = (h[1]-a[1])/len;
+  const body = pts.slice(1).reduce((sum,p,i) => sum + Math.hypot(p[0]-pts[i][0],p[1]-pts[i][1]),0);
+  const view = svg.viewBox.baseVal;
+  const aspect = svg.clientWidth / Math.max(1,svg.clientHeight);
+  const margin = span() * Math.max(aspect,1/aspect,1) * 0.5 + unit;
+  const distance = body + margin + Math.max(0,dx*(view.x+view.width/2-h[0])+dy*(view.y+view.height/2-h[1]));
+  const extended = [...pts,[h[0]+dx*distance,h[1]+dy*distance]];
+  const duration = Math.min(680, 340 + 92 * distance/span());
   const col = arrowPalette(id);
   const sw = book.prefs.thick ? 5.1 : 3.9;
   const extrudeY = book.prefs.thick ? 3.5 : 2.9;
@@ -1241,25 +1203,30 @@ function startFlight(id, pts) {
   const headEl = svgEl('path', { class: 'arrow-head', style: styleVar, 'stroke-width': 1.2, 'pointer-events': 'none', 'aria-hidden': 'true' });
   const ghost = svgEl('path', { class: 'ink', style: styleVar, 'stroke-width': sw, 'pointer-events': 'none', 'aria-hidden': 'true' });
   const spec = svgEl('path', { class: 'arrow-spec', style: styleVar, 'stroke-width': (sw * 0.28).toFixed(2), 'pointer-events': 'none', 'aria-hidden': 'true' });
-  const travel = Touch.prepareTravel(extended);
+  const sample = Touch.prepareTravel(extended);
+  const travel = t => {
+    const path = sample(t);
+    // The old tip is collinear with the extension. Drop it so shaft trim stays constant.
+    if (path.at(-2) === h && path.length > 2) path.splice(-2,1);
+    return path;
+  };
   svg.append(shadow, headShadow, side, headSide, headEl, ghost, spec);
-  const start = performance.now();
-  flights.set(id, { shadow, headShadow, side, headSide, head: headEl, ghost, spec, start, distance, travel, extrudeY, cells: myCells });
+  const start = null;
+  flights.set(id, { shadow, headShadow, side, headSide, head: headEl, ghost, spec, start, duration, distance, travel, extrudeY });
   busy = true;
   if (!raf) {
     const tick = now => {
       for (const [fid, f] of flights.entries()) {
-        const frac = Math.min(1, (now - f.start) / 360);
-        // Quartic 2u^3 - u^4: starts at rest with zero acceleration (no start jolt) and ends at speed 2 with zero acceleration.
-        // It is the minimum-jerk polynomial for those endpoint conditions (research/r002/r002_06_motion.cjs).
-        const ease = frac * frac * frac * (2 - frac);
+        f.start ??= now;
+        const frac = Math.max(0,Math.min(1, (now - f.start) / f.duration));
+        const ease = frac * frac * (1.8 - 0.8 * frac);
         const cur = f.travel(f.distance * ease);
         const curHead = headDartD(cur);
         const curD = shape(cur);
-        const lift = Math.sin(Math.min(1, frac * 2.4) * Math.PI * 0.5) * 3.4;
-        const shTf = `translate(${(1.4 + lift * 0.35).toFixed(2)}, ${(f.extrudeY + 2.2 + lift * 0.85).toFixed(2)})`;
-        const sdTf = `translate(0.55, ${(f.extrudeY - lift).toFixed(2)})`;
-        const bodyTf = `translate(0, ${(-lift).toFixed(2)})`;
+        const lift = book.mode === 'normal' ? 0 : 0.65 * Math.sin(frac * Math.PI);
+        const shTf = 'translate(1.3,' + (f.extrudeY + 1.9 + lift) + ')';
+        const sdTf = 'translate(0.55,' + (f.extrudeY - lift) + ')';
+        const bodyTf = 'translate(0,' + (-lift) + ')';
         f.shadow.setAttribute('d', curD);
         f.shadow.setAttribute('transform', shTf);
         f.headShadow.setAttribute('d', curHead);
@@ -1335,7 +1302,7 @@ function actCube(id) {
   if (r.event === 'removed') {
     if (Engine.status(state) === 'won') {
       const finished = state;
-      setTimeout(() => { if (state === finished && !sheet.open) terminal(); }, motionAllowed() ? 380 : 0);
+      setTimeout(() => { if (state === finished && !sheet.open) terminal(); }, motionAllowed() ? 620 : 0);
     }
     else terminal();
   } else {
@@ -1345,7 +1312,7 @@ function actCube(id) {
 
 function act(id, actionType = 'attempt') {
   if (board?.isCube3D) { actCube(id); return; }
-  if (sheet.open || Engine.status(state) !== 'playing' || flights.has(id)) return;
+  if (sheet.open || (timed() && timeLeft === 0) || Engine.status(state) !== 'playing' || flights.has(id)) return;
   if (board.rules === 2 && actionType === 'attempt' && ((board.spec.rotating || []).includes(id) || (board.spec.reversible || []).includes(id)) && selectedMech !== id) {
     selectedMech = id;
     viewMessage = 'Arrow ' + (id + 1) + ' selected. Tap again to exit, or use Rotate / Flip below.';
@@ -1403,8 +1370,10 @@ function act(id, actionType = 'attempt') {
       viewMessage = (reached * 25) + '% cleared. ' + viewMessage;
       celebrateQuarter(reached);
     } else if (!isWin) sound((freed.length >= 2 || regBox) ? 'breakthrough' : 'removed');
-    if (regBox && !book.prefs.reduced && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setTimeout(() => svg.append(svgEl('rect', { x: regBox.x, y: regBox.y, width: regBox.w, height: regBox.h, rx: 8, class: 'region-pulse' })), 0);
+    if (regBox && motionAllowed() && book.mode !== 'normal') {
+      const pulse = svgEl('rect', { x: regBox.x, y: regBox.y, width: regBox.w, height: regBox.h, rx: 8, class: 'region-pulse' });
+      pulse.onanimationend = () => pulse.remove();
+      svg.append(pulse);
     }
   } else if (r.event === 'rotated' || r.event === 'reversed') {
     viewMessage = 'Arrow ' + (id + 1) + ' ' + r.event + '.';
@@ -1460,6 +1429,7 @@ function restart() {
 
 function terminal(forceShow = false) {
   const st = Engine.status(state);
+  if (st === 'playing' && timed() && timeLeft === 0) { expired(); return; }
   if (st === 'won') {
     const firstShow = terminalSerial !== state.serial;
     if (!forceShow && !firstShow) return;
@@ -1472,10 +1442,10 @@ function terminal(forceShow = false) {
       ? 'All ' + board.pieces.length + ' pieces cleared across all 6 faces!'
       : 'All ' + board.arrows.length + ' arrows found their exit.',
       [
-        ...(book.mode !== 'daily' && (campaignMode() || book.mode === 'cube3d' || index < limitIndex()) ? [['Next puzzle', () => {
+        ...(book.mode !== 'daily' && (campaignMode() || index < limitIndex()) ? [['Next puzzle', () => {
           if (index === completedIndex && sessionKey === completedKey && Engine.status(state) === 'won') load(Campaign.next(index));
         }]] : []),
-        ['Puzzle library', () => library()],
+        ['Levels', () => library()],
         ['Play again', restart]
       ],
       target => {
@@ -1488,8 +1458,9 @@ function terminal(forceShow = false) {
           medal.classList.add('arrive');
           clearConfetti = Celebration.burst(medal, 4);
         }
+        const freshWin = pendingFinale;
         pendingFinale = false;
-        if (firstShow) {
+        if (firstShow && freshWin) {
           const lvl = index + 1;
           if (lvl === 3 || lvl === 5 || lvl === 10 || lvl === 20 || (lvl > 20 && lvl % 10 === 0)) {
             window.ArrowReviewBridge?.onLevelCleared?.(lvl);
@@ -1498,13 +1469,10 @@ function terminal(forceShow = false) {
       });
   } else if (st === 'lost') {
     stopTimer();
-    panel('Out of lives', 'Undo the last attempt, retry this board, or switch to Zen mode.', [
-      ['Undo last attempt', undo],
+    panel('Out of lives', 'Try another route or choose a different level.', [
+      ['Undo last attempt', () => { undo(); startTimer(); }],
       ['Retry puzzle', restart],
-      ['Continue in Zen mode', () => {
-        const carry = book.mode === 'classic' ? { board, id: activeCampaignId } : null;
-        book.mode = 'zen'; load(index, carry);
-      }]
+      ['Levels', () => library()]
     ]);
   }
 }
@@ -1526,26 +1494,89 @@ function showPause() {
   ]);
 }
 
-function library(error) {
-  panel('Puzzle library', error || Object.keys(book.wins).length + ' completed entries on this device.', [
-    ['Open puzzle', () => {
-      let targetIndex;
-      try { targetIndex = Campaign.fromLevel(input.value.trim()); }
-      catch (err) { library(err.message); return; }
-      if (!campaignMode() && book.mode !== 'cube3d') book.mode = 'classic';
-      load(targetIndex);
-    }],
+function chooseMode() {
+  let clock;
+  const pick = mode => {
+    save();
+    book.mode = mode;
+    book.prefs.timed = clock.checked;
+    load();
+  };
+  panel('Choose a mode', '', [
+    ['3D Cube', () => pick('cube3d')],
+    ['Classic', () => pick('classic')],
+    ['Normal', () => pick('normal')],
     ['Back', () => terminal(true)]
   ], target => {
-    const l = document.createElement('label'); l.textContent = 'Puzzle number'; l.append(input); target.append(l);
-    if (!error) input.value = Campaign.level(index);
+    const label = document.createElement('label');
+    label.textContent = '90-second timer';
+    clock = document.createElement('input');
+    clock.type = 'checkbox'; clock.checked = timed(); clock.id = 'timed';
+    label.append(clock); target.append(label);
+  });
+  const rows = by('sheetContent').querySelector('.rows');
+  rows.classList.add('mode-list');
+  ['Turn and clear all six faces', 'Colour arrows', 'Black and white'].forEach((desc,i) => {
+    const button = rows.children[i];
+    button.dataset.detail = desc;
+    button.classList.toggle('primary', ['cube3d','classic','normal'][i] === book.mode);
+    button.setAttribute('aria-label', button.textContent + ', ' + desc);
   });
 }
-const input = document.createElement('input'); input.type = 'text'; input.inputMode = 'numeric'; input.pattern = '[0-9]+';
+
+function library(error, page = BigInt(index) / 12n) {
+  const cube = book.mode === 'cube3d';
+  const listMode = book.mode === 'custom' ? 'classic' : book.mode;
+  const open = value => {
+    let next;
+    try {
+      next = Campaign.fromLevel(value.trim());
+      if (cube && BigInt(next) > 2147483646n) throw Error('Choose a cube level up to 2147483647.');
+    } catch (e) { library(e.message, page); return; }
+    close();
+    if (book.mode === listMode && index === next && Engine.status(state) === 'playing' && !(timed() && timeLeft === 0)) return;
+    book.mode = listMode;
+    load(next);
+  };
+  const input = document.createElement('input');
+  input.onfocus = () => input.select();
+  input.type = 'text'; input.inputMode = 'numeric'; input.maxLength = 24;
+  input.value = Campaign.level(index);
+  input.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); open(input.value); } };
+  panel(modes[listMode] + ' levels', error || '', [
+    ['Open level', () => open(input.value)],
+    ...(book.custom ? [['Play my puzzle', () => { book.mode = 'custom'; load(); }]] : []),
+    ['Create puzzle', () => openStudio('editor')],
+    ['Back', () => terminal(true)]
+  ], target => {
+    const label = document.createElement('label');
+    label.textContent = 'Level number'; label.append(input); target.append(label);
+    const grid = document.createElement('div'); grid.className = 'levels';
+    for (let k = 0n; k < 12n; k++) {
+      const num = page * 12n + k;
+      if (cube && num > 2147483646n) break;
+      const b = document.createElement('button');
+      const done = book.wins[(timed() ? 'timed/' : '') + listMode + '/' + num];
+      b.textContent = String(num + 1n);
+      b.classList.toggle('solved', Boolean(done));
+      b.setAttribute('aria-label','Level ' + b.textContent + (done ? ', cleared' : ''));
+      if (num === BigInt(index) && book.mode === listMode) b.setAttribute('aria-current', 'true');
+      b.onclick = () => open(b.textContent);
+      grid.append(b);
+    }
+    const nav = document.createElement('div'); nav.className = 'choices';
+    for (const [title,delta] of [['Previous',-1n],['Next',1n]]) {
+      const b = document.createElement('button'); b.textContent = title;
+      b.disabled = page + delta < 0n || (cube && (page + delta) * 12n > 2147483646n);
+      b.onclick = () => library('', page + delta); nav.append(b);
+    }
+    target.append(grid,nav);
+  });
+}
 
 function settings() {
   const sandboxAllowed = sandboxEnabled && allowSandbox();
-  panel('Settings & Accessibility', 'Preferences and privacy settings are saved locally on this device.', [['Done', () => { render(); terminal(true); }]], target => {
+  panel('Settings', '', [['How to play', () => tutorialModal(0)], ['Done', () => { render(); terminal(true); }]], target => {
     const row = (text, el) => { const l = document.createElement('label'); l.textContent = text; l.append(el); target.append(l); };
     const select = document.createElement('select');
     for (const [v, name] of Object.entries(themes)) select.add(new Option(name, v));
@@ -1568,7 +1599,7 @@ function settings() {
       persist();
       render();
     };
-    row('3D Cube Style', skinSel);
+    if (board.isCube3D) row('Cube style', skinSel);
 
     if (sandboxAllowed) {
       const consentSel = document.createElement('select');
@@ -1589,13 +1620,20 @@ function settings() {
       ['thick', 'Thicker arrows'],
       ['assist', 'Larger tap area'],
       ['reduced', 'Reduce motion'],
-      ['personalize', 'Adaptive difficulty'],
       ['analytics', 'Local mastery stats']
     ]) {
       const el = document.createElement('input');
       el.type = 'checkbox';
       el.checked = v === 'sound' ? !book.prefs.quiet : !!book.prefs[v];
-      el.onchange = () => { if (v === 'sound') book.prefs.quiet = !el.checked; else book.prefs[v] = el.checked; persist(); render(); };
+      el.onchange = () => {
+        if (v === 'sound') {
+          book.prefs.quiet = !el.checked;
+          if (!el.checked) cancelCelebration();
+          if (tone && masterGain) masterGain.gain.setTargetAtTime(el.checked ? duckScale : 0, tone.currentTime, 0.012);
+          if (el.checked) sound('removed');
+        } else book.prefs[v] = el.checked;
+        persist(); render();
+      };
       row(name, el);
     }
 
@@ -1605,14 +1643,14 @@ function settings() {
     remEl.onchange = () => {
       book.reminders = { enabled: remEl.checked, hour: 19, minute: 0, tzOffset: new Date().getTimezoneOffset() };
       if (remEl.checked) {
-        const res = DeviceFeedback?.scheduleDailyReminder?.(19, 0);
+        const res = window.DeviceFeedback?.scheduleDailyReminder?.(19, 0);
         if (res === 'denied') remEl.checked = book.reminders.enabled = false;
       } else {
-        DeviceFeedback?.cancelDailyReminder?.();
+        window.DeviceFeedback?.cancelDailyReminder?.();
       }
       persist();
     };
-    row('Daily reminder (19:00)', remEl);
+    if (window.DeviceFeedback?.scheduleDailyReminder) row('Daily reminder (19:00)', remEl);
 
     if (sandboxAllowed) {
       const actionRow = document.createElement('div'); actionRow.className = 'choices';
@@ -1629,7 +1667,7 @@ function settings() {
     const resetBtn = document.createElement('button');
     resetBtn.textContent = 'Reset local mastery & analytics';
     resetBtn.onclick = () => { book.mastery = structuredClone(defaults.mastery); persist(); settings(); };
-    target.append(resetBtn);
+    if (book.prefs.analytics) target.append(resetBtn);
   });
 }
 
@@ -1714,7 +1752,7 @@ function achievementsModal() {
 }
 
 function openStudio(tab = 'editor') {
-  panel('Puzzle Studio & Editor', 'Draw boards visually, inspect dependency graphs, run the generation lab, or debug command replays.', [['Close', terminal]], target => {
+  panel('Create puzzle', 'Tap neighbouring dots from tail to tip. Add an arrow, then draw another or play.', [['Close', () => terminal(true)]], target => {
     const tabs = document.createElement('div'); tabs.className = 'tabs';
     for (const [id, name] of [['editor', 'Visual Editor'], ['text', 'Text Puzzle'], ['solver', 'Solver Graph'], ['lab', 'Gen Lab'], ['replay', 'Replay Debugger']]) {
       const b = document.createElement('button');
@@ -1723,15 +1761,13 @@ function openStudio(tab = 'editor') {
       b.onclick = () => openStudio(id);
       tabs.append(b);
     }
-    target.append(tabs);
+    if (tab !== 'editor') target.append(tabs);
 
     if (tab === 'editor') {
-      let edN = 6, edPaths = [], draft = [];
+      const edN = 6, edPaths = [];
+      let draft = [];
       const statusP = document.createElement('p');
       const grid = document.createElement('div'); grid.className = 'grid-editor';
-      const jsonArea = document.createElement('textarea'); jsonArea.rows = 4;
-      jsonArea.value = JSON.stringify({ rules: 1, name: 'My puzzle', n: board.n, paths: board.arrows });
-
       const redrawGrid = () => {
         grid.style.gridTemplateColumns = 'repeat(' + edN + ', 1fr)';
         grid.replaceChildren();
@@ -1739,14 +1775,21 @@ function openStudio(tab = 'editor') {
         for (let c = 0; c < edN * edN; c++) {
           const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'grid-cell';
           if (draft.includes(c)) { btn.classList.add('active'); btn.textContent = draft.indexOf(c) + 1; }
-          else if (occ.has(c)) { btn.classList.add('occ'); btn.textContent = '•'; }
-          else btn.textContent = String(c);
+          else if (occ.has(c)) {
+            const path = edPaths.find(p => p.includes(c));
+            const at = path.indexOf(c);
+            const delta = at === path.length - 1 ? c - path[at-1] : path[at+1] - c;
+            btn.classList.add('occ');
+            btn.textContent = at === path.length - 1 ? ({1:'→','-1':'←',6:'↓','-6':'↑'})[delta] : Math.abs(delta) === 1 ? '─' : '│';
+          }
+          else btn.textContent = '·';
+          btn.setAttribute('aria-label', 'Row ' + (Math.floor(c/edN)+1) + ', column ' + (c%edN+1));
           btn.onclick = () => {
-            if (occ.has(c)) return;
+            if (occ.has(c)) { statusP.textContent = 'That dot is already in use.'; return; }
             if (draft.length) {
               const last = draft.at(-1);
               const d = Math.abs(c % edN - last % edN) + Math.abs(Math.floor(c / edN) - Math.floor(last / edN));
-              if (d !== 1 || draft.includes(c)) return;
+              if (d !== 1 || draft.includes(c)) { statusP.textContent = 'Choose a free dot directly beside the last one.'; return; }
             }
             draft.push(c);
             redrawGrid();
@@ -1754,7 +1797,6 @@ function openStudio(tab = 'editor') {
           grid.append(btn);
         }
         statusP.textContent = 'Arrows: ' + edPaths.length + ' · Draft cells: ' + draft.length;
-        if (edPaths.length) jsonArea.value = JSON.stringify({ rules: 1, name: 'Visual edit', n: edN, paths: edPaths });
       };
 
       const rowBtns = document.createElement('div'); rowBtns.className = 'choices';
@@ -1763,18 +1805,22 @@ function openStudio(tab = 'editor') {
         if (draft.length < 2) { statusP.textContent = 'Select at least 2 adjacent cells.'; return; }
         edPaths.push(draft.slice()); draft = []; redrawGrid();
       };
-      const clearDraft = document.createElement('button'); clearDraft.textContent = 'Clear draft';
-      clearDraft.onclick = () => { draft = []; redrawGrid(); };
-      const validateBtn = document.createElement('button'); validateBtn.textContent = 'Validate & Play';
+      const clearDraft = document.createElement('button'); clearDraft.textContent = 'Undo';
+      clearDraft.onclick = () => { if (draft.length) draft.pop(); else draft = edPaths.pop() || []; redrawGrid(); };
+      const validateBtn = document.createElement('button'); validateBtn.textContent = 'Play'; validateBtn.className = 'primary';
       validateBtn.onclick = () => {
         try {
-          const p = Workshop.decode(jsonArea.value);
+          if (draft.length === 1 || (!draft.length && !edPaths.length)) throw Error('Draw an arrow using at least two dots.');
+          const paths = draft.length ? [...edPaths,draft] : edPaths;
+          const p = Workshop.decode(JSON.stringify({rules:1,name:'My puzzle',n:edN,paths}));
           if (JSON.stringify(book.custom) !== JSON.stringify(p)) { delete book.sessions.custom; delete book.wins['custom/0']; }
-          book.custom = p; book.mode = 'custom'; close(); load();
+          delete book.sessions['timed/custom'];
+          delete book.wins['timed/custom/0'];
+          book.custom = p; book.mode = 'custom'; close(); load(0);
         } catch (e) { statusP.textContent = 'Error: ' + e.message; }
       };
       rowBtns.append(addArrow, clearDraft, validateBtn);
-      target.append(statusP, grid, rowBtns, jsonArea);
+      target.append(statusP, grid, rowBtns);
       redrawGrid();
     } else if (tab === 'text') {
       const lbl = document.createElement('p');
@@ -1933,7 +1979,7 @@ function tutorialModal(step = 0) {
     { t: '1 · Clear Exits', d: 'Follow the last segment of an arrow past its tip. If every cell to the board edge is empty, tap it to escape!' },
     { t: '2 · Blocked Paths & Lives', d: 'In Classic mode you have 3 lives. Tapping a blocked arrow highlights its nearest blocker with a dashed accent outline.' },
     { t: '3 · Zoom, Hints & Undo', d: 'Pinch to zoom, drag to pan, hold an arrow to inspect it, tap Hint for an educational suggestion, or Undo anytime.' },
-    { t: '4 · Advanced Mechanics', d: 'Adventure chapters introduce Locks (keys), Links (groups), Rotations (↻), Reversals (⇄), Portals (A/B), and Gates.' }
+    { t: '4 · Cube', d: 'Drag to turn the cube. Tap a piece whose head can slide to the edge of its face. Use Hint to bring a free piece into view.' }
   ];
   const cur = steps[step];
   panel('Tutorial · ' + cur.t, cur.d, [
@@ -1943,36 +1989,13 @@ function tutorialModal(step = 0) {
 }
 
 by('settings').onclick = settings;
-by('achievementsBtn').onclick = achievementsModal;
 by('library').onclick = () => library();
 by('pause').onclick = pause;
 by('undo').onclick = undo;
-by('studioBtn').onclick = () => openStudio('editor');
-by('guide').onclick = () => tutorialModal(0);
 by('mechEscape').onclick = () => { if (selectedMech >= 0) act(selectedMech, 'escape'); };
 by('mechRotate').onclick = () => { if (selectedMech >= 0) act(selectedMech, 'rotate'); };
 by('mechReverse').onclick = () => { if (selectedMech >= 0) act(selectedMech, 'reverse'); };
-by('mode').onclick = () => panel('Choose a mode', 'Each mode keeps its own progress.', [
-  ['3D Cube · 6-sided worlds', () => { book.mode = 'cube3d'; load(); }],
-  ['Classic · three lives', () => { book.mode = 'classic'; load(); }],
-  ['Zen · unlimited lives', () => { book.mode = 'zen'; load(); }],
-  ['Daily · same board all day (UTC)', () => { book.mode = 'daily'; load(); }],
-  ['Adventure · locks, portals and more', () => { book.mode = 'adventure'; load(); }],
-  ...['endless', 'flow', 'expert', 'art', 'timeattack', 'mastermind'].map(m => [modes[m], () => { book.mode = m; load(); }]),
-  ['Puzzle workshop', workshop],
-  ['Back', terminal]
-]);
-
-for (const btn of document.querySelectorAll('#cubeSkins button[data-skin]')) {
-  btn.onclick = () => {
-    if (!board?.isCube3D) return;
-    activeCubeSkin = btn.dataset.skin;
-    const cubeTh = Cube3D.THEMES.find(t => t.id === activeCubeSkin) || Cube3D.THEMES[0];
-    viewMessage = cubeTh.title + ' active! ' + cubeTh.hint;
-    render();
-    sound('tap');
-  };
-}
+by('mode').onclick = chooseMode;
 
 by('hint').onclick = () => {
   if (sheet.open || Engine.status(state) !== 'playing') return;
@@ -2039,7 +2062,7 @@ document.addEventListener('keydown', e => {
 function back() {
   if (sheet.open) {
     close();
-    if (state.paused) { command('resume'); save(); }
+    if (state.paused) { command('resume'); save(); startTimer(); }
     render();
     terminal(true);
     return true;

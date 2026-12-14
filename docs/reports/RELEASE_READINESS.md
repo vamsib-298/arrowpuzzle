@@ -1,5 +1,7 @@
 # Release readiness · 1.0.10 (11)
 
+> See [the simplified release recheck](MINIMAL_ANDROID.md) for the latest package hashes and player-facing changes. The results below describe the earlier build.
+
 **READY_FOR_INTERNAL_TESTING** for offline evaluation only. No external distribution or Play upload was performed. See [signed artifacts and checksums](ANDROID_RECHECK.md), [audit](INDEPENDENT_AUDIT_003.md), [systems](SYSTEMS_RECHECK.md) and [quality](QUALITY_RECHECK.md).
 
 | Priority | Scope and blocker | Owner and acceptance check |

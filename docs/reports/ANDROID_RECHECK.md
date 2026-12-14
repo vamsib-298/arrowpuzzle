@@ -1,5 +1,7 @@
 # Android build recheck, 14 December 2026
 
+> See [the simplified release recheck](MINIMAL_ANDROID.md) for the latest package hashes and player-facing changes. The results below describe the earlier build.
+
 The working tree targets `com.arrowpuzzlee.app` version 1.0.10 (11), minSdk 26, compileSdk and targetSdk 36. The release variant uses R8 minification, resource shrinking and the project's existing local signing configuration. The app declares a reminder receiver with export disabled, requests notification permission and includes Google Play Review KTX 2.0.2. Older audit claims of zero permissions do not apply to this revision.
 
 ADB initially listed two x86_64 emulators, 5554 and 5584, and no physical phone. The prior audit's read-only small_phone instance on 5584 was closed. Emulator 5554 reported API 36 and completed boot. Activity and window service queries did not return a usable foreground state, even after a retry. The installation guard exited 2 before changing the emulator. Release launch, screenshot, sandbox visibility on device and instrumentation remain unverified for this build.
