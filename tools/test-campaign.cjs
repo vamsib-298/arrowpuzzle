@@ -32,7 +32,7 @@ test('Next and JSON saves stay exact across numeric boundaries, including seed c
   for (const invalid of [-1, 1.5, 2 ** 53, '01', '1000', '1e100', '']) assert.equal(Campaign.validIndex(invalid), false);
   assert.equal(Campaign.fromLevel('0001001'), 1000);
   for (const invalid of [2 ** 53, '0', '-1', '1.5', '1e3', '']) assert.throws(() => Campaign.fromLevel(invalid), /whole puzzle number/);
-  const a = Campaign.describe(951579238), b = Campaign.describe(3972092463);
+  const a = Campaign.describe(3799018846), b = Campaign.describe(140357111);
   assert.equal(a.seed, b.seed);
   assert.notEqual(a.id, b.id);
 });
@@ -41,7 +41,7 @@ test('puzzle 1001 pins its revision; exhaustion uses only the designated checked
   const spec = Campaign.describe(1000);
   const normal = Campaign.generate(spec, levels);
   assert.equal(normal.source, 'generated');
-  assert.equal(sha(Journal.signature(normal.board)), 'f597a59b56fd3fb9af02dbed6c31214af9988fac2098b95e348ff3a5a0c2e9cf');
+  assert.equal(sha(Journal.signature(normal.board)), 'b1cb711d922f0f2acd5e65f7ebe7d088900dd1fa0416c499cb64b9a70787e012');
   const exhausted = { ...spec, config: { ...spec.config, budget: 0, allowDenseFallback: false } };
   const fallback = Campaign.generate(exhausted, levels);
   assert.equal(fallback.source, 'packaged');
@@ -98,4 +98,35 @@ test('a late worker cannot publish after abort or timeout; a bad witness cannot 
   workers[2].deliver([0]);
   assert.equal((await fourth).status, 'ok');
   assert.equal(background.stats().queued, 0);
+});
+
+test('Normal teaches two free moves then raises the average board load', () => {
+  const tutorial = Campaign.normalLevel(levels,0);
+  assert.equal(tutorial.paths.length,2);
+  assert.ok(Engine.compile(tutorial.n,tutorial.paths).blockers.every(b => !b.length));
+  const seen = new Set(), means = [];
+  for (let first=0; first<1000;first+=100) {
+    let sum=0;
+    for(let i=first;i<first+100;i++) {
+      const b=Campaign.normalLevel(levels,i);
+      const compiled=Engine.compile(b.n,b.paths);
+      assert.ok(Engine.verifyOrder(compiled,b.solution));
+      seen.add(JSON.stringify(b.paths));
+      sum += b.paths.length;
+    }
+    means.push(sum/100);
+  }
+  assert.equal(seen.size,1000);
+  assert.ok(means[9] > means[0]*2);
+  console.log('Normal arrows per hundred',means);
+  let last=0;
+  for (const start of [1000,1500,2500,5000,10000]) {
+    let sum=0;
+    for(let i=start;i<start+80;i++) {
+      const {board}=Campaign.generate(Campaign.describe(i),levels);
+      assert.ok(Engine.verifyOrder(board,Engine.solve(board).order));
+      sum+=board.arrows.length;
+    }
+    assert.ok(sum>last);last=sum;
+  }
 });

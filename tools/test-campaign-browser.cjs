@@ -63,8 +63,8 @@ function instrument() {
     if (file === 'journal.js' && sessionStorage.getItem('oldRevision')) {
       const key = 'arrow-atlas-1';
       const { current, damaged } = ProfileJournal.recover(localStorage, key);
-      if (damaged || current.data.sessions.classic.index !== 1001) throw Error('Unexpected fixture baseline');
-      Object.assign(current.data.sessions.classic, {
+      if (damaged || current.data.sessions.normal.index !== 1001) throw Error('Unexpected fixture baseline');
+      Object.assign(current.data.sessions.normal, {
         boardSig: sessionStorage.getItem('oldRevision'), attempts: [], paused: false, highestQuarter: 0
       });
       ProfileJournal.commit(localStorage, key, current.data, current.raw);
@@ -78,7 +78,7 @@ async function browserCase(p, name, kind, run) {
   await p.send('Page.navigate', { url });
   await p.wait(`location.href === ${JSON.stringify(url)} && (${ready})`);
   assert.equal(await p.js(`matchMedia('(prefers-reduced-motion: reduce)').matches && __probe.installed`), true);
-  if (await p.js('board.isCube3D')) { await press(p,id('mode')); await press(p,action('Classic')); }
+  if (await p.js("book.mode!=='normal'")) { await press(p,id('mode')); await press(p,action('Normal')); }
   try { return await run(p); }
   finally { assert.deepEqual(p.errors.slice(previousErrors), [], 'Uncaught browser errors'); }
 }
@@ -100,16 +100,9 @@ async function press(p, expr) {
   await p.send('Input.dispatchKeyEvent', { type: 'keyDown', text: '\r', ...enter });
   await p.send('Input.dispatchKeyEvent', { type: 'keyUp', ...enter });
 }
-async function enterLevel(p, number) {
-  const field = `document.querySelector('#sheet[open] input')`;
-  await focus(p, field);
-  await p.js(`${field}.select()`);
-  await p.send('Input.insertText', { text: number });
-  await press(p, action('Open level'));
-}
-async function library(p, number) {
-  await press(p, id('library'));
-  await enterLevel(p, number);
+// Internal fixture only. The player can advance only through Next puzzle.
+async function library(p,number) {
+  await p.js('close();load(Campaign.fromLevel(' + JSON.stringify(number) + '))');
 }
 async function reload(p) {
   await p.js('window.__oldDocument = true');
@@ -119,7 +112,7 @@ async function reload(p) {
   if (await p.js(`document.querySelector('#sheet[open] h2')?.textContent === 'Paused'`)) await press(p, action('Resume'));
 }
 
-async function current(p, level, mode = 'classic') {
+async function current(p, level, mode = 'normal') {
   const ui = await p.js(`({
     title: document.querySelector('#title').textContent, mode: document.querySelector('#mode').textContent,
     lives: document.querySelector('#lives').getAttribute('aria-label'), left: document.querySelector('#remaining').textContent,
@@ -135,7 +128,7 @@ async function current(p, level, mode = 'classic') {
   const session = profile.sessions[mode];
   const zeroBased = BigInt(level) - 1n;
   assert.equal(session.index, zeroBased <= BigInt(Number.MAX_SAFE_INTEGER) ? Number(zeroBased) : String(zeroBased));
-  if (zeroBased >= 1000n) assert.equal(session.campaignId, 'campaign:1:g2:r1:' + level);
+  if (zeroBased >= 1000n) assert.equal(session.campaignId, 'campaign:2:g2:r1:' + level);
   const board = Journal.restoreStatic(session.boardSig, Engine.compile);
   assert.equal(ui.left, `${ui.visible.length} of ${board.arrows.length} arrows left`);
   return { ui, session, board, profile, hash: digest(session.boardSig) };
@@ -143,7 +136,7 @@ async function current(p, level, mode = 'classic') {
 async function win(p, level) {
   const { board, ui } = await current(p, level);
   assert.equal(ui.dialog, null);
-  const order = level === '1000' ? await p.js('LEVELS[999].solution') : Engine.solve(board).order;
+  const order = level === '1000' ? await p.js('Campaign.normalLevel(LEVELS,999).solution') : Engine.solve(board).order;
   assert.ok(Engine.verifyOrder(board, order));
   for (const n of order) if (ui.visible.includes(n)) await press(p, arrow(n));
   const after = await current(p, level);
@@ -152,7 +145,7 @@ async function win(p, level) {
   return after;
 }
 function rewards({ profile }, indexes) {
-  const keys = indexes.map(i => 'classic/' + i);
+  const keys = indexes.map(i => 'normal/' + i);
   assert.deepEqual(Object.keys(profile.wins).sort(), [...keys].sort());
   assert.deepEqual(Object.keys(profile.ledger).sort(), ['ach:first_clear', ...keys.map(k => 'win:' + k)].sort());
   for (const k of keys) {
@@ -191,7 +184,7 @@ async function progression(p, kind) {
   assert.deepEqual(third.session.attempts, []);
   rewards(third, [999, 1000]);
   const trace = await p.js('({main: __probe.main, replies: __probe.received.filter(([i]) => i <= 2)})');
-  assert.deepEqual(trace.main, kind === 'warm' ? [] : ['campaign:1:g2:r1:1001', 'campaign:1:g2:r1:1002']);
+  assert.deepEqual(trace.main, kind === 'warm' ? [] : ['campaign:2:g2:r1:1001', 'campaign:2:g2:r1:1002']);
   assert.deepEqual(trace.replies, kind === 'warm' ? [[1, 'ok'], [2, 'ok']] : []);
   return { titles: [first, second, third].map(s => s.ui.title), geometry: [second.hash, third.hash],
     firstReward, secondReward, replayAndDuplicateNext: 'unchanged', trace };
@@ -246,16 +239,11 @@ async function exactDecimal(p) {
   await library(p, padded);
   const direct = await current(p, '9007199254740993');
   await press(p, id('library'));
-  assert.equal(await p.js(`document.querySelector('#sheet[open] input').value`), '9007199254740993');
-  const rejected = ['0', '000', '-1', '+3', '1e3', '3.5'];
-  for (const text of rejected) {
-    await enterLevel(p, text);
-    const unchanged = await current(p, '9007199254740993');
-    assert.equal(unchanged.ui.dialog, 'Classic levels');
-    assert.equal(unchanged.hash, direct.hash);
-    assert.match(await p.js(`document.querySelector('#sheet[open] p').textContent`), /whole puzzle number/i);
-  }
-  await enterLevel(p, '9007199254740992');
+  assert.equal(await p.js("document.querySelector('#sheet[open] input')"), null);
+  await press(p,action('Back'));
+  const rejected = ['0','000','-1','+3','1e3','3.5'];
+  for(const text of rejected) assert.equal(await p.js("(()=>{try{Campaign.fromLevel("+JSON.stringify(text)+");return false}catch{return true}})()"),true);
+  await library(p,'9007199254740992');
   const atMax = await win(p, '9007199254740992');
   rewards(atMax, [9007199254740991]);
   await press(p, action('Next puzzle'));
@@ -270,7 +258,7 @@ async function exactDecimal(p) {
   assert.ok(!continued.ui.visible.includes(firstMove));
   const hugeWin = await win(p, '9007199254740993');
   const payout = rewards(hugeWin, [9007199254740991, '9007199254740992']);
-  assert.equal(hugeWin.profile.ledger['win:classic/9007199254740992'].index, '9007199254740992');
+  assert.equal(hugeWin.profile.ledger['win:normal/9007199254740992'].index, '9007199254740992');
   await press(p, action('Next puzzle'));
   await reload(p);
   const last = await current(p, '9007199254740994');
@@ -299,7 +287,7 @@ async function late(p) {
   assert.deepEqual(trace.replies, [[1, 'ok'], [2, 'ok']]);
   assert.deepEqual(trace.results, [[1, 'cancelled'], [2, 'cancelled']]);
   assert.deepEqual(trace.terminated, [1, 2]);
-  assert.deepEqual(trace.main, ['campaign:1:g2:r1:1001', 'campaign:1:g2:r1:1002']);
+  assert.deepEqual(trace.main, ['campaign:2:g2:r1:1001', 'campaign:2:g2:r1:1002']);
   return { geometry: [second.hash, third.hash], trace,
     scope: 'Real worker calculations; delayed reply delivery and a simulated error from the retired first worker. Not a measurement of mid-search preemption.' };
 }
@@ -338,7 +326,7 @@ async function main() {
     if (!equal) failures++;
   }
   const report = { status: failures ? 'fail' : 'pass', command: 'node tools/test-campaign-browser.cjs --write-evidence',
-    method: 'Headless desktop Chromium, loopback assets, disposable profile reset between cases, CSS reduced motion, native Enter on focused visible controls and Page.reload. No Android or human playtest.',
+    method: 'Headless desktop Chromium, loopback assets, disposable profile reset between cases, CSS reduced motion, internal level fixtures and native Enter on focused gameplay controls and Page.reload. No Android or human playtest.',
     checks };
   if (process.argv.includes('--write-evidence')) fs.writeFileSync(evidence, JSON.stringify(report, null, 2) + '\n');
   if (failures) process.exitCode = 1;

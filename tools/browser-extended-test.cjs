@@ -79,8 +79,8 @@ async function run() {
   const btn = name => js('[...document.querySelectorAll("dialog button")].find(b=>b.textContent===' + JSON.stringify(name) + ').click()');
 
   await send('Page.navigate', { url: 'http://127.0.0.1:' + server.address().port + '/' });
-  await wait("typeof board !== 'undefined' && board?.isCube3D", 200);
-  await js("book.mode='classic';load(0)");
+  await wait("typeof book !== 'undefined' && !!board", 200);
+  await js("book.mode='normal';load(1)");
   await wait('document.querySelectorAll("#board g[data-id]").length===4', 200);
 
   // 1. Test rapid concurrent multi-arrow escape animation (puzzle 0 arrows 0 and 2? Let's clear 0 then 2 then 3 rapidly!)
@@ -165,7 +165,7 @@ async function run() {
   await btn('Play Text Puzzle');
   assert.equal(await js('book.mode'), 'custom');
   assert.ok((await js('board.arrows.length')) >= 2);
-  await click('mode'); await btn('Classic');
+  await click('mode'); await btn('Normal');
 
   await click('settings');
   await js("const sels = document.querySelectorAll('dialog select'); sels[0].value='contrast'; sels[0].onchange(); sels[1].value='xlarge'; sels[1].onchange();");
@@ -180,8 +180,8 @@ async function run() {
   await send('Page.reload', {});
   await wait("typeof board !== 'undefined' && board && typeof book !== 'undefined'", 200);
   assert.equal(await js('book.version'), 2);
-  assert.equal(await js('book.wins["classic/0"]'), true);
-  assert.equal(await js('book.wins["classic/1"]'), true);
+  assert.equal(await js('book.wins["normal/0"]'), true);
+  assert.equal(await js('book.wins["normal/1"]'), true);
   assert.equal(await js('book.prefs.theme'), 'night');
 
   assert.deepEqual(errors, [], 'Page errors ' + JSON.stringify(errors) + ' | network failures: ' + (netFailures.join('; ') || 'none'));

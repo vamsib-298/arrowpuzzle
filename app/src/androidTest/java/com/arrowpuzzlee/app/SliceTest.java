@@ -68,8 +68,8 @@ public class SliceTest {
             assertEquals("true", evaluate(scenario, "kernel===window.PuzzleKernel && typeof kernel.move==='function' && typeof kernel.startAdvanced==='function'"));
             String saved = evaluate(scenario, "JSON.stringify(Object.fromEntries(Object.entries(localStorage)))");
             try {
-                // Classic blocked move, undo, hint, clear, Activity recreation, completion, and zero duplicate rewards
-                evaluate(scenario, "close();book.mode='classic';book.prefs.reduced=true;load(0);act(1)");
+                // Normal blocked move, undo, hint, clear, Activity recreation, completion, and zero duplicate rewards
+                evaluate(scenario, "close();book.mode='normal';book.prefs.reduced=true;load(1);act(1)");
                 assertEquals("2", evaluate(scenario, "state.lives"));
                 evaluate(scenario, "by('undo').click();by('hint').click()");
                 assertEquals("0", evaluate(scenario, "mark"));
@@ -81,7 +81,7 @@ public class SliceTest {
                 evaluate(scenario, "if(state.paused)document.querySelector('dialog .primary').click()");
                 evaluate(scenario, "for(let i=0;i<board.arrows.length && state.live.includes(true);i++) act(kernel.hint())");
                 assertEquals("\"Board cleared\"", evaluate(scenario, "by('sheetTitle').textContent"));
-                assertEquals("true", evaluate(scenario, "book.wins['classic/0']===true"));
+                assertEquals("true", evaluate(scenario, "book.wins['normal/1']===true"));
                 String xpAfterFirst = evaluate(scenario, "book.xp");
                 evaluate(scenario, "close();restart();for(let i=0;i<board.arrows.length && state.live.includes(true);i++) act(kernel.hint())");
                 assertEquals(xpAfterFirst, evaluate(scenario, "book.xp"));
@@ -93,7 +93,7 @@ public class SliceTest {
                 assertEquals("\"Board cleared\"", evaluate(scenario, "by('sheetTitle').textContent"));
 
                 // Verify WebView touch pinch, pan, cancel, empty tap, background pause, and corrupt-save recovery
-                evaluate(scenario, "close();book.mode='classic';load(5);cam={z:1,x:0,y:0};updateCamera()");
+                evaluate(scenario, "close();book.mode='normal';load(5);cam={z:1,x:0,y:0};updateCamera()");
                 exerciseAndroidGestures(scenario);
 
                 // Background / pause lifecycle check
@@ -110,7 +110,7 @@ public class SliceTest {
                 scenario.recreate();
                 keepAwake(scenario);
                 awaitBoard(scenario);
-                assertEquals("true", evaluate(scenario, "book.wins['classic/0']===true && by('message').textContent.includes('recovered')"));
+                assertEquals("true", evaluate(scenario, "book.wins['normal/1']===true && by('message').textContent.includes('recovered')"));
 
                 // Measure real WebView MotionEvent touch latency + frame times on dense board
                 measurePlayback(scenario);
@@ -135,7 +135,7 @@ public class SliceTest {
                 assertEquals("true", evaluate(scenario, "typeof DeviceFeedback.hasVibrator()==='boolean' && typeof DeviceFeedback.hasNotificationPermission()==='boolean' && DeviceFeedback.cancelDailyReminder()===true"));
 
                 // 1. Mid-flight escape animation interruption + pause + state settle
-                evaluate(scenario, "close();book.mode='classic';book.prefs.reduced=false;load(0);act(0)");
+                evaluate(scenario, "close();book.mode='normal';book.prefs.reduced=false;load(1);act(0)");
                 SystemClock.sleep(20);
                 scenario.moveToState(Lifecycle.State.CREATED);
                 SystemClock.sleep(150);
@@ -163,7 +163,7 @@ public class SliceTest {
                 scenario.moveToState(Lifecycle.State.RESUMED);
                 keepAwake(scenario);
                 awaitBoard(scenario);
-                assertEquals("true", evaluate(scenario, "book.entitlements.adFree===true && book.wins['classic/0']===true"));
+                assertEquals("true", evaluate(scenario, "book.entitlements.adFree===true && book.wins['normal/1']===true"));
                 assertEquals(xpWon, evaluate(scenario, "book.xp"));
             } finally {
                 evaluate(scenario, "localStorage.clear();Object.entries(JSON.parse(" + saved + ")).forEach(([k,v])=>localStorage.setItem(k,v));location.reload()");

@@ -1,7 +1,25 @@
 plugins {
     id 'com.android.application'
 }
+// Test inventory is restricted to a separate debug application id.
+def testRewards = providers.gradleProperty('testRewards').orNull == 'true'
+def liveRewards = providers.gradleProperty('liveRewards').orNull == 'true'
+def appId = System.getenv('ATLAS_ADMOB_APP_ID') ?: ''
+def rewardId = System.getenv('ATLAS_REWARDED_UNIT_ID') ?: ''
+if (liveRewards && (!(appId ==~ /ca-app-pub-[0-9]{16}~[0-9]{10}/) ||
+    !(rewardId ==~ 'ca-app-pub-[0-9]{16}/[0-9]{10}') ||
+    [appId,rewardId].any { it.startsWith('ca-app-pub-3940256099942544') })) {
+    throw new GradleException('Set production ATLAS_ADMOB_APP_ID and ATLAS_REWARDED_UNIT_ID')
+}
 dependencies {
+    if (testRewards) {
+        debugImplementation 'com.google.android.gms:play-services-ads:25.5.0'
+        debugImplementation 'com.google.android.ump:user-messaging-platform:4.0.0'
+    }
+    if (liveRewards) {
+        releaseImplementation 'com.google.android.gms:play-services-ads:25.5.0'
+        releaseImplementation 'com.google.android.ump:user-messaging-platform:4.0.0'
+    }
     implementation project(':engine')
     implementation 'com.google.android.play:review-ktx:2.0.2'
     androidTestImplementation 'androidx.test:runner:1.6.2'
@@ -14,8 +32,8 @@ android {
         applicationId 'com.arrowpuzzlee.app'
         minSdk 26
         targetSdk 36
-        versionCode 10
-        versionName '1.0.9'
+        versionCode 11
+        versionName '1.0.10'
         testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
     }
     signingConfigs {
@@ -34,8 +52,25 @@ android {
             }
         }
     }
+    sourceSets {
+        debug.java.srcDir(testRewards ? 'src/rewarded/java' : 'src/offline/java')
+        release.java.srcDir(liveRewards ? 'src/rewarded/java' : 'src/offline/java')
+        if (testRewards) debug.manifest.srcFile 'src/rewarded/AndroidManifest.xml'
+        if (liveRewards) release.manifest.srcFile 'src/rewarded/AndroidManifest.xml'
+    }
     buildTypes {
+        debug {
+            if (testRewards) {
+                applicationIdSuffix '.testrewards'
+                manifestPlaceholders = [adsAppId: 'ca-app-pub-3940256099942544~3347511713']
+                resValue 'string', 'reward_unit_id', 'ca-app-pub-3940256099942544/5224354917'
+            }
+        }
         release {
+            if (liveRewards) {
+                manifestPlaceholders = [adsAppId: appId]
+                resValue 'string', 'reward_unit_id', rewardId
+            }
             minifyEnabled true
             shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'

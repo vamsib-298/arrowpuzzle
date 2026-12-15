@@ -26,8 +26,8 @@ const Cube3D = (() => {
       badge: '🐍 Slither Cube',
       title: 'Slither Cube 3D',
       hint: 'Drag to spin the 3D cube. Tap a clear snake head to watch it slither free!',
-      cubeTop: '#243a35',
-      cubeEdge: '#182824',
+      cubeTop: '#ffffff',
+      cubeEdge: '#e2e8f0',
       palette: [
         { top: '#14b8a6', side: '#0f766e', hi: '#ccfbf1', accent: '#ffffff' },
         { top: '#e11d48', side: '#9f1239', hi: '#ffe4e6', accent: '#ffffff' },
@@ -43,8 +43,8 @@ const Cube3D = (() => {
       badge: '🍡 Squish Out',
       title: 'Squish Out 3D',
       hint: 'Spin the mochi cube! Tap squishy jelly worms with an open path.',
-      cubeTop: '#cbbbe8',
-      cubeEdge: '#a58ed4',
+      cubeTop: '#ffffff',
+      cubeEdge: '#e2e8f0',
       palette: [
         { top: '#ff5c93', side: '#be185d', hi: '#fff1f2', accent: '#ffe4e6' },
         { top: '#0ea5e9', side: '#0369a1', hi: '#e0f2fe', accent: '#bae6fd' },
@@ -60,8 +60,8 @@ const Cube3D = (() => {
       badge: '🚆 Metro Unjam',
       title: 'Metro Unjam 3D',
       hint: 'Spin the transit cube & clear jammed bullet trains along their rails!',
-      cubeTop: '#293241',
-      cubeEdge: '#1a202c',
+      cubeTop: '#ffffff',
+      cubeEdge: '#e2e8f0',
       palette: [
         { top: '#dc2626', side: '#991b1b', hi: '#fee2e2', accent: '#fde047' },
         { top: '#2563eb', side: '#1e40af', hi: '#dbeafe', accent: '#fde047' },
@@ -77,8 +77,8 @@ const Cube3D = (() => {
       badge: '⚡ Cyber Flux',
       title: 'Cyber Flux 3D',
       hint: 'Rotate the dark cyber core and unleash clear neon light-cycles!',
-      cubeTop: '#111626',
-      cubeEdge: '#090c17',
+      cubeTop: '#ffffff',
+      cubeEdge: '#e2e8f0',
       palette: [
         { top: '#00f0ff', side: '#007a8c', hi: '#ffffff', accent: '#a5f3fc' },
         { top: '#ff1f7a', side: '#8c0842', hi: '#ffffff', accent: '#fbcfe8' },
@@ -94,8 +94,8 @@ const Cube3D = (() => {
       badge: '🔌 Untangle 3D',
       title: 'Untangle 3D',
       hint: 'Spin the hardware cube & unplug braided cords with a clear exit!',
-      cubeTop: '#ebe8e1',
-      cubeEdge: '#cfcac0',
+      cubeTop: '#ffffff',
+      cubeEdge: '#e2e8f0',
       palette: [
         { top: '#e11d48', side: '#881337', hi: '#ffe4e6', accent: '#d4d4d8' },
         { top: '#2563eb', side: '#1e3a8a', hi: '#dbeafe', accent: '#d4d4d8' },
@@ -274,7 +274,7 @@ const Cube3D = (() => {
     return () => { s = (s + 0x6D2B79F5) >>> 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
   }
 
-  function generate(seed, n = 4, targetCount = 16, themeId = 'snakes', name = '3D Cube') {
+  function generate(seed, n = 4, targetCount = 16, themeId = 'snakes', name = '3D Cube', challenge = 0) {
     const rand = rng(seed);
     const pieces = [];
     const occ = new Map();
@@ -297,7 +297,24 @@ const Cube3D = (() => {
       const hk = cellKey(hf, hr, hc, n);
       if (occ.has(hk) || reservedRay.has(hk)) continue;
 
-      const dOrder = dirs.slice().sort(() => rand() - 0.5);
+      const dOrder = dirs.slice();
+      // The order of comparator calls in sort() differs between WebViews.
+      for (let k = dOrder.length - 1; k > 0; k--) {
+        const j = Math.floor(rand() * (k + 1));
+        [dOrder[k],dOrder[j]] = [dOrder[j],dOrder[k]];
+      }
+      // Prioritize occupied exit rays, retaining the seeded shuffle for ties.
+      // Reserved rays still prevent later pieces from reversing dependencies.
+      if (challenge && rand() < challenge) {
+        const score = ([dr,dc]) => {
+          let total = 0;
+          for (let r=hr+dr,c=hc+dc;r>=0&&r<n&&c>=0&&c<n;r+=dr,c+=dc) {
+            if (occ.has(cellKey(hf,r,c,n))) total++;
+          }
+          return total;
+        };
+        dOrder.sort((a,b)=>score(b)-score(a));
+      }
       let built = null;
       for (const [dr, dc] of dOrder) {
         const rayKeys = [];
@@ -308,12 +325,12 @@ const Cube3D = (() => {
         }
         const raySet = new Set(rayKeys);
 
-        const wantLen = 2 + Math.floor(rand() * (n >= 4 ? 3 : 2));
+        const wantLen = 2 + Math.floor(rand() * (challenge >= 0.65 && pieces.length < targetCount*0.38 ? 5 : n >= 4 ? 3 : 2));
         const rev = [{ f: hf, r: hr, c: hc }];
         const used = new Set([hk]);
         let cur = { f: hf, r: hr, c: hc };
         let backDr = -dr, backDc = -dc;
-        const allowWrap = pieces.length >= 2 && rand() < 0.42;
+        const allowWrap = pieces.length >= 2 && rand() < 0.42 + challenge * 0.36;
 
         for (let step = 1; step < wantLen; step++) {
           const choices = [[backDr, backDc]];
@@ -378,12 +395,53 @@ const Cube3D = (() => {
       : themeOrder[index % themeOrder.length];
     const tInfo = THEMES.find(t => t.id === themeId) || THEMES[0];
     // Keep the introductory sequence stable. Grow the face and occupancy in stages.
-    const band = legacy || index < 20 ? 0 : index < 60 ? 1 : 2;
+    const band = legacy || index < 20 ? 0 : index < 60 ? 1 : index < 180 ? 2 : index < 600 ? 3 : 4;
     const n = 4 + band;
-    const count = band === 0 ? Math.min(24, 15 + Math.floor((index - 4) * 1.1))
-      : band === 1 ? 26 + Math.floor((index - 20) / 4)
-      : Math.min(54, 38 + Math.floor((index - 60) / 6));
-    return generate(7100 + index * 97, n, count, themeId, tInfo.title);
+    const start = [5,20,60,180,600][band];
+    const target = [16,26,38,52,68][band];
+    const cap = [24,35,51,67,90][band];
+    const count = Math.min(cap, target + Math.floor((index-start)/[1,4,8,25,22][band]));
+    const challenge = legacy ? 0 : Math.min(0.96, 0.12 + Math.log2(index/5)*0.12);
+    // At larger sizes, favor boards with longer chains, not just more pieces.
+    const trials = band === 4 ? 3 : 1;
+    let b, best = -1;
+    for (let trial = 0; trial < trials; trial++) {
+      const candidate = generate(7100 + index*97 + trial*104729, n, count, themeId, tInfo.title,challenge);
+      const depth = [];
+      for (const id of solveBoard(candidate).order) {
+        depth[id] = 1 + Math.max(0, ...candidate.blockers[id].map(k=>depth[k]));
+      }
+      const score = Math.max(...depth)*3 + candidate.pieces.length + candidate.blockers.filter(a=>a.length).length;
+      if (score > best) { best = score; b = candidate; }
+    }
+    b.mixOffset = index % THEMES.length;
+    return b;
+  }
+
+  function restore(sig, candidate) {
+    const match = typeof sig === 'string' && sig.length < 65536 && /^r1:([3-8]):(.+)$/.exec(sig);
+    if (!match) throw Error('Invalid cube save');
+    const n = Number(match[1]), raw = JSON.parse(match[2]);
+    if (!Array.isArray(raw) || !raw.length || raw.length > 3*n*n) throw Error('Invalid piece count');
+    const paths = raw.map(path => {
+      if (!Array.isArray(path) || path.length < 2 || path.length > 6) throw Error('Invalid path');
+      const cells = path.map(k => {
+        if (!Number.isInteger(k) || k < 0 || k >= 6*n*n) throw Error('Invalid cell');
+        return {f:Math.floor(k/(n*n)),r:Math.floor(k/n)%n,c:k%n};
+      });
+      for (let i=1;i<cells.length;i++) {
+        const a=cells[i-1], b=cells[i];
+        if (![[1,0],[-1,0],[0,1],[0,-1]].some(([dr,dc])=>{
+          const q=stepCell(a.f,a.r,a.c,dr,dc,n);
+          return q.f===b.f && q.r===b.r && q.c===b.c;
+        })) throw Error('Invalid cube turn');
+      }
+      return cells;
+    });
+    const b = compileBoard(n,paths,candidate);
+    if (!solveBoard(b).solved) throw Error('Blocked cube');
+    b.mixOffset = candidate.mixOffset;
+    return b;
   }
 
   function initialState(board, mode = 'cube3d') {
@@ -803,9 +861,8 @@ const Cube3D = (() => {
     const mb = createMeshBuilder();
     const baseC = hexToRgb01(theme.cubeTop);
     const edgeC = hexToRgb01(theme.cubeEdge);
-    const isLight = (baseC[0] + baseC[1] + baseC[2]) > 1.5;
-    const faceMat = [isLight ? 24.0 : 42.0, isLight ? 0.14 : 0.36, 0.0, isLight ? 0.86 : 1.0];
-    const bevMat = [48.0, 0.34, 0.0, 0.84];
+    const faceMat = [36.0, 0.045, 0.44, 0.61];
+    const bevMat = [56.0, 0.15, 0.32, 0.66];
 
     const B = 0.94; // inner flat span before 45-deg chamfered bevel edge
     const H = 1.00; // outer surface
@@ -827,11 +884,11 @@ const Cube3D = (() => {
           const origin = add(scale(F.N, H), add(scale(F.U, uc), scale(F.V, vc)));
           if (theme.id === 'trains') {
             // Sleek flush twin steel rails across lanes
-            const railCol = [0.64, 0.70, 0.78];
-            const railMat = [110.0, 1.0, 0.0, 0.95];
+            const railCol = [0.78, 0.82, 0.87];
+            const railMat = [70.0, 0.35, 0.28, 0.65];
             for (const off of [-halfT * 0.22, halfT * 0.22]) {
-              mb.addBox(origin, F.U, F.V, F.N, -halfT, halfT, off - 0.008, off + 0.008, 0.0, 0.005, railCol, railMat);
-              mb.addBox(origin, F.U, F.V, F.N, off - 0.008, off + 0.008, -halfT, halfT, 0.0, 0.005, railCol, railMat);
+              mb.addBox(origin, F.U, F.V, F.N, -halfT, halfT, off - halfT*0.025, off + halfT*0.025, 0.0, 0.005, railCol, railMat);
+              mb.addBox(origin, F.U, F.V, F.N, off - halfT*0.025, off + halfT*0.025, -halfT, halfT, 0.0, 0.005, railCol, railMat);
             }
           } else if (theme.id === 'cables') {
             // Dainty machined aluminum jack port ring at each node
@@ -858,7 +915,7 @@ const Cube3D = (() => {
             mb.addBox(origin, F.U, F.V, F.N, -0.009, 0.009, -0.009, 0.009, 0.0, 0.003, [0.10, 0.44, 0.58], [48, 0.4, 0.45, 0.9]);
           } else {
             // Subtle flush dimple dot marker
-            const dotC = isLight ? mixRgb01(baseC, [0.35, 0.28, 0.55], 0.18) : mixRgb01(baseC, [1, 1, 1], 0.12);
+            const dotC = mixRgb01(baseC, [0.35, 0.28, 0.55], 0.18);
             mb.addBox(origin, F.U, F.V, F.N, -0.011, 0.011, -0.011, 0.011, 0.0, 0.002, dotC, faceMat);
           }
         }
@@ -923,8 +980,8 @@ const Cube3D = (() => {
         for (const sign of [-1,1]) {
           const v = scale(side,sign * width);
           const taper = t => theme.id === 'snakes' ? Math.min(1, 0.36 + 1.83 * t / (pts.length - 1)) : 1;
-          mb.addQuad(a,b,add(b,scale(v,taper(i))),add(a,scale(v,taper(i-1))),nr,faceColor,[30,0,0,1.0],
-            [0,0],[0,0],[0,0],[0,0],0.58);
+          mb.addQuad(a,b,add(b,scale(v,taper(i))),add(a,scale(v,taper(i-1))),nr,faceColor,[36,0.045,0.44,0.61],
+            [0,0],[0,0],[0,0],[0,0],0.42);
         }
       }
     }
@@ -932,17 +989,19 @@ const Cube3D = (() => {
 
     if (theme.id === 'snakes') {
       // HIGH-POLY REALISTIC 3D VIPER: 20-sided oval-belly profile, dorsal markings, cream belly, sculpted 5-ring lofted head & slit reptilian eyes!
-      const R = unitS * 0.21;
+      const R = unitS * 0.226;
       const bellyCol = mixRgb01(cTop, [0.97, 0.94, 0.85], 0.72);
       const dorsalDark = mixRgb01(cTop, [0.05, 0.06, 0.08], 0.42);
-      const mat = [84.0, 0.9, 0.0, 1.0];
+      const mat = [60.0, 0.54, 0.0, 1.0];
       const N_RING = 18;
+      let bodyLength = 0;
+      for (let i=1; i<pts.length; i++) bodyLength += Math.hypot(...sub(pts[i],pts[i-1]));
 
       mb.addProfileSweep(pts, normals, N_RING, (i, len, arc) => {
-        const f = i / Math.max(1, len - 1);
+        const f = arc / bodyLength;
         // Smooth organic anatomical taper: narrow tail -> thick mid -> slightly slender neck
-        const taper = f < 0.35 ? 0.36 + 0.64 * (f / 0.35)
-          : f > 0.84 ? 1.0 - 0.14 * ((f - 0.84) / 0.16)
+        const taper = f < 0.35 ? 0.15 + 0.85 * Math.sin(f / 0.35 * Math.PI/2)
+          : f > 0.84 ? 1.0 - 0.25 * ((f - 0.84) / 0.16)
           : 1.0 + Math.sin(f * Math.PI) * 0.08;
         const rx = R * taper;
         const ry = R * 0.82 * taper;
@@ -963,7 +1022,7 @@ const Cube3D = (() => {
       }, true, true);
 
       // Sculpted Multi-Ring Viper Head Lofted Forward Along T (completely watertight & flush!)
-      const hl = unitS * 0.34, hw = R * 1.42, hh = R * 0.90;
+      const hl = unitS * 0.365, hw = R * 1.34, hh = R * 0.90;
       const headPts = [
         mb.toW(origin, T, B, N, -hl * 0.12, 0, 0),
         mb.toW(origin, T, B, N, hl * 0.16, 0, hh * 0.08),
@@ -971,7 +1030,7 @@ const Cube3D = (() => {
         mb.toW(origin, T, B, N, hl * 0.80, 0, -hh * 0.06),
         mb.toW(origin, T, B, N, hl * 1.00, 0, -hh * 0.14)
       ];
-      const headW = [0.74, 1.14, 0.96, 0.56, 0.22];
+      const headW = [0.59, 1.06, 0.95, 0.66, 0.35];
       const headH = [0.76, 1.00, 0.86, 0.54, 0.26];
       mb.addProfileSweep(headPts, [N, N, N, N, N], N_RING, (i) => {
         const ring = [];
@@ -992,32 +1051,49 @@ const Cube3D = (() => {
         mb.addSphere(ePos, hw * 0.24, 8, 10, [0.98, 0.78, 0.18], [120, 1.15, 0.12, 1.0]);
         const pPos = mb.toW(origin, T, B, N, hl * 0.41, sgn * hw * 0.90, hh * 0.81);
         mb.addSphere(pPos, hw * 0.14, 6, 8, [0.03, 0.03, 0.04], [120, 1.1, 0, 1.0], [0.50, 0.8, 1.35], N, T, B, N);
+        const glint = mb.toW(origin,T,B,N,hl*0.38,sgn*hw*0.86,hh*1.02);
+        mb.addSphere(glint,hw*0.056,4,6,[1,1,0.94],[32,0.4,0.76,1]);
+        const nostril = mb.toW(origin,T,B,N,hl*0.82,sgn*hw*0.26,hh*0.39);
+        mb.addSphere(nostril,hw*0.063,4,6,[0.08,0.055,0.04],[32,0.2,0,1]);
       }
       // Subtle Crimson Forked Tongue tucked cleanly beneath snout
       const tCol = [0.96, 0.18, 0.40];
-      mb.addBox(origin, T, B, N, hl * 0.94, hl * 1.24, -0.008, 0.008, -hh * 0.40, -hh * 0.28, tCol, mat);
-      mb.addBox(origin, T, B, N, hl * 1.20, hl * 1.40, -0.020, -0.003, -hh * 0.40, -hh * 0.28, tCol, mat);
-      mb.addBox(origin, T, B, N, hl * 1.20, hl * 1.40, 0.003, 0.020, -hh * 0.40, -hh * 0.28, tCol, mat);
+      const fork = mb.toW(origin,T,B,N,hl*1.15,0,-hh*0.31);
+      for (const sign of [-1,1]) {
+        const root = mb.toW(origin,T,B,N,hl*0.85,0,-hh*0.20);
+        const tip = mb.toW(origin,T,B,N,hl*1.43,sign*hw*0.20,-hh*0.37);
+        mb.addProfileSweep([root,fork,tip],[N,N,N],6,i=>Array.from({length:7},(_,k)=>{
+          const a=k*Math.PI/3, r=hw*[0.066,0.045,0.009][i];
+          return [r*Math.cos(a),r*Math.sin(a),[Math.cos(a),Math.sin(a)],tCol,[38,0.45,0.08,1],k/6];
+        }));
+      }
 
     } else if (theme.id === 'jelly') {
       // HIGH-POLY MERGED GUMMY MOCHI CATERPILLAR: Tightly overlapped candy spheres with glossy subsurface sheen
-      const jMat = [115.0, 1.2, 0.08, 1.0];
+      const jMat = [76.0, 0.76, 0.12, 1.0];
       const jr = unitS * 0.255;
-      const spacing = jr * 0.62;
-      let acc = spacing;
-      for (let i = 0; i < pts.length; i++) {
-        if (i > 0) acc += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1], pts[i][2] - pts[i - 1][2]);
-        if (acc >= spacing && i < pts.length - 1) {
-          acc = 0;
-          const sScale = i === 0 ? 0.84 : 1.0;
-          mb.addSphere(pts[i], jr * sScale, 14, 18, cTop, jMat, [1.04, 1.04, 0.84], normals[i], T, B, normals[i]);
+      const spacing = jr * 1.14;
+      // Even arc-length spacing avoids beads popping in and out at bends.
+      let ahead = 0;
+      for (let i=1;i<pts.length;i++) {
+        const delta = sub(pts[i],pts[i-1]);
+        const length = Math.hypot(...delta);
+        for (;ahead < length; ahead += spacing) {
+          const f = ahead/length;
+          const normal = norm(lerp3(normals[i-1],normals[i],f));
+          const tangent = norm(delta);
+          mb.addSphere(lerp3(pts[i-1],pts[i],f), jr, 10, 14, cTop, jMat,
+            [1.04,1.04,0.84],normal,tangent,norm(cross(normal,tangent)),normal);
         }
+        ahead -= length;
       }
       mb.addSphere(origin, jr * 1.12, 16, 20, cTop, jMat, [1.06, 1.04, 0.86], N, T, B, N);
       for (const sgn of [-1, 1]) {
-        const ePos = mb.toW(origin, T, B, N, jr * 0.64, sgn * jr * 0.44, jr * 0.56);
+        const ePos = mb.toW(origin, T, B, N, jr * 0.79, sgn * jr * 0.49, jr * 0.64);
         mb.addSphere(ePos, jr * 0.16, 8, 10, [0.06, 0.05, 0.10], [128, 1.2, 0, 1]);
-        const cPos = mb.toW(origin, T, B, N, jr * 0.34, sgn * jr * 0.72, jr * 0.34);
+        const gleam = mb.toW(origin,T,B,N,jr*0.835,sgn*jr*0.46,jr*0.78);
+        mb.addSphere(gleam,jr*0.05,4,6,[1,1,1],[40,0.4,0.75,1]);
+        const cPos = mb.toW(origin, T, B, N, jr * 0.54, sgn * jr * 0.86, jr * 0.40);
         mb.addSphere(cPos, jr * 0.18, 8, 10, [1.0, 0.42, 0.62], [48, 0.3, 0.12, 1]);
       }
 
@@ -1046,13 +1122,13 @@ const Cube3D = (() => {
       ];
       mb.addProfileSweep(pts, normals, prof.length - 1, () => {
         return prof.map(([s, h, pc, pm], k) => {
-          const nrm = k === prof.length - 1 || k === 0 ? [0, -1] : norm([s / hw, (h - ch * 0.4) / ch]);
+          const nrm = k === prof.length - 1 || k === 0 ? [0, -1] : norm([s / hw, (h - ch * 0.4) / ch, 0]);
           return [s, h, nrm, pc, pm, k / (prof.length - 1)];
         });
       }, true, true);
 
       // Sloped 4-ring Aerodynamic Bullet Train Nose Cone with wraparound glass cockpit!
-      const nl = unitS * 0.44;
+      const nl = unitS * 0.48;
       const nosePts = [
         mb.toW(origin, T, B, N, -0.02, 0, 0),
         mb.toW(origin, T, B, N, nl * 0.34, 0, 0),
@@ -1060,13 +1136,13 @@ const Cube3D = (() => {
         mb.toW(origin, T, B, N, nl * 0.96, 0, 0)
       ];
       const nw = [1.0, 0.90, 0.62, 0.26];
-      const nh = [1.0, 0.80, 0.46, 0.18];
+      const nh = [1.0, 0.93, 0.50, 0.24];
       mb.addProfileSweep(nosePts, [N, N, N, N], prof.length - 1, (i) => {
         return prof.map(([s, h, pc, pm], k) => {
-          const isWin = (i === 1 || i === 2) && (k >= 2 && k <= 8);
+          const isWin = (i === 1 || i === 2) && (k >= 3 && k <= 7);
           const colUse = isWin ? glassCol : pc;
           const matUse = isWin ? glassMat : pm;
-          const nrm = norm([s / hw, (h - ch * 0.35) / ch]);
+          const nrm = norm([s / hw, (h - ch * 0.35) / ch, 0]);
           return [s * nw[i], h * nh[i], nrm, colUse, matUse, k / (prof.length - 1)];
         });
       }, true, true);
@@ -1197,6 +1273,7 @@ const Cube3D = (() => {
     varying vec3 vViewPos;
 
     uniform int uThemeMode;
+    uniform float uCellScale;
     uniform vec4 uHighlight;
     uniform float uAlpha;
 
@@ -1208,18 +1285,23 @@ const Cube3D = (() => {
       vec3 col = vColor;
 
       if (vUV.y > 0.001) {
-        if (uThemeMode == 0) {
-          // Subtle fine reptilian micro-scales
-          float s1 = sin(vUV.x * 56.5 + vUV.y * 18.0);
-          float s2 = sin(vUV.x * 56.5 - vUV.y * 18.0);
-          float sc = smoothstep(-0.3, 0.9, s1 * s2);
-          col *= (0.93 + 0.09 * sc);
-        } else if (uThemeMode == 2) {
-          // Crisp Shinkansen passenger windows along carriage sides
-          bool sideBand = (vUV.x > 0.11 && vUV.x < 0.25) || (vUV.x > 0.75 && vUV.x < 0.89);
-          if (sideBand && fract(vUV.y * 1.65) < 0.62) {
-            col = mix(col, vec3(0.10, 0.16, 0.26), 0.82);
-          }
+        float cells = vUV.y * uCellScale;
+        if (uThemeMode == 0 && vMat.x < 70.0 && vMat.z < 0.01) {
+          // Diamond saddles follow the backbone at every board size.
+          float flank = abs(vUV.x - 0.25);
+          float diamond = abs(fract(cells * 1.85) - 0.5) + flank * 1.75;
+          float saddle = 1.0 - smoothstep(0.34,0.42,diamond);
+          float trim = 1.0 - smoothstep(0.04,0.095,abs(diamond - 0.43));
+          float scale = cos(vUV.x * 75.398) * cos(cells * 39.27);
+          col *= 1.0 - 0.34*saddle + 0.075*scale;
+          col = mix(col, vec3(0.98,0.84,0.53), trim*0.41);
+        } else if (uThemeMode == 2 && vMat.x < 120.0) {
+          float side = min(vUV.x,1.0-vUV.x);
+          float window = abs(fract(cells * 3.2) - 0.5);
+          float edge = max(window-0.305, abs(side-0.209)*5.5-0.275);
+          col = mix(col,vec3(0.055,0.113,0.19),0.92*(1.0-smoothstep(-0.025,0.025,edge)));
+          if (abs(side-0.285)<0.018) col = vec3(0.95,0.96,0.98);
+          if (fract(cells * 0.8) < 0.032) col *= 0.52;
         } else if (uThemeMode == 4) {
           // Braided nylon cord weave
           float w1 = sin(vUV.x * 37.699 + vUV.y * 30.0);
@@ -1235,7 +1317,7 @@ const Cube3D = (() => {
 
       float ndl1 = max(dot(N, L1), 0.0);
       float ndl2 = max(dot(N, L2), 0.0);
-      if (uThemeMode == 1 && vMat.x > 80.0) {
+      if (uThemeMode == 1 && vMat.x > 70.0 && vMat.z > 0.05) {
         ndl1 = max(0.0, (dot(N, L1) + 0.48) / 1.48);
       }
 
@@ -1244,10 +1326,17 @@ const Cube3D = (() => {
 
       vec3 ambient = col * mix(vec3(0.26,0.28,0.32),vec3(0.47,0.49,0.52),N.y*0.5+0.5) * vMat.w;
       vec3 diffuse = col * (ndl1 * 0.70 + ndl2 * 0.22) * vMat.w;
-      vec3 rim = mix(vec3(0.80, 0.90, 1.0), col, 0.45) * fresnel * ((uThemeMode == 1 && vMat.x > 80.0) ? 0.56 : 0.16);
+      vec3 rim = mix(vec3(0.80, 0.90, 1.0), col, 0.45) * fresnel * ((uThemeMode == 1 && vMat.x > 70.0 && vMat.z > 0.05) ? 0.56 : 0.16);
       vec3 emissive = col * vMat.z;
 
       vec3 lit = ambient + diffuse + vec3(1.0, 0.99, 0.97) * spec + rim + emissive;
+      // Broad reflected studio light on glossy surfaces and warmer transmitted jelly edges.
+      vec3 reflected = reflect(-V,N);
+      float strip = 1.0 - smoothstep(0.035,0.23,abs(reflected.y - 0.52));
+      lit += vec3(0.84,0.93,1.0) * strip * vMat.y * 0.21;
+      if (uThemeMode == 1 && vMat.z > 0.05 && vMat.x > 70.0) {
+        lit += col * vec3(0.34,0.21,0.15) * pow(max(dot(-N,L1),0.0),2.0);
+      }
       if (uHighlight.a > 0.01) {
         lit = mix(lit, uHighlight.rgb, uHighlight.a * (0.35 + 0.45 * fresnel));
       }
@@ -1289,6 +1378,7 @@ const Cube3D = (() => {
         uCamZ: gl.getUniformLocation(prog, 'uCamZ'),
         uAnim: gl.getUniformLocation(prog, 'uAnim'),
         uExitDir: gl.getUniformLocation(prog, 'uExitDir'),
+        uCellScale: gl.getUniformLocation(prog, 'uCellScale'),
         uThemeMode: gl.getUniformLocation(prog, 'uThemeMode'),
         uHighlight: gl.getUniformLocation(prog, 'uHighlight'),
         uAlpha: gl.getUniformLocation(prog, 'uAlpha')
@@ -1302,7 +1392,7 @@ const Cube3D = (() => {
     let board = null, state = null, theme = THEMES[0];
     let markId = -1, hintId = -1, hoverId = -1;
     let coreGpu = null, pieceGpus = [], particleGpu = null;
-    let spines = [], pieceColors = [];
+    let spines = [], pieceColors = [], pieceThemes = [], mixed = false;
     const flights = new Map();
     const particles = [];
     const recoils = new Map();
@@ -1342,7 +1432,7 @@ const Cube3D = (() => {
       if (themeId === 'trains' || themeId === 'cyber') return SURFACE_H;
       if (themeId === 'cables') return SURFACE_H + unitS * 0.165 * 0.72;
       if (themeId === 'jelly') return SURFACE_H + unitS * 0.255 * 0.70;
-      return SURFACE_H + unitS * 0.21 * 0.72;
+      return SURFACE_H + unitS * 0.226 * 0.74;
     }
 
     function rebuildGpuScene() {
@@ -1351,14 +1441,16 @@ const Cube3D = (() => {
       pieceGpus = [];
       if (!board) return;
       ensureSharedMeshes();
-      coreGpu = uploadMesh(buildCoreMesh(board.n, theme));
-      const hOff = spineHeightOffset(board.n, theme.id);
+      coreGpu = uploadMesh(buildCoreMesh(board.n, mixed && Number.isInteger(board.mixOffset) ? THEMES[0] : theme));
+      pieceThemes = board.pieces.map((_,i) => mixed && Number.isInteger(board.mixOffset)
+        ? THEMES[(board.mixOffset + i) % THEMES.length] : theme);
+      pieceColors = pieceThemes.map((t,i) => t.palette[i % t.palette.length]);
       spines = [];
       for (let i = 0; i < board.pieces.length; i++) {
-        const sp = buildSmoothSpine3D(board.pieces[i], board.n, hOff);
+        const sp = buildSmoothSpine3D(board.pieces[i], board.n, spineHeightOffset(board.n,pieceThemes[i].id));
         sp.contact = true;
         spines.push(sp);
-        pieceGpus.push(uploadMesh(buildPieceMeshFromSpine(sp, board.n, theme, pieceColors[i], i)));
+        pieceGpus.push(uploadMesh(buildPieceMeshFromSpine(sp, board.n, pieceThemes[i], pieceColors[i], i)));
       }
     }
 
@@ -1383,6 +1475,7 @@ const Cube3D = (() => {
 
     function setBoard(newBoard, newState, opts = {}) {
       board = newBoard;
+      mixed = Boolean(opts.mixed);
       state = newState;
       theme = THEMES.find(t => t.id === (opts.themeId || board.themeId)) || THEMES[0];
       markId = opts.mark ?? -1;
@@ -1410,7 +1503,8 @@ const Cube3D = (() => {
           particles.length = 0;
         }
       }
-      if (opts.themeId && opts.themeId !== theme.id) {
+      if (opts.themeId && (opts.themeId !== theme.id || Boolean(opts.mixed) !== mixed)) {
+        mixed = Boolean(opts.mixed);
         theme = THEMES.find(t => t.id === opts.themeId) || theme;
         if (board) { pieceColors = assignColors(board, theme); rebuildGpuScene(); }
       }
@@ -1519,6 +1613,7 @@ const Cube3D = (() => {
         gl.uniform4fv(locs.uQuat, q);
         gl.uniform2f(locs.uScale, sxScale, syScale);
         gl.uniform1f(locs.uCamZ, camZ);
+        gl.uniform1f(locs.uCellScale, board.n / (10*PAD));
         gl.uniform1i(locs.uThemeMode, theme.modeIdx);
 
         // 1. Draw Seamless Chamfered 3D Cube Core
@@ -1535,6 +1630,7 @@ const Cube3D = (() => {
           const gpu = pieceGpus[id];
           if (!sp || !gpu) continue;
 
+          gl.uniform1i(locs.uThemeMode,pieceThemes[id].modeIdx);
           const fl = flights.get(id);
           const rec = recoils.get(id);
           if (!state.live[id] && !fl) continue;
@@ -1545,10 +1641,8 @@ const Cube3D = (() => {
             if (f >= 1) { disposeMesh(fl.gpu); flights.delete(id); continue; }
             const ease = f * f * (2.1 - 1.1 * f);
             const dist = ease * (fl.travel.bodyLen + 2.2);
-            const waveAmp = theme.id === 'snakes' ? 0.024 : theme.id === 'jelly' ? 0.015 : 0;
-            const unplugLift = theme.id === 'cables' ? Math.sin(Math.min(1, f * 4.5) * Math.PI) * 0.045 : 0;
-            const curSp = fl.travel.sample(dist, waveAmp * Math.sin(f * Math.PI), f * 20.0, unplugLift);
-            fl.gpu = uploadMesh(buildPieceMeshFromSpine(curSp, board.n, theme, fl.color, id), true, fl.gpu);
+            const curSp = fl.travel.sample(dist);
+            fl.gpu = uploadMesh(buildPieceMeshFromSpine(curSp, board.n, pieceThemes[id], fl.color, id), true, fl.gpu);
             const alpha = Math.max(0, 1 - Math.max(0, f - 0.62) / 0.38);
             gl.uniform4f(locs.uAnim, 0, 0, 1, 0);
             gl.uniform3f(locs.uExitDir, 0, 0, 1);
@@ -1743,7 +1837,7 @@ const Cube3D = (() => {
         ensureLoop();
       },
       renderNow() { if (visible) drawFrame(performance.now()); },
-      getStateSnapshot() { return { faces: FACES.length, hits: hitCache.length, q: q.slice(), zoom, theme: theme.id, webgl: Boolean(gl) }; }
+      getStateSnapshot() { return { faces: FACES.length, hits: hitCache.length, q: q.slice(), zoom, theme: theme.id, styles: [...new Set(pieceThemes.map(t=>t.id))], webgl: Boolean(gl) }; }
     };
   }
 
@@ -1756,6 +1850,7 @@ const Cube3D = (() => {
     solveBoard,
     generate,
     getLevel,
+    restore,
     initialState,
     dispatch,
     explainHint,

@@ -3,7 +3,6 @@ const by = id => document.getElementById(id), svg = by('board'), minimap = by('m
 const storageKey = 'arrow-atlas-1', unit = 28, pad = 15;
 const modes = {
   cube3d: '3D Cube',
-  classic: 'Classic',
   normal: 'Normal',
   zen: 'Zen',
   daily: 'Daily',
@@ -22,7 +21,7 @@ const defaults = {
   rulesetVersion: 2,
   generatorVersion: Generator.version,
   guestId: 'guest-local',
-  mode: 'cube3d',
+  mode: 'normal',
   cube3dIntroduced: true,
   sessions: {},
   wins: {},
@@ -176,7 +175,24 @@ function migrateBook(data) {
     out.mode = 'cube3d';
     out.cube3dIntroduced = true;
   } else {
-    out.mode = Object.hasOwn(modes, data.mode) ? data.mode : 'cube3d';
+    out.mode = Object.hasOwn(modes, data.mode) ? data.mode : 'normal';
+  }
+  // Keep the signed board and its commands together. Never replace an existing Normal run.
+  for (const prefix of ['', 'timed/']) {
+    const old = prefix + 'classic', next = prefix + 'normal';
+    if (!out.sessions[next] && record(out.sessions[old])) {
+      out.sessions[next] = {...out.sessions[old]};
+      for (const win of Object.keys(out.wins)) {
+        if (!win.startsWith(old + '/')) continue;
+        const alias = next + win.slice(old.length);
+        out.wins[alias] = out.wins[win];
+        delete out.wins[win];
+        if (out.ledger['win:' + win]) {
+          out.ledger['win:' + alias] = out.ledger['win:' + win];
+          delete out.ledger['win:' + win];
+        }
+      }
+    }
   }
   if (record(data.prefs)) {
     for (const [name, value] of Object.entries(defaults.prefs)) {
@@ -191,11 +207,11 @@ function migrateBook(data) {
     try { out.custom = Workshop.decode(JSON.stringify(data.custom)); }
     catch { damaged = true; }
   }
-  if (!['classic','normal','cube3d','custom'].includes(out.mode)) {
+  if (!['normal','cube3d','custom'].includes(out.mode)) {
     if (out.mode === 'timeattack') out.prefs.timed = true;
-    out.mode = 'classic';
+    out.mode = 'normal';
   }
-  if (out.mode === 'custom' && !out.custom) { out.mode = 'classic'; damaged = true; }
+  if (out.mode === 'custom' && !out.custom) { out.mode = 'normal'; damaged = true; }
   return out;
 }
 
@@ -216,17 +232,22 @@ let breakthroughIds = new Set(), clearedRegions = new Set(), boardComps = [], ca
 let terminalSerial = -1, hintSerial = -1;
 let campaignPrefetch = null, activeCampaignId = null;
 let cubeViewport = null, activeCubeSkin = 'snakes';
+function updateZoomLabel(z) {
+  const fit = by('fit');
+  fit.classList.toggle('zoomed', z > 1.15);
+  fit.setAttribute('aria-label', 'Toggle board zoom, currently ' + Math.round(z * 100) + '%');
+}
 function ensureCubeViewport() {
   if (cubeViewport || typeof Cube3D === 'undefined') return cubeViewport;
   const canvas = by('cubeCanvas');
   if (!canvas) return null;
   cubeViewport = Cube3D.createViewport(canvas, {
     onTapPiece: id => actCube(id),
-    onZoomChange: z => { by('zoom').textContent = Math.round(z * 100) + '%'; }
+    onZoomChange: z => { updateZoomLabel(z); }
   });
   return cubeViewport;
 }
-let highestQuarter = 0, pendingFinale = false, clearConfetti = null, stopChime = null;
+let pendingFinale = false, clearConfetti = null, stopChime = null;
 function cancelCelebration() {
   clearConfetti?.(); clearConfetti = null;
   stopChime?.(); stopChime = null;
@@ -235,19 +256,18 @@ function cancelCelebration() {
 function motionAllowed() {
   return !book.prefs.reduced && !matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
-function celebrateQuarter(step) {
+function celebrateWin() {
   clearConfetti?.(); clearConfetti = null;
   stopChime?.(); stopChime = null;
   if (document.hidden) return;
-  if (step === 4) pendingFinale = true;
-  else if (motionAllowed()) clearConfetti = Celebration.burst(by('progressTrack'), step);
-  if (book.prefs.haptic && window.DeviceFeedback?.haptic) DeviceFeedback.haptic(step === 4 ? 'won' : 'breakthrough');
+  pendingFinale = true;
+  if (book.prefs.haptic && window.DeviceFeedback?.haptic) DeviceFeedback.haptic('won');
   if (book.prefs.quiet) return;
   try {
     window.DeviceFeedback?.requestAudioFocus?.();
     const ctx = ensureAudio();
     ctx.resume().catch(() => {});
-    stopChime = Celebration.chime(ctx, masterGain, step);
+    stopChime = Celebration.chime(ctx, masterGain);
   } catch {}
 }
 const wavCache = new Map();
@@ -259,6 +279,9 @@ let gesture = null, lastTap = null, endlessTier = 1, boardHints = 0, boardRetrie
 
 function today() { return new Date().toISOString().slice(0, 10); }
 function timed() { return book.prefs.timed || book.mode === 'timeattack'; }
+function lessonActive() {
+  return book.mode === 'normal' && index === 0 && !book.tutorialDone && board.arrows.length === 2;
+}
 function key() { if (book.prefs.timed) return 'timed/' + book.mode; return book.mode === 'daily' ? 'daily/' + today() : book.mode; }
 function dailyIndex() { return Math.floor(Date.parse(today() + 'T00:00:00Z') / 86400000) % LEVELS.length; }
 function adventureLevels() { return Studio.ADVENTURE_CHAPTERS.flatMap((c, ci) => c.levels.map((l, li) => ({ ...l, chapter: c, chapterIdx: ci, levelIdx: li }))); }
@@ -329,7 +352,8 @@ function save() {
     index,
     ...(activeCampaignId ? { campaignId: activeCampaignId } : {}),
     boardSig: boardSignature(board),
-    highestQuarter,
+    assists: {...assists},
+    revealed: hintSerial === state.serial,
     attempts,
     cam,
     paused: state.paused,
@@ -341,6 +365,7 @@ function save() {
     book.sessions[sessionKey].retries = boardRetries;
   }
   if (Engine.status(state) === 'won') {
+    if (book.mode === 'normal' && index === 0) book.tutorialDone = true;
     const winKey = sessionKey + '/' + index;
     const firstWin = !book.wins[winKey];
     book.wins[winKey] = true;
@@ -366,7 +391,7 @@ function save() {
 
 function unlimited() { return ['zen', 'flow'].includes(book.mode); }
 function stream() { return ['cube3d', 'endless', 'flow', 'expert', 'art', 'timeattack', 'mastermind'].includes(book.mode); }
-function campaignMode() { return ['classic','normal','zen'].includes(book.mode); }
+function campaignMode() { return ['normal','zen'].includes(book.mode); }
 function studioSeed(offset) {
   return ((campaignMode() && index >= Campaign.packaged ? Campaign.describe(index).seed : index) + offset) >>> 0;
 }
@@ -408,7 +433,7 @@ function getBoard(warm) {
     activeCampaignId = spec.id;
     return warm?.id === spec.id && warm.board ? warm.board : Campaign.generate(spec, LEVELS).board;
   }
-  const level = LEVELS[index % LEVELS.length];
+  const level = book.mode === 'normal' ? Campaign.normalLevel(LEVELS,index) : LEVELS[index % LEVELS.length];
   const backup = Engine.compile(level.n, level.paths);
   if (book.mode === 'cube3d') {
     return Cube3D.getLevel(index, book.prefs.cubeSkin || 'auto');
@@ -458,16 +483,26 @@ function expired() {
   panel('Time is up', 'Try this level again or play without a timer.', [
     ['Try again', restart],
     ['Play untimed', () => { book.prefs.timed = false; load(book.sessions[key()]?.index === index ? undefined : index); }],
-    ['Levels', () => library()]
+    ['Change mode', chooseMode]
   ]);
 }
 
+let assists, rewardRequest = null, rewardSerial = 0;
+const freshAssists = () => ({hints:2,undos:3});
 function load(override, carry) {
+  rewardRequest = null;
   clearGesture();
   stopMotion();
   stopTimer();
   sessionKey = key();
   const saved = book.sessions[sessionKey];
+  assists = freshAssists();
+  if (override === undefined && saved?.assists) {
+    for (const k of Object.keys(assists)) {
+      const v = saved.assists[k];
+      if (Number.isInteger(v) && v >= 0 && v <= 5) assists[k] = v;
+    }
+  }
   index = override ?? (book.mode === 'daily' ? dailyIndex() : saved?.index ?? 0);
   if (!(campaignMode() ? Campaign.validIndex(index) : Number.isInteger(index) && index >= 0 && index <= limitIndex())) { index = 0; damaged = true; }
   if (book.mode === 'endless') {
@@ -497,7 +532,6 @@ function load(override, carry) {
   recoilId = -1;
   terminalSerial = -1;
   hintSerial = -1;
-  highestQuarter = 0;
   breakthroughIds.clear();
   clearedRegions.clear();
   shapeCache.clear();
@@ -531,9 +565,8 @@ function load(override, carry) {
   }
   // Preserve the original geometry of a saved Cube when its difficulty band changes.
   if (board.isCube3D && override === undefined && saved?.boardSig && saved.boardSig !== boardSignature(board)) {
-    const previous = Cube3D.getLevel(index, book.prefs.cubeSkin, true);
-    if (saved.boardSig === boardSignature(previous)) board = previous;
-    else { revisionOk = false; damaged = true; }
+    try { board = Cube3D.restore(saved.boardSig, board); }
+    catch { revisionOk = false; damaged = true; }
   }
   activeCubeSkin = board.isCube3D ? board.themeId : 'snakes';
   boardComps = (board.isCube3D || board.rules === 2) ? [] : Engine.components(board).filter(g => g.length >= 2);
@@ -557,9 +590,7 @@ function load(override, carry) {
           state = r.state;
         }
         if (saved.cam && ['z', 'x', 'y'].every(k => Number.isFinite(saved.cam[k]))) cam = { ...saved.cam };
-        const restoredQuarter = saved.highestQuarter;
-        highestQuarter = Math.max(Celebration.quarter(state.live),
-          Number.isInteger(restoredQuarter) && restoredQuarter >= 0 && restoredQuarter <= 4 ? restoredQuarter : 0);
+        if (saved.revealed) hintSerial = state.serial;
         if (saved.paused === true && !(timed() && timeLeft === 0)) command('pause');
       }
     } catch {
@@ -567,7 +598,7 @@ function load(override, carry) {
       damaged = true;
     }
   }
-  if (board.isCube3D) ensureCubeViewport()?.setBoard(board, state, { themeId: activeCubeSkin, resetCamera: true });
+  if (board.isCube3D) ensureCubeViewport()?.setBoard(board, state, { themeId: activeCubeSkin, mixed: book.prefs.cubeSkin === 'auto', resetCamera: true });
   bound();
   if (damaged) { viewMessage = 'We recovered this puzzle after a damaged save.'; damaged = false; }
   save();
@@ -650,7 +681,7 @@ function updateCamera() {
   bound();
   const len = span() / cam.z;
   svg.setAttribute('viewBox', [(span() - len) / 2 + cam.x, (span() - len) / 2 + cam.y, len, len].join(' '));
-  by('zoom').textContent = Math.round(cam.z * 100) + '%';
+  updateZoomLabel(cam.z);
   updateMinimap();
   if (board && (board.n >= 16 || cam.z > 1.05) && (Math.abs(cam.x - lastCullCam.x) + Math.abs(cam.y - lastCullCam.y) > unit || Math.abs(cam.z - lastCullCam.z) > 0.15)) {
     lastCullCam = { x: cam.x, y: cam.y, z: cam.z };
@@ -797,7 +828,7 @@ function ensureStaticGrid() {
   const maskSet = board.rules === 2 && board.spec.mask ? new Set(board.spec.mask) : null;
   if (board.n <= 18 && !maskSet) {
     let tileD = '';
-    const x0 = pad - unit * 0.5, x1 = pad + (board.n - 0.5) * unit;
+    const x0 = sx + 1.5, x1 = sx + sw - 1.5;
     for (let i = 1; i < board.n; i++) {
       const p = pad + (i - 0.5) * unit;
       tileD += `M${x0.toFixed(1)},${p.toFixed(1)} H${x1.toFixed(1)} M${p.toFixed(1)},${x0.toFixed(1)} V${x1.toFixed(1)} `;
@@ -917,6 +948,7 @@ function drawBoard(skipCamUpdate = false) {
       style: `--arrow-top:${col.top};--arrow-mid:${col.mid};--arrow-side:${col.side};--arrow-hi:${col.hi}`
     });
     const isLocked = board.rules === 2 && (board.spec.locks || []).some(([a, k]) => a === id && state.live[k]);
+    if (lessonActive() && id === state.live.findIndex(Boolean)) g.classList.add('coach');
     let cls = 'ink';
     if (id === mark) { cls += ' signal'; g.classList.add('is-signal'); }
     else if (id === previewId) { cls += ' preview'; g.classList.add('is-preview'); }
@@ -1028,12 +1060,8 @@ function render() {
   by('lives').setAttribute('aria-label', unlimited() ? 'Unlimited lives' : state.lives + ' lives');
   const totalCount = isCube ? board.pieces.length : board.arrows.length;
   by('remaining').textContent = remaining + ' of ' + totalCount + (isCube ? ' left on cube' : ' arrows left');
-  const percentage = Math.floor(100 * (totalCount - remaining) / totalCount);
-  by('progressTrack').setAttribute('aria-valuenow', percentage);
-  by('percent').textContent = percentage + '%';
   document.body.classList.toggle('cube-mode', isCube);
   document.body.classList.toggle('still', !motionAllowed());
-  by('fill').style.width = (100 * (1 - remaining / totalCount)) + '%';
 
   const mechBar = by('mechActions');
   const showMech = !isCube && board.rules === 2 && selectedMech >= 0 && state.live[selectedMech];
@@ -1051,6 +1079,11 @@ function render() {
   const role = campaignMode() ? LEVELS[index]?.role : 'standard';
   by('message').textContent = viewMessage || (isCube ? 'Drag to turn. Tap a piece with a clear exit.' : role === 'tutorial' ? lesson[index] : role === 'milestone' ? 'Milestone puzzle. Trace the dependency chain carefully.' : 'Find a clear exit.');
   by('undo').disabled = !state.history.length;
+  by('hintCount').textContent = assists.hints;
+  by('undoCount').textContent = assists.undos;
+  if (lessonActive() && !state.paused && state.live.some(Boolean) && !viewMessage.includes('recovered')) {
+    by('message').textContent = state.live[0] ? 'Tap the teal arrow. Its path to the left is clear.' : 'Now tap the last arrow to finish the level.';
+  }
 
   if (isCube) {
     svg.hidden = true;
@@ -1059,8 +1092,8 @@ function render() {
     const vp = ensureCubeViewport();
     if (vp) {
       vp.show(true);
-      vp.updateState(state, { themeId: activeCubeSkin, mark, hint: hintRay });
-      by('zoom').textContent = Math.round(vp.getZoom() * 100) + '%';
+      vp.updateState(state, { themeId: activeCubeSkin, mixed: book.prefs.cubeSkin === 'auto', mark, hint: hintRay });
+      updateZoomLabel(vp.getZoom());
     }
   } else {
     cubeViewport?.show(false);
@@ -1158,12 +1191,12 @@ function sound(kind) {
       o.onended = () => { activeVoices = Math.max(0, activeVoices - 1); };
     };
     if (kind === 'removed' || kind === 'breakthrough') {
-      const root = [293.66,329.63,392,440,493.88][Math.max(0,combo-1) % 5];
-      playTone(root * 0.94, root, 0.21, 0.044);
-      if (kind === 'breakthrough' && activeVoices < 4) playTone(root * 1.48, root * 1.5, 0.25, 0.022, 0.055);
+      activeVoices++;
+      try {
+        Celebration.swoosh(ctx, masterGain, combo, () => activeVoices--);
+      } catch (error) { activeVoices--; throw error; }
     } else if (kind === 'blocked') playTone(196, 146.83, 0.17, 0.032);
     else if (kind === 'hint') playTone(600, 740, 0.12, 0.03);
-    else if (kind === 'won') { playTone(523, 523, 0.12, 0.035, 0); playTone(659, 659, 0.12, 0.035, 0.09); playTone(784, 987, 0.22, 0.04, 0.18); }
     else playTone(380, 420, 0.08, 0.02);
   } catch {}
 }
@@ -1223,10 +1256,10 @@ function startFlight(id, pts) {
         const cur = f.travel(f.distance * ease);
         const curHead = headDartD(cur);
         const curD = shape(cur);
-        const lift = book.mode === 'normal' ? 0 : 0.65 * Math.sin(frac * Math.PI);
-        const shTf = 'translate(1.3,' + (f.extrudeY + 1.9 + lift) + ')';
-        const sdTf = 'translate(0.55,' + (f.extrudeY - lift) + ')';
-        const bodyTf = 'translate(0,' + (-lift) + ')';
+
+        const shTf = 'translate(1.3,' + (f.extrudeY + 1.9) + ')';
+        const sdTf = 'translate(0.55,' + f.extrudeY + ')';
+
         f.shadow.setAttribute('d', curD);
         f.shadow.setAttribute('transform', shTf);
         f.headShadow.setAttribute('d', curHead);
@@ -1236,11 +1269,9 @@ function startFlight(id, pts) {
         f.headSide.setAttribute('d', curHead);
         f.headSide.setAttribute('transform', sdTf);
         f.head.setAttribute('d', curHead);
-        f.head.setAttribute('transform', bodyTf);
         f.ghost.setAttribute('d', curD);
-        f.ghost.setAttribute('transform', bodyTf);
         f.spec.setAttribute('d', specShape(cur));
-        f.spec.setAttribute('transform', `translate(-0.4, ${(-0.95 - lift).toFixed(2)})`);
+        f.spec.setAttribute('transform','translate(-0.4,-0.95)');
         if (frac >= 1) {
           f.shadow.remove();
           f.headShadow.remove();
@@ -1278,7 +1309,7 @@ function actCube(id) {
     viewMessage = r.blocker >= 0
       ? 'Blocked! Spin the cube or trace piece ' + (r.blocker + 1) + ' (dashed outline).'
       : 'Path is blocked!';
-    if (motionAllowed()) vp?.triggerRecoil(id);
+
     sound('blocked');
   } else if (r.event === 'removed') {
     combo++;
@@ -1286,15 +1317,8 @@ function actCube(id) {
     viewMessage = freed.length >= 2
       ? 'Breakthrough! Unblocked ' + freed.length + ' paths across the cube!'
       : 'Nice! Piece ' + (id + 1) + ' cleared.';
-    const isWin = Engine.status(state) === 'won';
-    const reached = Celebration.quarter(state.live);
-    if (reached > highestQuarter) {
-      highestQuarter = reached;
-      viewMessage = (reached * 25) + '% cleared. ' + viewMessage;
-      celebrateQuarter(reached);
-    } else if (!isWin) {
-      sound(freed.length >= 2 ? 'breakthrough' : 'removed');
-    }
+    if (Engine.status(state) === 'won') celebrateWin();
+    else sound(freed.length >= 2 ? 'breakthrough' : 'removed');
     if (motionAllowed()) vp?.triggerFlight(id);
   }
   save();
@@ -1363,13 +1387,8 @@ function act(id, actionType = 'attempt') {
       : freed.length >= 2
       ? 'Breakthrough! Arrow ' + (id + 1) + ' unlocked ' + freed.length + ' paths.'
       : 'Arrow ' + (id + 1) + ' escaped.';
-    const isWin = Engine.status(state) === 'won';
-    const reached = Celebration.quarter(state.live);
-    if (reached > highestQuarter) {
-      highestQuarter = reached;
-      viewMessage = (reached * 25) + '% cleared. ' + viewMessage;
-      celebrateQuarter(reached);
-    } else if (!isWin) sound((freed.length >= 2 || regBox) ? 'breakthrough' : 'removed');
+    if (Engine.status(state) === 'won') celebrateWin();
+    else sound((freed.length >= 2 || regBox) ? 'breakthrough' : 'removed');
     if (regBox && motionAllowed() && book.mode !== 'normal') {
       const pulse = svgEl('rect', { x: regBox.x, y: regBox.y, width: regBox.w, height: regBox.h, rx: 8, class: 'region-pulse' });
       pulse.onanimationend = () => pulse.remove();
@@ -1413,15 +1432,20 @@ function panel(title, description, actions, extra) {
   sheet.showModal();
 }
 
-function undo() { stopMotion(); lastTap = null; command('undo'); mark = -1; hintRay = -1; hintSerial = -1; recoilId = -1; breakthroughIds.clear(); combo = 0; viewMessage = 'Last attempt undone.'; save(); render(); }
+function undo() {
+  if (!state.history.length || state.paused || sheet.open) return;
+  if (!assists.undos) { offerHelp('undo'); return; }
+  assists.undos--;
+  stopMotion(); lastTap = null; command('undo'); mark = -1; hintRay = -1; hintSerial = -1; recoilId = -1; breakthroughIds.clear(); combo = 0; viewMessage = 'Last attempt undone.'; save(); render(); }
 function restart() {
+  rewardRequest = null;
+  assists = freshAssists();
   stopMotion();
   lastTap = null;
   if (book.mode === 'endless' && book.prefs.personalize && state && Engine.status(state) === 'lost') {
     book.adaptive = PuzzleDNA.evaluateSkillStep(book.adaptive, { won: false, mistakes: 3, hints: boardHints, retries: boardRetries + 1, personalize: true });
   }
   boardRetries++;
-  highestQuarter = 0;
   clearedRegions.clear();
   breakthroughIds.clear();
   command('restart'); mark = -1; hintRay = -1; hintSerial = -1; recoilId = -1; timeLeft = 90; combo = 0; viewMessage = 'Puzzle restarted.'; save(); render(); startTimer();
@@ -1445,18 +1469,18 @@ function terminal(forceShow = false) {
         ...(book.mode !== 'daily' && (campaignMode() || index < limitIndex()) ? [['Next puzzle', () => {
           if (index === completedIndex && sessionKey === completedKey && Engine.status(state) === 'won') load(Campaign.next(index));
         }]] : []),
-        ['Levels', () => library()],
+        ['Change mode', chooseMode],
         ['Play again', restart]
       ],
       target => {
         target.classList.add('victory');
         const medal = document.createElement('div');
         medal.className = 'medal';
-        medal.textContent = '100%';
+        medal.textContent = '✓';
         target.prepend(medal);
         if (firstShow && pendingFinale && motionAllowed() && !document.hidden) {
           medal.classList.add('arrive');
-          clearConfetti = Celebration.burst(medal, 4);
+          clearConfetti = Celebration.burst(medal);
         }
         const freshWin = pendingFinale;
         pendingFinale = false;
@@ -1469,10 +1493,10 @@ function terminal(forceShow = false) {
       });
   } else if (st === 'lost') {
     stopTimer();
-    panel('Out of lives', 'Try another route or choose a different level.', [
-      ['Undo last attempt', () => { undo(); startTimer(); }],
+    panel('Out of lives', 'Try another route or switch modes.', [
+      ...(assists.undos ? [['Undo last attempt', () => { undo(); startTimer(); }]] : []),
       ['Retry puzzle', restart],
-      ['Levels', () => library()]
+      ['Change mode', chooseMode]
     ]);
   }
 }
@@ -1504,7 +1528,6 @@ function chooseMode() {
   };
   panel('Choose a mode', '', [
     ['3D Cube', () => pick('cube3d')],
-    ['Classic', () => pick('classic')],
     ['Normal', () => pick('normal')],
     ['Back', () => terminal(true)]
   ], target => {
@@ -1516,62 +1539,20 @@ function chooseMode() {
   });
   const rows = by('sheetContent').querySelector('.rows');
   rows.classList.add('mode-list');
-  ['Turn and clear all six faces', 'Colour arrows', 'Black and white'].forEach((desc,i) => {
+  ['Turn and clear all six faces', 'Black and white'].forEach((desc,i) => {
     const button = rows.children[i];
     button.dataset.detail = desc;
-    button.classList.toggle('primary', ['cube3d','classic','normal'][i] === book.mode);
+    button.classList.toggle('primary', ['cube3d','normal'][i] === book.mode);
     button.setAttribute('aria-label', button.textContent + ', ' + desc);
   });
 }
 
-function library(error, page = BigInt(index) / 12n) {
-  const cube = book.mode === 'cube3d';
-  const listMode = book.mode === 'custom' ? 'classic' : book.mode;
-  const open = value => {
-    let next;
-    try {
-      next = Campaign.fromLevel(value.trim());
-      if (cube && BigInt(next) > 2147483646n) throw Error('Choose a cube level up to 2147483647.');
-    } catch (e) { library(e.message, page); return; }
-    close();
-    if (book.mode === listMode && index === next && Engine.status(state) === 'playing' && !(timed() && timeLeft === 0)) return;
-    book.mode = listMode;
-    load(next);
-  };
-  const input = document.createElement('input');
-  input.onfocus = () => input.select();
-  input.type = 'text'; input.inputMode = 'numeric'; input.maxLength = 24;
-  input.value = Campaign.level(index);
-  input.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); open(input.value); } };
-  panel(modes[listMode] + ' levels', error || '', [
-    ['Open level', () => open(input.value)],
+function library() {
+  panel('My puzzle', 'Create a puzzle from scratch. One puzzle is saved on this device.', [
     ...(book.custom ? [['Play my puzzle', () => { book.mode = 'custom'; load(); }]] : []),
     ['Create puzzle', () => openStudio('editor')],
     ['Back', () => terminal(true)]
-  ], target => {
-    const label = document.createElement('label');
-    label.textContent = 'Level number'; label.append(input); target.append(label);
-    const grid = document.createElement('div'); grid.className = 'levels';
-    for (let k = 0n; k < 12n; k++) {
-      const num = page * 12n + k;
-      if (cube && num > 2147483646n) break;
-      const b = document.createElement('button');
-      const done = book.wins[(timed() ? 'timed/' : '') + listMode + '/' + num];
-      b.textContent = String(num + 1n);
-      b.classList.toggle('solved', Boolean(done));
-      b.setAttribute('aria-label','Level ' + b.textContent + (done ? ', cleared' : ''));
-      if (num === BigInt(index) && book.mode === listMode) b.setAttribute('aria-current', 'true');
-      b.onclick = () => open(b.textContent);
-      grid.append(b);
-    }
-    const nav = document.createElement('div'); nav.className = 'choices';
-    for (const [title,delta] of [['Previous',-1n],['Next',1n]]) {
-      const b = document.createElement('button'); b.textContent = title;
-      b.disabled = page + delta < 0n || (cube && (page + delta) * 12n > 2147483646n);
-      b.onclick = () => library('', page + delta); nav.append(b);
-    }
-    target.append(grid,nav);
-  });
+  ]);
 }
 
 function settings() {
@@ -1591,7 +1572,7 @@ function settings() {
     row('Text size', fontSel);
 
     const skinSel = document.createElement('select');
-    for (const [v, name] of [['auto', 'Auto (Levels 1-5)'], ['snakes', '3D Snakes'], ['jelly', 'Squishy Jelly'], ['trains', 'Bullet Trains'], ['cyber', 'Cyber Flux'], ['cables', 'Fidget Plugs']]) skinSel.add(new Option(name, v));
+    for (const [v, name] of [['auto', 'Auto • mixed after level 5'], ['snakes', '3D Snakes'], ['jelly', 'Squishy Jelly'], ['trains', 'Bullet Trains'], ['cyber', 'Cyber Flux'], ['cables', 'Fidget Plugs']]) skinSel.add(new Option(name, v));
     skinSel.value = book.prefs.cubeSkin || 'auto';
     skinSel.onchange = () => {
       book.prefs.cubeSkin = skinSel.value;
@@ -1664,6 +1645,12 @@ function settings() {
       target.append(actionRow);
     }
 
+    if (window.RewardAds?.privacyRequired?.()) {
+      const privacy = document.createElement('button');
+      privacy.textContent = 'Ad privacy options';
+      privacy.onclick = () => RewardAds.privacy();
+      target.append(privacy);
+    }
     const resetBtn = document.createElement('button');
     resetBtn.textContent = 'Reset local mastery & analytics';
     resetBtn.onclick = () => { book.mastery = structuredClone(defaults.mastery); persist(); settings(); };
@@ -1977,7 +1964,7 @@ function workshop() {
 function tutorialModal(step = 0) {
   const steps = [
     { t: '1 · Clear Exits', d: 'Follow the last segment of an arrow past its tip. If every cell to the board edge is empty, tap it to escape!' },
-    { t: '2 · Blocked Paths & Lives', d: 'In Classic mode you have 3 lives. Tapping a blocked arrow highlights its nearest blocker with a dashed accent outline.' },
+    { t: '2 · Blocked Paths & Lives', d: 'You have 3 lives. Tapping a blocked arrow highlights its nearest blocker with a dashed accent outline.' },
     { t: '3 · Zoom, Hints & Undo', d: 'Pinch to zoom, drag to pan, hold an arrow to inspect it, tap Hint for an educational suggestion, or Undo anytime.' },
     { t: '4 · Cube', d: 'Drag to turn the cube. Tap a piece whose head can slide to the edge of its face. Use Hint to bring a free piece into view.' }
   ];
@@ -1997,15 +1984,53 @@ by('mechRotate').onclick = () => { if (selectedMech >= 0) act(selectedMech, 'rot
 by('mechReverse').onclick = () => { if (selectedMech >= 0) act(selectedMech, 'reverse'); };
 by('mode').onclick = chooseMode;
 
+function offerHelp(kind) {
+  const actions = [];
+  if (window.RewardAds && board.rules !== 2) {
+    const request = benefit => {
+      const id = ++rewardSerial;
+      rewardRequest = { id, benefit, board, serial:state.serial };
+      panel('Loading video', 'You can cancel and keep playing.', [
+        ['Cancel', () => { cancelReward(); terminal(true); }]
+      ]);
+      try { RewardAds.watch(id); } catch { window.rewardResult(id,false); }
+    };
+    actions.push(kind === 'undo' ? ['Watch ad · 2 undos', () => request('undos')]
+      : ['Watch ad · 2 hints', () => request('hints')]);
+    actions.push(['Watch ad · clear one piece', () => request('move')]);
+  }
+  actions.push(['Keep playing', () => terminal(true)], ['Restart with fresh help', restart]);
+  panel(kind === 'undo' ? 'No undos left' : 'No hints left',
+    'Each attempt starts with 2 hints and 3 undos. Restarting resets this board.', actions);
+}
+window.rewardResult = (id,granted) => {
+  const r = rewardRequest;
+  if (!r || r.id !== id || board !== r.board || state.serial !== r.serial) return;
+  rewardRequest = null;
+  close();
+  startTimer();
+  if (granted !== true) { viewMessage = 'No reward received. You can keep playing.'; render(); return; }
+  if (r.benefit === 'move') {
+    const h = queryHint(board,state);
+    if (Number.isInteger(h.id) && h.id >= 0 && state.live[h.id]) act(h.id);
+    return;
+  }
+  assists[r.benefit] += 2;
+  viewMessage = 'Added 2 ' + r.benefit + '.';
+  save(); render();
+};
 by('hint').onclick = () => {
   if (sheet.open || Engine.status(state) !== 'playing') return;
   const h = queryHint(board, state);
   const id = h.id ?? -1;
   if (id < 0) return;
   if (hintSerial !== state.serial) {
+    if (!assists.hints) { offerHelp('hint'); return; }
+    assists.hints--;
     hintSerial = state.serial;
     boardHints++;
     if (book.prefs.analytics) book.mastery.hintsUsed++;
+    save();
   }
   if (board.isCube3D) {
     viewMessage = h.reason;
@@ -2039,7 +2064,7 @@ by('fit').onclick = () => {
     const nz = vp.getZoom() > 1.15 ? 1.0 : 1.42;
     vp.setZoom(nz);
     vp.resetView();
-    by('zoom').textContent = Math.round(nz * 100) + '%';
+    updateZoomLabel(nz);
     return;
   }
   cam = cam.z === 1 ? { z: 2, x: 0, y: 0 } : { z: 1, x: 0, y: 0 }; updateCamera(); save();
@@ -2059,7 +2084,12 @@ document.addEventListener('keydown', e => {
   }
 });
 
+function cancelReward() {
+  if (rewardRequest) window.RewardAds?.cancel?.(rewardRequest.id);
+  rewardRequest = null;
+}
 function back() {
+  cancelReward();
   if (sheet.open) {
     close();
     if (state.paused) { command('resume'); save(); startTimer(); }

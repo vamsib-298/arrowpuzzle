@@ -5,11 +5,13 @@ const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_pro
 const assert=require('node:assert/strict');
 module.exports=async({js,send,tap,wait})=>{
   const dir=fs.mkdtempSync(path.resolve(__dirname,'../.work/film-'));
-  const dest=path.resolve(__dirname,'../docs/testing/evidence/audit003/celebrations/milestones.mp4');
+  const dest=path.resolve(__dirname,'../docs/testing/evidence/audit003/celebrations/arrow-exits.mp4');
   fs.mkdirSync(path.dirname(dest),{recursive:true});
   await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
   await js(`book.prefs.quiet=false;book.prefs.reduced=false;window.notes=[];
-    const playScore=Celebration.chime;Celebration.chime=(ctx,out,s)=>{notes.push([s,Date.now()]);return playScore(ctx,out,s)}`);
+    const playScore=Celebration.chime, playExit=Celebration.swoosh;
+    Celebration.chime=(...args)=>{notes.push(['win',Date.now()]);return playScore(...args)};
+    Celebration.swoosh=(ctx,out,s,done)=>{notes.push([s,Date.now()]);return playExit(ctx,out,s,done)}`);
   const frames=[];
   async function capture(ms){
     const end=Date.now()+ms;
@@ -28,13 +30,13 @@ module.exports=async({js,send,tap,wait})=>{
     await wait('!busy');
   }
   const events=await js('notes');
-  assert.deepEqual(events.map(e=>e[0]),[1,2,3,4]);
+  assert.deepEqual(events.map(e=>e[0]),[1,2,3,'win']);
   const length=(Date.now()-frames[0].t)/1000;
   const samples=Buffer.alloc(Math.ceil(length*44100)*4);
   for(const [s,t] of events){
     const data=await js(`(async()=>{
       const ctx=new OfflineAudioContext(1,44100,44100);
-      playScore(ctx,ctx.destination,${s});
+      ${s==='win'?'playScore(ctx,ctx.destination)':'playExit(ctx,ctx.destination,'+s+')'};
       const bytes=new Uint8Array((await ctx.startRendering()).getChannelData(0).buffer);
       let b='';for(let i=0;i<bytes.length;i+=8192)b+=String.fromCharCode(...bytes.subarray(i,i+8192));
       return btoa(b);

@@ -44,7 +44,13 @@ async function run(){
  const js=async expression=>{const r=await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text);return r.result.value;};
  async function wait(test,tries=80){for(let i=0;i<tries;i++){if(await js(test))return;await new Promise(r=>setTimeout(r,80));}throw Error('UI timeout '+test+' '+errors.join());}
  await send('Page.navigate',{url:'http://127.0.0.1:'+server.address().port+'/'});
- await wait("typeof board !== 'undefined' && board?.isCube3D && !document.querySelector('#cubeCanvas').hidden",200);
+ await wait("typeof book !== 'undefined' && book.mode==='normal' && board?.arrows.length===2",200);
+ if(process.argv.includes('--journey')){
+   await require('./test-journey.cjs')({js,send,tap,click,btn,wait});
+   assert.deepEqual(errors,[]); return;
+ }
+ await click('mode');await btn('3D Cube');
+ await wait("board?.isCube3D && !by('cubeCanvas').hidden");
  const milestones=process.argv.includes('--milestones');
  if(milestones){
    const outDir=path.resolve(__dirname,'../docs/testing/evidence/audit003/celebrations');
@@ -52,7 +58,8 @@ async function run(){
    await js('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(true))))');
    fs.writeFileSync(path.join(outDir,'cube.png'),Buffer.from((await send('Page.captureScreenshot',{format:'png'})).data,'base64'));
  }
- await click('mode'); await btn('Classic');
+ await click('mode'); await btn('Normal');
+ await js('load(1)');
  await wait("document.querySelectorAll('#board g[data-id]').length===4",200);
  async function click(id){await js("document.getElementById("+JSON.stringify(id)+").click()");}
  async function btn(name){await js("[...document.querySelectorAll('dialog button')].find(b=>b.textContent==="+JSON.stringify(name)+").click()");}
@@ -81,7 +88,7 @@ async function run(){
  await js('act(1)');assert.equal((await js(blockedView)).recoil,true);
  await wait("!document.querySelector('svg g.recoil')");await js('render()');assert.deepEqual(await js(blockedView),{opacity:'1',recoil:false,running:0});
  await click('undo');assert.equal(await js('state.lives'),3);
- await click('fit');assert.equal(await js('cam.z'),2);
+ await js('restart()');await click('fit');assert.equal(await js('cam.z'),2);
  await tap(0);await wait('!busy');assert.equal(await js('state.live[0]'),false);
  await send('Page.reload',{});await wait("document.querySelectorAll('svg g').length===3",200);assert.equal(await js('cam.z'),2);
  if(await js('state.paused'))await btn('Resume');
@@ -94,9 +101,9 @@ async function run(){
  await click('settings');await js("const sel=document.querySelector('dialog select');sel.value='night';sel.onchange()");await btn('Done');
  assert.equal(await js('document.body.dataset.theme'),'night');
  await js("book.mode='zen';load(0)");await tap(1);assert.equal(await js('state.lives'),3);
- await js("book.mode='daily';load()");assert.equal(await js('book.mode'),'daily');await click('mode');await btn('Classic');
+ await js("book.mode='daily';load()");assert.equal(await js('book.mode'),'daily');await click('mode');await btn('Normal');
  await click('settings');await js("document.querySelector('dialog select').value='light';document.querySelector('dialog select').onchange()");await btn('Done');
- await click('library');await js("document.querySelector('dialog input').value=42");await btn('Open level');
+ await js('load(41)');
  await wait("by('title').textContent==='Level 42'");await js("document.activeElement.blur()");
  const pic=await send('Page.captureScreenshot',{format:'png'});fs.writeFileSync(path.join(out,'gameplay.png'),Buffer.from(pic.data,'base64'));
  for(const [width,height] of [[320,568],[800,1280],[800,390]]){await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:true});assert.ok(await js('document.documentElement.scrollWidth<=innerWidth'));}

@@ -111,6 +111,7 @@ public final class MainActivity extends Activity {
         settings.setAllowContentAccess(false);
         settings.setBlockNetworkLoads(true);
         settings.setMediaPlaybackRequiresUserGesture(false);
+        RewardBridge.attach(this, web);
         web.addJavascriptInterface(new Feedback(), "DeviceFeedback");
         web.addJavascriptInterface(new PuzzleBridge(), "PuzzleKernel");
         web.addJavascriptInterface(new ReviewBridge(), "ArrowReviewBridge");
@@ -404,6 +405,7 @@ public final class MainActivity extends Activity {
     protected void onDestroy() {
         releaseAudioFocus();
         if (web != null) {
+            web.removeJavascriptInterface("RewardAds");
             web.removeJavascriptInterface("PuzzleKernel");
             web.removeJavascriptInterface("DeviceFeedback");
             web.destroy();

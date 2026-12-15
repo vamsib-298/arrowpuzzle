@@ -25,6 +25,8 @@ async function run() {
   fs.mkdirSync(outDir, { recursive: true });
   const b = await launch({ width: 412, height: 892, scale: 2, mobile: true });
   try {
+    await b.wait("typeof book !== 'undefined' && !!board");
+    await b.js("book.mode='cube3d';load(0)");
     await b.wait('typeof board !== "undefined" && board.isCube3D === true && typeof cubeViewport !== "undefined"');
 
     // Capture all 5 showcase levels (Snakes, Jelly, Trains, Cyber, Cables)
@@ -72,11 +74,11 @@ async function run() {
     await b.js('[...sheet.querySelectorAll("button")].find(x => x.textContent === "Next puzzle").click();');
     await b.wait('index === 1 && activeCubeSkin === "jelly"');
 
-    // Verify switching back to Classic 2D SVG mode works cleanly!
+    // Verify switching back to Normal 2D SVG mode works cleanly!
     await b.js('by("mode").click();');
     await b.wait('sheet.open');
-    await b.js('[...sheet.querySelectorAll("button")].find(x => x.textContent.includes("Classic")).click();');
-    await b.wait('book.mode === "classic" && !svg.hidden && by("cubeCanvas").hidden');
+    await b.js('[...sheet.querySelectorAll("button")].find(x => x.textContent.includes("Normal")).click();');
+    await b.wait('book.mode === "normal" && !svg.hidden && by("cubeCanvas").hidden');
 
     // Verify upgrading from an older saved Classic profile (without cube3dIntroduced) auto-launches into 3D Cube Level 1
     await b.js('window.atlasPause = () => {}; window.__preReload = 1;');

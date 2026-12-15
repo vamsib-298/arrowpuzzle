@@ -30,22 +30,22 @@ public class CampaignProgressionTest {
     private ActivityScenario<MainActivity> scenario;
 
     @Test
-    public void classicCrossesCatalogAndRestoresExactDecimalBoard() throws Exception {
+    public void normalCrossesCatalogAndRestoresExactDecimalBoard() throws Exception {
         Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
         assumeTrue("Requires a disposable campaign test APK, never a player's app",
             context.getPackageName().matches("(?:studio\\.arrowpuzzle\\.game|com\\.arrowpuzzlee\\.app)\\.v503probe[0-9a-f]{12}"));
         try (ActivityScenario<MainActivity> activity = ActivityScenario.launch(new Intent(context, MainActivity.class))) {
             scenario = activity;
-            await("typeof board !== 'undefined' && !!board");
+            await("typeof book !== 'undefined' && !!board");
             click("#mode");
-            dialogButton("Classic");
+            dialogButton("Normal");
             ready();
             assertEquals("Level 1", text("#title"));
-            assertTrue(text("#mode").startsWith("Classic"));
+            assertTrue(text("#mode").startsWith("Normal"));
             openPuzzle("1000");
-            assertTrue(js(SAVE + ".sessions.classic.index === 999").getBoolean("v"));
-            // SHA-256 of the original persisted rules-1 layout from the packaged catalog.
-            assertEquals("cabcfc52dcc69aac1a1261a2deb2fd54c69dd654ae5a9e58b853078e902c19c4", boardHash());
+            assertTrue(js(SAVE + ".sessions.normal.index === 999").getBoolean("v"));
+            // SHA-256 of the Normal level 1000 with its extra dependencies.
+            assertEquals("fb35ec0afac765352f87ee32da60aef6312ca6311ee51b5165add623505aeb60", boardHash());
             int legacyArrows = count();
             for (int i = legacyArrows; i > 0; i--) {
                 removeNativeHint();
@@ -53,7 +53,7 @@ public class CampaignProgressionTest {
             }
             await("document.querySelector('dialog[open] #sheetTitle')?.textContent === 'Board cleared'");
             assertEquals(-1, nativeHint());
-            assertTrue(js(SAVE + ".wins['classic/999'] === true").getBoolean("v"));
+            assertTrue(js(SAVE + ".wins['normal/999'] === true").getBoolean("v"));
             dialogButton("Next puzzle");
             assertPuzzle("1001");
 
@@ -76,10 +76,9 @@ public class CampaignProgressionTest {
             String large = boardHash();
             removeAndRecreate(HUGE);
             assertEquals(large, boardHash());
-            assertTrue(js(SAVE + ".sessions.classic.index === '9007199254740992'").getBoolean("v"));
-            // The input itself must round-trip the exact ID, not merely display it in a title.
+            assertTrue(js(SAVE + ".sessions.normal.index === '9007199254740992'").getBoolean("v"));
             click("#library");
-            assertEquals(HUGE, js("document.querySelector('dialog[open] input').value").getString("v"));
+            assertTrue(js("!document.querySelector('dialog[open] input')").getBoolean("v"));
             report("1000 native removals=" + legacyArrows + "; 1001 arrows=" + start
                 + ", loss/retry and recreation sha256=" + continued + ", partialSvgSha256=" + partial
                 + "; " + HUGE + " library/recreation sha256=" + large);
@@ -106,15 +105,13 @@ public class CampaignProgressionTest {
     }
 
     private void openPuzzle(String level) throws Exception {
-        click("#library");
-        js("document.querySelector('dialog[open] input').value = " + JSONObject.quote(level));
-        dialogButton("Open level");
+        js("load(Campaign.fromLevel(" + JSONObject.quote(level) + "))");
         assertPuzzle(level);
     }
 
     private void assertPuzzle(String level) throws Exception {
         assertEquals("Level " + level, text("#title"));
-        assertTrue(text("#mode").startsWith("Classic"));
+        assertTrue(text("#mode").startsWith("Normal"));
     }
 
     private void dialogButton(String label) throws Exception {
@@ -140,7 +137,7 @@ public class CampaignProgressionTest {
             + "g => [g.dataset.id,g.querySelector('path').getAttribute('d')]))").getString("v");
     }
 
-    private String boardHash() throws Exception { return sha256(js(SAVE + ".sessions.classic.boardSig").getString("v")); }
+    private String boardHash() throws Exception { return sha256(js(SAVE + ".sessions.normal.boardSig").getString("v")); }
     private static String sha256(String text) throws Exception {
         StringBuilder out = new StringBuilder();
         for (byte b : MessageDigest.getInstance("SHA-256").digest(text.getBytes(StandardCharsets.UTF_8)))
